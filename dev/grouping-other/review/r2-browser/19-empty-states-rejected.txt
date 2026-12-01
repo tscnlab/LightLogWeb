@@ -1,0 +1,400 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		916 container
+			917 text Synthetic attached columns only. Literal Unknown, quoted blank and missing activity are distinct. State combinations include overlap, no active state and unknown flags; no rows are duplicated.
+			918 container Description: Prepare dataset, ID: prepare-flow_root
+				919 container
+					920 heading Prepare your data, Value: 2
+						921 text Prepare your data
+					922 text Build a recipe. Review its effect. Apply when ready.
+				923 container prepare-heading
+					924 text WORKING DATASET
+					925 text Synthetic · categories and overlapping states
+					926 text 13 source rows 13 currently prepared
+				927 container Recipe workspace
+					928 heading list-check icon Your recipe, Value: 3
+						929 container list-check icon
+							930 text 
+						931 text Your recipe
+					932 container prepare-recipe_list
+						933 text 1 saved step(s) · 1 enabled
+						934 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					935 button Original data, show recipe help
+						936 container database icon
+							937 text 
+						938 text Original data
+						939 container circle-info icon
+							940 text 
+					1112 Description: Select a step to edit, ID: prepare-selected_step
+						1113 text Select a step to edit
+						1114 container
+							1115 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Category → Attached states · activity · asleep, indoors Applied Save and preview to calculate step impact.
+							1116 container object-group icon
+								1117 text 
+							1118 text  1. Group observations: set Category → Attached states · activity · asleep, indoors Applied Save and preview to calculate step impact.
+					948 button plus icon Add step, ID: prepare-flow_add
+						949 container plus icon
+							1055 text +
+						951 text Add step
+					952 text Selected step
+					953 button pen icon Edit, ID: prepare-edit
+						954 container pen icon
+							1056 text 
+						956 text Edit
+					957 button arrow-up icon Earlier, ID: prepare-up
+						958 container arrow-up icon
+							959 text 
+						960 text Earlier
+					961 button arrow-down icon Later, ID: prepare-down
+						962 container arrow-down icon
+							963 text 
+						964 text Later
+					965 button Enable / disable, ID: prepare-toggle
+					966 button Remove, ID: prepare-remove
+					967 button chart-line icon Review result, ID: prepare-flow_result
+						968 container chart-line icon
+							969 text 
+						970 text Review result
+					971 button (collapsed) Recipe actions, Secondary Actions: Expand
+						972 text Recipe actions
+				1137 container
+					1138 container triangle-exclamation icon
+						1139 text 
+					1140 text Check the settings Attached states: select at least one distinct logical or 0/1 state column.
+				974 container tab-8938-3
+					975 container
+						976 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							1058 text Group observations
+						1059 text EDIT STEP 1
+						979 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							980 container arrows-rotate icon
+								1141 text 
+							982 text Change operation
+						1061 container tab-6110-2
+							1062 text Grouping entering this step: Participant → Local date
+							1063 text Change grouping
+							1064 container
+								1065 text Set these keys
+								1066 combo box (collapsed) Change grouping, Secondary Actions: Expand
+							1067 container prepare-grouping_chain
+								1068 text Drag the grip to reorder grouping keys.
+								1069 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									1070 container prepare-group_keys-recipe_order
+										1071 text Category
+										1072 button Description: Remove Category grouping key, ID: prepare-group_keys-remove_category
+											1073 container trash-can icon
+												1142 text 
+										1075 text Attached states
+										1076 button Description: Remove Attached states grouping key, ID: prepare-group_keys-remove_attached_state
+											1077 container trash-can icon
+												1143 text 
+							1079 text Add a grouping key
+							1080 container
+								1081 text Local hour
+								1082 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							1083 button Add key, ID: prepare-grouping_add
+							1084 text Calendar timezone
+							1085 container
+								1086 text Prepared timezone
+								1087 combo box (collapsed) Calendar timezone, Secondary Actions: Expand
+							1088 text One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+							1089 button (collapsed) Time grouping boundaries, Secondary Actions: Expand
+								1090 text Time grouping boundaries
+							1091 container Category settings
+								1092 text Category settings
+								1093 text Categorical variable
+								1094 container
+									1095 text activity (unit not specified)
+									1096 combo box (collapsed, opacity: 0) Categorical variable, Secondary Actions: Expand
+								1097 text Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups.
+							1098 container Attached states settings
+								1099 text Attached states settings
+								1100 text Attached state columns
+								1123 combo box (collapsed) Attached state columns, Secondary Actions: Expand
+								1104 text Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated.
+							1105 text Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+						989 container clock icon
+							1144 text 
+						991 text Time zone entering this step: Europe/Berlin
+						1125 text Unsaved changes. Save the step to update the preview.
+						1145 text Attached states: select at least one distinct logical or 0/1 state column.
+					993 container
+						1108 button pen icon Save changes and preview, ID: prepare-save_step
+							1109 container pen icon
+								1146 text 
+							1111 text Save changes and preview
+						994 button plus icon Save as another step, ID: prepare-save_new
+							995 container plus icon
+								1147 text +
+							1128 text Save as another step
+						998 button Discard changes, ID: prepare-new_step
+				999 container Recipe preview
+					1000 container
+						1001 heading chart-line icon Recipe preview, Value: 3
+							1002 container chart-line icon
+								1148 text 
+							1004 text Recipe preview
+						1005 text Save a step to refresh. Apply when ready.
+						1006 button (disabled) Applied, ID: prepare-apply
+					1007 button expand icon Expand preview, ID: prepare-flow_expand
+						1008 container expand icon
+							1149 text 
+						1010 text Expand preview
+					1011 container
+						1131 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						1132 button rotate-right icon Save step and preview, ID: prepare-preview
+							1133 container rotate-right icon
+								1150 text 
+							1135 text Save step and preview
+					1054 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			665 container
+				666 text Synthetic · categories and overlapping states
+				667 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				912 text Synthetic · categories and overlapping states
+				913 text 13 applied rows
+				914 text Europe/Berlin
+				915 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	812 text A | recording1
+	672 text Synthetic · categories and overlapping states
+	1136 text indoors (unit not specified)
+
+The focused UI element is 1108 button pen icon Save changes and preview, ID: prepare-save_step
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - tabpanel:
+    - main:
+      - generic: Synthetic attached columns only. Literal Unknown, quoted blank and missing activity are distinct. State combinations include overlap, no active state and unknown flags; no rows are duplicated.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · categories and overlapping states
+        - generic: 13 source rows
+        - generic: 13 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "object-group icon 1. Group observations: set Category → Attached states · activity · asleep, indoors Applied Save and preview to calculate step impact." [checked]'
+            - generic "object-group icon": 
+            - text: "1. Group observations: set Category → Attached states · activity · asleep, indoors"
+            - generic: Applied
+            - generic: Save and preview to calculate step impact.
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - strong: Selected step
+          - button "pen icon Edit":
+            - generic "pen icon": 
+            - text: Edit
+          - button "arrow-up icon Earlier":
+            - generic "arrow-up icon": 
+            - text: Earlier
+          - button "arrow-down icon Later":
+            - generic "arrow-down icon": 
+            - text: Later
+          - button "Enable / disable"
+          - button "Remove"
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - alert:
+          - strong:
+            - generic "triangle-exclamation icon": 
+            - text: Check the settings
+          - paragraph: "Attached states: select at least one distinct logical or 0/1 state column."
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Group observations" [level=3]:
+            - generic: Group observations
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:      
+          - tabpanel:
+            - paragraph
+            - generic: "Grouping entering this step: Participant → Local date"
+            - paragraph
+            - generic: Change grouping
+            - generic: Set these keys
+            - combobox "Change grouping"
+            - paragraph: Drag the grip to reorder grouping keys.
+            - group "Grouping keys":
+              - generic: 
+              - strong: Category
+              - button "Remove Category grouping key":
+                - generic "trash-can icon": 
+              - generic: 
+              - strong: Attached states
+              - button "Remove Attached states grouping key":
+                - generic "trash-can icon": 
+            - generic: Add a grouping key
+            - generic: Local hour
+            - combobox "Add a grouping key"
+            - button "Add key"
+            - generic: Calendar timezone
+            - generic: Prepared timezone
+            - combobox "Calendar timezone"
+            - paragraph: One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+            - generic "Time grouping boundaries"
+            - group "Category settings":
+              - generic: Category settings
+              - generic: Categorical variable
+              - generic: activity (unit not specified)
+              - combobox "Categorical variable"
+              - paragraph: Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups.
+            - group "Attached states settings":
+              - generic: Attached states settings
+              - generic: Attached state columns
+              - combobox "Attached state columns"
+              - paragraph: Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated.
+            - paragraph: Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+          - text:       
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Unsaved changes. Save the step to update the preview.
+          - alert:
+            - generic: "Attached states: select at least one distinct logical or 0/1 state column."
+          - button "pen icon Save changes and preview" [active]:
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes"
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Applied" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - paragraph: Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+          - text:  
+          - button "rotate-right icon Save step and preview":
+            - generic "rotate-right icon": 
+            - text: Save step and preview
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · categories and overlapping states
+  - combobox "Offline example"
+  - strong: Synthetic · categories and overlapping states
+  - paragraph: 13 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · categories and overlapping states
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: indoors (unit not specified)
+- log
+- log
+- log
+- log

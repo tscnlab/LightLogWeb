@@ -1,0 +1,12 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+glcdp 1.1.0 
+shiny 1.15.0 
+bslib 0.11.0 
+dplyr 1.2.1 
+ggplot2 4.0.3 
+testthat 3.3.2 
+Exact equality cached/fresh: TRUE
+Cached median: 0.129 s
+Fresh median: 1.958 s
+Cache: 21.57066 MiB

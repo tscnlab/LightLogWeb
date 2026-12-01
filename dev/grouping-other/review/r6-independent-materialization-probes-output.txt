@@ -1,0 +1,25 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+jsonlite 2.0.0 
+lubridate 1.9.5 
+All inputs are declared synthetic.
+
+CASE: shared materialization preserves row indices after ordinary-missing trim in both component positions 
+a a,z groups 5 rows 2 
+a z,a groups 5 rows 2 
+z a,z groups 5 rows 2 
+z z,a groups 5 rows 2 
+PASS
+
+CASE: observed double-missing tuple is retained without empty ordinary-missing tuples 
+                      category rows
+1             "a"="x"; "b"="u"    1
+2             "a"="x"; "b"="v"    0
+3             "a"="y"; "b"="u"    0
+4             "a"="y"; "b"="v"    0
+5       "a"=(missing); "b"="u"    1
+6 "a"=(missing); "b"=(missing)    1
+PASS
+
+FAILED CASES: 0 

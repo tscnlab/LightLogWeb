@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-01",
+  "authorization": "Owner requested closing running instances",
+  "identification": "ps verified each command as dev/milestone-9-grouping-ux-app.R or dev/milestone-9-integration-app.R with listed port/build",
+  "stop": "SIGTERM, explicit verified PID list",
+  "instances": [
+    {
+      "pid": 14362,
+      "port": 7532,
+      "build": "m9-s6-feedback-r13-75585158e4f9",
+      "status": "stopped"
+    },
+    {
+      "pid": 18905,
+      "port": 7533,
+      "build": "m9-s6-sidebar-r14-92dbe40ac94d",
+      "status": "stopped"
+    },
+    {
+      "pid": 52710,
+      "port": 7534,
+      "build": "m9-s6-metadata-r15-151e7deeffbf",
+      "status": "stopped"
+    },
+    {
+      "pid": 56427,
+      "port": 7535,
+      "build": "m9-s6-metadata-r16-71e54fb051a2",
+      "status": "stopped"
+    },
+    {
+      "pid": 58496,
+      "port": 7517,
+      "build": "m9-s6-editor-r2-84638317f5f9",
+      "status": "stopped"
+    },
+    {
+      "pid": 64386,
+      "port": 7536,
+      "build": "m9-final-r2-5402db9a9314",
+      "status": "stopped"
+    },
+    {
+      "pid": 67622,
+      "port": 7537,
+      "build": "m9-final-r4-746050d1183a",
+      "status": "stopped"
+    },
+    {
+      "pid": 71071,
+      "port": 7538,
+      "build": "m9-final-r5-12de90fd6c4e",
+      "status": "stopped"
+    },
+    {
+      "pid": 76966,
+      "port": 7519,
+      "build": "m9-s6-preview-r1-9b6d44d7d556",
+      "status": "stopped"
+    },
+    {
+      "pid": 80449,
+      "port": 7520,
+      "build": "m9-s6-preview-r3-a3b76e17522f",
+      "status": "stopped"
+    },
+    {
+      "pid": 82036,
+      "port": 7518,
+      "build": "m9-s6-preview-working",
+      "status": "stopped"
+    },
+    {
+      "pid": 82202,
+      "port": 7521,
+      "build": "m9-s6-preview-r4-1d01b9c7dcf0",
+      "status": "stopped"
+    },
+    {
+      "pid": 82724,
+      "port": 7522,
+      "build": "m9-s6-preview-r5-d625b647cef5",
+      "status": "stopped"
+    },
+    {
+      "pid": 83197,
+      "port": 7523,
+      "build": "m9-s6-preview-r6-138b5120235c",
+      "status": "stopped"
+    },
+    {
+      "pid": 96361,
+      "port": 7527,
+      "build": "m9-s6-combined-r9-aefd7e1294a5",
+      "status": "stopped"
+    }
+  ],
+  "verification": "lsof -nP -iTCP -sTCP:LISTEN: no R listeners remain",
+  "browser": {
+    "app_tabs_closed": [
+      "33",
+      "35",
+      "36"
+    ],
+    "viewport_override": "reset",
+    "error_tab": "34 was an unmarked failed-load tab; generated data URL blocked explicit binding/closure by CUA, left for automatic temporary-tab cleanup"
+  },
+  "unrelated_processes": "Left unchanged"
+}

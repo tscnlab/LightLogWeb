@@ -1,0 +1,8 @@
+R version 4.6.1 (2026-06-24) 
+columns source hash: a0712c651b349e00aa7c3c2afef8cd2b2a44ab2a183d03f7d356221f3df0f16d 
+Empty metadata rows: 0 type: character 
+Nonsyntactic numeric variable catalog:List of 1
+ $ derived: logi TRUE
+Offered as measurement: FALSE 
+Actual value type: double 
+CALIBRATION ERROR: Measurement 'latitude value' is unavailable at this step. Choose a numeric measurement, not an identifier, provenance or grouping column. Keep its creating step enabled and earlier in the recipe. 

@@ -1,0 +1,127 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selected, settable, boolean) Group, Value: 1
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		16 text Main content
+		1794 container
+			1795 heading Your groups at a glance, Value: 1
+				1796 text Your groups at a glance
+			1797 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			1798 text Legacy grouping
+			1799 text This recipe retains its source grouping. Add and apply a grouping step in Prepare to define the metric groups and plot defaults here.
+			1800 button Edit grouping step in Prepare, ID: grouping-go_prepare
+		133 container bslib-sidebar-3454
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				1801 container
+					1802 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					1803 text IZTECH · stored participant metadata
+				1804 container
+					1805 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					1806 text IZTECH · 3 participants
+				1807 container
+					1808 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					1809 text Synthetic · variables and metadata
+				1810 container
+					1811 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					1812 text Synthetic · several keys together
+				1813 container
+					1814 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					1815 text Synthetic · repeated and overlapping groups
+				1816 container
+					1817 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					1818 text Synthetic · many short groups
+				1819 container
+					1820 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					1821 text Synthetic · 25-hour day
+				1822 container
+					1823 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					1824 text Synthetic · shared solar settings
+				1825 container
+					1826 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					1827 text Synthetic · numeric boundaries
+				1828 container
+					1829 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					1830 text Synthetic · factor combinations
+				1831 container
+					1832 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					1833 text Synthetic · filter to one source unit
+				1834 container
+					1835 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					1836 text Empty source · configured keys
+				1837 container
+					1838 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 1
+					1839 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					1786 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					1787 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					1788 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					1789 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					1790 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					1791 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					1792 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					1793 text 
+				177 text Delete dataset
+			229 container datasets-selected_summary
+				1840 text Selected dataset
+				1841 text 96 rows | 2 participant(s)
+				1842 text Source: synthetic | Zone: Europe/Berlin
+				1843 text Primary: MEDI · unit not specified
+				1844 text Metadata: Not specified
+				1845 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1514 text MELIDOS_IZTECH_S005
+	431 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	573 text Drop everything unnecessary
+	1846 text Offline production integration m9-final-r5-12de90fd6c4e
+	1294 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex · [Female]
+
+The focused UI element is 1800 button Edit grouping step in Prepare, ID: grouping-go_prepare

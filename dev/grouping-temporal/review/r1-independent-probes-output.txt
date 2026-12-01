@@ -1,0 +1,77 @@
+Frozen source: /private/tmp/llw-m9-s4-r1-o3gbtc3w/source 
+ R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+pkgload 1.5.3 
+Inputs: synthetic instants and declared coordinate pairs in this script; no imported research observations.
+PASS R01 next-midnight rejection 
+[1] "The grouping boundary 00:00:00 is ambiguous or does not exist on 2018-11-04 in America/Sao_Paulo. Choose an unambiguous clock or another calendar timezone."
+PASS legacy Local hour preserved on same data 
+FAIL outside segment validates its next start boundary 
+                        clock_window
+1 2026-03-28 · 02:30–03:30 · Outside
+PASS recording day rejects same missing next boundary 
+[1] "The grouping boundary 02:30:00 is ambiguous or does not exist on 2026-03-29 in Europe/Berlin. Choose an unambiguous clock or another calendar timezone."
+PASS solar physical interval membership Europe/Berlin 
+PASS rows immutable Europe/Berlin 
+FAIL solar physical interval membership Pacific/Honolulu 
+Mismatch rows: 14 of 96 
+                     time expected observed                                            counter
+1 2026-01-05 20:30:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+2 2026-01-05 21:00:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+3 2026-01-05 21:30:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+4 2026-01-05 22:00:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+5 2026-01-05 22:30:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+6 2026-01-05 23:00:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+7 2026-01-05 23:30:00 HST      Day    Night ["A","recording1"] · 2026-01-05 · period 2 · Night
+8 2026-01-06 20:30:00 HST      Day    Night ["A","recording1"] · 2026-01-06 · period 4 · Night
+        date                dawn                dusk
+4 2026-01-05 2026-01-04 20:27:47 2026-01-05 06:11:11
+5 2026-01-06 2026-01-05 20:27:37 2026-01-06 06:12:14
+PASS rows immutable Pacific/Honolulu 
+FAIL solar physical interval membership Pacific/Kiritimati 
+Mismatch rows: 26 of 96 
+                     time expected observed                                            counter
+1 2026-01-05 00:00:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+2 2026-01-05 00:30:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+3 2026-01-05 01:00:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+4 2026-01-05 01:30:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+5 2026-01-05 02:00:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+6 2026-01-05 02:30:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+7 2026-01-05 03:00:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+8 2026-01-05 03:30:00 +14      Day    Night ["A","recording1"] · 2026-01-04 · period 1 · Night
+        date                dawn                dusk
+4 2026-01-05 2026-01-05 20:27:47 2026-01-06 06:11:11
+5 2026-01-06 2026-01-06 20:27:37 2026-01-07 06:12:14
+PASS rows immutable Pacific/Kiritimati 
+PASS solar physical interval membership America/New_York 
+PASS rows immutable America/New_York 
+R02 selected Unknown span: 2026-04-29 to 2026-08-14 
+PASS R02 unobserved Unknown span restarts numbering 
+[1] "[\"A\",\"recording1\"] · 2026-04-28 · period 1 · Day" "[\"A\",\"recording1\"] · 2026-08-15 · period 1 · Day"
+PASS R02 Unknown keys dated and recording-qualified with no ordinal 
+[1] "[\"A\",\"one\"] · 2026-04-29 · Unknown solar period" "[\"A\",\"one\"] · 2026-04-30 · Unknown solar period"
+[3] "[\"A\",\"two\"] · 2026-04-29 · Unknown solar period" "[\"A\",\"two\"] · 2026-04-30 · Unknown solar period"
+PASS applied custom settings survive main update 
+PASS Follow main resolves current settings 
+Custom interval after unchecked/rechecked while main changed: 120 
+
+Independent probe summary
+                                                            check passed
+1                                     R01 next-midnight rejection   TRUE
+2                        legacy Local hour preserved on same data   TRUE
+3               outside segment validates its next start boundary  FALSE
+4                recording day rejects same missing next boundary   TRUE
+5                solar physical interval membership Europe/Berlin   TRUE
+6                                    rows immutable Europe/Berlin   TRUE
+7             solar physical interval membership Pacific/Honolulu  FALSE
+8                                 rows immutable Pacific/Honolulu   TRUE
+9           solar physical interval membership Pacific/Kiritimati  FALSE
+10                              rows immutable Pacific/Kiritimati   TRUE
+11            solar physical interval membership America/New_York   TRUE
+12                                rows immutable America/New_York   TRUE
+13                 R02 unobserved Unknown span restarts numbering   TRUE
+14 R02 Unknown keys dated and recording-qualified with no ordinal   TRUE
+15                    applied custom settings survive main update   TRUE
+16                          Follow main resolves current settings   TRUE

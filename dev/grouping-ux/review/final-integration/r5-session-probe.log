@@ -1,0 +1,14 @@
+Source: /private/tmp/llw-m9-final-r5-9m8e6olf/source 
+ R version 4.6.1 (2026-06-24) 
+Loading required package: shiny
+PASS actual production Group default 
+PASS production module sees committed plot 
+PASS main remains unchanged after plot commit 
+PASS second dataset has independent plot preference 
+PASS first dataset plot returns 
+PASS session operations leave source 
+PASS fresh actual application session has no plot leak 
+PASS fresh store has no prior session write 
+PASS no-dataset route reports unavailable 
+PASS no-dataset Group does not manufacture state 
+Session checks passed: 10 

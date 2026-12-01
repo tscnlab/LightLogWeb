@@ -112,7 +112,7 @@ test_that("full app shares contextual authoring, library and dashboard without p
     updated <- store$apply_overlay(context, patch)
     session$flushReact()
     expect_identical(store$selected_dataset()$id, first$id)
-    expect_identical(store$datasets()[[second$id]], second)
+    expect_identical(store$datasets()[[second$id]], grouping_initialize_record(second))
     expect_identical(updated$raw_payload, before$raw_payload)
     expect_identical(
       updated$metadata_bundle$sources,
@@ -170,7 +170,7 @@ test_that("full app shares contextual authoring, library and dashboard without p
     expect_identical(dashboard$cache_stats()$builds, builds)
     expect_identical(table_widget("raw_table")$options$search$search, "S003")
     expect_equal(table_widget("prepared_table")$options$displayStart, 10L)
-    expect_identical(store$datasets()[[second$id]], second)
+    expect_identical(store$datasets()[[second$id]], grouping_initialize_record(second))
     expect_identical(
       store$selected_dataset()$analysis_settings,
       before$analysis_settings

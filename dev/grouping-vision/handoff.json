@@ -1,0 +1,49 @@
+{
+  "build": "m9-s1-r6-c3e0bf0086c4",
+  "frozen_source": "/private/tmp/llw-m9-s1-r6-3p8qng5b/source",
+  "source_index_sha256": "c3e0bf0086c4ad3b04815004c602faab2aedfa63fd159120b090956b7ec0c3bb",
+  "url": "http://127.0.0.1:7491/",
+  "baseline": "dev a13bce7",
+  "review": "accepted for owner direction; reviewer-directed operator-assisted review",
+  "R_library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "sortable": "0.6.0",
+  "production_changes": false,
+  "scope": [
+    "inline Add key",
+    "per-key trash buttons; selected-key row removed",
+    "custom display keys seed applied main on mode entry",
+    "remove Group revision label beside Prepare link"
+  ],
+  "next_gate": "Slice 1 closed; next planned slice is Slice 2: core grouping contract; later slices retain independent review and owner acceptance",
+  "findings_superseded": [
+    "M9-UX-R05: removed main move-control surface"
+  ],
+  "open_nonblocking": [
+    "M9-UX-R07: Apply label wraps within the word at 320/390 CSS pixels"
+  ],
+  "changed_capabilities": [
+    "Main grouping keys reorder by pointer grip only; native trash buttons support keyboard deletion with local next-Tab recovery"
+  ],
+  "review_report": "dev/grouping-vision/review/r6-report.md",
+  "evidence_archive": "dev/grouping-vision/review/r6-review-evidence.tar.gz",
+  "runtime_changed_since_freeze": [],
+  "documentation_only_updates_since_freeze": [
+    "dev/grouping-vision/README.md",
+    "dev/grouping-vision/programmer-verification.md",
+    "dev/milestone-9-vision.md"
+  ],
+  "owner_url": "http://127.0.0.1:7491/?session=owner-reviewed-r6",
+  "preserved_previous_owner_url": "http://127.0.0.1:7489/?session=owner-reviewed-r5b",
+  "owner_acceptance": {
+    "date": "2026-11-23",
+    "slice": 1,
+    "status": "accepted and closed",
+    "build": "m9-s1-r6-c3e0bf0086c4",
+    "scope": "Workflow and grouping direction accepted; final visual implementation deferred to implementation slices."
+  },
+  "implementation_follow_up": [
+    "Refine the provisional visual implementation alongside the real components",
+    "Carry M9-UX-R07 narrow Apply-label wrapping into implementation",
+    "Review the documented pointer-only main-key reorder capability for production accessibility"
+  ]
+}

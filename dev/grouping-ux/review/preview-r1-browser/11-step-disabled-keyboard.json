@@ -1,0 +1,24 @@
+{
+  "details": [
+    {
+      "open": false,
+      "text": "Grouping after this recipe\n5 groups"
+    }
+  ],
+  "errors": [],
+  "focus": {
+    "id": "prepare-recipe_toggle_step_id12ca664267ebf",
+    "label": "Step 1 enabled",
+    "tag": "BUTTON"
+  },
+  "scroll": [
+    0,
+    494.4444580078125
+  ],
+  "url": "http://127.0.0.1:7519/?session=independent-s6-preview-r1",
+  "viewport": [
+    1422,
+    800
+  ],
+  "width": 1405
+}

@@ -1,0 +1,1212 @@
+{
+  "browser_method": "reviewer-directed, operator-assisted; independent inspection of supplied visual/AX/action evidence",
+  "canonical_r2_browser": "/private/tmp/llw-m9-s5-r2-w36fujxy/browser",
+  "durable_r2_browser": "/Users/zauner/Documents/Arbeit/12-TUM/LightLogR/LightLogWeb/dev/grouping-other/review/r2-browser",
+  "r2_capture_sets": 44,
+  "identity_mismatches": [],
+  "durable_copy_mismatches": [],
+  "captures": [
+    {
+      "capture": "01-real-preview",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Fresh real MEDI preview, 27,360 retained rows and 12 groups.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "01-real-preview.png",
+          "sha256": "faf1a9f3c7374e96e36a41be4b5637c40937af7e22fd92fb3b8fb8dbde6681fe"
+        },
+        {
+          "name": "01-real-preview.txt",
+          "sha256": "1bcfa2d8d97058b8e29efe84b99a4199c896944ab3dd2c2c1695723b9b3ae28e"
+        },
+        {
+          "name": "01-real-preview.json",
+          "sha256": "13ce42fc3111aae2a0189f7cf99aed9b99ffe9382b959e8dca46fe5244301243"
+        }
+      ]
+    },
+    {
+      "capture": "02-numeric-settings",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Opened the grouping step and focused its named Numeric bins settings and unit.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "02-numeric-settings.png",
+          "sha256": "b04aa5b99f9cf60bf6f5909ff326acd78b82dca4abf09bfd700e062a374da576"
+        },
+        {
+          "name": "02-numeric-settings.txt",
+          "sha256": "d80f5db5949bb579164b5bc387c11064a7a51597af747d5a9acf89ff0093e95e"
+        },
+        {
+          "name": "02-numeric-settings.json",
+          "sha256": "8e8ebc8d07152786c69a7811b9004933170cfd4bbfc9c304082cd48b6d107e0d"
+        }
+      ]
+    },
+    {
+      "capture": "03-saved-nine",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One Save: cuts 10,100 now preview nine groups; not yet applied.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "03-saved-nine.png",
+          "sha256": "11814d2d400cf2a865339d407a2196dbd096179aead220f9f72fd0ba8db68fe0"
+        },
+        {
+          "name": "03-saved-nine.txt",
+          "sha256": "59159a09b0dc2d752be8f6773fbd305968289f67b96fa9a49b9ecd90bb010638"
+        },
+        {
+          "name": "03-saved-nine.json",
+          "sha256": "ddb98f3cb72a2f9691b92ba5004e428d06c61903ad17f3f9917425d0be1e4145"
+        }
+      ]
+    },
+    {
+      "capture": "04-group-before-apply",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Group still shows 19 applied Participant/date groups after saving nine-group recipe preview.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "04-group-before-apply.png",
+          "sha256": "d230c9bbea7b932cbee354eed792c9473d7b738b1dc08ed395a4549efb64578c"
+        },
+        {
+          "name": "04-group-before-apply.txt",
+          "sha256": "9f6c3885f454b842db9b3c9c51dfbe11e5f0a09d78d8117c9268f88bbf0b9af4"
+        },
+        {
+          "name": "04-group-before-apply.json",
+          "sha256": "eb1d4c3dbddce37c63ff81848e1df39993a068e9f69250dfbf3e5df350850b91"
+        }
+      ]
+    },
+    {
+      "capture": "05-metrics-before-apply",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Metrics also remains at 19 applied groups.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "05-metrics-before-apply.png",
+          "sha256": "41e6ce51a03e706549d022a6ba1f07998c5e0ac781a3b63bd0acd187cec5cb92"
+        },
+        {
+          "name": "05-metrics-before-apply.txt",
+          "sha256": "3b1c4d7685d27ec97293f07f01a308146ab330348a1d007cd930869b10939a3d"
+        },
+        {
+          "name": "05-metrics-before-apply.json",
+          "sha256": "f604d5209dafb248eecb576ee5d83c7214a09f4185200bb25df35c442c4f10ea"
+        }
+      ]
+    },
+    {
+      "capture": "06-metrics-applied",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One Prepare Apply changed metric grouping to nine groups. Initial text wait matched hidden Prepare and visible Metrics copies; no repeated Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "06-metrics-applied.png",
+          "sha256": "94e934d12f9480725960862188cecf403b5fa2c206672d7a893cd6db3ce3ebd1"
+        },
+        {
+          "name": "06-metrics-applied.txt",
+          "sha256": "0b2dcabbaf7b50662846af90ba7c603b44f84763a1842224c021699fc79a9b16"
+        },
+        {
+          "name": "06-metrics-applied.json",
+          "sha256": "e196ff297d2c5b70a1ce4b171c15a34f267b160942ecfc2e7a1c16124390c461"
+        }
+      ]
+    },
+    {
+      "capture": "07-invalid-cuts",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Entered descending cuts 100,10 and clicked Save once; explicit validation and Apply unavailable.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "07-invalid-cuts.png",
+          "sha256": "27d3186d8b14c3d17578415ff9ae94550dfcb383238e5a90f2a1f9328d3e66be"
+        },
+        {
+          "name": "07-invalid-cuts.txt",
+          "sha256": "f6286ed60fedc9e6555f8f3eeaff2f1b0ef1e2b0ccfe451514a17396edb401c2"
+        },
+        {
+          "name": "07-invalid-cuts.json",
+          "sha256": "181a9e947df69cf44af135bece937382122ff24298ac0b1d3c9d06372ffb8533"
+        }
+      ]
+    },
+    {
+      "capture": "08-recovered-cuts",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One valid Save restored preview to 12 groups; previously applied nine groups retained until Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "08-recovered-cuts.png",
+          "sha256": "d84a27320e733fce2e30b89f5b9fa459d8422c6a08aeb94709360c310673879b"
+        },
+        {
+          "name": "08-recovered-cuts.txt",
+          "sha256": "f2466a395af81a80f97b5905964f8e292829fda5f1d4a3d17d4b89d9fdb8138f"
+        },
+        {
+          "name": "08-recovered-cuts.json",
+          "sha256": "7aeacd7adc98a787f31a731962e4e3f58bfe5fb17241a7532ffdab4e799f01f8"
+        }
+      ]
+    },
+    {
+      "capture": "09-boundary-preview",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Numeric boundary fixture preview: all 13 rows retained in eight groups.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "09-boundary-preview.png",
+          "sha256": "c54b618e5d54b8157867deb2eb54e840b8639efcd3375c40a7983e96d606aeec"
+        },
+        {
+          "name": "09-boundary-preview.txt",
+          "sha256": "7168ec20f7aa4f7b4cf6a7d74678383685c08f97964693dc22f16925dbf11e91"
+        },
+        {
+          "name": "09-boundary-preview.json",
+          "sha256": "20d155a7461b9a0c8aaba083df0615de8cf319556f4962da704b0e936a468b6b"
+        }
+      ]
+    },
+    {
+      "capture": "10-boundary-applied",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Applied boundary fixture; Group table shows finite bins, negative/positive infinity and missing, totalling 13 rows.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "10-boundary-applied.png",
+          "sha256": "e99710591a3a53e4c1523d9e8b57a2e0609d5c79b0d346faf9384cbcc2a4b69a"
+        },
+        {
+          "name": "10-boundary-applied.txt",
+          "sha256": "bd507e8057205abcc07192ceddef0f68d466c1fb03a21dde9b2271fcefff327c"
+        },
+        {
+          "name": "10-boundary-applied.json",
+          "sha256": "7c2822c3ebc83e2acb00a243f643130dc3fa6fa8c758edd88e5bbea91bc1338a"
+        }
+      ]
+    },
+    {
+      "capture": "11-plot-copy-applied",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One plot Apply commits copied numeric key and cuts 0,10,100,250.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "11-plot-copy-applied.png",
+          "sha256": "9f1961a9dffd7ca49b07b6b3a340abecec11fb7372409c14468e6b9141bfbfb6"
+        },
+        {
+          "name": "11-plot-copy-applied.txt",
+          "sha256": "8e713f4bd8eb01a69608be6f6067c4f0d77292c3312a7e5c9ea437473b3e91cb"
+        },
+        {
+          "name": "11-plot-copy-applied.json",
+          "sha256": "6c4964bafa2186bdb1d1163570d3d812780ae6908d485c4423bd9e5071303198"
+        }
+      ]
+    },
+    {
+      "capture": "12-edit-transition",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "After Edit, initial locator fill hit a focus-transition mismatch; no Save or Apply occurred.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "transition or unsuccessful first attempt; not a settled-path pass",
+      "files": [
+        {
+          "name": "12-edit-transition.png",
+          "sha256": "e8a090b350e7427498ba7fdffe197d53a9cc2bb21246c92ea5e277d2b1f0c7cb"
+        },
+        {
+          "name": "12-edit-transition.txt",
+          "sha256": "dffbacedc19913963b1fd5fdfaec65c66596c7aafd2bd8b561332413111d7f7f"
+        },
+        {
+          "name": "12-edit-transition.json",
+          "sha256": "e64c125a5cce921fe3848a7236a6c0089c382a388b361abe824ec1132e940985"
+        }
+      ]
+    },
+    {
+      "capture": "13-changed-main-preview",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One Save changed main cuts to 0,100 (six groups), prior plot copy unchanged.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "13-changed-main-preview.png",
+          "sha256": "ae3ed092b4eb7a5f16569dca4d8e7fd6e645f92f88146bf483670c82ff3eac5c"
+        },
+        {
+          "name": "13-changed-main-preview.txt",
+          "sha256": "ea90ac87a423b0067f511de0a1fad383c4587cbfef121a92b0ed7e4740aada13"
+        },
+        {
+          "name": "13-changed-main-preview.json",
+          "sha256": "673d0c44e3f45bec45c377c32101e79b49fe6781df667646e79b32229c6990b4"
+        }
+      ]
+    },
+    {
+      "capture": "14-plot-copy-versus-main",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Applied main has six groups/cuts 0,100; applied plot retains eight groups/cuts 0,10,100,250.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "14-plot-copy-versus-main.png",
+          "sha256": "5f3440b100a8161639faf7378c98eda00b89f4ac877daf150105bd1ac8bb31d3"
+        },
+        {
+          "name": "14-plot-copy-versus-main.txt",
+          "sha256": "3c1d2fdc01af6e06193f2822ab8042026eeed1420d04eea8bbd01cfec827f3d5"
+        },
+        {
+          "name": "14-plot-copy-versus-main.json",
+          "sha256": "1ee5ac97b37c8844dfe999a832525f61e6a1c99914d2dc67cf21fd1b976e5a37"
+        }
+      ]
+    },
+    {
+      "capture": "15-plot-reselected",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Deselected and reselected Numeric bins; old copied cuts remain, no plot Apply repeated.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "15-plot-reselected.png",
+          "sha256": "52f944cd0eef8489b34dbe15b3df5186e07a0357e96f29c409522fce04502160"
+        },
+        {
+          "name": "15-plot-reselected.txt",
+          "sha256": "b6ac3a56382f28ee110c4bd58fc01a2da19d834603f7325fcd7b51d932cf9a46"
+        },
+        {
+          "name": "15-plot-reselected.json",
+          "sha256": "b86dc48c80d063cff0075fa42c6c00f57125d0b4376aa9f1e932b41bc9d1349a"
+        }
+      ]
+    },
+    {
+      "capture": "16-plot-dataset-return",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Switched to states fixture and back; numeric plot copy still uses old cuts.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "16-plot-dataset-return.png",
+          "sha256": "8be67aba7d629677b61d8001b562370353eb0fe655bb6f5e18b5884867f703be"
+        },
+        {
+          "name": "16-plot-dataset-return.txt",
+          "sha256": "f04e037f2600feab092f2913690fd4bc4f2c35d7e52e28c65575233d28f7675c"
+        },
+        {
+          "name": "16-plot-dataset-return.json",
+          "sha256": "91043daf57b499274a554e676a349a5a08a78a90d9158683c607057db88b48e3"
+        }
+      ]
+    },
+    {
+      "capture": "17-plot-explicit-reentry",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Explicit custom reentry copies new main cuts 0,100 into a pending draft; prior plot default remains applied until Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "17-plot-explicit-reentry.png",
+          "sha256": "ec83384a22a0f257a10e4941c3d4f6c28b5c2b7fc06409dd126c7418eb57644f"
+        },
+        {
+          "name": "17-plot-explicit-reentry.txt",
+          "sha256": "aef921ec998cece52fe5df984de9d0bc8f47b9eedf14b1f51477a556f24dcd0f"
+        },
+        {
+          "name": "17-plot-explicit-reentry.json",
+          "sha256": "837cdb716acffd6814e3e021ae819834c79ee9a7a22fbb54459057730918b50a"
+        }
+      ]
+    },
+    {
+      "capture": "18-category-state-table",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Applied category/state fixture distinguishes quoted literal labels, missing, overlapping TRUE flags, no active states and unknown flags; 13 rows remain.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "18-category-state-table.png",
+          "sha256": "346328560a277ad517bc03270771d5390b408c09e1b49a58168e0d799f6f8917"
+        },
+        {
+          "name": "18-category-state-table.txt",
+          "sha256": "c3cba94bb038d4cca22b5d9560ba00913d26d208ec7300bdfc29138ff35fc90d"
+        },
+        {
+          "name": "18-category-state-table.json",
+          "sha256": "d25db31c7cd7b744fafbc49da0c2e83bbb5bb7fd4c50d0b180d1faa388dab8a1"
+        }
+      ]
+    },
+    {
+      "capture": "19-empty-states-rejected",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Keyboard cleared all selected state flags; one Save shows explicit select-at-least-one validation and leaves applied state intact.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "19-empty-states-rejected.png",
+          "sha256": "46befd9cd3b7c835b98c604c2c65a98d1cc9d5754b3911f43a9fa2150e4ec80e"
+        },
+        {
+          "name": "19-empty-states-rejected.txt",
+          "sha256": "2829bcb315be2ed6dfc12d633ff6b4b5e8f52dd0fede4347c965424a9e8878f9"
+        },
+        {
+          "name": "19-empty-states-rejected.json",
+          "sha256": "e513f8d5c40f1b856ac2ef142fa162225953646ea5d0aa54863130c8eb4565bc"
+        }
+      ]
+    },
+    {
+      "capture": "20-state-keyboard-recovery",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Keyboard restored asleep and indoors; one Save restores six groups and the applied definition.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "20-state-keyboard-recovery.png",
+          "sha256": "55c985619efef61880b5a3ae0865f3b5277cfc9ff60e93e8afc55d28eb4987b8"
+        },
+        {
+          "name": "20-state-keyboard-recovery.txt",
+          "sha256": "a7c5c3cb8949941fb608651d5f3af169759d3fb8943ae51c642688226a288306"
+        },
+        {
+          "name": "20-state-keyboard-recovery.json",
+          "sha256": "8c6d0152b3586bb4fdf167dd24974f826d65071532ec4c1050c08f1669d14f12"
+        }
+      ]
+    },
+    {
+      "capture": "21-derived-copy-applied",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Applied valid MEDI_twice recipe and its custom plot copy.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "21-derived-copy-applied.png",
+          "sha256": "f62d0c58c7a97dce78c75a87f7715eb208a932478b32e3d9f30acdf9d62822ae"
+        },
+        {
+          "name": "21-derived-copy-applied.txt",
+          "sha256": "d0158981d5875b7af9d397965b8707d43f836a40bc3d4e9340b6371df3869f88"
+        },
+        {
+          "name": "21-derived-copy-applied.json",
+          "sha256": "abae5b0cf2ec4b0564d272163bf97f5a3d7c7de70dc932c18031c08af74fae4d"
+        }
+      ]
+    },
+    {
+      "capture": "22-producer-disabled",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Disabled the creating calibration; preview rejects unavailable MEDI_twice and cannot Apply. Previously applied recipe/copy remain valid.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "22-producer-disabled.png",
+          "sha256": "88f4b4a408403fe801e119bd5fdbe7f583e51e3d3cc006cb4cb7c9aa666b3e3f"
+        },
+        {
+          "name": "22-producer-disabled.txt",
+          "sha256": "02027e61833e8ff99a495a3b5e3908ff6a825a1cf617b18fe80dd5fdad24875d"
+        },
+        {
+          "name": "22-producer-disabled.json",
+          "sha256": "7cc3fa14214bdeaf329e69cbaa32a5d762efa023c42039cc14eae485fd6ec06a"
+        }
+      ]
+    },
+    {
+      "capture": "23-applied-copy-during-error",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Group and copied plot still use the previously applied derived variable while the new Prepare recipe is invalid.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "23-applied-copy-during-error.png",
+          "sha256": "07aa0f0f844894bb99a90e2d2b3a946c6bbbce17684c51d0bb8ac4b63327fe38"
+        },
+        {
+          "name": "23-applied-copy-during-error.txt",
+          "sha256": "a81c6d3d4ae07eddcbf876da1ee71284e3db19daed1c358745c44ea7e04e561b"
+        },
+        {
+          "name": "23-applied-copy-during-error.json",
+          "sha256": "cf0be5126fd340bf2d90e50f5db462ab525a1558e4fbf5d8e2ef1995125666a1"
+        }
+      ]
+    },
+    {
+      "capture": "24-producer-undo",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Undo recipe edit re-enables the creating step and restores the valid two-group preview.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "24-producer-undo.png",
+          "sha256": "b62be491b22ec6f147480c350e05e1d28ed0679b2513f4c6f516da1112114c05"
+        },
+        {
+          "name": "24-producer-undo.txt",
+          "sha256": "ac84d84324da63fa0a15168de2cad376da8cf4c19a0489830ed65507b82dd3fd"
+        },
+        {
+          "name": "24-producer-undo.json",
+          "sha256": "976c61e384b8568a1949adf8dfb590a3b49da97d956e82307130fed5f3019389"
+        }
+      ]
+    },
+    {
+      "capture": "25-recording-labels",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Scrolled Group to the recording identity table: reused IDs and explicit unknown components remain separate.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "25-recording-labels.png",
+          "sha256": "d724b09b86ed6649dd1a66b9fa08c75fcc9298b1dff7f7c440aac8f554be32ea"
+        },
+        {
+          "name": "25-recording-labels.txt",
+          "sha256": "a2a06aacc93258f5793aae38a145635dcd13944a3b7d955605c64a8b2274a197"
+        },
+        {
+          "name": "25-recording-labels.json",
+          "sha256": "4b5f69cd2aa786819e96d67f2bb19eb18364ae01d6634fc1b0d83ac407c49571"
+        }
+      ]
+    },
+    {
+      "capture": "26-empty-preview",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Empty configured source has zero groups and disabled Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "26-empty-preview.png",
+          "sha256": "df03e79bb4236717f7d540f2c0f757a2133e48363222c8780460736ef97f4426"
+        },
+        {
+          "name": "26-empty-preview.txt",
+          "sha256": "7880d1a57f132b0d4a01caa9faffbb1ac0971ec9bcb6ae6921ec8161f6415848"
+        },
+        {
+          "name": "26-empty-preview.json",
+          "sha256": "ac53c01e2fca07f8ca250fe3bb17d6d5a274b73bfcb388a8d481bf07194ae9de"
+        }
+      ]
+    },
+    {
+      "capture": "27-source-unit-prefix",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Keep-a then Numeric bins preview retains two rows in lx and two groups; source has four applied rows until Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "27-source-unit-prefix.png",
+          "sha256": "0642a00412f221e3c024e8cee7799818eea06e811f6d8fcfccae954480831327"
+        },
+        {
+          "name": "27-source-unit-prefix.txt",
+          "sha256": "3d62b2dcdf9ddc78e37bb13465f0557706323a8d2bd53d483ae499e021390f2c"
+        },
+        {
+          "name": "27-source-unit-prefix.json",
+          "sha256": "11c49c64798db030f71ef9bd49e9d311541ee67206f61aa42197399e8b615750"
+        }
+      ]
+    },
+    {
+      "capture": "28-source-unit-conflict",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Disabled keep-a: mixed lx and W/m2 now reach Numeric bins, producing an explicit conflict and blocking Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "28-source-unit-conflict.png",
+          "sha256": "2fd48fa7444e5c8ce545ec5050cae385943b5cf52c1aa3d02c9d09783a181206"
+        },
+        {
+          "name": "28-source-unit-conflict.txt",
+          "sha256": "5a836df796889fd9f938d11102f04af945b9a24fdbd9e9d1a58e717726b31f02"
+        },
+        {
+          "name": "28-source-unit-conflict.json",
+          "sha256": "e65bfad648a2c0605d89dd0871c3baafb9a36078a317de9bed3eed5bd4fde42e"
+        }
+      ]
+    },
+    {
+      "capture": "29-source-unit-undo",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Undo restores keep-a and the two-row lx preview; four applied rows remain until Apply.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "29-source-unit-undo.png",
+          "sha256": "cbe10f26034c78280e40f8568270b631734ed01a832fda1e5bb32ced5c1bf865"
+        },
+        {
+          "name": "29-source-unit-undo.txt",
+          "sha256": "b7877b1f8a370253a99b200e6a03f379cb1d04c95bf0de2c23a199f298ccd000"
+        },
+        {
+          "name": "29-source-unit-undo.json",
+          "sha256": "3dd05208da4624c48b8a685177597444420dc96b5577c3c89d9956504358af10"
+        }
+      ]
+    },
+    {
+      "capture": "30-source-unit-applied",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "One Apply commits the source-filtered two-row grouping with lx.",
+      "viewport": {
+        "height": 853,
+        "scrollWidth": 1518,
+        "width": 1518
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "30-source-unit-applied.png",
+          "sha256": "bb715a031df0f85b804c70c537904c7c4325f50bf19a534bd4da6e8120971910"
+        },
+        {
+          "name": "30-source-unit-applied.txt",
+          "sha256": "1d51872bb9906d6ab31b8134ea18eea03f1a9acf138dd561117c652006d5b211"
+        },
+        {
+          "name": "30-source-unit-applied.json",
+          "sha256": "db3a8be9cb638876acccacb1148f7ca6f50527559806b70fc591845794bc102c"
+        }
+      ]
+    },
+    {
+      "capture": "31-laptop-options",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Calibrated 1366x768 CSS viewport: edited key shows MEDI prepared unit lx after the source filter.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1366,
+        "width": 1366
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "31-laptop-options.png",
+          "sha256": "91617284801eab874438e5ca40441e450e5da90ddac8c29a5800dfe41240cb4b"
+        },
+        {
+          "name": "31-laptop-options.txt",
+          "sha256": "ddc5699490d466b3fb1750420a5060ed760490e865498156c49b3cdcc40eabb6"
+        },
+        {
+          "name": "31-laptop-options.json",
+          "sha256": "f58de2da74958da7d2611196e7275889ef9164cde77e8f2de859d60f471cde3c"
+        }
+      ]
+    },
+    {
+      "capture": "32-medium-options",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Responsive sample near 1024 CSS pixels: populated Numeric bins section.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1024,
+        "width": 1024
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "32-medium-options.png",
+          "sha256": "674005afea083670fb54cf5e9b33cc56057f04383790bb6af0e105f0efd80422"
+        },
+        {
+          "name": "32-medium-options.txt",
+          "sha256": "db7f3f86c34e91f85887459eeb2111b528989ef48904a907699bb3a8805f4e82"
+        },
+        {
+          "name": "32-medium-options.json",
+          "sha256": "f1035b8c77db31fc07548a065af50a13fff413dea1907699ab1fe25d8bdfa0c3"
+        }
+      ]
+    },
+    {
+      "capture": "33-wide-options",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Responsive sample near 2200 CSS pixels: populated Numeric bins section.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 2200,
+        "width": 2200
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "33-wide-options.png",
+          "sha256": "5333d9c38b693765c5e0ee401b2d499a218c3ae6cc55bd4bbc5e0703ca14281a"
+        },
+        {
+          "name": "33-wide-options.txt",
+          "sha256": "d29869222de0e21647cff521b7ee316063771e8175d9d991be738d3c6363ca0b"
+        },
+        {
+          "name": "33-wide-options.json",
+          "sha256": "9dd3536c048f799552146965ee60f77ec5388de963749d53563ebc57b0fc268d"
+        }
+      ]
+    },
+    {
+      "capture": "34-narrow-options",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "320 CSS-pixel viewport with sidebar closed; populated Numeric bins options and cut input.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "34-narrow-options.png",
+          "sha256": "b55a1221688d101c1f078049e731b9bbb9fb859725f8cc00e5321445654b8ae4"
+        },
+        {
+          "name": "34-narrow-options.txt",
+          "sha256": "737a7e6a256ea7de334e5703747ad2f6a3ef8c3170878c8aab39a54e8b148713"
+        },
+        {
+          "name": "34-narrow-options.json",
+          "sha256": "61620ae9d470c38780e8c499c9aaef27bf12ff038d0456f553b20fdff500415b"
+        }
+      ]
+    },
+    {
+      "capture": "35-narrow-validation",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Keyboard edit entered descending cuts and activated focused Save with Return at 320 CSS pixels.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "35-narrow-validation.png",
+          "sha256": "eba587a5030ee693c1d22deaea56d7cb5170bf6e84b40afa4abc082246cd57f3"
+        },
+        {
+          "name": "35-narrow-validation.txt",
+          "sha256": "06d7b5a88b600bdbcd2938038040ce24ae3c7f48bfb4aad406c1b7b1b5ad0931"
+        },
+        {
+          "name": "35-narrow-validation.json",
+          "sha256": "d19bbf3b92c09d0549ca0f8d066fc605368eaf58ddd5a6d9b2819e91d9d919f0"
+        }
+      ]
+    },
+    {
+      "capture": "36-narrow-keyboard-save",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Keyboard corrected cuts to 3 and activated Save once; valid two-row preview returns at 320 CSS pixels.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "36-narrow-keyboard-save.png",
+          "sha256": "25fd04c453bc81c74646f5194d22369df1f63253cc465695d9c068bc59190a9b"
+        },
+        {
+          "name": "36-narrow-keyboard-save.txt",
+          "sha256": "c6a95c734f8d37e8c25c30611479cc6ea6ce01b70b5927198576e4f0ac599361"
+        },
+        {
+          "name": "36-narrow-keyboard-save.json",
+          "sha256": "66def8c8117386dcf6ff2bd9b2699a2c3f466e06571efb2552dffb8d80232986"
+        }
+      ]
+    },
+    {
+      "capture": "37-narrow-plot-controls",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "320 CSS-pixel Group controls after selecting custom mode; applied main keys copied, one Apply and no restore/undo.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "37-narrow-plot-controls.png",
+          "sha256": "64c3b0de957003f54e62c95ebc0d3c0027125ab93aa9749578c45e0f8fcbbff4"
+        },
+        {
+          "name": "37-narrow-plot-controls.txt",
+          "sha256": "9385a43b672432bb43bcaa1e352619c0200f378b96eb2033108887796be1cf4d"
+        },
+        {
+          "name": "37-narrow-plot-controls.json",
+          "sha256": "73eadbd2cad7d90cbd0c8e5bb04450c9143c7b51b14411da0a6908ba3a9338b5"
+        }
+      ]
+    },
+    {
+      "capture": "37a-narrow-radio-transition",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Initial radio check during Group rerender did not change state; preserved first attempt.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "transition or unsuccessful first attempt; not a settled-path pass",
+      "files": [
+        {
+          "name": "37a-narrow-radio-transition.png",
+          "sha256": "6fb0b2bbb71017b94a6b0f8a81fa03629af6c85e7cd6d5438923595b82db161d"
+        },
+        {
+          "name": "37a-narrow-radio-transition.txt",
+          "sha256": "83eacae42b4e0ba689e85e83d80d4958412b9b8a2700ff70a8a89026ed496ba1"
+        },
+        {
+          "name": "37a-narrow-radio-transition.json",
+          "sha256": "91eb99af3007f1a6e8d7f6ba44b39b5e1b88c1cc2bc7cb545e0c6e7a46a6e35c"
+        }
+      ]
+    },
+    {
+      "capture": "38-states-visible-labels",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Scrolled to the applied category/state table at 1366x768 CSS pixels.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1366,
+        "width": 1366
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "38-states-visible-labels.png",
+          "sha256": "529e3efbe3959a22215a4f466a5402b71856235bc6b68efb190656f82c0e8d80"
+        },
+        {
+          "name": "38-states-visible-labels.txt",
+          "sha256": "3a19b10413724730aaec54b5b09ec60e839c90e0e5282efbe61baddb3f30f73e"
+        },
+        {
+          "name": "38-states-visible-labels.json",
+          "sha256": "e9e34c709b0b20db15d258a3abe053f808a85555245d869b794d620be37d1d7f"
+        }
+      ]
+    },
+    {
+      "capture": "39-narrow-state-table",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "320 CSS-pixel state table with sidebar closed; long state tuples are in a bounded scrolling region.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "39-narrow-state-table.png",
+          "sha256": "f41a7595339ceaa5221018f36d52d6244dfba30d7b151c34e6dbc83af80c6ad2"
+        },
+        {
+          "name": "39-narrow-state-table.txt",
+          "sha256": "f007c702b7e5d4ae77ff9d7567e450825b7f0c0796cac0d606e91fbc91019c73"
+        },
+        {
+          "name": "39-narrow-state-table.json",
+          "sha256": "a851c136426de9512749370f3dd37b4b0aa56fcc329cec79d811f8920dd6ab37"
+        }
+      ]
+    },
+    {
+      "capture": "40-narrow-state-table-scrolled",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "ArrowRight scrolls the contained table without widening the document.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 320,
+        "width": 320
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "40-narrow-state-table-scrolled.png",
+          "sha256": "8ba12886158d2e871c94b48f1fefbca1e68427ce264993b2166c09c8b45e57e1"
+        },
+        {
+          "name": "40-narrow-state-table-scrolled.txt",
+          "sha256": "f007c702b7e5d4ae77ff9d7567e450825b7f0c0796cac0d606e91fbc91019c73"
+        },
+        {
+          "name": "40-narrow-state-table-scrolled.json",
+          "sha256": "3e79f3cb07b955b5d4dad90baacaa64309c4a8cbbde44702761af68acf737a41"
+        }
+      ]
+    },
+    {
+      "capture": "41-numeric-visible-labels",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Scrolled numeric boundary table: missing and both infinity groups remain visible after earlier main-cut edit.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1366,
+        "width": 1366
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "41-numeric-visible-labels.png",
+          "sha256": "2251322b1ded0a07e9fadd93c71f12cec92dee1348f92533842b1c3ac196a18f"
+        },
+        {
+          "name": "41-numeric-visible-labels.txt",
+          "sha256": "5dd822fca03a9ac257ea43694828c4d60adf3f63357f5018de54fd31360abb49"
+        },
+        {
+          "name": "41-numeric-visible-labels.json",
+          "sha256": "8c4f400ccb5133a5a227e2910ffb408863580e7e8673065e89fa0c81dc68cb38"
+        }
+      ]
+    },
+    {
+      "capture": "42-stale-plot-variable",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Applied a valid recipe without MEDI_twice. Main grouping stays visible; copied plot rule names unavailable variable and disables Apply.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1366,
+        "width": 1366
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "42-stale-plot-variable.png",
+          "sha256": "cfffa6e7ccb1bdbdffca49ec128be3f67981a3579b46672a9857b2e179fda2d1"
+        },
+        {
+          "name": "42-stale-plot-variable.txt",
+          "sha256": "7fc8f4d8f6b1dae4d202cdcebd81ba6c14cc22b49eeb782933dcff7ff9c6a236"
+        },
+        {
+          "name": "42-stale-plot-variable.json",
+          "sha256": "b31457bf2033b6b9f9d81d2373de31d45d862b82263a0e9089020ac8ab89a08a"
+        }
+      ]
+    },
+    {
+      "capture": "43-plot-variable-recovered",
+      "url": "http://127.0.0.1:7510/?session=review-s5-r2",
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "action": "Selected Participant only and clicked the single plot Apply. Valid plot default restored, main grouping unchanged.",
+      "viewport": {
+        "height": 768,
+        "scrollWidth": 1366,
+        "width": 1366
+      },
+      "console_errors": [],
+      "qualification": "reviewed journey evidence",
+      "files": [
+        {
+          "name": "43-plot-variable-recovered.png",
+          "sha256": "f7590d020938c36ce4028eb5a21dd5b6499b23736e88137b99ca791a96dd3c5b"
+        },
+        {
+          "name": "43-plot-variable-recovered.txt",
+          "sha256": "49691e7ae67b78de4479b1814cb20c16a42705823fa958aa8fbd19669b944c0d"
+        },
+        {
+          "name": "43-plot-variable-recovered.json",
+          "sha256": "1316a7a49eda326d2ed0d4bd3b85481f9f1423a611aa9c01a680279c3fea0951"
+        }
+      ]
+    }
+  ],
+  "r4_owner_entry": [
+    {
+      "path": "/Users/zauner/Documents/Arbeit/12-TUM/LightLogR/LightLogWeb/dev/grouping-other/review/r4-browser/owner-entry.json",
+      "sha256": "268a7d78dec1108f9c3588303b5f2dfea1a4e2af1515241ce1dc0ded3da5537b"
+    },
+    {
+      "path": "/Users/zauner/Documents/Arbeit/12-TUM/LightLogR/LightLogWeb/dev/grouping-other/review/r4-browser/owner-entry.png",
+      "sha256": "18cc49248de324d5fd71f88a29e44ed5c70636915fe416323ac071d703e8b0af"
+    },
+    {
+      "path": "/Users/zauner/Documents/Arbeit/12-TUM/LightLogR/LightLogWeb/dev/grouping-other/review/r4-browser/owner-entry.txt",
+      "sha256": "dbca2bf957dcdb574de35295edc8798b94513608a2a39251fe8201beb03de671"
+    }
+  ]
+}

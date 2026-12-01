@@ -1,0 +1,275 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2678 button (expanded) Toggle navigation, Secondary Actions: Collapse
+			2679 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+		2453 tab group workflow
+			2454 tab (selectable, settable, boolean) Prepare, Value: 0
+			2455 tab (selected, settable, boolean) Group, Value: 1
+			2456 tab (selectable, settable, boolean) Visualize, Value: 0
+			2457 tab (selectable, settable, boolean) Metrics, Value: 0
+			2458 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		2680 text Development showcase · Other grouping keys
+		2681 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		2682 text m9-s5-r2-02668ab5b9c2
+		2683 container
+			2684 heading Your groups at a glance, Value: 1
+				2685 text Your groups at a glance
+			2686 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			2687 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			2688 heading Default for plotting, Value: 2
+				2689 text Default for plotting
+			2690 container grouping-plot_controls
+				2691 Description: Display grouping rule, ID: grouping-g25_-plot_mode
+					2692 text Display grouping rule
+					2693 container
+						2694 radio button (settable, integer) Description: Participant only, Value: 1
+						2695 text Participant only
+					2696 container
+						2697 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						2698 text Follow main grouping
+					2699 container
+						2700 radio button (settable, integer) Description: Choose display keys, Value: 0
+						2701 text Choose display keys
+					2702 container
+						2703 radio button (settable, integer) Description: One pooled display group, Value: 0
+						2704 text One pooled display group
+			2705 button (disabled) Apply plot default, ID: grouping-g25_-apply_plot
+			2706 text Plot defaults do not change the main grouping or prepared observations.
+			2707 container grouping-overview
+				2708 text Main grouping · metrics
+				2709 text 6 groups
+				2710 text Category → Attached states
+				2711 text Category: 5 + missing · Attached states: 6
+				2712 text Observed combinations at each level: 6 → 6
+				2713 text Rows per group: 2–3; median 2.
+				2714 text Calendar timezone: Europe/Berlin
+				2715 text Category: activity. Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups.
+				2716 text Attached states: asleep, indoors. Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated.
+				2717 text Plot default
+				2718 text 1 group
+				2719 text Participant
+				2720 text Participant: 1
+				2721 text Observed combinations at each level: 1
+				2722 text Rows per group: 13–13; median 13.
+				2723 text Calendar timezone: Europe/Berlin
+				2724 text 13 rows retained
+				2725 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				2726 text Date range: 2026-01-05 to 2026-01-05
+				2727 text Coverage requires an intended recording window. Grouping alone does not define one.
+				2728 container First 6 observed groups
+					2729 table First 6 observed groups
+						2730 text First 6 observed groups
+						2731 row
+							2732 cell
+								2733 text Category
+							2734 cell
+								2735 text Attached states
+							2736 cell
+								2737 text Rows
+						2738 row
+							2739 cell
+								2740 text ""
+							2741 cell
+								2742 text "asleep"=Unknown; "indoors"=TRUE
+							2743 cell
+								2744 text 2
+						2745 row
+							2746 cell
+								2747 text "(missing)"
+							2748 cell
+								2749 text "asleep"=Unknown; "indoors"=FALSE
+							2750 cell
+								2751 text 2
+						2752 row
+							2753 cell
+								2754 text "Unknown"
+							2755 cell
+								2756 text No active selected state
+							2757 cell
+								2758 text 2
+						2759 row
+							2760 cell
+								2761 text "asleep"
+							2762 cell
+								2763 text "asleep"=FALSE; "indoors"=TRUE
+							2764 cell
+								2765 text 2
+						2766 row
+							2767 cell
+								2768 text "awake"
+							2769 cell
+								2770 text "asleep"=TRUE; "indoors"=TRUE
+							2771 cell
+								2772 text 3
+						2773 row
+							2774 cell
+								2775 text (missing)
+							2776 cell
+								2777 text "asleep"=TRUE; "indoors"=Unknown
+							2778 cell
+								2779 text 2
+				2780 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					2781 text Participant days and missing measurements
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	2112 text A | a | D1:1
+	2677 text Synthetic · categories and overlapping states
+
+The focused UI element is 2728 container First 6 observed groups
+
+DOM
+- navigation:
+  - button "Toggle navigation" [expanded]:
+    - generic: Toggle navigation
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - text:        +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Category → Attached states
+      - paragraph: "Category: 5 + missing · Attached states: 6"
+      - paragraph: "Observed combinations at each level: 6 → 6"
+      - paragraph: "Rows per group: 2–3; median 2."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Category: activity. Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups."
+      - paragraph: "Attached states: asleep, indoors. Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated."
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 13–13; median 13."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 13 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 observed groups" [active]:
+        - table "First 6 observed groups":
+          - caption: First 6 observed groups
+          - rowgroup:
+            - row "Category Attached states Rows":
+              - columnheader "Category"
+              - columnheader "Attached states"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"\" \"asleep\"=Unknown; \"indoors\"=TRUE 2":
+              - cell "\"\""
+              - cell "\"asleep\"=Unknown; \"indoors\"=TRUE"
+              - cell "2"
+            - row "\"(missing)\" \"asleep\"=Unknown; \"indoors\"=FALSE 2":
+              - cell "\"(missing)\""
+              - cell "\"asleep\"=Unknown; \"indoors\"=FALSE"
+              - cell "2"
+            - row "\"Unknown\" No active selected state 2":
+              - cell "\"Unknown\""
+              - cell "No active selected state"
+              - cell "2"
+            - row "\"asleep\" \"asleep\"=FALSE; \"indoors\"=TRUE 2":
+              - cell "\"asleep\""
+              - cell "\"asleep\"=FALSE; \"indoors\"=TRUE"
+              - cell "2"
+            - row "\"awake\" \"asleep\"=TRUE; \"indoors\"=TRUE 3":
+              - cell "\"awake\""
+              - cell "\"asleep\"=TRUE; \"indoors\"=TRUE"
+              - cell "3"
+            - row "(missing) \"asleep\"=TRUE; \"indoors\"=Unknown 2":
+              - cell "(missing)"
+              - cell "\"asleep\"=TRUE; \"indoors\"=Unknown"
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- button "Toggle sidebar":
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | a | D1:1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · categories and overlapping states
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

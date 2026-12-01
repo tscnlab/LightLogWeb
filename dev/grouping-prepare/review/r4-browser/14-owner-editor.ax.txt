@@ -1,0 +1,637 @@
+Browser tab: 5, Title: "LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d", URL: "http://127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d, URL: 127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r4-93745a022d2d
+		14 container
+			67 text Synthetic one-day example: 10:00 has 25% coverage; 11:00 has exactly 50%. The starting recipe groups by hour, requires 50% of the observed rows, then regroups by day. Its initial preview retains 1,380 rows. Edited recipes are assessed in the preview below.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					19 text Build a recipe. Review its effect. Apply when ready.
+				68 container prepare-heading
+					69 text WORKING DATASET
+					70 text Synthetic · hourly coverage recipe
+					71 text 1,440 source rows 1,440 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							72 text 
+						24 text Your recipe
+					73 container prepare-recipe_list
+						74 text 3 saved step(s) · 3 enabled
+						75 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							76 text 
+						28 text Original data
+						29 container circle-info icon
+							77 text 
+					78 Description: Select a step to edit, ID: prepare-selected_step
+						79 text Select a step to edit
+						80 container prepare-recipe_order
+							81 container
+								82 radio button (settable, integer) Description: object-group icon 1. Group observations: add Local hour Preview, Value: 0
+								83 container object-group icon
+									84 text 
+								85 text  1. Group observations: add Local hour Preview
+							86 container
+								87 radio button (settable, integer) Value: 1, Description: chart-bar icon 2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview 60 removed · 4.2% of previous step · 4.2% of source · 4.2% removed in total
+								88 container chart-bar icon
+									89 text 
+								90 text  2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview 60 removed · 4.2% of previous step · 4.2% of source · 4.2% removed in total
+							91 container
+								92 radio button (settable, integer) Description: object-group icon 3. Group observations: remove Local hour Preview, Value: 0
+								93 container object-group icon
+									94 text 
+								95 text  3. Group observations: remove Local hour Preview
+					31 button plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							96 text +
+						34 text Add step
+					97 text Selected step
+					98 button pen icon Edit, ID: prepare-edit
+						99 container pen icon
+							100 text 
+						101 text Edit
+					102 button arrow-up icon Earlier, ID: prepare-up
+						103 container arrow-up icon
+							104 text 
+						105 text Earlier
+					106 button arrow-down icon Later, ID: prepare-down
+						107 container arrow-down icon
+							108 text 
+						109 text Later
+					110 button Enable / disable, ID: prepare-toggle
+					111 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							112 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				113 text Editing the selected step. Save it to update the recipe.
+				114 container tab-2704-3
+					115 container
+						116 heading Coverage, Value: 3, ID: prepare-flow_heading_edit
+							117 text Coverage
+						118 text EDIT STEP 2
+						119 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							120 container arrows-rotate icon
+								643 text 
+							122 text Change operation
+						123 container tab-9424-1
+							124 text Assess available values in
+							125 container
+								126 text MEDI (unit not specified)
+								127 combo box (collapsed) Assess available values in, Secondary Actions: Expand
+							128 text Threshold
+							129 container
+								130 text Minimum available percentage
+								131 combo box (collapsed) Threshold, Secondary Actions: Expand
+							132 text Minimum available data (%)
+							133 stepper (settable, integer) Minimum available data (%), Value: 50, ID: prepare-coverage_minimum
+							134 text Coverage basis
+							135 container
+								136 text Whole observed group
+								137 combo box (collapsed, opacity: 0) Coverage basis, Secondary Actions: Expand
+							138 text Current grouping: Participant → Local date → Local hour . The entire current group is removed if it fails the threshold.
+							644 container
+								645 button (expanded) Advanced: sampling interval, Secondary Actions: Collapse
+									646 text Advanced: sampling interval
+								647 text Sampling interval
+								648 container
+									649 text Automatic (from timestamps)
+									650 combo box (collapsed) Sampling interval, Secondary Actions: Expand
+								651 text Manual uses this duration for each row and for any temporary gap grid. Timestamps stay unchanged. Use Gaps earlier in the recipe to make missing timestamps explicit.
+							141 button (collapsed) How coverage is assessed, Secondary Actions: Expand
+								142 text How coverage is assessed
+						143 button (collapsed) Function documentation, Secondary Actions: Expand
+							144 text Function documentation
+						145 container clock icon
+							652 text 
+						147 text Time zone entering this step: UTC
+						148 text Saved in your recipe.
+					149 container
+						150 button pen icon Save changes and preview, ID: prepare-save_step
+							151 container pen icon
+								653 text 
+							153 text Save changes and preview
+						154 button plus icon Save as another step, ID: prepare-save_new
+							155 container plus icon
+								654 text +
+							157 text Save as another step
+						158 button (disabled) Discard changes, ID: prepare-new_step
+				46 container Recipe preview
+					47 container
+						48 heading chart-line icon Recipe preview, Value: 3
+							49 container chart-line icon
+								655 text 
+							51 text Recipe preview
+						52 text Save a step to refresh. Apply when ready.
+						53 button Apply, ID: prepare-apply
+					160 button expand icon Expand preview, ID: prepare-flow_expand
+						161 container expand icon
+							656 text 
+						163 text Expand preview
+					54 container
+						164 container prepare-grouping_preview
+							165 text Grouping after this recipe
+							166 text 1 group
+							167 text Participant → Local date
+							168 text Participant: 1 · Local date: 1
+							169 text Observed combinations at each level: 1 → 1
+							170 text Rows per group: 1,380–1,380; median 1,380.
+							171 text Calendar timezone: UTC
+							172 container
+								173 button (expanded) Step 2 · Coverage: 23 of 24 groups pass, Secondary Actions: Collapse
+									174 text Step 2 · Coverage: 23 of 24 groups pass
+								175 text Observed rows within each whole current group. Measurement: MEDI · Sampling interval: Automatic, inferred for each assessment group.
+								176 container Coverage at this recipe step (first 100 groups)
+									177 table Coverage at this recipe step (first 100 groups)
+										178 text Coverage at this recipe step (first 100 groups)
+										179 row
+											180 cell
+												181 text Participant
+											182 cell
+												183 text Local date
+											184 cell
+												185 text Local hour
+											186 cell
+												187 text Available hours
+											188 cell
+												189 text Missing hours
+											190 cell
+												191 text Interval (s)
+											192 cell
+												193 text Coverage (%)
+											194 cell
+												195 text Result
+										196 row
+											197 cell
+												198 text A
+											199 cell
+												200 text 2026-01-05
+											201 cell
+												202 text 2026-01-05 00:00 +0000
+											203 cell
+												204 text 1
+											205 cell
+												206 text 0
+											207 cell
+												208 text 60
+											209 cell
+												210 text 100
+											211 cell
+												212 text Keep
+										213 row
+											214 cell
+												215 text A
+											216 cell
+												217 text 2026-01-05
+											218 cell
+												219 text 2026-01-05 01:00 +0000
+											220 cell
+												221 text 1
+											222 cell
+												223 text 0
+											224 cell
+												225 text 60
+											226 cell
+												227 text 100
+											228 cell
+												229 text Keep
+										230 row
+											231 cell
+												232 text A
+											233 cell
+												234 text 2026-01-05
+											235 cell
+												236 text 2026-01-05 02:00 +0000
+											237 cell
+												238 text 1
+											239 cell
+												240 text 0
+											241 cell
+												242 text 60
+											243 cell
+												244 text 100
+											245 cell
+												246 text Keep
+										247 row
+											248 cell
+												249 text A
+											250 cell
+												251 text 2026-01-05
+											252 cell
+												253 text 2026-01-05 03:00 +0000
+											254 cell
+												255 text 1
+											256 cell
+												257 text 0
+											258 cell
+												259 text 60
+											260 cell
+												261 text 100
+											262 cell
+												263 text Keep
+										264 row
+											265 cell
+												266 text A
+											267 cell
+												268 text 2026-01-05
+											269 cell
+												270 text 2026-01-05 04:00 +0000
+											271 cell
+												272 text 1
+											273 cell
+												274 text 0
+											275 cell
+												276 text 60
+											277 cell
+												278 text 100
+											279 cell
+												280 text Keep
+										281 row
+											282 cell
+												283 text A
+											284 cell
+												285 text 2026-01-05
+											286 cell
+												287 text 2026-01-05 05:00 +0000
+											288 cell
+												289 text 1
+											290 cell
+												291 text 0
+											292 cell
+												293 text 60
+											294 cell
+												295 text 100
+											296 cell
+												297 text Keep
+										298 row
+											299 cell
+												300 text A
+											301 cell
+												302 text 2026-01-05
+											303 cell
+												304 text 2026-01-05 06:00 +0000
+											305 cell
+												306 text 1
+											307 cell
+												308 text 0
+											309 cell
+												310 text 60
+											311 cell
+												312 text 100
+											313 cell
+												314 text Keep
+										315 row
+											316 cell
+												317 text A
+											318 cell
+												319 text 2026-01-05
+											320 cell
+												321 text 2026-01-05 07:00 +0000
+											322 cell
+												323 text 1
+											324 cell
+												325 text 0
+											326 cell
+												327 text 60
+											328 cell
+												329 text 100
+											330 cell
+												331 text Keep
+										332 row
+											333 cell
+												334 text A
+											335 cell
+												336 text 2026-01-05
+											337 cell
+												338 text 2026-01-05 08:00 +0000
+											339 cell
+												340 text 1
+											341 cell
+												342 text 0
+											343 cell
+												344 text 60
+											345 cell
+												346 text 100
+											347 cell
+												348 text Keep
+										349 row
+											350 cell
+												351 text A
+											352 cell
+												353 text 2026-01-05
+											354 cell
+												355 text 2026-01-05 09:00 +0000
+											356 cell
+												357 text 1
+											358 cell
+												359 text 0
+											360 cell
+												361 text 60
+											362 cell
+												363 text 100
+											364 cell
+												365 text Keep
+										366 row
+											367 cell
+												368 text A
+											369 cell
+												370 text 2026-01-05
+											371 cell
+												372 text 2026-01-05 10:00 +0000
+											373 cell
+												374 text 0.25
+											375 cell
+												376 text 0.75
+											377 cell
+												378 text 60
+											379 cell
+												380 text 25
+											381 cell
+												382 text Remove
+										383 row
+											384 cell
+												385 text A
+											386 cell
+												387 text 2026-01-05
+											388 cell
+												389 text 2026-01-05 11:00 +0000
+											390 cell
+												391 text 0.5
+											392 cell
+												393 text 0.5
+											394 cell
+												395 text 60
+											396 cell
+												397 text 50
+											398 cell
+												399 text Keep
+										400 row
+											401 cell
+												402 text A
+											403 cell
+												404 text 2026-01-05
+											405 cell
+												406 text 2026-01-05 12:00 +0000
+											407 cell
+												408 text 1
+											409 cell
+												410 text 0
+											411 cell
+												412 text 60
+											413 cell
+												414 text 100
+											415 cell
+												416 text Keep
+										417 row
+											418 cell
+												419 text A
+											420 cell
+												421 text 2026-01-05
+											422 cell
+												423 text 2026-01-05 13:00 +0000
+											424 cell
+												425 text 1
+											426 cell
+												427 text 0
+											428 cell
+												429 text 60
+											430 cell
+												431 text 100
+											432 cell
+												433 text Keep
+										434 row
+											435 cell
+												436 text A
+											437 cell
+												438 text 2026-01-05
+											439 cell
+												440 text 2026-01-05 14:00 +0000
+											441 cell
+												442 text 1
+											443 cell
+												444 text 0
+											445 cell
+												446 text 60
+											447 cell
+												448 text 100
+											449 cell
+												450 text Keep
+										451 row
+											452 cell
+												453 text A
+											454 cell
+												455 text 2026-01-05
+											456 cell
+												457 text 2026-01-05 15:00 +0000
+											458 cell
+												459 text 1
+											460 cell
+												461 text 0
+											462 cell
+												463 text 60
+											464 cell
+												465 text 100
+											466 cell
+												467 text Keep
+										468 row
+											469 cell
+												470 text A
+											471 cell
+												472 text 2026-01-05
+											473 cell
+												474 text 2026-01-05 16:00 +0000
+											475 cell
+												476 text 1
+											477 cell
+												478 text 0
+											479 cell
+												480 text 60
+											481 cell
+												482 text 100
+											483 cell
+												484 text Keep
+										485 row
+											486 cell
+												487 text A
+											488 cell
+												489 text 2026-01-05
+											490 cell
+												491 text 2026-01-05 17:00 +0000
+											492 cell
+												493 text 1
+											494 cell
+												495 text 0
+											496 cell
+												497 text 60
+											498 cell
+												499 text 100
+											500 cell
+												501 text Keep
+										502 row
+											503 cell
+												504 text A
+											505 cell
+												506 text 2026-01-05
+											507 cell
+												508 text 2026-01-05 18:00 +0000
+											509 cell
+												510 text 1
+											511 cell
+												512 text 0
+											513 cell
+												514 text 60
+											515 cell
+												516 text 100
+											517 cell
+												518 text Keep
+										519 row
+											520 cell
+												521 text A
+											522 cell
+												523 text 2026-01-05
+											524 cell
+												525 text 2026-01-05 19:00 +0000
+											526 cell
+												527 text 1
+											528 cell
+												529 text 0
+											530 cell
+												531 text 60
+											532 cell
+												533 text 100
+											534 cell
+												535 text Keep
+										536 row
+											537 cell
+												538 text A
+											539 cell
+												540 text 2026-01-05
+											541 cell
+												542 text 2026-01-05 20:00 +0000
+											543 cell
+												544 text 1
+											545 cell
+												546 text 0
+											547 cell
+												548 text 60
+											549 cell
+												550 text 100
+											551 cell
+												552 text Keep
+										553 row
+											554 cell
+												555 text A
+											556 cell
+												557 text 2026-01-05
+											558 cell
+												559 text 2026-01-05 21:00 +0000
+											560 cell
+												561 text 1
+											562 cell
+												563 text 0
+											564 cell
+												565 text 60
+											566 cell
+												567 text 100
+											568 cell
+												569 text Keep
+										570 row
+											571 cell
+												572 text A
+											573 cell
+												574 text 2026-01-05
+											575 cell
+												576 text 2026-01-05 22:00 +0000
+											577 cell
+												578 text 1
+											579 cell
+												580 text 0
+											581 cell
+												582 text 60
+											583 cell
+												584 text 100
+											585 cell
+												586 text Keep
+										587 row
+											588 cell
+												589 text A
+											590 cell
+												591 text 2026-01-05
+											592 cell
+												593 text 2026-01-05 23:00 +0000
+											594 cell
+												595 text 1
+											596 cell
+												597 text 0
+											598 cell
+												599 text 60
+											600 cell
+												601 text 100
+											602 cell
+												603 text Keep
+						604 container prepare-impact_summary
+							605 text Rows retained
+							606 text 1,380
+							607 text from 1,440 source rows
+							608 text Rows removed
+							609 text 60
+							610 text 4.2% of source rows
+							611 text Participants
+							612 text 1
+							613 text of 1 in source
+						614 tab group
+							615 tab (selected, settable, boolean) Plot, Value: 1
+							616 tab (selectable, settable, boolean) Variable history, Value: 0
+							617 tab (selectable, settable, boolean) Measures, Value: 0
+							618 tab (selectable, settable, boolean) Source sample, Value: 0
+							619 tab (selectable, settable, boolean) Preview sample, Value: 0
+						620 container tab-7624-1
+							621 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								622 container sliders icon
+									657 text 
+								624 text  Comparison and day
+							625 Description: Plot view, ID: prepare-plot_layout
+								626 text Plot view
+								627 container
+									628 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									629 text Overlay
+								630 container
+									631 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									632 text Split view
+							633 image Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 Automatic: a day closest to 51% of source rows affected. 60 of 1440 source rows removed; 0 retained MEDI values changed on this day (4.2% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. 
+						634 button (collapsed) Preview details, Secondary Actions: Expand
+							635 text Preview details
+					636 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-5712
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text Synthetic · hourly coverage recipe
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			637 container source_context
+				638 text Synthetic · hourly coverage recipe
+				639 text 1,440 applied rows
+				640 text UTC
+				641 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	642 text A | synthetic:A
+
+The focused UI element is 645 button (expanded) Advanced: sampling interval, Secondary Actions: Collapse

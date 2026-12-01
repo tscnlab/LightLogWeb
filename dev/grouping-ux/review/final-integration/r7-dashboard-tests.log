@@ -1,0 +1,95 @@
+R version 4.6.1 (2026-06-24) 
+dashboard-data: ............................Loading required package: shiny
+.......................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+...........`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+....`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+...`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+.................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                                             test
+1               dashboard snapshot keeps source and pre-processed states explicit
+2             dashboard resolves metadata and enriches only a disposable key view
+3           dashboard crosslinks preserve an exact two-device participant context
+4               dashboard device actions keep identity during participant refresh
+5  dashboard metadata actions use the same four-item participant and device limit
+6          dashboard participant actions ignore identities removed during refresh
+7            appended dashboard preserves mapped metrics and source relationships
+8                     dashboard clears metadata events across dataset round trips
+9                        appended participant crosslink uses exact source lineage
+10     dashboard snapshot cache is bounded and invalidates exact record contracts
+11     metadata-only dashboard refresh reuses numerical state and bounded storage
+12           dashboard annotations preserve windows, pages, choices and plot data
+13           dashboard switch is staged, cached, recoverable, and schema-isolated
+14           separate append outputs and source metadata remain dashboard-visible
+15                          focus metric and data stage drive dashboard semantics
+16            daily coverage separates gaps, irregular timestamps, and duplicates
+17                        daily coverage preserves 23- and 25-hour local DST days
+18                   dashboard chooses detailed and availability views from scope
+19                      participant recordings and calendar scope remain distinct
+20               view mode and two-dimensional pages are independently controlled
+21                dashboard recommendations are neutral, explicit, and adjustable
+22                         recommendation normalization is deterministic and safe
+23                   time pages retain width without exceeding the justified span
+24                   timeline y domains stay shared across pages unless requested
+25                         calendar-cycle pages align to weeks, months, and years
+26                   dashboard previews enforce row and availability-cell budgets
+27                      dashboard plot helpers retain explicit display provenance
+28                          sparse participant pages retain plot-only facet slots
+29          participant timelines keep empty facets without losing POSIXct scales
+30                               plot height grows with visible participant slots
+31              symlog axes show zero, the linear threshold, and readable decades
+32                             dashboard showcase uses reviewed real-data records
+33         table view restoration validates browser input and maps raw identities
+34   table state is bounded, session/stage isolated and fenced after data changes
+35                   active-data tables declare the scalable server-side contract
+36                      dashboard UI distinguishes pre-processed and source views
+37                           calendar controls refit to the selected participants
+38                                dashboard module reports bounded reactive state
+39                               metadata context follows the dashboard workbench
+40            genuine settings and prepared measurement changes rebuild snapshots
+   passed failed warning skipped
+1      13      0       0   FALSE
+2      15      0       0   FALSE
+3       8      0       0   FALSE
+4      10      0       0   FALSE
+5      12      0       0   FALSE
+6       7      0       0   FALSE
+7      17      0       0   FALSE
+8       3      0       0   FALSE
+9       6      0       0   FALSE
+10     14      0       0   FALSE
+11     17      0       0   FALSE
+12      9      0       0   FALSE
+13     23      0       0   FALSE
+14     24      0       0   FALSE
+15      8      0       0   FALSE
+16     11      0       0   FALSE
+17      6      0       0   FALSE
+18     17      0       0   FALSE
+19     13      0       0   FALSE
+20     10      0       0   FALSE
+21     21      0       0   FALSE
+22     14      0       0   FALSE
+23     15      0       0   FALSE
+24     10      0       0   FALSE
+25      9      0       0   FALSE
+26      7      0       0   FALSE
+27     21      0       0   FALSE
+28     11      0       0   FALSE
+29      6      0       0   FALSE
+30      3      0       0   FALSE
+31     14      0       0   FALSE
+32     25      0       0   FALSE
+33     32      0       0   FALSE
+34     18      0       0   FALSE
+35     23      0       0   FALSE
+36     26      0       0   FALSE
+37      4      0       0   FALSE
+38     73      0       0   FALSE
+39      1      0       0   FALSE
+40      6      0       0   FALSE

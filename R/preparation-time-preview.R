@@ -86,8 +86,9 @@ preparation_time_day_view <- function(
   frame <- function(data, values, stage, frame_zone = zone) {
     keep <- as.character(data$Id) == selected$Id &
       format(data$Datetime, "%Y-%m-%d", tz = frame_zone) == selected$Day
-    data <- data[keep, , drop = FALSE]
-    values <- values[keep]
+    rows <- which(keep)
+    data <- data[rows, , drop = FALSE]
+    values <- values[rows]
     group <- dplyr::group_indices(preparation_time_groups(data))
     order <- order(group, data$Datetime)
     times <- data$Datetime[order]
@@ -114,6 +115,8 @@ preparation_time_day_view <- function(
       Kept = rep(stage == "preview", length(values)),
       Source = rep(stage == "source", length(values)),
       Recording = group,
+      Source_row = if (stage == "source") rows[order] else rep(NA_integer_, length(order)),
+      Preview_row = if (stage == "preview") rows[order] else rep(NA_integer_, length(order)),
       Source_segment = segment,
       Preview_segment = segment,
       Implicit = if (stage == "preview" && "is.implicit" %in% names(data))

@@ -1,0 +1,8 @@
+Source field class: factor 
+Source values: female male 
+Effective values: intersex male 
+   Id      sex
+1  P1 intersex
+49 P2     male
+PASS factor source effective overlay attachment
+PASS original and unused levels preserved; effective level extended

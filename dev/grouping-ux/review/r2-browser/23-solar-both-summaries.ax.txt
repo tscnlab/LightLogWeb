@@ -1,0 +1,186 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9", URL: "http://127.0.0.1:7517/?session=review-s6-editor-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping editor · Slice 6
+		12 text Editor and help prototype. Group distinction in the preview follows after this design review.
+		13 text m9-s6-editor-r2-84638317f5f9
+		533 container
+			1375 text Both solar gears open the same shared location and depression settings. Change one value and both row summaries update. The settings dialog lists the affected keys.
+			535 container Description: Prepare dataset, ID: prepare-flow_root
+				536 container
+					537 heading Prepare your data, Value: 2
+						538 text Prepare your data
+					701 text Build a recipe. Review its effect. Apply when ready.
+				540 container prepare-heading
+					1376 text WORKING DATASET
+					1377 text Synthetic · shared solar settings
+					1378 text 4,320 source rows 4,320 currently prepared
+				544 container Recipe workspace
+					545 heading list-check icon Your recipe, Value: 3
+						546 container list-check icon
+							1471 text 
+						548 text Your recipe
+					706 container prepare-recipe_list
+						1380 text 1 saved step(s) · 1 enabled
+						1381 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					552 button Original data, show recipe help
+						553 container database icon
+							1472 text 
+						555 text Original data
+						556 container circle-info icon
+							1473 text 
+					1474 container prepare-recipe_choices
+						1475 Select a step to edit
+							1476 container
+								1477 radio button 1
+					565 button plus icon Add step, ID: prepare-flow_add
+						566 container plus icon
+							1478 text +
+						568 text Add step
+					719 text Selected step
+					720 button pen icon Edit, ID: prepare-edit
+						721 container pen icon
+							1479 text 
+						723 text Edit
+					724 button arrow-up icon Earlier, ID: prepare-up
+						725 container arrow-up icon
+							1480 text 
+						727 text Earlier
+					728 button arrow-down icon Later, ID: prepare-down
+						729 container arrow-down icon
+							1481 text 
+						731 text Later
+					732 button Enable / disable, ID: prepare-toggle
+					733 button Remove, ID: prepare-remove
+					584 button chart-line icon Review result, ID: prepare-flow_result
+						585 container chart-line icon
+							1482 text 
+						587 text Review result
+					588 button (collapsed) Recipe actions, Secondary Actions: Expand
+						589 text Recipe actions
+				736 container tab-1027-3
+					737 container
+						738 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							1397 text Group observations
+						1398 text EDIT STEP 1
+						741 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							742 container arrows-rotate icon
+								1483 text 
+							744 text Change operation
+						818 container tab-9778-2
+							819 text ENTERING THIS STEP
+							1400 text Participant → Local date
+							821 text How should this step change the groups?
+							822 container
+								823 text Set these keys
+								824 combo box (collapsed) How should this step change the groups?, Secondary Actions: Expand
+							825 container prepare-grouping_intent
+								826 text Keep observations separate by
+								827 text Adjust a key with its gear. Use the info button to see how it groups your data.
+							828 container prepare-grouping_chain
+								1401 text Drag the grip to reorder grouping keys.
+								1402 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									1403 container prepare-group_keys-recipe_order
+										1404 text Participant
+										1405 button About Participant grouping
+											1406 container circle-info icon
+												1484 text 
+										1408 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											1409 container trash-can icon
+												1485 text 
+										1412 text Day/night (solar)
+										1413 button About Day/night (solar) grouping
+											1414 container circle-info icon
+												1486 text 
+										1416 button Description: Day/night (solar) settings, ID: prepare-grouping_open_photoperiod
+											1417 container gear icon
+												1487 text 
+										1419 button Description: Remove Day/night (solar) grouping key, ID: prepare-group_keys-remove_photoperiod
+											1420 container trash-can icon
+												1488 text 
+										1423 text Consecutive solar period
+										1424 button About Consecutive solar period grouping
+											1425 container circle-info icon
+												1489 text 
+										1427 button Description: Consecutive solar period settings, ID: prepare-grouping_open_photoperiod_counter
+											1428 container gear icon
+												1490 text 
+										1430 button Description: Remove Consecutive solar period grouping key, ID: prepare-group_keys-remove_photoperiod_counter
+											1431 container trash-can icon
+												1491 text 
+							862 text Add a grouping key
+							1180 container
+								1181 text Clock window
+								1182 combo box (collapsed, opacity: 0) Add a grouping key, Secondary Actions: Expand
+							866 button Add key, ID: prepare-grouping_add
+							867 container
+								868 container globe icon
+									1492 text 
+								870 text  Shared calendar
+							871 text Prepared timezone · Europe/Berlin
+							872 button Description: Shared calendar settings, ID: prepare-grouping_open_calendar
+								873 container gear icon
+									1493 text 
+							875 container
+								876 container arrow-down icon
+									1494 text 
+								878 text  Save this step to see the result in Recipe preview. Apply when ready.
+						751 container clock icon
+							1495 text 
+						1438 text Time zone entering this step: Europe/Berlin
+						1496 text Unsaved changes. Save the step to update the preview.
+					755 container
+						881 button pen icon Save changes and preview, ID: prepare-save_step
+							882 container pen icon
+								1497 text 
+							1441 text Save changes and preview
+						756 button plus icon Save as another step, ID: prepare-save_new
+							757 container plus icon
+								1498 text +
+							1499 text Save as another step
+						760 button Discard changes, ID: prepare-new_step
+				664 container Recipe preview
+					665 container
+						666 heading chart-line icon Recipe preview, Value: 3
+							667 container chart-line icon
+								1500 text 
+							669 text Recipe preview
+						762 text Save a step to refresh. Apply when ready.
+						671 button (disabled) Apply, ID: prepare-apply
+					672 button expand icon Expand preview, ID: prepare-flow_expand
+						673 container expand icon
+							1501 text 
+						675 text Expand preview
+					676 container
+						1502 button rotate-right icon Save step and preview, ID: prepare-preview
+							1503 container rotate-right icon
+								1504 text 
+							1505 text Save step and preview
+					682 text Grey source · Teal preview · Symlog, threshold 1
+		200 container bslib-sidebar-4349
+			201 text Session dataset
+			202 text Offline example
+			1371 container
+				1372 text Synthetic · shared solar settings
+				1373 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			806 container source_context
+				1466 text Synthetic · shared solar settings
+				1467 text 4,320 applied rows
+				1468 text Europe/Berlin
+				1469 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		211 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		212 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1470 text A | synthetic-recording
+	1192 text Clock window
+	1374 text Synthetic · shared solar settings
+
+The focused UI element is 1416 button Description: Day/night (solar) settings, ID: prepare-grouping_open_photoperiod

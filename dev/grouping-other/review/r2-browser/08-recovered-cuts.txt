@@ -1,0 +1,451 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		251 container
+			428 text Full offline IZTECH recordings. Numeric bins retain every reading, including missing values. Save or preview, inspect the grouping summary, then Apply. Cut points use the selected variable's prepared unit.
+			253 container Description: Prepare dataset, ID: prepare-flow_root
+				254 container
+					255 heading Prepare your data, Value: 2
+						256 text Prepare your data
+					257 text Build a recipe. Review its effect. Apply when ready.
+				258 container prepare-heading
+					259 text WORKING DATASET
+					260 text IZTECH · 3 participants
+					261 text 27,360 source rows 27,360 currently prepared
+				262 container Recipe workspace
+					263 heading list-check icon Your recipe, Value: 3
+						264 container list-check icon
+							429 text 
+						266 text Your recipe
+					267 container prepare-recipe_list
+						430 text 1 saved step(s) · 1 enabled
+						431 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					270 button Original data, show recipe help
+						271 container database icon
+							432 text 
+						273 text Original data
+						274 container circle-info icon
+							433 text 
+					434 Description: Select a step to edit, ID: prepare-selected_step
+						435 text Select a step to edit
+						436 container
+							437 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Numeric bins · MEDI bins Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							438 container object-group icon
+								439 text 
+							440 text  1. Group observations: set Participant → Numeric bins · MEDI bins Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					283 button plus icon Add step, ID: prepare-flow_add
+						284 container plus icon
+							441 text +
+						286 text Add step
+					287 text Selected step
+					288 button pen icon Edit, ID: prepare-edit
+						289 container pen icon
+							442 text 
+						291 text Edit
+					292 button arrow-up icon Earlier, ID: prepare-up
+						293 container arrow-up icon
+							443 text 
+						295 text Earlier
+					296 button arrow-down icon Later, ID: prepare-down
+						297 container arrow-down icon
+							444 text 
+						299 text Later
+					300 button Enable / disable, ID: prepare-toggle
+					301 button Remove, ID: prepare-remove
+					302 button chart-line icon Review result, ID: prepare-flow_result
+						303 container chart-line icon
+							445 text 
+						305 text Review result
+					306 button (collapsed) Recipe actions, Secondary Actions: Expand
+						307 text Recipe actions
+				446 text Preview is ready. Review the comparison before Apply.
+				309 container tab-8938-3
+					310 container
+						311 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							312 text Group observations
+						313 text EDIT STEP 1
+						314 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							315 container arrows-rotate icon
+								447 text 
+							317 text Change operation
+						318 container tab-6110-2
+							319 text Grouping entering this step: Participant → Local date
+							320 text Change grouping
+							321 container
+								322 text Set these keys
+								323 combo box (collapsed) Change grouping, Secondary Actions: Expand
+							324 container prepare-grouping_chain
+								325 text Drag the grip to reorder grouping keys.
+								326 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									327 container prepare-group_keys-recipe_order
+										328 text Participant
+										329 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											330 container trash-can icon
+												448 text 
+										332 text Numeric bins
+										333 button Description: Remove Numeric bins grouping key, ID: prepare-group_keys-remove_numeric_bin
+											334 container trash-can icon
+												449 text 
+							336 text Add a grouping key
+							337 container
+								338 text Local hour
+								339 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							340 button Add key, ID: prepare-grouping_add
+							341 text Calendar timezone
+							342 container
+								343 text Prepared timezone
+								344 combo box (collapsed) Calendar timezone, Secondary Actions: Expand
+							345 text One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+							346 button (collapsed) Time grouping boundaries, Secondary Actions: Expand
+								347 text Time grouping boundaries
+							348 container Numeric bins settings
+								349 text Numeric bins settings
+								350 text Numeric variable
+								351 container
+									352 text MEDI (unit not specified)
+									353 combo box (collapsed) Numeric variable, Secondary Actions: Expand
+								354 text Prepared unit: unit not specified
+								355 text Cut points (comma separated)
+								356 text field (settable) Cut points (comma separated), Value: 10, 100, 250, ID: prepare-grouping_bin_cuts
+								357 text Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+							358 text Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+						359 container clock icon
+							450 text 
+						361 text Time zone entering this step: Europe/Istanbul
+						451 text Saved in your recipe.
+					363 container
+						364 button pen icon Save changes and preview, ID: prepare-save_step
+							365 container pen icon
+								452 text 
+							367 text Save changes and preview
+						368 button plus icon Save as another step, ID: prepare-save_new
+							369 container plus icon
+								453 text +
+							454 text Save as another step
+						372 button (disabled) Discard changes, ID: prepare-new_step
+				373 container Recipe preview
+					374 container
+						375 heading chart-line icon Recipe preview, Value: 3
+							376 container chart-line icon
+								455 text 
+							378 text Recipe preview
+						379 text Save a step to refresh. Apply when ready.
+						380 button Apply, ID: prepare-apply
+					381 button expand icon Expand preview, ID: prepare-flow_expand
+						382 container expand icon
+							456 text 
+						384 text Expand preview
+					385 container
+						457 container prepare-grouping_preview
+							458 text Grouping after this recipe
+							459 text 12 groups
+							460 text Participant → Numeric bins
+							461 text Participant: 3 · Numeric bins: 4
+							462 text Observed combinations at each level: 3 → 12
+							463 text Rows per group: 180–6,369; median 1,859.5.
+							464 text Calendar timezone: Europe/Istanbul
+							465 text Numeric bins: MEDI (unit not specified); cuts: 10, 100, 250. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+						466 container prepare-impact_summary
+							467 text Rows retained
+							468 text 27,360
+							469 text from 27,360 source rows
+							470 text Rows removed
+							471 text 0
+							472 text 0% of source rows
+							473 text Participants
+							474 text 3
+							475 text of 3 in source
+						476 tab group
+							477 tab (selected, settable, boolean) Plot, Value: 1
+							478 tab (selectable, settable, boolean) Variable history, Value: 0
+							479 tab (selectable, settable, boolean) Measures, Value: 0
+							480 tab (selectable, settable, boolean) Source sample, Value: 0
+							481 tab (selectable, settable, boolean) Preview sample, Value: 0
+						482 container tab-9271-1
+							483 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								484 container sliders icon
+									485 text 
+								486 text  Comparison and day
+							487 Description: Plot view, ID: prepare-plot_layout
+								488 text Plot view
+								489 container
+									490 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									491 text Overlay
+								492 container
+									493 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									494 text Split view
+						495 button (collapsed) Preview details, Secondary Actions: Expand
+							496 text Preview details
+					427 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			149 container source_context
+				497 text IZTECH · 3 participants
+				498 text 27,360 applied rows
+				499 text Europe/Istanbul
+				500 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	154 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 364 button pen icon Save changes and preview, ID: prepare-save_step
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - tabpanel:
+    - main:
+      - generic: Full offline IZTECH recordings. Numeric bins retain every reading, including missing values. Save or preview, inspect the grouping summary, then Apply. Cut points use the selected variable's prepared unit.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: IZTECH · 3 participants
+        - generic: 27,360 source rows
+        - generic: 27,360 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "object-group icon 1. Group observations: set Participant → Numeric bins · MEDI bins Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total" [checked]'
+            - generic "object-group icon": 
+            - text: "1. Group observations: set Participant → Numeric bins · MEDI bins"
+            - generic: Preview
+            - generic: 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - strong: Selected step
+          - button "pen icon Edit":
+            - generic "pen icon": 
+            - text: Edit
+          - button "arrow-up icon Earlier":
+            - generic "arrow-up icon": 
+            - text: Earlier
+          - button "arrow-down icon Later":
+            - generic "arrow-down icon": 
+            - text: Later
+          - button "Enable / disable"
+          - button "Remove"
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Preview is ready. Review the comparison before Apply.
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Group observations" [level=3]:
+            - generic: Group observations
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:      
+          - tabpanel:
+            - paragraph
+            - generic: "Grouping entering this step: Participant → Local date"
+            - paragraph
+            - generic: Change grouping
+            - generic: Set these keys
+            - combobox "Change grouping"
+            - paragraph: Drag the grip to reorder grouping keys.
+            - group "Grouping keys":
+              - generic: 
+              - strong: Participant
+              - button "Remove Participant grouping key":
+                - generic "trash-can icon": 
+              - generic: 
+              - strong: Numeric bins
+              - button "Remove Numeric bins grouping key":
+                - generic "trash-can icon": 
+            - generic: Add a grouping key
+            - generic: Local hour
+            - combobox "Add a grouping key"
+            - button "Add key"
+            - generic: Calendar timezone
+            - generic: Prepared timezone
+            - combobox "Calendar timezone"
+            - paragraph: One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+            - generic "Time grouping boundaries"
+            - group "Numeric bins settings":
+              - generic: Numeric bins settings
+              - generic: Numeric variable
+              - generic: MEDI (unit not specified)
+              - combobox "Numeric variable"
+              - generic: "Prepared unit: unit not specified"
+              - generic: Cut points (comma separated)
+              - textbox "Cut points (comma separated)": 10, 100, 250
+              - paragraph: Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+            - paragraph: Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+          - text:       
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Istanbul"
+          - generic: Saved in your recipe.
+          - alert
+          - button "pen icon Save changes and preview" [active]:
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply"
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - strong: Grouping after this recipe
+          - strong: 12 groups
+          - paragraph: Participant → Numeric bins
+          - paragraph: "Participant: 3 · Numeric bins: 4"
+          - paragraph: "Observed combinations at each level: 3 → 12"
+          - paragraph: "Rows per group: 180–6,369; median 1,859.5."
+          - paragraph: "Calendar timezone: Europe/Istanbul"
+          - paragraph: "Numeric bins: MEDI (unit not specified); cuts: 10, 100, 250. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately."
+          - generic: Rows retained
+          - strong: 27,360
+          - generic: from 27,360 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "3"
+          - generic: of 3 in source
+          - tablist:
+            - tab "Plot" [selected]
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample"
+          - tabpanel:
+            - generic "sliders icon Comparison and day":
+              - generic "sliders icon": 
+              - text: Comparison and day
+            - text: 
+            - radiogroup "Plot view":
+              - generic: Plot view
+              - radio "Overlay" [checked]
+              - generic: Overlay
+              - radio "Split view"
+              - generic: Split view
+            - 'img "Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 1440 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled."'
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: IZTECH · 3 participants
+  - combobox "Offline example"
+  - strong: IZTECH · 3 participants
+  - paragraph: 27,360 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: IZTECH_S001 | IZTECH_S001_h
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

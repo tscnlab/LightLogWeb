@@ -1,0 +1,139 @@
+Browser tab: 11, Title: "LightLogWeb · Ordered grouping m9-s4-r5-62443de9ecef", URL: "http://127.0.0.1:7507/?session=review-s4-r5-guidance".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r5-62443de9ecef, URL: 127.0.0.1:7507/?session=review-s4-r5-guidance
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r5-62443de9ecef
+		451 container
+			452 heading Your groups at a glance, Value: 1
+				453 text Your groups at a glance
+			454 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			455 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			456 heading Default for plotting, Value: 2
+				457 text Default for plotting
+			458 container grouping-plot_controls
+				476 Description: Display grouping rule, ID: grouping-g7_-plot_mode
+					477 text Display grouping rule
+					478 container
+						479 radio button (settable, integer) Description: Participant only, Value: 1
+						480 text Participant only
+					481 container
+						482 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						483 text Follow main grouping
+					484 container
+						485 radio button (settable, integer) Description: Choose display keys, Value: 0
+						486 text Choose display keys
+					487 container
+						488 radio button (settable, integer) Description: One pooled display group, Value: 0
+						489 text One pooled display group
+			490 button (disabled) Apply plot default, ID: grouping-g7_-apply_plot
+			474 text Plot defaults do not change the main grouping or prepared observations.
+			475 container grouping-overview
+				491 text Main grouping · metrics
+				492 text 7 groups
+				493 text Participant → Consecutive solar period
+				494 text Participant: 1 · Consecutive solar period: 7
+				495 text Observed combinations at each level: 1 → 7
+				496 text Rows per group: 406–856; median 585.
+				497 text Calendar timezone: Pacific/Honolulu
+				498 text Solar coordinates: 48.1 , 11.5 · depression 6 degrees below the horizon. One location applies to all rows.
+				499 text Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+				500 text Plot default
+				501 text 1 group
+				502 text Participant
+				503 text Participant: 1
+				504 text Observed combinations at each level: 1
+				505 text Rows per group: 4,320–4,320; median 4,320.
+				506 text Calendar timezone: Europe/Berlin
+				507 text 4,320 rows retained
+				508 text 1 known participants, 4 distinct calendar dates and 4 participant-days.
+				509 text Date range: 2026-01-04 to 2026-01-07
+				510 text Coverage requires an intended recording window. Grouping alone does not define one.
+				511 container First 7 observed groups
+					512 table First 7 observed groups
+						513 text First 7 observed groups
+						514 row
+							515 cell
+								516 text Participant
+							517 cell
+								518 text Consecutive solar period
+							519 cell
+								520 text Rows
+						521 row
+							522 cell
+								523 text A
+							524 cell
+								525 text ["A","synthetic-recording"] · 2026-01-04 06:10:09 -1000 · period 1 · Night
+							526 cell
+								527 text 448
+						528 row
+							529 cell
+								530 text A
+							531 cell
+								532 text ["A","synthetic-recording"] · 2026-01-04 20:27:47 -1000 · period 2 · Day
+							533 cell
+								534 text 584
+						535 row
+							536 cell
+								537 text A
+							538 cell
+								539 text ["A","synthetic-recording"] · 2026-01-05 06:11:11 -1000 · period 3 · Night
+							540 cell
+								541 text 856
+						542 row
+							543 cell
+								544 text A
+							545 cell
+								546 text ["A","synthetic-recording"] · 2026-01-05 20:27:37 -1000 · period 4 · Day
+							547 cell
+								548 text 585
+						549 row
+							550 cell
+								551 text A
+							552 cell
+								553 text ["A","synthetic-recording"] · 2026-01-06 06:12:14 -1000 · period 5 · Night
+							554 cell
+								555 text 855
+						556 row
+							557 cell
+								558 text A
+							559 cell
+								560 text ["A","synthetic-recording"] · 2026-01-06 20:27:25 -1000 · period 6 · Day
+							561 cell
+								562 text 586
+						563 row
+							564 cell
+								565 text A
+							566 cell
+								567 text ["A","synthetic-recording"] · 2026-01-07 06:13:19 -1000 · period 7 · Night
+							568 cell
+								569 text 406
+				570 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					571 text Participant days and missing measurements
+		59 container bslib-sidebar-6884
+			60 text Session dataset
+			61 text Offline example
+			572 container
+				573 text Synthetic · consecutive solar periods
+				574 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			162 container source_context
+				575 text Synthetic · consecutive solar periods
+				576 text 4,320 applied rows
+				577 text Europe/Berlin
+				578 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	343 text A | synthetic-recording
+	372 text Pacific/Honolulu
+	579 text Synthetic · consecutive solar periods
+
+The focused UI element is 574 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand

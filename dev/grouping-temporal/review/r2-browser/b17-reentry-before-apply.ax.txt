@@ -1,0 +1,46 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc", URL: "http://127.0.0.1:7504/?session=review-s4-r2-batch-b".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc, URL: 127.0.0.1:7504/?session=review-s4-r2-batch-b
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selected, settable, boolean) Visualize, Value: 1
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r2-82724f84bfdc
+		1232 container
+			1233 heading Plot grouping context, Value: 1
+				1234 text Plot grouping context
+			1235 container plot_context
+				1236 text Applied plot default
+				1237 text 22 groups
+				1238 text Participant → Recording day
+				1239 text Participant: 3 · Recording day: 15
+				1240 text Observed combinations at each level: 3 → 22
+				1241 text Rows per group: 720–1,440; median 1,440.
+				1242 text Calendar timezone: Europe/Istanbul
+				1243 text Recording days start at 12:00:00 local time and use the start date.
+		59 container bslib-sidebar-1532
+			60 text Session dataset
+			61 text Offline example
+			192 container
+				781 text IZTECH · 3 participants
+				194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			159 container source_context
+				1227 text IZTECH · 3 participants
+				1228 text 27,360 applied rows
+				1229 text Europe/Istanbul
+				1230 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	786 text IZTECH_S001 | IZTECH_S001_h
+	596 text Time interval
+	651 text UTC
+	1231 text IZTECH · 3 participants
+
+The focused UI element is 7 tab (selected, settable, boolean) Visualize, Value: 1

@@ -1,0 +1,241 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		621 tab group main_nav
+			622 tab (selectable, settable, boolean) Import, Value: 0
+			623 tab (selectable, settable, boolean) GLC Import, Value: 0
+			624 tab (selectable, settable, boolean) Dashboard, Value: 0
+			625 tab (selected, settable, boolean) Prepare, Value: 1
+			626 tab (selectable, settable, boolean) Group, Value: 0
+			627 tab (selectable, settable, boolean) Metadata, Value: 0
+			628 tab (selectable, settable, boolean) Append, Value: 0
+			629 text Interface color mode
+			630 button Switch from light to dark mode
+	14 container
+		373 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		374 text Main content
+		375 container Prepare the selected dataset
+			376 container Description: Prepare dataset, ID: prepare-flow_root
+				377 container
+					378 heading Prepare your data, Value: 2
+						379 text Prepare your data
+					380 text Build a recipe. Review its effect. Apply when ready.
+				381 container prepare-heading
+					750 text WORKING DATASET
+					751 text IZTECH · 3 participants
+					752 text 27,360 source rows · 37 variables 27,360 prepared rows · 37 variables
+				385 container Recipe workspace
+					386 heading list-check icon Your recipe, Value: 3
+						387 container list-check icon
+							948 text 
+						389 text Your recipe
+					393 button Original data, show recipe help
+						394 container database icon
+							949 text 
+						396 text Original data
+						397 container circle-info icon
+							950 text 
+					435 button plus icon Add step, ID: prepare-flow_add
+						436 container plus icon
+							951 text +
+						438 text Add step
+					439 button chart-line icon Review result, ID: prepare-flow_result
+						440 container chart-line icon
+							952 text 
+						442 text Review result
+					443 button (collapsed) Recipe actions, Secondary Actions: Expand
+						444 text Recipe actions
+				953 text Preview is ready. Review the comparison before Apply.
+				759 container tab-7012-1
+					760 text RECIPE RESULT
+					761 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						762 text See the effect of your recipe
+					763 text Inspect the saved recipe, then apply it to your prepared dataset.
+				471 container Recipe preview
+					472 container
+						473 heading chart-line icon Recipe preview, Value: 3
+							474 container chart-line icon
+								954 text 
+							476 text Recipe preview
+						477 text Save a step to refresh. Apply when ready.
+						478 button (disabled) Apply, ID: prepare-apply
+					483 container
+						765 button (collapsed) ▸ Grouping after this recipe 19 groups, Secondary Actions: Expand
+							955 text ▸
+							767 text Grouping after this recipe
+							768 text 19 groups
+						488 container prepare-impact_summary
+							769 text Rows retained
+							770 text 27,360
+							771 text from 27,360 source rows
+							772 text Rows removed
+							773 text 0
+							774 text 0% of source rows
+							775 text Participants
+							776 text 3
+							777 text of 3 in source
+							778 container
+								779 text Variables: 37 → 37  · Whole recipe · 0 added · 0 removed
+						502 tab group
+							503 tab (selected, settable, boolean) Plot, Value: 1
+							504 tab (selectable, settable, boolean) Variable history, Value: 0
+							505 tab (selectable, settable, boolean) Measures, Value: 0
+							506 tab (selectable, settable, boolean) Source sample, Value: 0
+							507 tab (selectable, settable, boolean) Preview sample, Value: 0
+						844 container tab-2443-1
+							956 text Dashboard focus: MEDI
+							846 container
+								847 button (expanded) sliders icon Comparison and day, Secondary Actions: Collapse
+									848 container sliders icon
+										957 text 
+									850 text  Comparison and day
+								851 text Comparison
+								852 container
+									853 text Whole recipe
+									854 combo box (collapsed) Comparison, Secondary Actions: Expand
+								855 text Participant
+								856 container
+									857 text IZTECH_S001
+									858 combo box (collapsed) Participant, Secondary Actions: Expand
+								859 text Date
+								860 container
+									936 text 2024-12-25
+									862 combo box (collapsed, opacity: 0) Date, Secondary Actions: Expand
+								863 checkbox (settable, integer) Description: Automatically choose a day, Value: 0, ID: prepare-automatic_day
+								864 text Automatically choose a day
+								865 button wand-magic-sparkles icon Choose an informative day, ID: prepare-auto_day
+									866 container wand-magic-sparkles icon
+										958 text 
+									868 text Choose an informative day
+							869 Description: Plot view, ID: prepare-plot_layout
+								870 text Plot view
+								871 container
+									872 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									873 text Overlay
+								874 container
+									875 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									876 text Split view
+							877 container
+								878 checkbox (settable, integer) Description: Show groups, Value: 1, ID: prepare-show_groups
+								879 text Show groups
+							880 image Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities. Symlog, threshold 1 Chosen participant and day. 0 of 1440 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Colors: preview groups. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. Dashboard focus: MEDI 
+							891 text Groups on this participant-day
+							892 image Group membership before and after the chosen comparison. Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences.
+							893 container prepare-group_comparison
+								959 text Source
+								960 text 1 on this day · 19 in this stage
+								961 text Participant → Local date
+								962 text After recipe
+								963 text 1 on this day · 19 in this stage
+								964 text Participant → Local date
+							900 text Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences.
+							901 button (collapsed) Inspect a group, Secondary Actions: Expand
+								902 text Inspect a group
+						539 button (collapsed) Preview details, Secondary Actions: Expand
+							540 text Preview details
+					903 text Grey source · Colored preview groups · Symlog, threshold 1
+		656 container bslib-sidebar-3454
+			657 text Session datasets
+			658 heading Session datasets, Value: 2
+				659 text Session datasets
+			660 datasets-dataset_select
+				781 container
+					782 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					783 text IZTECH · stored participant metadata
+				784 container
+					785 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 1
+					786 text IZTECH · 3 participants
+				787 container
+					788 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					789 text Synthetic · variables and metadata
+				790 container
+					791 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					792 text Synthetic · several keys together
+				793 container
+					794 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					795 text Synthetic · repeated and overlapping groups
+				796 container
+					797 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					798 text Synthetic · many short groups
+				799 container
+					800 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					801 text Synthetic · 25-hour day
+				802 container
+					803 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					804 text Synthetic · shared solar settings
+				805 container
+					806 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					807 text Synthetic · numeric boundaries
+				808 container
+					809 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					810 text Synthetic · factor combinations
+				811 container
+					812 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					813 text Synthetic · filter to one source unit
+				814 container
+					815 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					816 text Empty source · configured keys
+				817 container
+					818 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					819 text Legacy recipe with source groups
+			700 heading Add datasets, Value: 3
+				701 text Add datasets
+			702 text Ready-to-use example
+			703 container
+				704 text LightLogR test data (small)
+				705 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			706 button flask icon Load selected example, ID: datasets-load_example
+				707 container flask icon
+					965 text 
+				709 text Load selected example
+			710 button file-import icon Start new import, ID: datasets-import_newdata
+				711 container file-import icon
+					966 text 
+				713 text Start new import
+			714 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			715 heading Dataset actions, Value: 3
+				716 text Dataset actions
+			717 button code-merge icon Append datasets, ID: datasets-append_datasets
+				718 container code-merge icon
+					967 text 
+				720 text Append datasets
+			721 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				722 container magnifying-glass icon
+					968 text 
+				724 text Explore metadata
+			725 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				726 container file-signature icon
+					969 text 
+				728 text Rename dataset
+			729 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				730 container copy icon
+					970 text 
+				732 text Duplicate dataset
+			733 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				734 container rotate-left icon
+					971 text 
+				736 text Reset pre-processed data
+			737 button trash icon Delete dataset, ID: datasets-delete_dataset
+				738 container trash icon
+					972 text 
+				740 text Delete dataset
+			741 container datasets-selected_summary
+				828 text Selected dataset
+				829 text 27,360 rows | 3 participant(s)
+				830 text Source: offline-fixture | Zone: Europe/Istanbul
+				831 text Primary: MEDI · unit not specified
+				832 text Metadata: Not specified
+				833 text No recorded warnings
+			748 text  Session data are kept only for this browser session.
+		296 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		749 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	298 text MELIDOS_IZTECH_S005
+	834 text IZTECH_S001 | IZTECH_S001_h
+	300 text Drop everything unnecessary
+	835 text Offline production integration m9-final-r5-12de90fd6c4e
+	836 text IZTECH · 3 participants · Participants · Label · [no matched values]
+	947 text 2024-12-25
+
+The focused UI element is 862 combo box (collapsed, opacity: 0) Date, Secondary Actions: Expand

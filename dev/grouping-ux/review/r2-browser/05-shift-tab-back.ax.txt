@@ -1,0 +1,15 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9", URL: "http://127.0.0.1:7517/?session=review-s6-editor-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2
+	1 container Recording day settings, ID: prepare-grouping_settings_recording_day
+		2 container
+			3 heading Recording day settings, Value: 3, ID: prepare-grouping_settings_recording_day_title
+				4 text Recording day settings
+			5 button Close Recording day settings
+			6 text Uses this step's shared calendar.
+			7 text Recording day starts at
+			8 text field (settable) Recording day starts at, Value: 06:00:00, ID: prepare-grouping_day_start
+			9 text The day is labelled by its start date. With a 06:00 start, 02:00 belongs to the previous recording day.
+			10 text Changes stay in this step. Save the step to update its preview.
+			11 button Back to step
+
+The focused UI element is 11 button Back to step

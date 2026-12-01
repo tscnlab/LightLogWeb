@@ -1,0 +1,9 @@
+{
+  "root": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4",
+  "source": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4/source",
+  "build": "m9-s6-metadata-r16-71e54fb051a2",
+  "index_sha256": "71e54fb051a26e44f7b68d4e376500b1e9e6c817786ef3e1cbda6351ed402ba3",
+  "files": 190,
+  "port": 7535,
+  "status": "independently_accepted_for_owner_prototype_check"
+}

@@ -1,0 +1,14 @@
+{
+  "review_date": "2026-12-01",
+  "build": "m9-s6-preview-r4-1d01b9c7dcf0",
+  "source": "/private/tmp/llw-m9-s6-preview-r4-9ku8f9mn/source",
+  "index": "/private/tmp/llw-m9-s6-preview-r4-9ku8f9mn/source-index.json",
+  "index_sha256": "1d01b9c7dcf014790b479b963ec4514325f41efdca3467240171864d1ca726c5",
+  "expected_index_sha256": "1d01b9c7dcf014790b479b963ec4514325f41efdca3467240171864d1ca726c5",
+  "indexed_files": 185,
+  "mismatches": [],
+  "changed_from_r3": [
+    "R/m_prepare.R",
+    "R/preparation-group-preview.R"
+  ]
+}

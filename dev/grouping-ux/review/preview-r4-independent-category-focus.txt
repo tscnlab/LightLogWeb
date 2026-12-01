@@ -1,0 +1,13 @@
+R version 4.6.1 (2026-06-24) 
+Focus variable: 
+ Named list()
+Valid evaluated recipe groups/rows: 2 3 
+After groups: 2 ; rows: 3 
+PASS: categorical-only recipe has exact groups/rows and renders membership strip without numeric focus.
+shiny 1.15.0 
+ggplot2 4.0.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+PASS: blank and all focus produce the same unfiltered membership colours and strip.

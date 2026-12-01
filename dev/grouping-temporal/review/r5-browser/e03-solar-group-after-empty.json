@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r5-62443de9ecef",
+  "url": "http://127.0.0.1:7507/?session=review-s4-r5-guidance",
+  "action": "Switched applied solar dataset to Empty and back. Settled Group again shows 6 degrees, Honolulu, 7 groups and 4320 rows. No new Apply.",
+  "time": "2026-11-25T14:46:30.816Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

@@ -1,0 +1,9 @@
+"build","case","median","minimum","maximum","runs"
+"prior_editor","worker_view_full",1.055,1.049,1.293,5
+"prior_editor","record_validate",0.0359999999999996,0.0359999999999996,0.0370000000000008,5
+"prior_editor","context_construct",0.263999999999999,0.262,0.269,5
+"prior_editor","recipe_evaluate",0.677999999999999,0.666999999999998,0.681000000000001,5
+"prior_editor","recipe_view_recompute",0.747,0.737000000000002,0.750999999999998,5
+"prior_editor","recipe_view_evaluated_argument",0.0680000000000014,0.0670000000000002,0.0690000000000026,5
+"prior_editor","base_day_slice",0.0670000000000002,0.065999999999999,0.0680000000000014,5
+"prior_editor","measurement_plot_build_legacy",0.036999999999999,0.0359999999999978,0.0370000000000026,5

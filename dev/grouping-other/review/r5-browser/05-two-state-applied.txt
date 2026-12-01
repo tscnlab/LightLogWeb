@@ -1,0 +1,118 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7", URL: "http://127.0.0.1:7513/?session=review-s5-r5-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7, URL: 127.0.0.1:7513/?session=review-s5-r5-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r5-1664a89bbdd7
+		551 container
+			552 heading Your groups at a glance, Value: 1
+				553 text Your groups at a glance
+			554 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			555 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			556 heading Default for plotting, Value: 2
+				557 text Default for plotting
+			558 container grouping-plot_controls
+				559 Description: Display grouping rule, ID: grouping-g5_-plot_mode
+					560 text Display grouping rule
+					561 container
+						562 radio button (settable, integer) Description: Participant only, Value: 1
+						563 text Participant only
+					564 container
+						565 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						566 text Follow main grouping
+					567 container
+						568 radio button (settable, integer) Description: Choose display keys, Value: 0
+						569 text Choose display keys
+					570 container
+						571 radio button (settable, integer) Description: One pooled display group, Value: 0
+						572 text One pooled display group
+			573 button (disabled) Apply plot default, ID: grouping-g5_-apply_plot
+			574 text Plot defaults do not change the main grouping or prepared observations.
+			575 container grouping-overview
+				576 text Main grouping · metrics
+				577 text 6 groups
+				578 text Categories
+				579 text Categories: 6
+				580 text Observed combinations at each level: 6
+				581 text asleep: 2 observed values + missing · indoors: 2 observed values + missing
+				582 text Rows per group: 2–3; median 2.
+				583 text Calendar timezone: Europe/Berlin
+				584 text Categories: asleep, indoors; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only.
+				585 text Plot default
+				586 text 1 group
+				587 text Participant
+				588 text Participant: 1
+				589 text Observed combinations at each level: 1
+				590 text Rows per group: 13–13; median 13.
+				591 text Calendar timezone: Europe/Berlin
+				592 text 13 rows retained
+				593 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				594 text Date range: 2026-01-05 to 2026-01-05
+				595 text Coverage requires an intended recording window. Grouping alone does not define one.
+				596 container First 6 observed groups
+					597 table First 6 observed groups
+						598 text First 6 observed groups
+						599 row
+							600 cell
+								601 text Categories
+							602 cell
+								603 text Rows
+						604 row
+							605 cell
+								606 text "asleep"="FALSE"; "indoors"="FALSE"
+							607 cell
+								608 text 2
+						609 row
+							610 cell
+								611 text "asleep"="FALSE"; "indoors"="TRUE"
+							612 cell
+								613 text 2
+						614 row
+							615 cell
+								616 text "asleep"="TRUE"; "indoors"="TRUE"
+							617 cell
+								618 text 3
+						619 row
+							620 cell
+								621 text "asleep"="TRUE"; "indoors"=(missing)
+							622 cell
+								623 text 2
+						624 row
+							625 cell
+								626 text "asleep"=(missing); "indoors"="FALSE"
+							627 cell
+								628 text 2
+						629 row
+							630 cell
+								631 text "asleep"=(missing); "indoors"="TRUE"
+							632 cell
+								633 text 2
+				634 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					635 text Participant days and missing measurements
+		59 container bslib-sidebar-5886
+			60 text Session dataset
+			61 text Offline example
+			183 container
+				184 text Synthetic · categories and overlapping states
+				185 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				636 text Synthetic · categories and overlapping states
+				637 text 13 applied rows
+				638 text Europe/Berlin
+				639 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	190 text A | recording1
+	191 text Synthetic · categories and overlapping states
+	550 text Id (unit not specified)
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

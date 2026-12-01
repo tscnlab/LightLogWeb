@@ -1,0 +1,17 @@
+[
+  {
+    "path": "r4-browser/owner-entry.json",
+    "sha256": "268a7d78dec1108f9c3588303b5f2dfea1a4e2af1515241ce1dc0ded3da5537b",
+    "bytes": 2030
+  },
+  {
+    "path": "r4-browser/owner-entry.png",
+    "sha256": "18cc49248de324d5fd71f88a29e44ed5c70636915fe416323ac071d703e8b0af",
+    "bytes": 121410
+  },
+  {
+    "path": "r4-browser/owner-entry.txt",
+    "sha256": "dbca2bf957dcdb574de35295edc8798b94513608a2a39251fe8201beb03de671",
+    "bytes": 20579
+  }
+]

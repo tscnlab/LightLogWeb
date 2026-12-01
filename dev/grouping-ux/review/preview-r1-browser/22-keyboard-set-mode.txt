@@ -1,0 +1,257 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-preview-r1-9b6d44d7d556
+  - tabpanel:
+    - main:
+      - generic: Two recordings share timestamps and alternate asleep/awake, including unknown values. Compare Only step 2 to see Local hour split the existing categories. Select a group to highlight its repeated occurrences.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · repeated and overlapping groups
+        - generic: 16 source rows
+        - generic: 16 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 2 saved step(s) · 2 enabled
+          - paragraph: Use a step's gear to edit. Drag its icon or grip to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - generic: 
+              - button "Edit step 1":
+                - generic "gear icon": 
+              - button "Move step 1 earlier" [disabled]:
+                - generic "arrow-up icon": 
+              - button "Move step 1 later":
+                - generic "arrow-down icon": 
+              - button "Remove step 1":
+                - generic "trash-can icon": 
+              - checkbox "Step 1 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "1. Group observations: set Participant → Categories · activity Preview Save and preview to calculate step impact." [checked]'
+            - generic: "1. Group observations: set Participant → Categories · activity"
+            - generic: Preview
+            - generic: Save and preview to calculate step impact.
+            - group "Actions for step 2":
+              - generic: 
+              - generic: 
+              - button "Edit step 2":
+                - generic "gear icon": 
+              - button "Move step 2 earlier":
+                - generic "arrow-up icon": 
+              - button "Move step 2 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 2":
+                - generic "trash-can icon": 
+              - checkbox "Step 2 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "2. Group observations: add Local hour Preview"'
+            - generic: "2. Group observations: add Local hour"
+            - generic: Preview
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - button "rotate-left icon Undo recipe edit":
+            - generic "rotate-left icon": 
+            - text: Undo recipe edit
+          - button "arrow-rotate-left icon Reset to source":
+            - generic "arrow-rotate-left icon": 
+            - text: Reset to source
+          - paragraph: Reset restores the original data and clears this recipe.
+        - status:
+          - paragraph: Form edits are not saved. Saving the step updates the preview automatically.
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Group observations" [level=3]:
+            - generic: Group observations
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:      
+          - tabpanel:
+            - generic: ENTERING THIS STEP
+            - generic: Participant → Local date
+            - radiogroup "How should this step change the groups?":
+              - generic: How should this step change the groups?
+              - radio "Remove"
+              - generic: Remove
+              - radio "Set" [checked] [active]
+              - generic: Set
+              - radio "Add"
+              - generic: Add
+            - strong: Keep observations separate by
+            - paragraph: Adjust a key with its gear. Use the info button to see how it groups your data.
+            - paragraph: Drag the grip to reorder grouping keys.
+            - group "Grouping keys":
+              - generic: 
+              - strong: Participant
+              - button "About Participant grouping":
+                - generic "circle-info icon": 
+              - button "Remove Participant grouping key":
+                - generic "trash-can icon": 
+              - generic: One group per participant
+              - generic: 
+              - strong: Categories
+              - button "About Categories grouping":
+                - generic "circle-info icon": 
+              - button "Categories settings":
+                - generic "gear icon": 
+              - button "Remove Categories grouping key":
+                - generic "trash-can icon": 
+              - generic: activity · observed combinations
+            - generic: Add a grouping key
+            - generic: Local hour
+            - combobox "Add a grouping key"
+            - button "Add key"
+            - text:  
+            - paragraph:
+              - generic "arrow-down icon": 
+              - text: Save this step to see the result in Recipe preview. Apply when ready.
+          - text:       
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Saved in your recipe.
+          - alert
+          - button "pen icon Save changes and preview":
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - generic "▾ Grouping after this recipe 5 groups":
+            - text: ▾
+            - strong: Grouping after this recipe
+            - strong: 5 groups
+          - figure "How the keys divide the observations":
+            - generic: How the keys divide the observations
+            - list:
+              - strong: "1"
+              - generic: Participant
+              - strong: "3"
+              - generic: Categories
+              - strong: "5"
+              - generic: Local hour
+            - text: Observed combinations after each key. Counts include the preceding keys.
+          - paragraph: Participant → Categories → Local hour
+          - paragraph: "Participant: 1 · Categories: 2 + missing · Local hour: 2"
+          - paragraph: "Observed combinations at each level: 1 → 3 → 5"
+          - paragraph: "activity: 2 observed values + missing"
+          - paragraph: "Rows per group: 2–5; median 2."
+          - paragraph: "Calendar timezone: Europe/Berlin"
+          - paragraph: "Categories: activity; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+          - text:  
+          - button "rotate-right icon Preview recipe":
+            - generic "rotate-right icon": 
+            - text: Preview recipe
+          - generic: Grey source · Colored preview groups · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · repeated and overlapping groups
+  - combobox "Offline example"
+  - strong: Synthetic · repeated and overlapping groups
+  - paragraph: 16 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | one
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: "B3 · Participant: A · Categories: (missing)"
+- log:
+  - generic: "G1 · Participant: A · Categories: \"asleep\" · Local hour: 2026-01-05 00:00 +0100"
+- log:
+  - generic: Synthetic · repeated and overlapping groups
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

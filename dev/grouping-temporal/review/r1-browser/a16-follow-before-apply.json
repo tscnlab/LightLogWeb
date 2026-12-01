@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+  "action": "Follow main selected but Visualize retains the applied 12:00 custom rule before Apply",
+  "time": "2026-11-25T14:10:45.265Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

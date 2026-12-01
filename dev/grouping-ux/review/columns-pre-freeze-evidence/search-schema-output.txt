@@ -1,0 +1,15 @@
+R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+glcdp 1.1.0 
+R/preparation-columns.R ad613e8710a8ec4562705c10011595b148c9df27c987f9d3ba6bc720a1b0738e 
+R/preparation-columns-ui.R dc4618d77085c80d96058af2c013dcb47eb9c86603b38f483ab9c9fc0676c08f 
+R/preparation.R f030681be418a76e9444c8b701bbd2f75f91e390bfa9bdffb0678cc225024e4d 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R c980366b382fbe5d565f6016027f6e173ed1ab1a61fdb9ebfb62479b158e54e8 
+R/preparation-lineage.R 45d2fcf870e627c2ec7370bb3f5d8a3e9f1f07d68c6a06111e30a8a503b57da3 
+Error: grepl("ThirdDistinctValue", choices$search, fixed = TRUE) is not TRUE
+Execution halted

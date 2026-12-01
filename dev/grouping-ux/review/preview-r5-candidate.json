@@ -1,0 +1,14 @@
+{
+  "root": "/private/tmp/llw-m9-s6-preview-r5-42dkdvoa",
+  "source": "/private/tmp/llw-m9-s6-preview-r5-42dkdvoa/source",
+  "build": "m9-s6-preview-r5-d625b647cef5",
+  "index_sha256": "d625b647cef5af43f1f63a438c61e3e29df97a6eb55b5312b47f582ee2ba759e",
+  "files": 185,
+  "port": 7522,
+  "changed_from_r4": [
+    "R/preparation-ui.R",
+    "dev/grouping-ux/README.md",
+    "inst/app/www/css/grouping.css"
+  ],
+  "status": "frozen_pending_independent_review"
+}

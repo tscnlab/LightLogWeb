@@ -1,0 +1,338 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018", URL: "http://127.0.0.1:7514/?session=review-s5-r6-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r6-c64f4596b018
+		455 container
+			456 heading Your groups at a glance, Value: 1
+				457 text Your groups at a glance
+			458 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			459 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			460 heading Default for plotting, Value: 2
+				461 text Default for plotting
+			462 container grouping-plot_controls
+				463 Description: Display grouping rule, ID: grouping-g4_-plot_mode
+					464 text Display grouping rule
+					465 container
+						466 radio button (settable, integer) Description: Participant only, Value: 0
+						467 text Participant only
+					468 container
+						469 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						470 text Follow main grouping
+					471 container
+						472 radio button (settable, integer) Description: Choose display keys, Value: 1
+						473 text Choose display keys
+					474 container
+						475 radio button (settable, integer) Description: One pooled display group, Value: 0
+						476 text One pooled display group
+				480 container grouping-display_keys
+					481 container Description: Display keys, ID: grouping-g4_-plot_keys_5
+						482 text Display keys
+						483 container
+							484 checkbox (settable, integer) Description: Participant, Value: 0
+							485 text Participant
+						486 container
+							487 checkbox (settable, integer) Description: Local date, Value: 0
+							488 text Local date
+						489 container
+							490 checkbox (settable, integer) Description: Weekday/weekend, Value: 0
+							491 text Weekday/weekend
+						492 container
+							493 checkbox (settable, integer) Description: Day of week, Value: 0
+							494 text Day of week
+						495 container
+							496 checkbox (settable, integer) Description: Calendar week, Value: 0
+							497 text Calendar week
+						498 container
+							499 checkbox (settable, integer) Description: Local hour, Value: 0
+							500 text Local hour
+						501 container
+							502 checkbox (settable, integer) Description: Source dataset, Value: 0
+							503 text Source dataset
+						504 container
+							505 checkbox (settable, integer) Description: Recording, Value: 0
+							506 text Recording
+						507 container
+							508 checkbox (settable, integer) Description: Categories, Value: 1
+							509 text Categories
+					510 text Key settings are copied from the applied main grouping. Configure new keys in Prepare. Follow main grouping tracks later changes.
+			511 button (disabled) Apply plot default, ID: grouping-g4_-apply_plot
+			478 text Plot defaults do not change the main grouping or prepared observations.
+			479 container grouping-overview
+				512 text Main grouping · metrics
+				513 text 6 groups
+				514 text Categories
+				515 text 2 observed groups · 4 empty groups
+				516 text Categories: 2
+				517 text Observed combinations at each level: 2
+				518 text activity: 2 observed values · location: 2 observed values
+				519 text Rows per group: 0–2; median 0.
+				520 text Row-count summaries include empty groups with zero rows. No observations or measurement values are added.
+				521 text Calendar timezone: Europe/Berlin
+				522 text Categories: activity, location; include empty factor combinations. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only.
+				523 text Plot default
+				524 text 6 groups
+				525 text Categories
+				526 text 2 observed groups · 4 empty groups
+				527 text Categories: 2
+				528 text Observed combinations at each level: 2
+				529 text activity: 2 observed values · location: 2 observed values
+				530 text Rows per group: 0–2; median 0.
+				531 text Row-count summaries include empty groups with zero rows. No observations or measurement values are added.
+				532 text Calendar timezone: Europe/Berlin
+				533 text Categories: activity, location; include empty factor combinations. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only.
+				534 text 4 rows retained
+				535 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				536 text Date range: 2026-01-05 to 2026-01-05
+				537 text Coverage requires an intended recording window. Grouping alone does not define one.
+				538 container First 6 groups (including empty groups)
+					539 table First 6 groups (including empty groups)
+						540 text First 6 groups (including empty groups)
+						541 row
+							542 cell
+								543 text Categories
+							544 cell
+								545 text Rows
+						546 row
+							547 cell
+								548 text "activity"="awake"; "location"="indoors"
+							549 cell
+								550 text 2
+						551 row
+							552 cell
+								553 text "activity"="awake"; "location"="outdoors"
+							554 cell
+								555 text 0
+						556 row
+							557 cell
+								558 text "activity"="asleep"; "location"="indoors"
+							559 cell
+								560 text 0
+						561 row
+							562 cell
+								563 text "activity"="asleep"; "location"="outdoors"
+							564 cell
+								565 text 2
+						566 row
+							567 cell
+								568 text "activity"="rest"; "location"="indoors"
+							569 cell
+								570 text 0
+						571 row
+							572 cell
+								573 text "activity"="rest"; "location"="outdoors"
+							574 cell
+								575 text 0
+				576 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					577 text Participant days and missing measurements
+		59 container bslib-sidebar-1430
+			60 text Session dataset
+			61 text Offline example
+			257 container
+				258 text Synthetic · factor combinations
+				259 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				451 text Synthetic · factor combinations
+				452 text 4 applied rows
+				453 text Europe/Berlin
+				454 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	264 text A | recording1
+	265 text Synthetic · factor combinations
+	274 text Id (unit not specified)
+
+The focused UI element is 0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r6-c64f4596b018
+  - text:      +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only"
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys" [checked]
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - group "Display keys":
+        - generic: Display keys
+        - checkbox "Participant"
+        - generic: Participant
+        - checkbox "Local date"
+        - generic: Local date
+        - checkbox "Weekday/weekend"
+        - generic: Weekday/weekend
+        - checkbox "Day of week"
+        - generic: Day of week
+        - checkbox "Calendar week"
+        - generic: Calendar week
+        - checkbox "Local hour"
+        - generic: Local hour
+        - checkbox "Source dataset"
+        - generic: Source dataset
+        - checkbox "Recording"
+        - generic: Recording
+        - checkbox "Categories" [checked]
+        - generic: Categories
+      - paragraph: Key settings are copied from the applied main grouping. Configure new keys in Prepare. Follow main grouping tracks later changes.
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Categories
+      - paragraph: 2 observed groups · 4 empty groups
+      - paragraph: "Categories: 2"
+      - paragraph: "Observed combinations at each level: 2"
+      - paragraph: "activity: 2 observed values · location: 2 observed values"
+      - paragraph: "Rows per group: 0–2; median 0."
+      - paragraph: Row-count summaries include empty groups with zero rows. No observations or measurement values are added.
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Categories: activity, location; include empty factor combinations. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+      - strong: Plot default
+      - strong: 6 groups
+      - paragraph: Categories
+      - paragraph: 2 observed groups · 4 empty groups
+      - paragraph: "Categories: 2"
+      - paragraph: "Observed combinations at each level: 2"
+      - paragraph: "activity: 2 observed values · location: 2 observed values"
+      - paragraph: "Rows per group: 0–2; median 0."
+      - paragraph: Row-count summaries include empty groups with zero rows. No observations or measurement values are added.
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Categories: activity, location; include empty factor combinations. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+      - paragraph:
+        - strong: 4 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 groups (including empty groups)":
+        - table "First 6 groups (including empty groups)":
+          - caption: First 6 groups (including empty groups)
+          - rowgroup:
+            - row "Categories Rows":
+              - columnheader "Categories"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"activity\"=\"awake\"; \"location\"=\"indoors\" 2":
+              - cell "\"activity\"=\"awake\"; \"location\"=\"indoors\""
+              - cell "2"
+            - row "\"activity\"=\"awake\"; \"location\"=\"outdoors\" 0":
+              - cell "\"activity\"=\"awake\"; \"location\"=\"outdoors\""
+              - cell "0"
+            - row "\"activity\"=\"asleep\"; \"location\"=\"indoors\" 0":
+              - cell "\"activity\"=\"asleep\"; \"location\"=\"indoors\""
+              - cell "0"
+            - row "\"activity\"=\"asleep\"; \"location\"=\"outdoors\" 2":
+              - cell "\"activity\"=\"asleep\"; \"location\"=\"outdoors\""
+              - cell "2"
+            - row "\"activity\"=\"rest\"; \"location\"=\"indoors\" 0":
+              - cell "\"activity\"=\"rest\"; \"location\"=\"indoors\""
+              - cell "0"
+            - row "\"activity\"=\"rest\"; \"location\"=\"outdoors\" 0":
+              - cell "\"activity\"=\"rest\"; \"location\"=\"outdoors\""
+              - cell "0"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · factor combinations
+  - combobox "Offline example"
+  - strong: Synthetic · factor combinations
+  - paragraph: 4 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · factor combinations
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Id (unit not specified)
+- log
+- log
+- log

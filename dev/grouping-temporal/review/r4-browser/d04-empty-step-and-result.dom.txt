@@ -1,0 +1,177 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Temporal grouping
+  - generic: Live recipe execution · Slice 4
+  - code: m9-s4-r4-3fdbff2a14cc
+  - tabpanel:
+    - main:
+      - generic: Empty source. There are no observed temporal groups.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Empty prepared dataset
+        - generic: 0 source rows
+        - generic: 0 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "object-group icon 1. Group observations: set Time interval · 60 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total" [checked]'
+            - generic "object-group icon": 
+            - text: "1. Group observations: set Time interval · 60 min"
+            - generic: Preview
+            - generic: 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+          - button "plus icon Add step" [disabled]:
+            - generic "plus icon": +
+            - generic: Add step
+          - text:   
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: This source has no observations. Choose a dataset containing observations before preparing data.
+        - text: 
+        - tabpanel:
+          - text: Review & apply
+          - heading "See the effect of your recipe" [active] [level=3]
+          - paragraph: Inspect the saved recipe, then apply it to your prepared dataset.
+          - text: 
+        - text:                         =                        +
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply" [disabled]
+          - text: 
+          - paragraph: No rows remain. Edit, disable or remove a recipe step before Apply.
+          - strong: Grouping after this recipe
+          - strong: 0 groups
+          - paragraph: Time interval
+          - paragraph: "Time interval: 0"
+          - paragraph: "Observed combinations at each level: 0"
+          - paragraph: No observations remain. There are no observed groups.
+          - paragraph: "Calendar timezone: Europe/Istanbul"
+          - paragraph: 60 elapsed-minute intervals from local midnight; last interval may be shorter.
+          - generic: Rows retained
+          - strong: "0"
+          - generic: from 0 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "0"
+          - generic: of 0 in source
+          - tablist:
+            - tab "Plot" [selected]
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample"
+          - tabpanel:
+            - generic "sliders icon Comparison and day":
+              - generic "sliders icon": 
+              - text: Comparison and day
+            - text: 
+            - radiogroup "Plot view":
+              - generic: Plot view
+              - radio "Overlay" [checked]
+              - generic: Overlay
+              - radio "Split view"
+              - generic: Split view
+            - generic: No finite measurements on this day. Choose another participant or date.
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Empty prepared dataset
+  - combobox "Offline example"
+  - strong: Empty prepared dataset
+  - paragraph: 0 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: A | synthetic-recording
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Pacific/Honolulu
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Empty prepared dataset
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

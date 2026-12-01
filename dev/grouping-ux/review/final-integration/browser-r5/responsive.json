@@ -1,0 +1,37 @@
+[
+  {
+    "bodyWidth": 303,
+    "groupVisible": true,
+    "width": 320
+  },
+  {
+    "bodyWidth": 373,
+    "groupVisible": true,
+    "width": 390
+  },
+  {
+    "bodyWidth": 751,
+    "groupVisible": true,
+    "width": 768
+  },
+  {
+    "bodyWidth": 1008,
+    "groupVisible": true,
+    "width": 1024
+  },
+  {
+    "bodyWidth": 1183,
+    "groupVisible": true,
+    "width": 1200
+  },
+  {
+    "bodyWidth": 1423,
+    "groupVisible": true,
+    "width": 1440
+  },
+  {
+    "bodyWidth": 1903,
+    "groupVisible": true,
+    "width": 1920
+  }
+]

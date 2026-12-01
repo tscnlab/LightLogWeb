@@ -7,7 +7,7 @@ test_that("dashboard snapshot keeps source and pre-processed states explicit", {
   expect_identical(snapshot$recipe$state, "empty_unchanged")
   expect_true(snapshot$recipe$unchanged)
   expect_identical(snapshot$recipe$step_count, 0L)
-  expect_identical(snapshot$grouping$state, "empty")
+  expect_identical(snapshot$grouping$state, "legacy")
   expect_identical(snapshot$primary_unit, "unit not specified")
   expect_true("MEDI" %in% snapshot$focus_variables)
   expect_identical(snapshot$display_timezone, "UTC")
@@ -21,7 +21,7 @@ test_that("dashboard snapshot keeps source and pre-processed states explicit", {
   )
   expect_identical(
     state$Value[state$Field == "Grouping state"],
-    "No active grouping"
+    "Legacy grouping"
   )
 })
 
@@ -2925,7 +2925,7 @@ test_that("dashboard module reports bounded reactive state", {
       expect_true(returned$status()$recommendation_active)
       expect_identical(returned$status()$symlog_threshold, 1)
       expect_identical(returned$status()$recipe_state, "empty_unchanged")
-      expect_identical(returned$status()$grouping_state, "empty")
+      expect_identical(returned$status()$grouping_state, "legacy")
       expect_lte(returned$status()$displayed_plot_rows, 12000L)
       expect_identical(output$raw_rows, "384")
       expect_identical(output$prepared_rows, "384")

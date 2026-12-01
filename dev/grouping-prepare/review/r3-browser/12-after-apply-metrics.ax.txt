@@ -1,0 +1,69 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9", URL: "http://127.0.0.1:7501/?session=review-s3-r3-coverage".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9, URL: 127.0.0.1:7501/?session=review-s3-r3-coverage
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selected, settable, boolean) Metrics, Value: 1
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r3-b7efe9cb25e9
+		1428 container
+			1429 heading Metric grouping context, Value: 1
+				1430 text Metric grouping context
+			1431 text Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+			1432 container metric_context
+				1433 text Applied metric grouping
+				1434 text 1 group
+				1435 text Participant → Local date
+				1436 text Participant: 1 · Local date: 1
+				1437 text Observed combinations at each level: 1 → 1
+				1438 text Rows per group: 1,320–1,320; median 1,320.
+				1439 text Calendar timezone: UTC
+				1440 text 1,320 rows retained
+				1441 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				1442 text Date range: 2026-01-05 to 2026-01-05
+				1443 text Coverage requires an intended recording window. Grouping alone does not define one.
+				1444 container First 1 observed groups
+					1445 table First 1 observed groups
+						1446 text First 1 observed groups
+						1447 row
+							1448 cell
+								1449 text Participant
+							1450 cell
+								1451 text Local date
+							1452 cell
+								1453 text Rows
+						1454 row
+							1455 cell
+								1456 text A
+							1457 cell
+								1458 text 2026-01-05
+							1459 cell
+								1460 text 1320
+				1461 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1462 text Participant days and missing measurements
+		59 container bslib-sidebar-1622
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text Synthetic · hourly coverage recipe
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			588 container source_context
+				1463 text Synthetic · hourly coverage recipe
+				1464 text 1,320 applied rows
+				1465 text UTC
+				1466 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	593 text A | synthetic:A
+	1416 text Minimum available duration
+	1427 text Minutes
+	700 text Set manually
+
+The focused UI element is 8 tab (selected, settable, boolean) Metrics, Value: 1

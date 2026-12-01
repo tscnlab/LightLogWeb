@@ -1,0 +1,194 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9", URL: "http://127.0.0.1:7517/?session=review-s6-editor-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping editor · Slice 6
+		12 text Editor and help prototype. Group distinction in the preview follows after this design review.
+		13 text m9-s6-editor-r2-84638317f5f9
+		533 container
+			933 text Each key owns its settings. Try Time interval and Categories, then add Clock window. Settings stay with their key; Save updates the preview and Apply publishes the recipe.
+			535 container Description: Prepare dataset, ID: prepare-flow_root
+				536 container
+					537 heading Prepare your data, Value: 2
+						538 text Prepare your data
+					701 text Build a recipe. Review its effect. Apply when ready.
+				540 container prepare-heading
+					702 text WORKING DATASET
+					703 text Synthetic · several keys together
+					704 text 13 source rows 13 currently prepared
+				544 container Recipe workspace
+					545 heading list-check icon Your recipe, Value: 3
+						546 container list-check icon
+							1193 text 
+						548 text Your recipe
+					706 container prepare-recipe_list
+						935 text 1 saved step(s) · 1 enabled
+						936 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					552 button Original data, show recipe help
+						553 container database icon
+							1194 text 
+						555 text Original data
+						556 container circle-info icon
+							1195 text 
+					1069 Description: Select a step to edit, ID: prepare-selected_step
+						1070 text Select a step to edit
+						1071 container
+							1072 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 30 min Preview Save and preview to calculate step impact.
+							1073 container object-group icon
+								1196 text 
+							1075 text  1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 30 min Preview Save and preview to calculate step impact.
+					565 button plus icon Add step, ID: prepare-flow_add
+						566 container plus icon
+							1197 text +
+						568 text Add step
+					719 text Selected step
+					720 button pen icon Edit, ID: prepare-edit
+						721 container pen icon
+							1198 text 
+						723 text Edit
+					724 button arrow-up icon Earlier, ID: prepare-up
+						725 container arrow-up icon
+							1199 text 
+						727 text Earlier
+					728 button arrow-down icon Later, ID: prepare-down
+						729 container arrow-down icon
+							1200 text 
+						731 text Later
+					732 button Enable / disable, ID: prepare-toggle
+					733 button Remove, ID: prepare-remove
+					584 button chart-line icon Review result, ID: prepare-flow_result
+						585 container chart-line icon
+							1201 text 
+						587 text Review result
+					588 button (collapsed) Recipe actions, Secondary Actions: Expand
+						589 text Recipe actions
+				1076 text Form edits are not saved. Saving the step updates the preview automatically.
+				736 container tab-1027-3
+					737 container
+						738 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							815 text Group observations
+						816 text EDIT STEP 1
+						741 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							742 container arrows-rotate icon
+								1202 text 
+							744 text Change operation
+						818 container tab-9778-2
+							819 text ENTERING THIS STEP
+							820 text Participant → Local date
+							821 text How should this step change the groups?
+							822 container
+								823 text Set these keys
+								824 combo box (collapsed) How should this step change the groups?, Secondary Actions: Expand
+							825 container prepare-grouping_intent
+								826 text Keep observations separate by
+								827 text Adjust a key with its gear. Use the info button to see how it groups your data.
+							828 container prepare-grouping_chain
+								1203 text Drag the grip to reorder grouping keys.
+								1204 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									1205 container prepare-group_keys-recipe_order
+										1206 text Participant
+										1207 button About Participant grouping
+											1208 container circle-info icon
+												1209 text 
+										1210 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											1211 container trash-can icon
+												1212 text 
+										1213 text One group per participant
+										1214 text Categories
+										1215 button About Categories grouping
+											1216 container circle-info icon
+												1217 text 
+										1218 button Description: Categories settings, ID: prepare-grouping_open_category
+											1219 container gear icon
+												1220 text 
+										1221 button Description: Remove Categories grouping key, ID: prepare-group_keys-remove_category
+											1222 container trash-can icon
+												1223 text 
+										1224 text asleep + indoors · observed combinations
+										1225 text Time interval
+										1226 button About Time interval grouping
+											1227 container circle-info icon
+												1228 text 
+										1229 button Description: Time interval settings, ID: prepare-grouping_open_interval
+											1230 container gear icon
+												1231 text 
+										1232 button Description: Remove Time interval grouping key, ID: prepare-group_keys-remove_interval
+											1233 container trash-can icon
+												1234 text 
+										1235 text 30 minutes · from local midnight
+							862 text Add a grouping key
+							1180 container
+								1181 text Clock window
+								1182 combo box (collapsed, opacity: 0) Add a grouping key, Secondary Actions: Expand
+							866 button Add key, ID: prepare-grouping_add
+							867 container
+								868 container globe icon
+									1236 text 
+								870 text  Shared calendar
+							871 text Prepared timezone · Europe/Berlin
+							872 button Description: Shared calendar settings, ID: prepare-grouping_open_calendar
+								873 container gear icon
+									1237 text 
+							875 container
+								876 container arrow-down icon
+									1238 text 
+								878 text  Save this step to see the result in Recipe preview. Apply when ready.
+						751 container clock icon
+							1239 text 
+						753 text Time zone entering this step: Europe/Berlin
+						1115 text Unsaved changes. Save the step to update the preview.
+					755 container
+						881 button pen icon Save changes and preview, ID: prepare-save_step
+							882 container pen icon
+								1240 text 
+							884 text Save changes and preview
+						756 button plus icon Save as another step, ID: prepare-save_new
+							757 container plus icon
+								1241 text +
+							1118 text Save as another step
+						760 button Discard changes, ID: prepare-new_step
+				664 container Recipe preview
+					665 container
+						666 heading chart-line icon Recipe preview, Value: 3
+							667 container chart-line icon
+								1242 text 
+							669 text Recipe preview
+						762 text Save a step to refresh. Apply when ready.
+						671 button (disabled) Apply, ID: prepare-apply
+					672 button expand icon Expand preview, ID: prepare-flow_expand
+						673 container expand icon
+							1243 text 
+						675 text Expand preview
+					676 container
+						1121 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						1122 button rotate-right icon Save step and preview, ID: prepare-preview
+							1123 container rotate-right icon
+								1244 text 
+							1125 text Save step and preview
+					682 text Grey source · Teal preview · Symlog, threshold 1
+		200 container bslib-sidebar-4349
+			201 text Session dataset
+			202 text Offline example
+			696 container
+				697 text Synthetic · several keys together
+				698 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			806 container source_context
+				980 text Synthetic · several keys together
+				981 text 13 applied rows
+				982 text Europe/Berlin
+				983 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		211 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		212 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	811 text A | recording1
+	1192 text Clock window
+	699 text Synthetic · several keys together
+
+The focused UI element is 0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2

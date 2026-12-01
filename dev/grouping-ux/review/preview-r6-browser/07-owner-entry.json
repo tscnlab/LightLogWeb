@@ -1,0 +1,31 @@
+{
+  "build": "m9-s6-preview-r6-138b5120235c",
+  "errors": [],
+  "steps": [
+    {
+      "handles": 1,
+      "id": "step_id144fd67cabbf",
+      "selected": true,
+      "visibleActions": [
+        "Edit step 1",
+        "Move step 1 earlier",
+        "Move step 1 later",
+        "Remove step 1",
+        "Step 1 enabled"
+      ]
+    },
+    {
+      "handles": 1,
+      "id": "step_id144fd62ef8bec",
+      "selected": false,
+      "visibleActions": [
+        "Step 2 enabled"
+      ]
+    }
+  ],
+  "url": "http://127.0.0.1:7523/?session=owner-s6-sidebar-r6-20261201",
+  "viewport": [
+    1422,
+    800
+  ]
+}

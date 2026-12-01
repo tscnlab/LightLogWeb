@@ -1,0 +1,71 @@
+Independent temporary design review; synthetic inputs only
+R version 4.6.1 (2026-06-24) 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+pkgload 1.5.3 
+digest 0.6.39 
+Source hashes at load:
+                                          R/preparation-grouping.R 
+"f17f2b7511d9b4dd6abc3f794b568bd8610e43caf740397b7f60183766cd9121" 
+                                                   R/preparation.R 
+"065170f79dc64da7e491cbf0e1c5893f69cbf2d1798d7c044ee44380eeda8c1e" 
+                                                      R/grouping.R 
+"ebe349d7c5120061e3f625de8972a657e6f347de2b079c72492755b7b639e652" 
+                                              R/preparation-time.R 
+"001bae0b8b414fae13013b4671f7f0ec1dde209c68a1f78496424fa8f53105b3" 
+                                           R/preparation-filters.R 
+"45d03d039ae4f5df96b27502e46ff9f2a103ef342183a742142369a3d30c8aca" 
+                                           R/preparation-summary.R 
+"f557bf5e9840ccab385ba02de6befcb6146d2c08007b2bdc146c62700d52f01e" 
+
+CASE 1: a later grouping operation must not change an earlier prefix
+Source rows selected by prefix: 1 
+Source rows selected with later Group by Participant: 1 
+Source rows selected with later Group disabled: 1 
+                   id before after removed added combined retimed
+1  step_idc0f2e968edd      4     1       3     0        0       0
+2 step_idc0f23e7d56a6      1     1       0     0        0       0
+  evaluated_windows no_change_windows unevaluable_windows variability_notes
+1                 0                 0                   0                  
+2                 0                 0                   0                  
+  changed created invalidated previous_percent source_percent
+1       0       0           0               75             75
+2       0       0           0                0              0
+  cumulative_percent
+1                 75
+2                 75
+
+CASE 1B: explicit initial daily grouping has stable prefix semantics
+Explicit prefix/appended/disabled row IDs: 1,3 / 1,3 / 1,3 
+
+CASE 1C: Group coverage as first new operation in a legacy grouped record
+Current source groups: Id ; source rows: 25 ; expected Participant coverage: 52.08333 ; explicit Participant rows retained: 25 
+ERROR: Add a Group observations step before Group coverage for this legacy dataset. Its source grouping has no semantic calendar definition. 
+With explicit preceding Participant grouping, rows: 25 intended seconds: 172800 observed seconds: 90000 
+With disabled preceding Group: Add a Group observations step before Group coverage for this legacy dataset. Its source grouping has no semantic calendar definition. 
+
+CASE 2: full local dates with midnight one-hour transitions
+Europe/Berlin 2026-03-29 independent calendar minutes: 1380 first: 2026-03-29 
+Reported intended seconds: 82800 observed seconds: 82800 groups: 23 passed: 23 
+Duplicate local-hour labels: 0 
+America/Santiago 2026-09-06 independent calendar minutes: 1380 first: 2026-09-06 01:00:00 
+Reported intended seconds: 82800 observed seconds: 82800 groups: 23 passed: 23 
+Duplicate local-hour labels: 0 
+America/Sao_Paulo 2018-11-04 independent calendar minutes: 1380 first: 2018-11-04 01:00:00 
+Reported intended seconds: 82800 observed seconds: 82800 groups: 23 passed: 23 
+Duplicate local-hour labels: 0 
+America/Havana 2026-03-08 independent calendar minutes: 1380 first: 2026-03-08 01:00:00 
+Reported intended seconds: 82800 observed seconds: 82800 groups: 23 passed: 23 
+Duplicate local-hour labels: 0 
+America/Havana 2025-11-02 independent calendar minutes: 1500 first: 2025-11-02 
+Reported intended seconds: 90000 observed seconds: 90000 groups: 25 passed: 25 
+Duplicate local-hour labels: 0 
+Europe/Berlin 2026-10-25 independent calendar minutes: 1500 first: 2026-10-25 
+Reported intended seconds: 90000 observed seconds: 90000 groups: 25 passed: 25 
+Duplicate local-hour labels: 0 
+
+CASE 3: gap rows on unrecorded intermediate dates
+ERROR: Some readings fall outside the original calendar dates, including possible rows added by Gaps. Place group coverage before Gaps, aggregation or timestamp reinterpretation; new dates do not extend this denominator. 
+
+Sources unchanged during audit: TRUE 

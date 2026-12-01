@@ -1,0 +1,24 @@
+{
+  "details": [
+    {
+      "open": false,
+      "text": "Grouping after this recipe\n5 groups"
+    }
+  ],
+  "errors": [],
+  "focus": {
+    "id": "",
+    "label": null,
+    "tag": "BODY"
+  },
+  "scroll": [
+    0,
+    377.7778015136719
+  ],
+  "url": "http://127.0.0.1:7519/?session=independent-s6-preview-r1",
+  "viewport": [
+    1422,
+    800
+  ],
+  "width": 1405
+}

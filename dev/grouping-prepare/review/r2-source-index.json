@@ -1,0 +1,646 @@
+[
+  {
+    "path": "DESCRIPTION",
+    "sha256": "dae549882694cf9fc0bda331a8b3087ad82d12d3e79541cf30377063064e8cdf"
+  },
+  {
+    "path": "NAMESPACE",
+    "sha256": "2fd524cf541c2b731045cdedc482b1913bd1491a61e64b95d7330f225318187e"
+  },
+  {
+    "path": "R/LightLogWeb-app.R",
+    "sha256": "0305a00015319a78b7f4fd4757c7d2890cc5ace4e663cde9d58eb5cff866ea67"
+  },
+  {
+    "path": "R/LightLogWeb-package.R",
+    "sha256": "bc441a42ba3ffa7ce7b69fbe1a16cfd976180e2d2d4d9412935c611a59e63095"
+  },
+  {
+    "path": "R/aaa.R",
+    "sha256": "11d3921fb64494cdc7021a451a0a5ee5848809b39bd481df022103ca9cece84b"
+  },
+  {
+    "path": "R/append-merge.R",
+    "sha256": "4542000bbc3ca5bdc365fb3c968a6f200d537eeca692fa7cc7db3b95e4a4f028"
+  },
+  {
+    "path": "R/conditions.R",
+    "sha256": "f5492de1e7fe02259187322ae2426c30323f0ccec9186c5e257dcac5df19cef1"
+  },
+  {
+    "path": "R/create_dataset_name.R",
+    "sha256": "d5313c1a45fe95fca657f98b1ff73ed5df9da5c9bf4e154bef7e1631c91cafe0"
+  },
+  {
+    "path": "R/dashboard-data.R",
+    "sha256": "770268e6da984d99ed5c86c4c09d93b4aa783258b58f8304d0b23bfe895f117d"
+  },
+  {
+    "path": "R/dataset-record-builders.R",
+    "sha256": "11fe0fca712be8182775307bdd02d2db61046942259e39c38703569959ca8fab"
+  },
+  {
+    "path": "R/design-system.R",
+    "sha256": "2f795d047367c7ac12218f9636c0bdc99c3cd78310083f24a48c55fdbebfa574"
+  },
+  {
+    "path": "R/get_versions.R",
+    "sha256": "c7537a6410e0bac954a2c28d155bd20baac434e76aeefbee76baba51569c61d8"
+  },
+  {
+    "path": "R/glcdp-adapter.R",
+    "sha256": "6cbe1d1965896ca487a611dbebb34ec6226d656693768880aa02d1239be6debf"
+  },
+  {
+    "path": "R/grouping-state.R",
+    "sha256": "2ca08e8794d3d3e69255bd2be614c573df4a7f90a0cb332562d8e1ed6c6f5655"
+  },
+  {
+    "path": "R/grouping-ui.R",
+    "sha256": "e12f99ea1ffbf6579a71ad34b3c1d78c617fc9900e4aefd28e2c614cd748a746"
+  },
+  {
+    "path": "R/grouping.R",
+    "sha256": "ebe349d7c5120061e3f625de8972a657e6f347de2b079c72492755b7b639e652"
+  },
+  {
+    "path": "R/helper.R",
+    "sha256": "363406e645a8d74daa0a5810e675f16dee5bb4a794c9798eb0cde528ee9dca7b"
+  },
+  {
+    "path": "R/import_data.R",
+    "sha256": "e2173a0a736bcf6969f3cbe0b7d924cf32c3a04340720e37ca48cb308826a860"
+  },
+  {
+    "path": "R/import_modal.R",
+    "sha256": "38ff867d8e681d398faff82222f2862ac92fb927b6cc47336e0ec7dc6f82ea4e"
+  },
+  {
+    "path": "R/long-task.R",
+    "sha256": "5431e46be7ed5b04ca3229b7a335db1de7b6cb79ca4db8da9b125ae46adb2759"
+  },
+  {
+    "path": "R/m_append_merge.R",
+    "sha256": "819d829a7f9cc2451271aa1a05620baab183838bca34f39d9bebd2ee690f37f6"
+  },
+  {
+    "path": "R/m_core_architecture.R",
+    "sha256": "4d3c78bf7d99516d18e8981597825a440f4173e00b887fa0f76facc29d2c06a9"
+  },
+  {
+    "path": "R/m_dataset_dashboard.R",
+    "sha256": "8315808ca6ac344a1e0993e141b3e0f6054f0842d98fbd88b7876b6ef649d20d"
+  },
+  {
+    "path": "R/m_dataset_manager.R",
+    "sha256": "3f018d524d39a0f5b9af0bd9aab9a939d3078354f3255a6f1d2ac9a2f8dafdbd"
+  },
+  {
+    "path": "R/m_glc_preview.R",
+    "sha256": "0a0460fd4742ed610e4f06068b62f093e8319d663905f5d2fb90753c5fd6f69f"
+  },
+  {
+    "path": "R/m_glc_source.R",
+    "sha256": "99f4bcdb11916aad45bbb8c71c0ae5f78b3c756f9c2d3c85c43cedbe3d0bace6"
+  },
+  {
+    "path": "R/m_grouping.R",
+    "sha256": "3cef5b1a41d1a2f463f73ef062b8367c7487a17c33f7b33c835ea9735abb4d2f"
+  },
+  {
+    "path": "R/m_import.R",
+    "sha256": "ebbba3b2cb5a67686b7dcebb560d2a15303ba66eaa70da56a2dedacb3178bbf8"
+  },
+  {
+    "path": "R/m_import_wizard.R",
+    "sha256": "b5c139f93516189ee1c99ad83f60866d53a311ef66c77ad6f50c7709c07c782e"
+  },
+  {
+    "path": "R/m_metadata_explorer.R",
+    "sha256": "fc0413081c039dac611c31a6febf2f8ed45b2e8facfdc019a8d59aa7779502e5"
+  },
+  {
+    "path": "R/m_metadata_overlay.R",
+    "sha256": "a31ec13167a95ef126872ba2820aed8cf41d42f91e0e581053e52c8f13be0df1"
+  },
+  {
+    "path": "R/m_preparation_grouping.R",
+    "sha256": "6cd0ac2a940f765b5f5560bbdbb1e685bb913cb40c244f638d7ba5d8070efb3f"
+  },
+  {
+    "path": "R/m_prepare.R",
+    "sha256": "649e7516e26581dda1f9af46bdc3746ef3e56a37868a2907edef035573cb7ba4"
+  },
+  {
+    "path": "R/metadata-model.R",
+    "sha256": "e55b4e60d6d4b83c37ec54092b18a189636154fd414469ac116f39fdd97c5d30"
+  },
+  {
+    "path": "R/metadata-overlay.R",
+    "sha256": "92afb1d701aca67ed6fdec71848be134a949880b50b1fcd0e0fe8f1ccbb99e15"
+  },
+  {
+    "path": "R/preparation-aggregation.R",
+    "sha256": "f4440059a33e5947c3a17b1ed956f6406fce40aadcc2d03b9754027993c9f1ad"
+  },
+  {
+    "path": "R/preparation-filters.R",
+    "sha256": "45d03d039ae4f5df96b27502e46ff9f2a103ef342183a742142369a3d30c8aca"
+  },
+  {
+    "path": "R/preparation-flow.R",
+    "sha256": "e53f45a96d740901a866b2480131ab2bdcc82b94c6bc4e474e3f98b394c5a742"
+  },
+  {
+    "path": "R/preparation-grouping-ui.R",
+    "sha256": "d6f65f1a016b8fcec57751677a735d689c2f3b208180f078ed74060c2c5c6071"
+  },
+  {
+    "path": "R/preparation-grouping.R",
+    "sha256": "f17f2b7511d9b4dd6abc3f794b568bd8610e43caf740397b7f60183766cd9121"
+  },
+  {
+    "path": "R/preparation-integration.R",
+    "sha256": "d0bcf8ad2dc37e24b4eb14eaf7d2748c17b14ee0d0091387f6daee2211fcd54c"
+  },
+  {
+    "path": "R/preparation-lineage.R",
+    "sha256": "22e34ef630c41555434f11db7478f395db348e274d66a97565c3b6cf0d328ae2"
+  },
+  {
+    "path": "R/preparation-preview.R",
+    "sha256": "9ddff565e997e410cea4df82ac0f8a1439a1d83a232e41e2d919baba2903d6b0"
+  },
+  {
+    "path": "R/preparation-summary.R",
+    "sha256": "f557bf5e9840ccab385ba02de6befcb6146d2c08007b2bdc146c62700d52f01e"
+  },
+  {
+    "path": "R/preparation-time-preview.R",
+    "sha256": "740a6aa30654f2988a4debe8793302298263e3551244ec7e339fc602964333fd"
+  },
+  {
+    "path": "R/preparation-time-ui.R",
+    "sha256": "37b1cb1e5eb44e57f3a7f199d9893149f88722f1860fd4d2c041de535a337d79"
+  },
+  {
+    "path": "R/preparation-time.R",
+    "sha256": "001bae0b8b414fae13013b4671f7f0ec1dde209c68a1f78496424fa8f53105b3"
+  },
+  {
+    "path": "R/preparation-ui.R",
+    "sha256": "325a0de7590a322ee119f996bf2396e32fca0febf75c202ca17b9f3545076c1a"
+  },
+  {
+    "path": "R/preparation-values.R",
+    "sha256": "222017f049bb80ca9c00522c258951cbc269f7f16f1119c86b43570ba8244be4"
+  },
+  {
+    "path": "R/preparation-variability.R",
+    "sha256": "a463d30182d465aa89d7b3a225fcf50038870ef18d6acc816b78dca05289190d"
+  },
+  {
+    "path": "R/preparation.R",
+    "sha256": "065170f79dc64da7e491cbf0e1c5893f69cbf2d1798d7c044ee44380eeda8c1e"
+  },
+  {
+    "path": "R/raw-import-preflight.R",
+    "sha256": "560b6e08b19f7c736e531740e7e9fab6c84fb63868f47a7d597d3be93b4a2ade"
+  },
+  {
+    "path": "R/raw-import-quality.R",
+    "sha256": "e57034629064b207ae243e25cf0f51278103adcbb8dbbc198097cf6666d2ff8d"
+  },
+  {
+    "path": "R/resource-profile.R",
+    "sha256": "5cf767d6ef077ebd39a12e914d06cd115ee57c0a022e3ce9746158a3049ea483"
+  },
+  {
+    "path": "R/session-model.R",
+    "sha256": "df5a0fd7d6e568238aacd24d53fcc1374a2d1c6efd86a5b73c7e9e49fb4a0264"
+  },
+  {
+    "path": "R/set_Id_preview.R",
+    "sha256": "8e07a9db7da5203c1e14735d1a72eca0813eb9831c91399ea56a0b9ff30f7892"
+  },
+  {
+    "path": "R/tooltip.R",
+    "sha256": "4d011564ff9a827fa6b86560206339a540b20998a2c171363d41f8382628da61"
+  },
+  {
+    "path": "R/value-validation.R",
+    "sha256": "a7eea824b619a3287e88cdcde9a515931119c9924dc5a0e8a72357c9db62c231"
+  },
+  {
+    "path": "dev/fixtures/README.md",
+    "sha256": "0953949494b679a5825550ef99eef7114933b90c8feded8d6226883ac12a7b6a"
+  },
+  {
+    "path": "dev/fixtures/melidos-iztech-light-glasses-1minute.rds",
+    "sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8"
+  },
+  {
+    "path": "dev/grouping-core/fixtures.R",
+    "sha256": "c7e3b9fc4bf6dd8ba5c74321fb0aa260886a61ef57d697a196ef26b8de33533a"
+  },
+  {
+    "path": "dev/grouping-core/verify.R",
+    "sha256": "15cc2f6a349639f0fe0584d4a7da401c3fba00dff147eb12a6cb9eefe943a43e"
+  },
+  {
+    "path": "dev/grouping-prepare/fixtures.R",
+    "sha256": "c6045542dd283c4b146b8e9a110a176472271fff07d12af48823a2b126f9eea4"
+  },
+  {
+    "path": "dev/grouping-prepare/verify.R",
+    "sha256": "3fbaa6a4623b4b7fd6a62bd984ba416a22ee1d4a58eae85d5b1de8cadb050edb"
+  },
+  {
+    "path": "dev/milestone-9-core-grouping-app.R",
+    "sha256": "e5a99deb7cc61000f3be4c838b24e3f6201ff26aa81777e03cdbb356c4c0c8ac"
+  },
+  {
+    "path": "dev/milestone-9-core-grouping.md",
+    "sha256": "95bffacfaaa43acbe23b29a01d559c496d298c89d3a1d53e5f4fc8f15652103c"
+  },
+  {
+    "path": "dev/milestone-9-prepare-grouping-app.R",
+    "sha256": "2b138824cb7e4859a3d2123ceb88226c549b48148da60f78bba9314d24dc09c5"
+  },
+  {
+    "path": "dev/milestone-9-prepare-grouping.md",
+    "sha256": "f3b163896fbaba41afb33a7a84121a233bee072a6aa5b8fe45b81111f3d93513"
+  },
+  {
+    "path": "inst/.DS_Store",
+    "sha256": "e0a1e6b827be3551a433e7c8ce217c8db5e2ebbc89d70f3d13078528c0154950"
+  },
+  {
+    "path": "inst/app/.DS_Store",
+    "sha256": "2d28b2e7af14e2f6cfd952e239d189c808752a40ca1176145ab07bd94eeb5850"
+  },
+  {
+    "path": "inst/app/scss/lightlogweb.scss",
+    "sha256": "060bac8ab0d6862fa04d8d3818c289c59bace490bc5bbad151f6d9ed99e49e1d"
+  },
+  {
+    "path": "inst/app/www/.DS_Store",
+    "sha256": "76d56da12c97a7cd262ec0cd9a3cf5e968a566a064abbfe59c3f84fbe3bbabb9"
+  },
+  {
+    "path": "inst/app/www/brand/apple-touch-icon.png",
+    "sha256": "894a5c974abe0291c677ab28358f8d7bab1a3e81c098ec6628848643ddda4cb5"
+  },
+  {
+    "path": "inst/app/www/brand/favicon-16.png",
+    "sha256": "24f1ae2b9ddfb05d2b1a638bf5c544a630a18aa55df4527ad03b2c79c5cab79d"
+  },
+  {
+    "path": "inst/app/www/brand/favicon-32.png",
+    "sha256": "8c3fe382364a352425fd9c73d3ff4f6d859356852f05c9bb2c3745ce1bcd9c42"
+  },
+  {
+    "path": "inst/app/www/brand/favicon-48.png",
+    "sha256": "a0563154e332011f218597e2f29837c363b6b0f4946b4fde907c632e3777f02a"
+  },
+  {
+    "path": "inst/app/www/brand/favicon.svg",
+    "sha256": "07d4585a98da1f04d744cde0cc6b6b0f62ffca414d0b43fbd71bc000b75d6cd2"
+  },
+  {
+    "path": "inst/app/www/brand/icon-192.png",
+    "sha256": "d524f1b05185b941b131644c9ea3a94903ce10f61828a999d34bd0b460a0f189"
+  },
+  {
+    "path": "inst/app/www/brand/icon-512.png",
+    "sha256": "60bce3c1ea57ff606ff3caf6ac133192bd605b9fd920fedd72cb4d5604505f58"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-1024.png",
+    "sha256": "c78ce04755d022a7089546f65ccfe2f1bc6ff0f3eb382f206bfea5d0fd02fcbe"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-2048.png",
+    "sha256": "3ed1752f6152a3366748436212c236ef920f137aab3bef8b8d407ed2ea6ad4fd"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-dark-1024.png",
+    "sha256": "c248f4a7c911da731c0dac7b79a88f51b396151c7767b29fba0311a255e03b04"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-dark-2048.png",
+    "sha256": "cc3f606260cb83b0fff196df93fa60d1272cb76f5f6772b26e948cab6f26800f"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-dark.svg",
+    "sha256": "f646c1ce2871cb003c925a42a4aa5a26a78f20c262fb3f7490d50e37c0a8a897"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-light.svg",
+    "sha256": "a6be22a20f56ec7dacbdd096c2498a75a62d8c125e1a7e555579cdfd10fe050f"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-monochrome.svg",
+    "sha256": "63fe7f84f2463481a951655522095dcea188ad0a7d199ce2359a53fd5716b448"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-reversed.svg",
+    "sha256": "c2acb8d2858441013f1b49ce7a9655ff8f8b1f7176b763366146906e8745a4fa"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-square-dark.svg",
+    "sha256": "2348060ddc5c96ff7320aea2a60ba5dd56fb83fd0a3cc2388b5d196b7214aff7"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark-square.svg",
+    "sha256": "10af8b7213a221b2449b751915625326e41279762c0011fc89bdc53972c394a2"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-mark.svg",
+    "sha256": "173bd8a0a0dfa029676af70c20d322b7c4a516472518367094250a713e1603e4"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-dark.svg",
+    "sha256": "89a470776ca5c9b83a8d3668d8b05bad264c035450c7260f2400e87d0901acdb"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-light.svg",
+    "sha256": "d0c773c3f4e40a3418d9f567a6ddc86d26ba9994cf94bd3b8346623b04c0cef7"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-monochrome.svg",
+    "sha256": "ad06b38383ea78c75c3ec8d17f9c22fa8394511db62628b62da3900bb2009011"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-reversed.svg",
+    "sha256": "67e40e53c2fb490c9da0e1e53439a7787322609e3562ee5fd33c94d06cb5e53c"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal.svg",
+    "sha256": "ffc937a7f0e4708e1d43c6ec2e135f54392cfc288c70cdf6ecdbebc00276d25f"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-dark.svg",
+    "sha256": "514f54992e0cde76444d5b6ae89580405f00ecc64273d30602c2975293a55fd4"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-light.svg",
+    "sha256": "6c55c12d0cf724f97d99fc458163db1b8b7594e37924ac2bc46f57dcdb180c2b"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-monochrome.svg",
+    "sha256": "3dc20ad2ecb2a5498ba0a64860986d41b01cb5b9478cda74844a5eef31944c6b"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-reversed.svg",
+    "sha256": "cb31598fc2b62ffcc5640b80e5cb71f6d4211a4d9bc8cfdd798501e04d78f6a5"
+  },
+  {
+    "path": "inst/app/www/brand/lightlogweb-wordmark-stacked.svg",
+    "sha256": "06dc72d6ed0ab64bf6e3fdef214335086bf627676b3e72954533e27ea8b8f8f5"
+  },
+  {
+    "path": "inst/app/www/css/grouping.css",
+    "sha256": "0ee8d3bb7b76ace3fe0418715d8ef42696bc1045f7554e63f89a44076597f100"
+  },
+  {
+    "path": "inst/app/www/css/lightlogweb-fonts.css",
+    "sha256": "4d16d758b376c64e55abcc5c4a85102f0844b24f1efc762c6a81555851e0dc87"
+  },
+  {
+    "path": "inst/app/www/fonts/OFL.txt",
+    "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-400-normal.woff2",
+    "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-500-normal.woff2",
+    "sha256": "3b3a8b8e4a422ff71c9ffb0836a4d48ff337a4419b878214f65d6ebe0f59fa51"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-600-normal.woff2",
+    "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-ext-400-normal.woff2",
+    "sha256": "f5706bb057951632456ecbc496dfd01f0e1598718cb31c464c74a6b1fe79c837"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-ext-500-normal.woff2",
+    "sha256": "85b7787e2b7a8c1e89343549d3c9e5e2bc948c2fba5ad8be3b2888cdb3a39d38"
+  },
+  {
+    "path": "inst/app/www/fonts/source-sans-3-latin-ext-600-normal.woff2",
+    "sha256": "5727d1da676bb59d22a985ccb0506219e25e847738214fec4eb00c17bed81ffc"
+  },
+  {
+    "path": "inst/app/www/js/metadata-navigation.js",
+    "sha256": "0f40adb0d4a12ca9be3d279a1bbe3d3eb59ae7f70aaa3d577922196ce472664b"
+  },
+  {
+    "path": "inst/app/www/js/prepare-flow-navigation.js",
+    "sha256": "69e07fa4eec53c89ca2468a4d52cdc24b39f482c76577351e4ba1f02295c7660"
+  },
+  {
+    "path": "tests/testthat/fixtures/milestone-7/README.md",
+    "sha256": "7f4556f340afe190165b96e6620d947da86ff7ed849d175be42b39db5a81b71a"
+  },
+  {
+    "path": "tests/testthat/fixtures/milestone-7/iztech-light-subset.rds",
+    "sha256": "6f85478a1c83774a3d26a48142b0fb3599bd354aaec635928daef1f7271bd77c"
+  },
+  {
+    "path": "tests/testthat/fixtures/milestone-7/manifest.json",
+    "sha256": "c228fa293b7c50da120a1416e5e1c2362e48e29806a32945e0bb7da906c61890"
+  },
+  {
+    "path": "tests/testthat/fixtures/milestone-7/tum-medi-only.rds",
+    "sha256": "664660fc59204eae7298adc8f83ac934bb7024d1f3d50f6a2bdad57011f56e04"
+  },
+  {
+    "path": "tests/testthat/fixtures/milestone-7/ucr-all-light-variables.rds",
+    "sha256": "754c7ad5e028807c11821aec4b98cd6ad682a74d2223871e3fc0b310a3ab9581"
+  },
+  {
+    "path": "tests/testthat/helper-milestone-1.R",
+    "sha256": "b16719bd5c994dd3f963505ec6dade45721792d6e7b72abd01c9b29e3ff2d865"
+  },
+  {
+    "path": "tests/testthat/helper-milestone-3.R",
+    "sha256": "7ec6fa8b8dafd7232a1a91edcb5d7b8dcd4b8e6a2934f4f23f9ee14669f3e6bd"
+  },
+  {
+    "path": "tests/testthat/helper-milestone-4.R",
+    "sha256": "1168cc2ecdf7e088c762dabccb7c9c47900d82f6d254a84c54d73774ddaac0b2"
+  },
+  {
+    "path": "tests/testthat/helper-milestone-7.R",
+    "sha256": "6213f039475c38050759d761ff86ab8b18c5834f3ff0172d2a78efd06f289e12"
+  },
+  {
+    "path": "tests/testthat/helper-milestone-8.R",
+    "sha256": "0575d207f6b2ddc8a546e392ced517b23e9a1b16e88f3e6a50174ffca514e597"
+  },
+  {
+    "path": "tests/testthat/helper-sass-cache.R",
+    "sha256": "7b926582d535f30ab6603b95adeef6a0dca7a54ccb87c1581cd4630a50a0e7ba"
+  },
+  {
+    "path": "tests/testthat/test-app-smoke.R",
+    "sha256": "ecdd7fb9f5ee37e1f552485bef4ab569737e755fc5a2f45b82955accc45db207"
+  },
+  {
+    "path": "tests/testthat/test-append-merge.R",
+    "sha256": "d485fbf2b61df4694b7a4dfe0642a41629dd3681bf3fb7ad58746d763cfa561c"
+  },
+  {
+    "path": "tests/testthat/test-conditions.R",
+    "sha256": "a69a94dac8bf26235f7436442de27f841caf01ca1e990184eeaecfc49bcf5f7e"
+  },
+  {
+    "path": "tests/testthat/test-dashboard-data.R",
+    "sha256": "ea720a6f7f4c870a739e23c35d28da928add7a3606c8daaa8885afc8da59f2c1"
+  },
+  {
+    "path": "tests/testthat/test-dashboard-navigation.R",
+    "sha256": "11b748d34dcdadbf44da95033839f4900a6ed7cddd67af823ebb26f86a65d092"
+  },
+  {
+    "path": "tests/testthat/test-dashboard-refinements.R",
+    "sha256": "f83ba2945707cfc9aad5fa45ab83bad6e24e0f40e01151bb30418fe25fefb65f"
+  },
+  {
+    "path": "tests/testthat/test-design-system.R",
+    "sha256": "db7f25735a6f0a9824b0a6389013f9396ee1f4503d9308212983cd7fa8d0f55b"
+  },
+  {
+    "path": "tests/testthat/test-example-library.R",
+    "sha256": "5f56cb865a0a859efecb2632297f60778921736812f07654a60438e1fdb14a93"
+  },
+  {
+    "path": "tests/testthat/test-glc-preview.R",
+    "sha256": "79b053ff7caea8d8bd9e9cef3919684ca79a3dfad89e2b72245c0ebc2387e812"
+  },
+  {
+    "path": "tests/testthat/test-glc-source.R",
+    "sha256": "fe79bd4194bd91c0bb909c0a9ac71bebb1d7108a183488b49784057b023baaa4"
+  },
+  {
+    "path": "tests/testthat/test-glcdp-adapter.R",
+    "sha256": "ffeae8c9c285b32c9ce85115a2c9539d3f616a68d466a44f3e0fb42637d4a71e"
+  },
+  {
+    "path": "tests/testthat/test-grouping.R",
+    "sha256": "8979e8fbd94a63ccd2b2e913039447bebacdf4a4f205cb40c16a7f6462d2b5ef"
+  },
+  {
+    "path": "tests/testthat/test-import-boundary.R",
+    "sha256": "3a28ac7eab7676439f16b9d7ff651fad9d13bc4632202510e11866b6058ba26d"
+  },
+  {
+    "path": "tests/testthat/test-import-wizard.R",
+    "sha256": "6aa904e59fa02d231f9b7c975f1b51f75f79bf8d8887d749c1dd861c47a8afee"
+  },
+  {
+    "path": "tests/testthat/test-long-task.R",
+    "sha256": "5f26e845087004001b8a832f510b9d62f0f517f3a58e4a11fbb42d92fae319d2"
+  },
+  {
+    "path": "tests/testthat/test-metadata-explorer.R",
+    "sha256": "5d98c68b5c3fc95bddf33f7e3c6e4fff962f7c2a0cf4d03b050390dd89af1f49"
+  },
+  {
+    "path": "tests/testthat/test-metadata-fixtures.R",
+    "sha256": "57d1b6da2bdf5b936ec3bd373fb3d12407b1c3f9c4a3b09c8a84f9f29520e7fc"
+  },
+  {
+    "path": "tests/testthat/test-metadata-glcdp-contract.R",
+    "sha256": "c99a68199c56f2715d5fc690177f4fb1f3a30098ea147787f4a25976c523ae56"
+  },
+  {
+    "path": "tests/testthat/test-metadata-model.R",
+    "sha256": "bc7f502a9db3d956c8c495a0431523938b3a878c0f9f9a68a69772a344175809"
+  },
+  {
+    "path": "tests/testthat/test-metadata-overlay-module.R",
+    "sha256": "cc3db0ca29968b22c60b5a06e290267265dd69d3dcfabeabccebdf72715d6dc6"
+  },
+  {
+    "path": "tests/testthat/test-metadata-overlay.R",
+    "sha256": "0eaf5d742a17d2a99bf425eb9c334919d794df930deb91db3e249c4a65b4e142"
+  },
+  {
+    "path": "tests/testthat/test-module-contracts.R",
+    "sha256": "a2e912d799819c56627b9be0bdfac739d1e208a2cfb60bc8679d33144b94c98a"
+  },
+  {
+    "path": "tests/testthat/test-preparation-aggregation.R",
+    "sha256": "d3113b952ccfb2b346d26f4f22545dc49d905d888bd999336ef88f6d9241691f"
+  },
+  {
+    "path": "tests/testthat/test-preparation-derived.R",
+    "sha256": "432b161ad9741a58afbbb2d7f7a48483d9fa10b28569fcf2376409d31337aa1d"
+  },
+  {
+    "path": "tests/testthat/test-preparation-filters.R",
+    "sha256": "75e5f7e5947303ebe61f9f97865a81677c1af0e6e2949be70ea62f9c574359cc"
+  },
+  {
+    "path": "tests/testthat/test-preparation-gap-preview.R",
+    "sha256": "e2443595a14da9bb58314b331d9f31ec90f7a79a850b2d662709a489def30278"
+  },
+  {
+    "path": "tests/testthat/test-preparation-grouping.R",
+    "sha256": "9ebc7da250cb6097f64b8e318551eb18e182d03689b70c3df31f46d63db5dba8"
+  },
+  {
+    "path": "tests/testthat/test-preparation-integration.R",
+    "sha256": "0ac2801dd15d3b288530747d7fbbca8bdd6e734fc7f87b59871aa33de51f8aea"
+  },
+  {
+    "path": "tests/testthat/test-preparation-owner-review.R",
+    "sha256": "8ce03f66105b3ecf6aada0165e5d6dc2c3e0b23f88d5a217eaedd831e98302bd"
+  },
+  {
+    "path": "tests/testthat/test-preparation-time.R",
+    "sha256": "6abd887d9f3775f7e00489013a6183bd013cbb9b5588e6eaeadac3cc7a638e88"
+  },
+  {
+    "path": "tests/testthat/test-preparation-values.R",
+    "sha256": "5b682bab4c238fe3d983abf7a40c9226597fc9c65c8c8921b2ba7b23127717a4"
+  },
+  {
+    "path": "tests/testthat/test-preparation-variability.R",
+    "sha256": "c065fc0fcbeeaf7bc683b46ccc3dba745f658833c8017ee22b794376fe06c194"
+  },
+  {
+    "path": "tests/testthat/test-preparation.R",
+    "sha256": "08db16f9b05dbcccff0b9db4ada07c1443f4926154944deab4df5247c2d812f6"
+  },
+  {
+    "path": "tests/testthat/test-prepare-flow.R",
+    "sha256": "02afc02e1b645118fbad5f8e9cf3edfdfa70309fedcb2d3be88742ebf4e54b5d"
+  },
+  {
+    "path": "tests/testthat/test-prepare-module.R",
+    "sha256": "ab98ca213c723de0ac238a4871d13c5222e3d27bc4dd41bc55316b762ae5676e"
+  },
+  {
+    "path": "tests/testthat/test-raw-import-contract.R",
+    "sha256": "eaf0414bd6a598155606ca805010dae0547d14ebd8b00316b597b1da5573fe2d"
+  },
+  {
+    "path": "tests/testthat/test-raw-import-quality.R",
+    "sha256": "ff079733a640126fff1a039c464b5b25d5f3002ee31e45a5ed0c1482f8f7016a"
+  },
+  {
+    "path": "tests/testthat/test-resource-profile.R",
+    "sha256": "373345616e6c953b0eaecda17dcb92599a974afafe0eb92ee8f3719cf9c0c9f6"
+  },
+  {
+    "path": "tests/testthat/test-session-model.R",
+    "sha256": "02755b8f7a99fabd63aadead7f420e2a3b2ab0a0a73afbc4fbebe3ecc69bfb9a"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "10-applied-stale-header",
+  "actions": "Recipe and step3 show Applied with9variables in preview, but dataset header still says7prepared variables; investigating adjacent summary invalidation",
+  "tab": "30",
+  "url": "http://127.0.0.1:7534/?session=independent-metadata-r15",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r15-151e7deeffbf",
+  "time": "2026-12-01T15:23:18.606Z",
+  "state": {
+    "field": "metadata_db431cc9d32ee0ae259705ec6baf31ad317496b612669e85ad29249ce6908dde",
+    "height": 800,
+    "layer": "source",
+    "name": "participant_sex",
+    "scrollY": 117.22222900390624,
+    "width": 1422
+  }
+}

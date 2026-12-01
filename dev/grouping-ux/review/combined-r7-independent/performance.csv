@@ -1,0 +1,3 @@
+"case","median","minimum","maximum","runs"
+"fresh_worker",1.957,1.955,1.959,5
+"cached_worker",0.125,0.125,0.128,5

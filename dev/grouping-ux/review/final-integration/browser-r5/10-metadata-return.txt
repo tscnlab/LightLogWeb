@@ -1,0 +1,322 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selected, settable, boolean) Metadata, Value: 1
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		16 text Main content
+		1794 container Explore retained dataset metadata
+			1795 text Offline integration showcase
+			1796 text Offline integration showcase. Bounded derived fixtures, not complete published datasets or live evidence. Edits are disposable within this session.
+			1797 container Dataset and metadata context
+				1798 container
+					1799 text Find metadata
+					1800 text Search field names and values
+					1801 text field (settable) Search field names and values, ID: metadata-query
+					1802 button circle-xmark icon Clear search, ID: metadata-clear_query
+						1803 container circle-xmark icon
+							1804 text 
+						1805 text Clear search
+					1806 container metadata-filter_grid
+						1807 text Section
+						1808 pop up button (collapsed, settable) Section, Value: All sections, ID: metadata-resource, Secondary Actions: Expand
+							1809 menu
+								1810 (selected) All sections
+								1811 Core Metadata
+								1812 Dataset Inventory
+								1813 Variable Inventory
+						1814 text Sort results by
+						1815 pop up button (collapsed, settable) Sort results by, Value: Metadata location, ID: metadata-sort_by, Secondary Actions: Expand
+							1816 menu
+								1817 (selected) Metadata location
+								1818 Field name
+								1819 Value
+					1820 checkbox (settable, integer) Description: Reverse sort order, Value: 0, ID: metadata-descending
+					1821 text Reverse sort order
+					1836 text 326 matching fields. 40 are listed to keep this view responsive. Narrow the search to find a specific field or value.
+					1837 Description: Matching metadata fields, ID: metadata-group_id
+						1838 text Matching metadata fields
+						1839 container
+							1840 radio button (settable, integer) Value: 0, Description: dataset_crossref_participant_id 5 records Core Metadata / Datasets / Dataset Crossref / Dataset Crossref Participant Id IZTECH_S001; IZTECH_S002; IZTECH_S003; +2 more Source metadata
+							1841 text dataset_crossref_participant_id 5 records Core Metadata / Datasets / Dataset Crossref / Dataset Crossref Participant Id IZTECH_S001; IZTECH_S002; IZTECH_S003; +2 more Source metadata
+						1842 container
+							1843 radio button (settable, integer) Value: 0, Description: dataset_crossref_study_id 5 records Core Metadata / Datasets / Dataset Crossref / Dataset Crossref Study Id MELIDOS_IZTECH_2025 Source metadata
+							1844 text dataset_crossref_study_id 5 records Core Metadata / Datasets / Dataset Crossref / Dataset Crossref Study Id MELIDOS_IZTECH_2025 Source metadata
+						1845 container
+							1846 radio button (settable, integer) Value: 0, Description: dataset_file_crossref_device_id 6 records Core Metadata / Datasets / Dataset File / Dataset File Crossref Device Id IZTECH_AL03; IZTECH_AL05_FW1_7; IZTECH_AL04; +1 more Source metadata
+							1847 text dataset_file_crossref_device_id 6 records Core Metadata / Datasets / Dataset File / Dataset File Crossref Device Id IZTECH_AL03; IZTECH_AL05_FW1_7; IZTECH_AL04; +1 more Source metadata
+						1848 container
+							1849 radio button (settable, integer) Value: 0, Description: dataset_file_data_state 6 records Core Metadata / Datasets / Dataset File / Dataset File Data State processed Source metadata
+							1850 text dataset_file_data_state 6 records Core Metadata / Datasets / Dataset File / Dataset File Data State processed Source metadata
+						1851 container
+							1852 radio button (settable, integer) Value: 0, Description: dataset_file_datetime_date 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Date Datetime Source metadata
+							1853 text dataset_file_datetime_date 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Date Datetime Source metadata
+						1854 container
+							1855 radio button (settable, integer) Value: 0, Description: dataset_file_datetime_dateformat 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Dateformat YYYY-MM-DD HH:mm:ss Source metadata
+							1856 text dataset_file_datetime_dateformat 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Dateformat YYYY-MM-DD HH:mm:ss Source metadata
+						1857 container
+							1858 radio button (settable, integer) Value: 0, Description: dataset_file_datetime_source 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Source column Source metadata
+							1859 text dataset_file_datetime_source 6 records Core Metadata / Datasets / Dataset File / Dataset File Datetime / Dataset File Datetime Source column Source metadata
+						1860 container
+							1861 radio button (settable, integer) Value: 0, Description: dataset_file_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Description not specified Source metadata
+							1862 text dataset_file_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Description not specified Source metadata
+						1863 container
+							1864 radio button (settable, integer) Value: 0, Description: dataset_file_device_location 6 records Core Metadata / Datasets / Dataset File / Dataset File Device Location eye level Source metadata
+							1865 text dataset_file_device_location 6 records Core Metadata / Datasets / Dataset File / Dataset File Device Location eye level Source metadata
+						1866 container
+							1867 radio button (settable, integer) Value: 0, Description: dataset_file_device_location_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Device Location Type body_worn Source metadata
+							1868 text dataset_file_device_location_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Device Location Type body_worn Source metadata
+						1869 container
+							1870 radio button (settable, integer) Value: 0, Description: dataset_file_encoding 6 records Core Metadata / Datasets / Dataset File / Dataset File Encoding UTF-8 Source metadata
+							1871 text dataset_file_encoding 6 records Core Metadata / Datasets / Dataset File / Dataset File Encoding UTF-8 Source metadata
+						1872 container
+							1873 radio button (settable, integer) Value: 0, Description: dataset_file_format 6 records Core Metadata / Datasets / Dataset File / Dataset File Format csv Source metadata
+							1874 text dataset_file_format 6 records Core Metadata / Datasets / Dataset File / Dataset File Format csv Source metadata
+						1875 container
+							1876 radio button (settable, integer) Value: 0, Description: dataset_file_header_row 6 records Core Metadata / Datasets / Dataset File / Dataset File Header Row 1 Source metadata
+							1877 text dataset_file_header_row 6 records Core Metadata / Datasets / Dataset File / Dataset File Header Row 1 Source metadata
+						1878 container
+							1879 radio button (settable, integer) Value: 0, Description: dataset_file_instructions 6 records Core Metadata / Datasets / Dataset File / Dataset File Instructions Wear the assigned light-monitoring device conti... Source metadata
+							1880 text dataset_file_instructions 6 records Core Metadata / Datasets / Dataset File / Dataset File Instructions Wear the assigned light-monitoring device conti... Source metadata
+						1881 container
+							1882 radio button (settable, integer) Value: 0, Description: collection_method 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Collection Method not specified Source metadata
+							1883 text collection_method 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Collection Method not specified Source metadata
+						1884 container
+							1885 radio button (settable, integer) Value: 0, Description: instrument_name 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Instrument Name not specified Source metadata
+							1886 text instrument_name 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Instrument Name not specified Source metadata
+						1887 container
+							1888 radio button (settable, integer) Value: 0, Description: instrument_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Instrument Type not specified Source metadata
+							1889 text instrument_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Instrument Type not specified Source metadata
+						1890 container
+							1891 radio button (settable, integer) Value: 0, Description: recorded_by 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Recorded by not specified Source metadata
+							1892 text recorded_by 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Recorded by not specified Source metadata
+						1893 container
+							1894 radio button (settable, integer) Value: 0, Description: software_name 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Software Name not specified Source metadata
+							1895 text software_name 6 records Core Metadata / Datasets / Dataset File / Dataset File Instrument / Software Name not specified Source metadata
+						1896 container
+							1897 radio button (settable, integer) Value: 0, Description: dataset_file_modality 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality light; accelerometry; temperature Source metadata
+							1898 text dataset_file_modality 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality light; accelerometry; temperature Source metadata
+						1899 container
+							1900 radio button (settable, integer) Value: 0, Description: dataset_file_modality_other 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality Other not specified Source metadata
+							1901 text dataset_file_modality_other 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality Other not specified Source metadata
+						1902 container
+							1903 radio button (settable, integer) Value: 0, Description: dataset_file_modality_other_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality Other Type not specified Source metadata
+							1904 text dataset_file_modality_other_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Modality Other Type not specified Source metadata
+						1905 container
+							1906 radio button (settable, integer) Value: 0, Description: dataset_file_names 6 records Core Metadata / Datasets / Dataset File / Dataset File Names data/files/sensor/IZTECH_S001_light_glasses.csv; data/files/sensor/IZTECH_S002_light_glasses.csv; data/files/sensor/IZTECH_S003_light_glasses.csv; +3 more Source metadata
+							1907 text dataset_file_names 6 records Core Metadata / Datasets / Dataset File / Dataset File Names data/files/sensor/IZTECH_S001_light_glasses.csv; data/files/sensor/IZTECH_S002_light_glasses.csv; data/files/sensor/IZTECH_S003_light_glasses.csv; +3 more Source metadata
+						1908 container
+							1909 radio button (settable, integer) Value: 0, Description: dataset_file_preprocessing_bol 6 records Core Metadata / Datasets / Dataset File / Dataset File Preprocessing / Dataset File Preprocessing Bol TRUE Source metadata
+							1910 text dataset_file_preprocessing_bol 6 records Core Metadata / Datasets / Dataset File / Dataset File Preprocessing / Dataset File Preprocessing Bol TRUE Source metadata
+						1911 container
+							1912 radio button (settable, integer) Value: 0, Description: dataset_file_preprocessing_desc 6 records Core Metadata / Datasets / Dataset File / Dataset File Preprocessing / Dataset File Preprocessing Desc Imported from the raw ActLumus logs and restric...; Implicit timestamp gaps were expanded into expl...; Timestamps were aligned to the nominal 10-secon...; +3 more Source metadata
+							1913 text dataset_file_preprocessing_desc 6 records Core Metadata / Datasets / Dataset File / Dataset File Preprocessing / Dataset File Preprocessing Desc Imported from the raw ActLumus logs and restric...; Implicit timestamp gaps were expanded into expl...; Timestamps were aligned to the nominal 10-secon...; +3 more Source metadata
+						1914 container
+							1915 radio button (settable, integer) Value: 0, Description: dataset_file_role 6 records Core Metadata / Datasets / Dataset File / Dataset File Role primary Source metadata
+							1916 text dataset_file_role 6 records Core Metadata / Datasets / Dataset File / Dataset File Role primary Source metadata
+						1917 container
+							1918 radio button (settable, integer) Value: 0, Description: resolution_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Resolution Type fixed_interval Source metadata
+							1919 text resolution_type 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Resolution Type fixed_interval Source metadata
+						1920 container
+							1921 radio button (settable, integer) Value: 0, Description: unit 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Unit second Source metadata
+							1922 text unit 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Unit second Source metadata
+						1923 container
+							1924 radio button (settable, integer) Value: 0, Description: value 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Value 10 Source metadata
+							1925 text value 6 records Core Metadata / Datasets / Dataset File / Dataset File Temporal Resolution / Value 10 Source metadata
+						1926 container
+							1927 radio button (settable, integer) Value: 0, Description: dataset_file_timezone 6 records Core Metadata / Datasets / Dataset File / Dataset File Timezone Europe/Istanbul Source metadata
+							1928 text dataset_file_timezone 6 records Core Metadata / Datasets / Dataset File / Dataset File Timezone Europe/Istanbul Source metadata
+						1929 container
+							1930 radio button (settable, integer) Value: 0, Description: dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / LIGHT / Dataset File Variables Description not specified Source metadata
+							1931 text dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / LIGHT / Dataset File Variables Description not specified Source metadata
+						1932 container
+							1933 radio button (settable, integer) Value: 0, Description: dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / MEDI / Dataset File Variables Description not specified Source metadata
+							1934 text dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / MEDI / Dataset File Variables Description not specified Source metadata
+						1935 container
+							1936 radio button (settable, integer) Value: 0, Description: dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Id / Dataset File Variables Description not specified Source metadata
+							1937 text dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Id / Dataset File Variables Description not specified Source metadata
+						1938 container
+							1939 radio button (settable, integer) Value: 0, Description: dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / File.name / Dataset File Variables Description not specified Source metadata
+							1940 text dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / File.name / Dataset File Variables Description not specified Source metadata
+						1941 container
+							1942 radio button (settable, integer) Value: 0, Description: dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Datetime / Dataset File Variables Description not specified Source metadata
+							1943 text dataset_file_variables_description 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Datetime / Dataset File Variables Description not specified Source metadata
+						1944 container
+							1945 radio button (settable, integer) Value: 0, Description: dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Id / Dataset File Variables Labels Participant ID Source metadata
+							1946 text dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Id / Dataset File Variables Labels Participant ID Source metadata
+						1947 container
+							1948 radio button (settable, integer) Value: 0, Description: dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / MEDI / Dataset File Variables Labels Melanopic equivalent daylight illuminance Source metadata
+							1949 text dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / MEDI / Dataset File Variables Labels Melanopic equivalent daylight illuminance Source metadata
+						1950 container
+							1951 radio button (settable, integer) Value: 0, Description: dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / LIGHT / Dataset File Variables Labels Photopic illuminance Source metadata
+							1952 text dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / LIGHT / Dataset File Variables Labels Photopic illuminance Source metadata
+						1953 container
+							1954 radio button (settable, integer) Value: 0, Description: dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Datetime / Dataset File Variables Labels Date and time Source metadata
+							1955 text dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / Datetime / Dataset File Variables Labels Date and time Source metadata
+						1956 container
+							1957 radio button (settable, integer) Value: 0, Description: dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / File.name / Dataset File Variables Labels Source recording file name Source metadata
+							1958 text dataset_file_variables_labels 6 records Core Metadata / Datasets / Dataset File / Dataset File Variables / File.name / Dataset File Variables Labels Source recording file name Source metadata
+				1822 container Description: Metadata explorer, ID: metadata-hierarchy_focus
+					1823 text Metadata explorer
+					1824 button Description: How to use the metadata explorer, ID: metadata-explorer_help_button
+						1825 container circle-question icon
+							1826 text 
+					1959 text Choose a matching field to see its path and explore nearby metadata.
+					1827 button (disabled) arrow-up icon One level up, ID: metadata-hierarchy_up
+						1828 container arrow-up icon
+							1829 text 
+						1830 text One level up
+					1831 button (disabled) Edit selected field, Help: Edit the selected supported metadata field. Source IDs and relationships remain read-only., ID: overlay-edit
+					1832 button Add missing metadata, ID: overlay-add_missing, Help: Add supported missing metadata anywhere in this library dataset, including appended sources. This does not depend on the selected field.
+				1960 container metadata-entry_detail
+					1961 text No metadata field selected
+					1962 text Choose a field in the matching-results list to inspect it.
+				1833 heading Dataset and metadata context, Value: 2, ID: metadata-heading
+					1834 text Dataset and metadata context
+				1835 text Retained source facts and the LightLogWeb overlay for the selected dataset.
+				1963 container metadata-dataset_state
+					1964 text Partial metadata
+					1965 text Some optional metadata are unavailable or incomplete. Retained values remain searchable, and missing values are not inferred.
+				1966 container
+					1967 text Selected dataset context
+					1968 heading IZTECH · stored participant metadata, Value: 3
+						1969 text IZTECH · stored participant metadata
+					1970 text Derived offline fixture
+					1971 definition list
+						1972 container Record source
+							1973 text Record source
+						1974 text derived_glc_fixture
+						1975 container Variable contract
+							1976 text Variable contract
+						1977 text Explicit subset: LIGHT, MEDI
+						1978 container Public source package
+							1979 text Public source package
+						1980 text tscnlab/melidos-iztech-glc-dataset
+						1981 container Exact source revision
+							1982 text Exact source revision
+						1983 text abc456bdb418e6250b9c973813a190dc062c6e76
+						1984 container Selected source datasets
+							1985 text Selected source datasets
+						1986 text MELIDOS_IZTECH_S001, MELIDOS_IZTECH_S002, MELIDOS_IZTECH_S003, MELIDOS_IZTECH_S004, MELIDOS_IZTECH_S005
+						1987 container Selected file group
+							1988 text Selected file group
+						1989 text MELIDOS_IZTECH_S001:18, MELIDOS_IZTECH_S002:18, MELIDOS_IZTECH_S003:18, MELIDOS_IZTECH_S004:19, MELIDOS_IZTECH_S004:20, MELIDOS_IZTECH_S005:18
+					1990 text Derived, bounded public-data test fixture containing exact retained source values. It is not the complete published dataset and is not fresh or live measurement evidence.
+				1991 container metadata-layer_summary
+					1992 container
+						1993 text Source metadata Immutable source 1 source namespace(s) Retained exactly by namespace. Appended sources are never flattened or silently reconciled.
+					1994 container
+						1995 text LightLogWeb overlay Overlay revision 0 0 overlay value(s) The versioned overlay is separate from the source. Edit selected field updates a supported selection. Add missing metadata offers approved fields without a selectable source field, when imported identities are available. Source facts stay unchanged.
+		133 container bslib-sidebar-3454
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				190 container
+					191 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 1
+					192 text IZTECH · stored participant metadata
+				193 container
+					194 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					195 text IZTECH · 3 participants
+				196 container
+					197 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					198 text Synthetic · variables and metadata
+				199 container
+					200 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					201 text Synthetic · several keys together
+				202 container
+					203 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					204 text Synthetic · repeated and overlapping groups
+				205 container
+					206 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					207 text Synthetic · many short groups
+				208 container
+					209 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					210 text Synthetic · 25-hour day
+				211 container
+					212 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					213 text Synthetic · shared solar settings
+				214 container
+					215 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					216 text Synthetic · numeric boundaries
+				217 container
+					218 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					219 text Synthetic · factor combinations
+				220 container
+					221 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					222 text Synthetic · filter to one source unit
+				223 container
+					224 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					225 text Empty source · configured keys
+				226 container
+					227 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					228 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					1786 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					1787 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					1788 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					1789 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					1790 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					1791 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					1792 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					1793 text 
+				177 text Delete dataset
+			229 container datasets-selected_summary
+				1508 text Selected dataset
+				1509 text 192 rows | 5 participant(s)
+				1510 text Source: derived_glc_fixture | Zone: Europe/Istanbul
+				1511 text Primary: Melanopic equivalent daylight illuminance [MEDI] · lx
+				1512 text Metadata: Immutable source
+				1513 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1514 text MELIDOS_IZTECH_S005
+	431 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	573 text Drop everything unnecessary
+	1515 text Offline production integration m9-final-r5-12de90fd6c4e
+	1294 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex · [Female]
+
+The focused UI element is 10 tab (selected, settable, boolean) Metadata, Value: 1

@@ -1,0 +1,294 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		2453 tab group workflow
+			2454 tab (selectable, settable, boolean) Prepare, Value: 0
+			2455 tab (selected, settable, boolean) Group, Value: 1
+			2456 tab (selectable, settable, boolean) Visualize, Value: 0
+			2457 tab (selectable, settable, boolean) Metrics, Value: 0
+			2458 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		2459 text Development showcase · Other grouping keys
+		2460 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		2461 text m9-s5-r2-02668ab5b9c2
+		2462 container
+			2463 heading Your groups at a glance, Value: 1
+				2464 text Your groups at a glance
+			2465 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			2466 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			2467 heading Default for plotting, Value: 2
+				2468 text Default for plotting
+			2469 container grouping-plot_controls
+				2581 Description: Display grouping rule, ID: grouping-g25_-plot_mode
+					2582 text Display grouping rule
+					2583 container
+						2584 radio button (settable, integer) Description: Participant only, Value: 1
+						2585 text Participant only
+					2586 container
+						2587 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						2588 text Follow main grouping
+					2589 container
+						2590 radio button (settable, integer) Description: Choose display keys, Value: 0
+						2591 text Choose display keys
+					2592 container
+						2593 radio button (settable, integer) Description: One pooled display group, Value: 0
+						2594 text One pooled display group
+			2595 button (disabled) Apply plot default, ID: grouping-g25_-apply_plot
+			2518 text Plot defaults do not change the main grouping or prepared observations.
+			2519 container grouping-overview
+				2596 text Main grouping · metrics
+				2597 text 6 groups
+				2598 text Category → Attached states
+				2599 text Category: 5 + missing · Attached states: 6
+				2600 text Observed combinations at each level: 6 → 6
+				2601 text Rows per group: 2–3; median 2.
+				2602 text Calendar timezone: Europe/Berlin
+				2603 text Category: activity. Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups.
+				2604 text Attached states: asleep, indoors. Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated.
+				2605 text Plot default
+				2606 text 1 group
+				2607 text Participant
+				2608 text Participant: 1
+				2609 text Observed combinations at each level: 1
+				2610 text Rows per group: 13–13; median 13.
+				2611 text Calendar timezone: Europe/Berlin
+				2612 text 13 rows retained
+				2613 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				2614 text Date range: 2026-01-05 to 2026-01-05
+				2615 text Coverage requires an intended recording window. Grouping alone does not define one.
+				2616 container First 6 observed groups
+					2617 table First 6 observed groups
+						2618 text First 6 observed groups
+						2619 row
+							2620 cell
+								2621 text Category
+							2622 cell
+								2623 text Attached states
+							2624 cell
+								2625 text Rows
+						2626 row
+							2627 cell
+								2628 text ""
+							2629 cell
+								2630 text "asleep"=Unknown; "indoors"=TRUE
+							2631 cell
+								2632 text 2
+						2633 row
+							2634 cell
+								2635 text "(missing)"
+							2636 cell
+								2637 text "asleep"=Unknown; "indoors"=FALSE
+							2638 cell
+								2639 text 2
+						2640 row
+							2641 cell
+								2642 text "Unknown"
+							2643 cell
+								2644 text No active selected state
+							2645 cell
+								2646 text 2
+						2647 row
+							2648 cell
+								2649 text "asleep"
+							2650 cell
+								2651 text "asleep"=FALSE; "indoors"=TRUE
+							2652 cell
+								2653 text 2
+						2654 row
+							2655 cell
+								2656 text "awake"
+							2657 cell
+								2658 text "asleep"=TRUE; "indoors"=TRUE
+							2659 cell
+								2660 text 3
+						2661 row
+							2662 cell
+								2663 text (missing)
+							2664 cell
+								2665 text "asleep"=TRUE; "indoors"=Unknown
+							2666 cell
+								2667 text 2
+				2668 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					2669 text Participant days and missing measurements
+		2560 container bslib-sidebar-2495
+			2561 text Session dataset
+			2562 text Offline example
+			2670 container
+				2671 text Synthetic · categories and overlapping states
+				2672 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			2575 container source_context
+				2673 text Synthetic · categories and overlapping states
+				2674 text 13 applied rows
+				2675 text Europe/Berlin
+				2676 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		2580 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	2112 text A | a | D1:1
+	2677 text Synthetic · categories and overlapping states
+
+The focused UI element is 2616 container First 6 observed groups
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - text:        +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Category → Attached states
+      - paragraph: "Category: 5 + missing · Attached states: 6"
+      - paragraph: "Observed combinations at each level: 6 → 6"
+      - paragraph: "Rows per group: 2–3; median 2."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Category: activity. Each observed value is a group. Quoted values distinguish literal labels and blank strings from missing values. Unobserved factor levels add no groups."
+      - paragraph: "Attached states: asleep, indoors. Each observed combination of selected flags is a group. Overlapping states, no active state and unknown flags stay distinct. No observations are duplicated."
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 13–13; median 13."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 13 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 observed groups" [active]:
+        - table "First 6 observed groups":
+          - caption: First 6 observed groups
+          - rowgroup:
+            - row "Category Attached states Rows":
+              - columnheader "Category"
+              - columnheader "Attached states"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"\" \"asleep\"=Unknown; \"indoors\"=TRUE 2":
+              - cell "\"\""
+              - cell "\"asleep\"=Unknown; \"indoors\"=TRUE"
+              - cell "2"
+            - row "\"(missing)\" \"asleep\"=Unknown; \"indoors\"=FALSE 2":
+              - cell "\"(missing)\""
+              - cell "\"asleep\"=Unknown; \"indoors\"=FALSE"
+              - cell "2"
+            - row "\"Unknown\" No active selected state 2":
+              - cell "\"Unknown\""
+              - cell "No active selected state"
+              - cell "2"
+            - row "\"asleep\" \"asleep\"=FALSE; \"indoors\"=TRUE 2":
+              - cell "\"asleep\""
+              - cell "\"asleep\"=FALSE; \"indoors\"=TRUE"
+              - cell "2"
+            - row "\"awake\" \"asleep\"=TRUE; \"indoors\"=TRUE 3":
+              - cell "\"awake\""
+              - cell "\"asleep\"=TRUE; \"indoors\"=TRUE"
+              - cell "3"
+            - row "(missing) \"asleep\"=TRUE; \"indoors\"=Unknown 2":
+              - cell "(missing)"
+              - cell "\"asleep\"=TRUE; \"indoors\"=Unknown"
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · categories and overlapping states
+  - combobox "Offline example"
+  - strong: Synthetic · categories and overlapping states
+  - paragraph: 13 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | a | D1:1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · categories and overlapping states
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

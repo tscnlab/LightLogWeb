@@ -1,0 +1,95 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize" [active] [selected]
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Temporal grouping
+  - generic: Live recipe execution · Slice 4
+  - code: m9-s4-r1-5376f0eb4b2c
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Plot grouping context" [level=1]
+      - strong: Applied plot default
+      - strong: 22 groups
+      - paragraph: Participant → Recording day
+      - paragraph: "Participant: 3 · Recording day: 15"
+      - paragraph: "Observed combinations at each level: 3 → 22"
+      - paragraph: "Rows per group: 360–1,440; median 1,440."
+      - paragraph: "Calendar timezone: Europe/Istanbul"
+      - paragraph: Recording days start at 06:00:00 local time and use the start date.
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: IZTECH · 3 participants
+  - combobox "Offline example"
+  - strong: IZTECH · 3 participants
+  - paragraph: 27,360 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: IZTECH_S001 | IZTECH_S001_h
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

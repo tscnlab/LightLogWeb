@@ -1,0 +1,25 @@
+R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+jsonlite 2.0.0 
+Window fields:22:00:30 and06:00:45
+$text
+[1] "22:00:30–06:00:45 · Inside + Outside"
+
+$invalid
+[1] FALSE
+
+Distinct valid cuts: 1, 1.0000000000000002 
+$text
+[1] "MEDI · lx · cuts 1, 1.0000000000000002"
+
+$invalid
+[1] FALSE
+
+$text
+[1] "MEDI · lx · cuts 1, 1.0000000000000002, 2, 3 (+2 more)"
+
+$invalid
+[1] FALSE
+
+PASS: consequential seconds, adjacent cuts, whole-minute compact form and explicitly abbreviated long cut list.

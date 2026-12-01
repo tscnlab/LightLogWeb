@@ -1,0 +1,42 @@
+{
+  "url": "http://127.0.0.1:7500/?session=owner-s3-r2",
+  "title": "LightLogWeb · Ordered grouping m9-s3-r2-8f2e41f80549",
+  "actions": "Freshowner-s3-r2, defaultsynthetic3savedenabledsteps,1380preview1440applied. Normalviewportreset; noownerrecipeorplotmutations.",
+  "viewport": {
+    "documentWidth": 1405,
+    "height": 800,
+    "width": 1422
+  },
+  "console": [
+    {
+      "level": "warn",
+      "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+      "timestamp": "2026-11-24T10:36:17.784Z",
+      "url": "http://127.0.0.1:7500/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+    },
+    {
+      "level": "warn",
+      "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+      "timestamp": "2026-11-24T10:36:17.784Z",
+      "url": "http://127.0.0.1:7500/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+    },
+    {
+      "level": "warn",
+      "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+      "timestamp": "2026-11-24T10:36:17.784Z",
+      "url": "http://127.0.0.1:7500/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+    },
+    {
+      "level": "warn",
+      "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+      "timestamp": "2026-11-24T10:36:17.784Z",
+      "url": "http://127.0.0.1:7500/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+    },
+    {
+      "level": "warn",
+      "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+      "timestamp": "2026-11-24T10:36:17.784Z",
+      "url": "http://127.0.0.1:7500/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+    }
+  ]
+}

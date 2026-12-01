@@ -1,0 +1,28 @@
+R version 4.6.1 (2026-06-24) 
+R/preparation-columns.R d1e9e18ec47f05d6a21173f1dc3c1b57daf59f459753d47dd559fa34af991930 
+R/preparation-columns-ui.R c2e7aa7f9a86fd8afc75cb440e2326528770807965f689b10d23e2a61afb3154 
+R/preparation.R f41b3452bf7d2221dbfcf0c579814a96cd59cbff822fde0e94b789fc7eafdbed 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R ba450f8ce2057b21fb90bc438601a394ca0c34f169f5ff1598ff5276d1b9239d 
+
+CASE metadata dot-identity output 
+ERROR: No input identifiers match the metadata.
+ℹ Input key: ".identity"; metadata key: ".identity". 
+
+CASE legacy grouped variable becomes droppable after Set participant 
+required after Set participant:                                 Id                            Datetime 
+"Observation identity / provenance"                          "Datetime" 
+                               MEDI                       file_group_id 
+                   "Focus variable" "Observation identity / provenance" 
+                              state 
+                 "Current grouping" 
+state still present: TRUE group variables: .llw_group_participant 
+
+CASE search includes third observed value 
+<NA> 
+  NA 
+ERROR: subscript out of bounds 
+
+CASE no rows photoperiod and metadata 
+ERROR: No input identifiers match the metadata.
+ℹ Input key: ".identity"; metadata key: ".identity". 

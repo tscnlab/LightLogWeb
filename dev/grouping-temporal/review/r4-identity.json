@@ -1,0 +1,12 @@
+{
+  "root": "/private/tmp/llw-m9-s4-r4-mm8acq9l",
+  "source": "/private/tmp/llw-m9-s4-r4-mm8acq9l/source",
+  "build": "m9-s4-r4-3fdbff2a14cc",
+  "index_sha256": "3fdbff2a14cc82fc57f61a9f5d3c482e9ce2f2ebf5b5b104c09c89c5365cf9b8",
+  "files": 169,
+  "port": 7506,
+  "changed_from_r3": [
+    "R/preparation-flow.R",
+    "tests/testthat/test-prepare-flow.R"
+  ]
+}

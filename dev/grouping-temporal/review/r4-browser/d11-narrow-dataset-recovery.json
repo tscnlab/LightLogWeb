@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r4-3fdbff2a14cc",
+  "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+  "action": "At CSS320 opened sidebar, selected populated solar dataset and closed sidebar normally. Saved 6-degree recipe restored.",
+  "time": "2026-11-25T14:42:29.662Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 800,
+    "width": 320
+  }
+}

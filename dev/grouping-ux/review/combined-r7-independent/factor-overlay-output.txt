@@ -1,0 +1,11 @@
+Warning message:
+In `[<-.factor`(`*tmp*`, j, value = "intersex") :
+  invalid factor level, NA generated
+Source field class: factor 
+Source values: female male 
+Effective values: NA male 
+   Id  sex
+1  P1 <NA>
+49 P2 male
+Error: all(as.character(out$sex[out$Id == "P1"]) == "intersex") is not TRUE
+Execution halted

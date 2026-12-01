@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r4-3fdbff2a14cc",
+  "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+  "action": "Returned from Empty to the populated solar dataset, then Return to step. Unsaved depression 9 and Honolulu timezone survive.",
+  "time": "2026-11-25T14:41:56.600Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

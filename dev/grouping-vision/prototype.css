@@ -1,0 +1,66 @@
+.gv-build { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.3rem; padding: .55rem 1.3rem; background: var(--llw-bg-subtle); border-bottom: 1px solid var(--llw-border); font-size: .9rem; }
+.gv-build code { margin-left: auto; overflow-wrap: anywhere; }
+.gv-root { padding: .8rem 1.2rem 2rem; min-width: 0; }
+.gv-root h1 { font-size: 1.9rem; margin: .2rem 0 .45rem; }
+.gv-root h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
+.gv-root h3, .gv-root h4 { font-size: 1.15rem; }
+.gv-root p { margin-bottom: .6rem; }
+.gv-eyebrow { font-size: .72rem; font-weight: 600; color: var(--llw-text-muted); letter-spacing: .09em; }
+.gv-workspace { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); gap: 1.3rem; margin-top: 1rem; align-items: start; }
+.gv-editor { border-right: 1px solid var(--llw-border); padding-right: 1.2rem; min-width: 0; }
+.gv-preview { min-width: 0; }
+.gv-preview-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.gv-unit-card { background: var(--llw-bg-surface); border: 1px solid var(--llw-border); border-radius: .6rem; padding: .9rem; margin-bottom: .7rem; min-width: 0; }
+.gv-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem; }
+.gv-count { color: var(--llw-action); font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+.gv-unit { font-weight: 500; margin-top: .5rem; }
+.gv-small { font-size: .88rem; color: var(--llw-text-muted); overflow-wrap: anywhere; }
+.gv-total { font-weight: 600; font-size: .96rem; }
+.gv-notice { border-left: 3px solid var(--llw-action); background: var(--llw-bg-subtle); padding: .7rem .85rem; margin: .65rem 0; }
+.gv-notice p:last-child, .gv-unit-card p:last-child { margin-bottom: 0; }
+.gv-warning { border-left-color: var(--llw-warning); background: var(--llw-warning-surface); }
+.gv-recovery { display: flex; flex-wrap: wrap; gap: .35rem; margin: .65rem 0; }
+.gv-feedback { min-height: 3rem; }
+.gv-prepare-context { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .6rem .85rem; background: var(--llw-bg-subtle); }
+.gv-prepare-context details { margin-left: auto; }
+.gv-preview-heading { display: flex; justify-content: space-between; align-items: start; gap: .8rem; }
+.gv-preview-heading h2 { margin-bottom: .25rem; }
+.gv-root .llw-flow-editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.gv-root .llw-prepare-recipe-choices .radio { border: 1px solid var(--llw-border); border-radius: .45rem; padding: .65rem; margin: .5rem 0; background: var(--llw-bg-surface); }
+.gv-root .llw-prepare-recipe-choices .radio:has(input:checked) { border-color: var(--llw-action); background: var(--llw-bg-subtle); }
+.gv-root .llw-prepare-recipe-choices .radio:focus-within { outline: 2px solid var(--llw-action); outline-offset: 2px; }
+.gv-key-list .radio { display: flex; align-items: center; gap: .45rem; }
+.gv-key-label { display: flex; align-items: center; flex: 1 1 auto; gap: .6rem; min-width: 0; }
+.gv-key-list .llw-prepare-recipe-label { flex: 1 1 auto; }
+.gv-root .gv-key-delete { flex: 0 0 auto; padding: .35rem .45rem; min-width: 2rem; min-height: 2rem; border: 0; background: transparent; color: var(--llw-text-muted); }
+.gv-root .gv-key-delete:hover { color: var(--llw-danger); background: var(--llw-warning-surface); }
+.gv-root .gv-key-delete:focus-visible { outline: 2px solid var(--llw-action); outline-offset: 2px; }
+.gv-add-key { display: flex; align-items: flex-end; gap: .5rem; margin: .7rem 0; }
+.gv-add-key > .shiny-input-container { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.gv-add-key .selectize-control { margin-bottom: 0; }
+.gv-root .gv-add-key > .btn { flex: 0 0 auto; white-space: nowrap; min-height: 2.75rem; }
+.gv-table-scroll { max-height: 305px; overflow: auto; width: 100%; margin: .4rem 0 .7rem; border: 1px solid var(--llw-border); border-radius: .4rem; }
+.gv-table-scroll table { margin-bottom: 0; font-size: .9rem; }
+.gv-table-scroll th { position: sticky; top: 0; background: var(--llw-bg-surface); z-index: 1; }
+.gv-table-scroll td, .gv-table-scroll th { padding: .45rem .6rem; }
+.gv-table-scroll td:not(:first-child), .gv-table-scroll th:not(:first-child) { white-space: nowrap; }
+.gv-table-scroll td:first-child, .gv-table-scroll th:first-child { min-width: 14rem; }
+.gv-table-scroll caption { padding: .5rem; color: var(--llw-text-muted); font-size: .82rem; }
+.gv-root details { margin: .65rem 0; }
+.gv-root summary { font-weight: 500; cursor: pointer; padding: .35rem 0; }
+.gv-root details[open] summary { margin-bottom: .5rem; }
+.gv-roadmap { padding-top: .65rem; border-top: 1px solid var(--llw-border); }
+.gv-placeholder { border: 1px dashed var(--llw-border-control); padding: .9rem; margin: 1rem 0; }
+.gv-instance-editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.gv-root .shiny-input-container { width: 100%; max-width: 100%; }
+.gv-root .btn { white-space: normal; }
+.gv-root code { overflow-wrap: anywhere; }
+.gv-key-counts { font-size: .92rem; }
+.gv-chain { padding-left: 1.5rem; margin: 1rem 0; }
+.gv-chain > li { border: 1px solid var(--llw-border); background: var(--llw-bg-surface); border-radius: .45rem; padding: .65rem; margin-bottom: .6rem; }
+.gv-chain-key { display: flex; flex-wrap: wrap; gap: .25rem .6rem; justify-content: space-between; }
+.gv-recipe-table th:first-child, .gv-recipe-table td:first-child { min-width: 3.5rem; white-space: nowrap; }
+.gv-recipe-table td:nth-child(2), .gv-recipe-table th:nth-child(2), .gv-recipe-table td:nth-child(3) { min-width: 12rem; white-space: normal; }
+@media (min-width: 1800px) { .gv-workspace { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 2rem; } .gv-preview-cards { gap: 1.2rem; } .gv-table-scroll { max-height: 390px; } }
+@media (max-width: 1050px) { .gv-workspace { grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); gap: .8rem; } .gv-preview-cards { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .gv-root { padding: .8rem; } .gv-root h1 { font-size: 1.55rem; } .gv-workspace { grid-template-columns: 1fr; } .gv-editor { border-right: 0; padding-right: 0; } .gv-preview-cards, .gv-instance-editors { grid-template-columns: 1fr; } .gv-build { padding: .6rem .8rem; } .gv-build code { margin-left: 0; } }

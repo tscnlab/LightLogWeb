@@ -1,0 +1,223 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018", URL: "http://127.0.0.1:7514/?session=review-s5-r6-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r6-c64f4596b018
+		275 container
+			276 heading Your groups at a glance, Value: 1
+				277 text Your groups at a glance
+			278 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			279 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			280 heading Default for plotting, Value: 2
+				281 text Default for plotting
+			282 container grouping-plot_controls
+				331 Description: Display grouping rule, ID: grouping-g7_-plot_mode
+					332 text Display grouping rule
+					333 container
+						334 radio button (settable, integer) Description: Participant only, Value: 1
+						335 text Participant only
+					336 container
+						337 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						338 text Follow main grouping
+					339 container
+						340 radio button (settable, integer) Description: Choose display keys, Value: 0
+						341 text Choose display keys
+					342 container
+						343 radio button (settable, integer) Description: One pooled display group, Value: 0
+						344 text One pooled display group
+			345 button (disabled) Apply plot default, ID: grouping-g7_-apply_plot
+			329 text Plot defaults do not change the main grouping or prepared observations.
+			330 container grouping-overview
+				346 text Main grouping · metrics
+				347 text 0 groups
+				348 text Participant → Local date
+				349 text Participant: 0 · Local date: 0
+				350 text Observed combinations at each level: 0 → 0
+				351 text No observations remain. There are no observed groups.
+				352 text Calendar timezone: Europe/Berlin
+				353 text Plot default
+				354 text 0 groups
+				355 text Participant
+				356 text Participant: 0
+				357 text Observed combinations at each level: 0
+				358 text No observations remain. There are no observed groups.
+				359 text Calendar timezone: Europe/Berlin
+				360 text 0 rows retained
+				361 text 0 known participants, 0 distinct calendar dates and 0 participant-days.
+				362 text Coverage requires an intended recording window. Grouping alone does not define one.
+				363 container First 0 observed groups
+					364 table First 0 observed groups
+						365 text First 0 observed groups
+						366 row
+							367 cell
+								368 text Participant
+							369 cell
+								370 text Local date
+							371 cell
+								372 text Rows
+				373 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					374 text Participant days and missing measurements
+		59 container bslib-sidebar-1430
+			60 text Session dataset
+			61 text Offline example
+			375 container
+				376 text Empty source · configured keys
+				377 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				378 text Empty source · configured keys
+				379 text 0 applied rows
+				380 text Europe/Berlin
+				381 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	264 text A | recording1
+	382 text Empty source · configured keys
+	274 text Id (unit not specified)
+
+The focused UI element is 377 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r6-c64f4596b018
+  - text:      +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 0 groups
+      - paragraph: Participant → Local date
+      - paragraph: "Participant: 0 · Local date: 0"
+      - paragraph: "Observed combinations at each level: 0 → 0"
+      - paragraph: No observations remain. There are no observed groups.
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - strong: Plot default
+      - strong: 0 groups
+      - paragraph: Participant
+      - paragraph: "Participant: 0"
+      - paragraph: "Observed combinations at each level: 0"
+      - paragraph: No observations remain. There are no observed groups.
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 0 rows retained
+      - paragraph: 0 known participants, 0 distinct calendar dates and 0 participant-days.
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 0 observed groups":
+        - table "First 0 observed groups":
+          - caption: First 0 observed groups
+          - rowgroup:
+            - row "Participant Local date Rows":
+              - columnheader "Participant"
+              - columnheader "Local date"
+              - columnheader "Rows"
+          - rowgroup
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Empty source · configured keys
+  - combobox "Offline example" [active]
+  - strong: Empty source · configured keys
+  - paragraph: 0 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Empty source · configured keys
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Id (unit not specified)
+- log
+- log
+- log

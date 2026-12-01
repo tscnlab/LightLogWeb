@@ -1,0 +1,170 @@
+Browser tab: 7, Title: "LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c", URL: "http://127.0.0.1:7503/?session=review-s4-r1-batch-a".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1-batch-a
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selected, settable, boolean) Development, Value: 1
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r1-5376f0eb4b2c
+		317 container
+			318 heading Applied contract, Value: 1
+				319 text Applied contract
+			320 text {
+  "version": 1,
+  "main": {
+    "version": 2,
+    "keys": ["participant", "recording_day"],
+    "timezone": "prepared",
+    "temporal": {
+      "recording_day": {
+        "start": "12:00:00"
+      }
+    }
+  },
+  "plot": {
+    "mode": "custom",
+    "spec": {
+      "version": 2,
+      "keys": ["participant", "recording_day"],
+      "timezone": "prepared",
+      "temporal": {
+        "recording_day": {
+          "start": "12:00:00"
+        }
+      }
+    }
+  }
+}
+			321 text $applied_recipe
+$version
+[1] 1
+
+$steps
+$steps[[1]]
+$id
+[1] "step_id776a36f2453f"
+
+$type
+[1] "grouping"
+
+$parameters
+$parameters$mapping_version
+[1] 2
+
+$parameters$dataset_id
+[1] "dataset_m9three"
+
+$parameters$raw_checksum
+[1] "sha256:177658132af157cf5ecbac5c50df361ee2605b764a022893ca6d473236b72ae0"
+
+$parameters$arguments
+$parameters$arguments$action
+[1] "set"
+
+$parameters$arguments$keys
+[1] "participant"   "recording_day"
+
+$parameters$arguments$timezone
+[1] "prepared"
+
+$parameters$arguments$temporal
+$parameters$arguments$temporal$recording_day
+$parameters$arguments$temporal$recording_day$start
+[1] "12:00:00"
+
+
+
+
+
+$enabled
+[1] TRUE
+
+attr(,"class")
+[1] "llw_recipe_step" "list"           
+
+
+attr(,"class")
+[1] "llw_recipe" "list"      
+
+$saved_recipe
+$version
+[1] 1
+
+$steps
+$steps[[1]]
+$id
+[1] "step_id776a36f2453f"
+
+$type
+[1] "grouping"
+
+$parameters
+$parameters$mapping_version
+[1] 2
+
+$parameters$dataset_id
+[1] "dataset_m9three"
+
+$parameters$raw_checksum
+[1] "sha256:177658132af157cf5ecbac5c50df361ee2605b764a022893ca6d473236b72ae0"
+
+$parameters$arguments
+$parameters$arguments$action
+[1] "set"
+
+$parameters$arguments$keys
+[1] "participant"   "recording_day"
+
+$parameters$arguments$timezone
+[1] "prepared"
+
+$parameters$arguments$temporal
+$parameters$arguments$temporal$recording_day
+$parameters$arguments$temporal$recording_day$start
+[1] "12:00:00"
+
+
+
+
+
+$enabled
+[1] TRUE
+
+attr(,"class")
+[1] "llw_recipe_step" "list"           
+
+
+attr(,"class")
+[1] "llw_recipe" "list"      
+
+$task
+[1] "complete"
+
+$raw_checksum
+[1] "sha256:177658132af157cf5ecbac5c50df361ee2605b764a022893ca6d473236b72ae0"
+
+$revision
+[1] 1
+		59 container bslib-sidebar-3828
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			111 container source_context
+				313 text IZTECH · 3 participants
+				314 text 27,360 applied rows
+				315 text Europe/Istanbul
+				316 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	116 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 9 tab (selected, settable, boolean) Development, Value: 1

@@ -1,0 +1,325 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		557 container
+			558 heading Your groups at a glance, Value: 1
+				559 text Your groups at a glance
+			560 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			561 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			562 heading Default for plotting, Value: 2
+				563 text Default for plotting
+			564 container grouping-plot_controls
+				613 Description: Display grouping rule, ID: grouping-g10_-plot_mode
+					614 text Display grouping rule
+					615 container
+						616 radio button (settable, integer) Description: Participant only, Value: 0
+						617 text Participant only
+					618 container
+						619 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						620 text Follow main grouping
+					621 container
+						622 radio button (settable, integer) Description: Choose display keys, Value: 1
+						623 text Choose display keys
+					624 container
+						625 radio button (settable, integer) Description: One pooled display group, Value: 0
+						626 text One pooled display group
+				627 container grouping-display_keys
+					628 container Description: Display keys, ID: grouping-g10_-plot_keys_11
+						629 text Display keys
+						630 container
+							631 checkbox (settable, integer) Description: Participant, Value: 0
+							632 text Participant
+						633 container
+							634 checkbox (settable, integer) Description: Local date, Value: 0
+							635 text Local date
+						636 container
+							637 checkbox (settable, integer) Description: Weekday/weekend, Value: 0
+							638 text Weekday/weekend
+						639 container
+							640 checkbox (settable, integer) Description: Day of week, Value: 0
+							641 text Day of week
+						642 container
+							643 checkbox (settable, integer) Description: Calendar week, Value: 0
+							644 text Calendar week
+						645 container
+							646 checkbox (settable, integer) Description: Local hour, Value: 0
+							647 text Local hour
+						648 container
+							649 checkbox (settable, integer) Description: Source dataset, Value: 0
+							650 text Source dataset
+						651 container
+							652 checkbox (settable, integer) Description: Recording, Value: 0
+							653 text Recording
+						654 container
+							655 checkbox (settable, integer) Description: Numeric bins, Value: 1
+							656 text Numeric bins
+					657 text Key settings are copied from the applied main grouping. Configure new keys in Prepare. Follow main grouping tracks later changes.
+			658 button (disabled) Apply plot default, ID: grouping-g10_-apply_plot
+			611 text Plot defaults do not change the main grouping or prepared observations.
+			612 container grouping-overview
+				659 text Main grouping · metrics
+				660 text 6 groups
+				661 text Numeric bins
+				662 text Numeric bins: 5 + missing
+				663 text Observed combinations at each level: 6
+				664 text Rows per group: 1–4; median 1.5.
+				665 text Calendar timezone: Europe/Berlin
+				666 text Numeric bins: MEDI (lx); cuts: 0, 100. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+				667 text Plot default
+				668 text 8 groups
+				669 text Numeric bins
+				670 text Numeric bins: 7 + missing
+				671 text Observed combinations at each level: 8
+				672 text Rows per group: 1–2; median 2.
+				673 text Calendar timezone: Europe/Berlin
+				674 text Numeric bins: MEDI (lx); cuts: 0, 10, 100, 250. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+				675 text 13 rows retained
+				676 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				677 text Date range: 2026-01-05 to 2026-01-05
+				678 text Coverage requires an intended recording window. Grouping alone does not define one.
+				679 container First 6 observed groups
+					680 table First 6 observed groups
+						681 text First 6 observed groups
+						682 row
+							683 cell
+								684 text Numeric bins
+							685 cell
+								686 text Rows
+						687 row
+							688 cell
+								689 text (-Inf, 0)
+							690 cell
+								691 text 1
+						692 row
+							693 cell
+								694 text [0, 100)
+							695 cell
+								696 text 4
+						697 row
+							698 cell
+								699 text [100, Inf)
+							700 cell
+								701 text 4
+						702 row
+							703 cell
+								704 text Negative infinity
+							705 cell
+								706 text 1
+						707 row
+							708 cell
+								709 text Positive infinity
+							710 cell
+								711 text 1
+						712 row
+							713 cell
+								714 text (missing)
+							715 cell
+								716 text 2
+				717 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					718 text Participant days and missing measurements
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			719 container
+				720 text Synthetic · numeric boundaries
+				721 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				722 text Synthetic · numeric boundaries
+				723 text 13 applied rows
+				724 text Europe/Berlin
+				725 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	555 text A | recording1
+	726 text Synthetic · numeric boundaries
+
+The focused UI element is 721 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - text:      +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only"
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys" [checked]
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - group "Display keys":
+        - generic: Display keys
+        - checkbox "Participant"
+        - generic: Participant
+        - checkbox "Local date"
+        - generic: Local date
+        - checkbox "Weekday/weekend"
+        - generic: Weekday/weekend
+        - checkbox "Day of week"
+        - generic: Day of week
+        - checkbox "Calendar week"
+        - generic: Calendar week
+        - checkbox "Local hour"
+        - generic: Local hour
+        - checkbox "Source dataset"
+        - generic: Source dataset
+        - checkbox "Recording"
+        - generic: Recording
+        - checkbox "Numeric bins" [checked]
+        - generic: Numeric bins
+      - paragraph: Key settings are copied from the applied main grouping. Configure new keys in Prepare. Follow main grouping tracks later changes.
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Numeric bins
+      - paragraph: "Numeric bins: 5 + missing"
+      - paragraph: "Observed combinations at each level: 6"
+      - paragraph: "Rows per group: 1–4; median 1.5."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Numeric bins: MEDI (lx); cuts: 0, 100. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately."
+      - strong: Plot default
+      - strong: 8 groups
+      - paragraph: Numeric bins
+      - paragraph: "Numeric bins: 7 + missing"
+      - paragraph: "Observed combinations at each level: 8"
+      - paragraph: "Rows per group: 1–2; median 2."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Numeric bins: MEDI (lx); cuts: 0, 10, 100, 250. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately."
+      - paragraph:
+        - strong: 13 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 observed groups":
+        - table "First 6 observed groups":
+          - caption: First 6 observed groups
+          - rowgroup:
+            - row "Numeric bins Rows":
+              - columnheader "Numeric bins"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "(-Inf, 0) 1":
+              - cell "(-Inf, 0)"
+              - cell "1"
+            - row "[0, 100) 4":
+              - cell "[0, 100)"
+              - cell "4"
+            - row "[100, Inf) 4":
+              - cell "[100, Inf)"
+              - cell "4"
+            - row "Negative infinity 1":
+              - cell "Negative infinity"
+              - cell "1"
+            - row "Positive infinity 1":
+              - cell "Positive infinity"
+              - cell "1"
+            - row "(missing) 2":
+              - cell "(missing)"
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · numeric boundaries
+  - combobox "Offline example" [active]
+  - strong: Synthetic · numeric boundaries
+  - paragraph: 13 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · numeric boundaries
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

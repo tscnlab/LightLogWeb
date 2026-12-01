@@ -1,0 +1,21 @@
+Exact source: /private/tmp/llw-m9-s6-metadata-r15-sr250ozs/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+Loading required package: shiny
+PASS first valid selection suggests the raw field name 
+PASS layer changes retain the custom name 
+PASS clearing the selector retains the name 
+PASS reselecting the same stable field retains the name 
+PASS an invalid field cannot replace the name 
+PASS a different valid field replaces a custom name 
+PASS successive selections leave the final raw name suggested 
+PASS same-field reselection does not overwrite an intentionally empty name 
+PASS a different field recovers from an empty name 
+PASS restoring a saved step retains its custom name 
+Error in check(identical(metadata_name_field, sex$id), "restoration records its stable field identity") : 
+  isTRUE(ok) is not TRUE
+Calls: <Anonymous> ... <Anonymous> -> force -> <Anonymous> -> check -> stopifnot
+Execution halted

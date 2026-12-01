@@ -1,0 +1,816 @@
+{
+  "files": 162,
+  "mismatches": 0,
+  "checks": [
+    {
+      "path": "DESCRIPTION",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "NAMESPACE",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/LightLogWeb-app.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/LightLogWeb-package.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/aaa.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/append-merge.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/conditions.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/create_dataset_name.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/dashboard-data.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/dataset-record-builders.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/design-system.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/get_versions.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/glcdp-adapter.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/grouping-state.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/grouping-ui.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/helper.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/import_data.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/import_modal.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/long-task.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_append_merge.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_core_architecture.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_dataset_dashboard.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_dataset_manager.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_glc_preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_glc_source.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_import.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_import_wizard.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_metadata_explorer.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_metadata_overlay.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_preparation_grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/m_prepare.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/metadata-model.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/metadata-overlay.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-aggregation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-filters.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-flow.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-grouping-ui.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-integration.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-lineage.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-summary.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-time-preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-time-ui.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-time.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-ui.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-values.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation-variability.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/preparation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/raw-import-preflight.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/raw-import-quality.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/resource-profile.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/session-model.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/set_Id_preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/tooltip.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "R/value-validation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/fixtures/README.md",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/fixtures/melidos-iztech-light-glasses-1minute.rds",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/grouping-core/fixtures.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/grouping-core/verify.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/grouping-prepare/fixtures.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/grouping-prepare/verify.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/milestone-9-core-grouping-app.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/milestone-9-core-grouping.md",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/milestone-9-prepare-grouping-app.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "dev/milestone-9-prepare-grouping.md",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/.DS_Store",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/.DS_Store",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/scss/lightlogweb.scss",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/.DS_Store",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/apple-touch-icon.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/favicon-16.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/favicon-32.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/favicon-48.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/favicon.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/icon-192.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/icon-512.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-1024.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-2048.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-dark-1024.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-dark-2048.png",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-dark.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-light.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-monochrome.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-reversed.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-square-dark.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark-square.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-mark.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-dark.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-light.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-monochrome.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal-reversed.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-horizontal.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-dark.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-light.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-monochrome.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-stacked-reversed.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/brand/lightlogweb-wordmark-stacked.svg",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/css/grouping.css",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/css/lightlogweb-fonts.css",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/OFL.txt",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-400-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-500-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-600-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-ext-400-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-ext-500-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/fonts/source-sans-3-latin-ext-600-normal.woff2",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/js/metadata-navigation.js",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "inst/app/www/js/prepare-flow-navigation.js",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/fixtures/milestone-7/README.md",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/fixtures/milestone-7/iztech-light-subset.rds",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/fixtures/milestone-7/manifest.json",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/fixtures/milestone-7/tum-medi-only.rds",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/fixtures/milestone-7/ucr-all-light-variables.rds",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-milestone-1.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-milestone-3.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-milestone-4.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-milestone-7.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-milestone-8.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/helper-sass-cache.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-app-smoke.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-append-merge.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-conditions.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-dashboard-data.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-dashboard-navigation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-dashboard-refinements.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-design-system.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-example-library.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-glc-preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-glc-source.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-glcdp-adapter.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-import-boundary.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-import-wizard.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-long-task.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-explorer.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-fixtures.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-glcdp-contract.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-model.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-overlay-module.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-metadata-overlay.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-module-contracts.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-aggregation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-coverage-interval.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-derived.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-filters.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-gap-preview.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-grouping.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-integration.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-owner-review.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-time.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-values.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation-variability.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-preparation.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-prepare-flow.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-prepare-module.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-raw-import-contract.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-raw-import-quality.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-resource-profile.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    },
+    {
+      "path": "tests/testthat/test-session-model.R",
+      "frozen_matches_index": true,
+      "workspace_matches_index": true
+    }
+  ]
+}

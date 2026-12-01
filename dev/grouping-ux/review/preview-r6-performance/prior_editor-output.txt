@@ -1,0 +1,149 @@
+BUILD prior_editor 
+SOURCE /private/tmp/llw-m9-s6-editor-r2-0jih0t2d/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+ggplot2 4.0.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+ROWS 27360 IDS 3 RECIPE_STEPS 1 
+[[1]]
+[[1]]$id
+[1] "IZTECH_S001"
+
+[[1]]$day
+[1] "2024-12-25"
+
+[[1]]$step
+[1] "all"
+
+
+[[2]]
+[[2]]$id
+[1] "IZTECH_S002"
+
+[[2]]$day
+[1] "2025-01-08"
+
+[[2]]$step
+[1] "all"
+
+
+[[3]]
+[[3]]$id
+[1] "IZTECH_S003"
+
+[[3]]$day
+[1] "2025-01-08"
+
+[[3]]$step
+[1] "all"
+
+
+
+TIMING worker_view_full 
+        build             case median minimum maximum runs
+ prior_editor worker_view_full  1.055   1.049   1.293    5
+[1] 1.293 1.055 1.066 1.049 1.049
+
+TIMING record_validate 
+        build            case median minimum maximum runs
+ prior_editor record_validate  0.036   0.036   0.037    5
+[1] 0.036 0.036 0.037 0.036 0.037
+
+TIMING context_construct 
+        build              case median minimum maximum runs
+ prior_editor context_construct  0.264   0.262   0.269    5
+[1] 0.262 0.269 0.263 0.264 0.265
+
+TIMING recipe_evaluate 
+        build            case median minimum maximum runs
+ prior_editor recipe_evaluate  0.678   0.667   0.681    5
+[1] 0.671 0.678 0.681 0.678 0.667
+
+TIMING recipe_view_recompute 
+        build                  case median minimum maximum runs
+ prior_editor recipe_view_recompute  0.747   0.737   0.751    5
+[1] 0.746 0.751 0.747 0.750 0.737
+
+TIMING recipe_view_evaluated_argument 
+        build                           case median minimum maximum runs
+ prior_editor recipe_view_evaluated_argument  0.068   0.067   0.069    5
+[1] 0.067 0.068 0.069 0.069 0.068
+
+TIMING base_day_slice 
+        build           case median minimum maximum runs
+ prior_editor base_day_slice  0.067   0.066   0.068    5
+[1] 0.068 0.066 0.068 0.066 0.067
+
+TIMING measurement_plot_build_legacy 
+        build                          case median minimum maximum runs
+ prior_editor measurement_plot_build_legacy  0.037   0.036   0.037    5
+[1] 0.037 0.037 0.036 0.037 0.037
+
+PROFILE by total
+                               total.time total.pct self.time self.pct
+"preparation_task_worker"           4.000    100.00     0.000     0.00
+"preparation_recipe_view"           2.835     70.88     0.000     0.00
+"evaluate_preparation"              2.545     63.63     0.005     0.13
+"grouping_materialize"              2.320     58.00     0.000     0.00
+"preparation_group_data"            2.320     58.00     0.000     0.00
+"grouping_key_frame"                2.060     51.50     0.000     0.00
+"data.frame"                        1.525     38.13     0.005     0.13
+"strptime"                          1.305     32.63     1.305    32.63
+"as.POSIXct"                        1.295     32.38     0.000     0.00
+"cbind"                             1.140     28.50     0.000     0.00
+"grouping_temporal_frame"           1.140     28.50     0.000     0.00
+"as.POSIXct.default"                1.130     28.25     0.000     0.00
+"FUN"                               1.015     25.38     0.055     1.38
+"preparation_context"               1.015     25.38     0.000     0.00
+"lapply"                            1.005     25.13     0.005     0.13
+"as.POSIXlt"                        0.950     23.75     0.005     0.13
+"as.Date"                           0.925     23.13     0.000     0.00
+"grouping_local_boundary"           0.845     21.13     0.000     0.00
+"as.Date.character"                 0.790     19.75     0.000     0.00
+"structure"                         0.770     19.25     0.010     0.25
+"format.POSIXlt"                    0.750     18.75     0.520    13.00
+"format.POSIXct"                    0.750     18.75     0.000     0.00
+"format"                            0.750     18.75     0.000     0.00
+"as.POSIXlt.character"              0.715     17.88     0.000     0.00
+".External2"                        0.610     15.25     0.005     0.13
+"charToDate"                        0.590     14.75     0.000     0.00
+"list2"                             0.580     14.50     0.000     0.00
+"preparation_time_diagnostics"      0.580     14.50     0.000     0.00
+"dplyr::bind_rows"                  0.575     14.38     0.000     0.00
+"preparation_utc_offset"            0.465     11.63     0.000     0.00
+
+PROFILE by self
+                     self.time self.pct total.time total.pct
+"strptime"               1.305    32.63      1.305     32.63
+"format.POSIXlt"         0.520    13.00      0.750     18.75
+"as.POSIXct.POSIXlt"     0.415    10.38      0.415     10.38
+"digest::digest"         0.230     5.75      0.305      7.63
+"as.POSIXlt.POSIXct"     0.230     5.75      0.230      5.75
+"as.Date.POSIXlt"        0.200     5.00      0.200      5.00
+"list.files"             0.145     3.63      0.145      3.63
+"sprintf"                0.085     2.13      0.085      2.13
+"unserialize"            0.085     2.13      0.085      2.13
+"serialize"              0.070     1.75      0.075      1.88
+"unique.default"         0.065     1.63      0.070      1.75
+"FUN"                    0.055     1.38      1.015     25.38
+"sort.int"               0.050     1.25      0.065      1.63
+"file.exists"            0.050     1.25      0.050      1.25
+"%in%"                   0.045     1.13      0.275      6.88
+"mapply"                 0.030     0.75      0.035      0.88
+".deparseOpts"           0.025     0.63      0.035      0.88
+"is.na"                  0.025     0.63      0.025      0.63
+"paste"                  0.020     0.50      0.160      4.00
+"head.default"           0.020     0.50      0.020      0.50
+"sub"                    0.020     0.50      0.020      0.50
+"which"                  0.015     0.38      0.100      2.50
+"C_force_tz"             0.015     0.38      0.015      0.38
+"c"                      0.015     0.38      0.015      0.38
+"structure"              0.010     0.25      0.770     19.25
+"on_day"                 0.010     0.25      0.185      4.63
+"unique"                 0.010     0.25      0.110      2.75
+"paste0"                 0.010     0.25      0.080      2.00
+"[[.data.frame"          0.010     0.25      0.020      0.50
+"drop_null"              0.010     0.25      0.010      0.25

@@ -362,6 +362,7 @@ lightlogweb_app <- function(
           prepare_ui("prepare")
       )
     ),
+    nav_panel("Group", value = "group", grouping_overview_ui("grouping")),
     nav_panel(
       "Metadata",
       value = "metadata",
@@ -403,7 +404,7 @@ lightlogweb_app <- function(
   server <- function(input, output, session) {
     session$allowReconnect(TRUE)
     runtime <- new_session_runtime(runtime_profile, session = session)
-    store <- new_session_store(runtime$profile$name)
+    store <- new_session_store(runtime$profile$name, initialize_record = grouping_initialize_record)
     for (record in initial_records)
       store$dispatch(new_session_event("add", value = record))
     if (length(initial_records) > 0L)
@@ -478,6 +479,19 @@ lightlogweb_app <- function(
       }),
       color_mode = color_mode,
       flow = identical(prepare_presentation, "flow")
+    )
+    grouping <- grouping_server(
+      "grouping", dataset = store$selected_committed_dataset,
+      main_grouping = reactive({
+        req(store$selected_committed_dataset())
+        grouping_applied_spec(store$selected_committed_dataset())
+      }),
+      active = reactive(identical(input$main_nav, "group")),
+      on_plot = store$commit_plot_grouping,
+      on_prepare = function() {
+        prepared$open_grouping()
+        nav_select("main_nav", selected = "prepare", session = session)
+      }
     )
     metadata <- metadata_explorer_server(
       "metadata",

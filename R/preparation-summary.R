@@ -17,6 +17,25 @@ preparation_has_file_identity <- function(data) {
 
 preparation_memory_estimate <- function(raw_bytes) 64 * 1024^2 + 16 * raw_bytes
 
+preparation_column_changes <- function(before, after) {
+  list(retained = intersect(before, after), removed = setdiff(before, after),
+    added = setdiff(after, before))
+}
+
+preparation_column_summary_ui <- function(changes) {
+  before <- length(changes$retained) + length(changes$removed)
+  after <- length(changes$retained) + length(changes$added)
+  shiny::tags$div(class = "llw-prepare-variable-summary",
+    shiny::tags$p(shiny::tags$strong(paste("Variables:", before, "\u2192", after)),
+      paste0(" \u00b7 Whole recipe \u00b7 ", length(changes$added), " added \u00b7 ",
+        length(changes$removed), " removed")),
+    if (length(changes$added) || length(changes$removed))
+      shiny::tags$details(shiny::tags$summary("Variable changes"),
+        if (length(changes$added)) shiny::tags$p(shiny::tags$strong("Added: "), paste(changes$added, collapse = ", ")),
+        if (length(changes$removed)) shiny::tags$p(shiny::tags$strong("Removed: "), paste(changes$removed, collapse = ", ")),
+        shiny::tags$p(length(changes$retained), "original variables retained. Effective metadata follows these changes.")))
+}
+
 preparation_check_budget <- function(record, budget, raw = NULL) {
   if (
     !is.numeric(budget) ||
@@ -73,8 +92,14 @@ preparation_context <- function(record, raw) {
   variable <- record$analysis_settings$primary_variable
   if (is.null(variable) || !variable %in% numeric)
     variable <- if (length(numeric)) numeric[[1L]] else NULL
+  group_context <- grouping_record_context(record, raw, raw = TRUE)
   list(
+    grouping_source_id = group_context$grouping_source_id,
+    grouping_units = group_context$grouping_units,
+    metadata_columns = preparation_metadata_context(record, raw),
     dataset_id = record$id,
+    initial_grouping = if (!is.null(record$analysis_settings$initial_grouping))
+      validate_grouping_spec(record$analysis_settings$initial_grouping) else NULL,
     time_diagnostics = preparation_time_diagnostics(raw),
     raw_checksum = record$raw_checksum,
     identity_columns = columns,
@@ -111,6 +136,7 @@ preparation_context <- function(record, raw) {
       }),
       preparation_measurement_columns(raw)
     ),
+    grouping_coordinates = grouping_metadata_coordinates(record),
     has_photoperiod = "photoperiod.state" %in% names(raw),
     raw_bytes = length(record$raw_payload)
   )
@@ -183,10 +209,11 @@ preparation_sample <- function(data, context, n = 100L) {
     "Datetime",
     "is.implicit",
     context$variable,
+    context$added_columns,
     context$identity_columns,
     names(data)
   ))
-  fields <- utils::head(intersect(fields, names(data)), 8L)
+  fields <- utils::head(intersect(fields, intersect(names(data), context$sample_columns %||% names(data))), 8L)
   shown <- utils::head(data[fields], n)
   for (name in names(shown)) {
     if (inherits(shown[[name]], "POSIXct"))
@@ -315,7 +342,19 @@ preparation_comparison <- function(
 preparation_step_label <- function(step, index) {
   map <- preparation_call_map()
   args <- step$parameters$arguments
-  detail <- if (step$type == "aggregate")
+  detail <- if (step$type == "select_variables")
+    paste(switch(args$mode, keep = "keep", drop = "drop", necessary = "required variables only"), paste(args$columns, collapse = ", ")) else if (step$type == "add_metadata")
+    paste(args$output, "\u00b7", args$layer, "metadata") else if (step$type == "add_photoperiod")
+    paste(args$method, "coordinates \u00b7", args$solar_depression, "degrees", if (nzchar(args$prefix)) paste("\u00b7 prefix", args$prefix)) else if (step$type == "grouping")
+    paste(args$action, if (length(args$keys)) paste(grouping_keys(legacy = TRUE)[args$keys], collapse = " \u2192 ") else "All observations",
+      if (!is.null(args$other$numeric_bin)) paste0(" \u00b7 ", args$other$numeric_bin$variable, " bins") else "",
+      if (!is.null(args$other$category)) paste0(" \u00b7 ", paste(args$other$category$columns %||% args$other$category$variable, collapse = ", "),
+        if (isTRUE(args$other$category$include_unused)) " \u00b7 keep unused factor levels" else "") else "",
+      if (!is.null(args$other$attached_state)) paste0(" \u00b7 ", paste(args$other$attached_state$columns, collapse = ", ")) else "",
+      if (!is.null(args$temporal$interval)) paste0(" \u00b7 ", args$temporal$interval$minutes, " min") else "",
+      if (!is.null(args$temporal$recording_day)) paste0(" \u00b7 start ", args$temporal$recording_day$start) else "",
+      if (!is.null(args$temporal$clock_window)) paste0(" \u00b7 ", args$temporal$clock_window$start, " to ", args$temporal$clock_window$end) else "",
+      if (!is.null(args$temporal$solar)) paste0(" \u00b7 solar depression ", args$temporal$solar$depression, "\u00b0") else "") else if (step$type == "aggregate")
     paste(
       names(preparation_aggregation_intervals())[
         match(
@@ -476,7 +515,8 @@ preparation_step_label <- function(step, index) {
         " per local day (" else " per whole group (",
       if (args$basis %in% c("full_day", "full_group")) "including gaps" else
         "observed data",
-      ")"
+      ")",
+      if (!is.null(args$epoch_seconds)) paste0(" \u00b7 interval ", args$epoch_seconds, " s") else ""
     ) else if (step$type %in% c("dates", "clock"))
     paste(
       args$start,
@@ -494,7 +534,7 @@ preparation_step_label <- function(step, index) {
     map$label[match(step$type, map$type)],
     ": ",
     detail,
-    if (!is.null(args$output))
+    if (!is.null(args$output) && step$type != "add_metadata")
       paste0(" \u2192 ", args$output, " (new variable)") else ""
   )
 }

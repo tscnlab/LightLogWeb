@@ -1,0 +1,236 @@
+[
+  {
+    "name": "01-initial-stored",
+    "actions": "Opened frozen R10; waited for initial preview",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 0,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:35:48.206Z"
+  },
+  {
+    "name": "02-sex-default",
+    "actions": "Selected Participants participant_sex",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:36:05.834Z"
+  },
+  {
+    "name": "03-age-default",
+    "actions": "Changed automatic field to participant_age",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:36:23.641Z"
+  },
+  {
+    "name": "04-custom-name-race",
+    "actions": "Typed my_metadata, immediately cleared and changed field, then changed layer; field name overwrote custom text",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 430,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:36:51.136Z"
+  },
+  {
+    "name": "05-custom-equals-field",
+    "actions": "Custom name participant_age; selected Age field",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:39:41.693Z"
+  },
+  {
+    "name": "06-custom-equality-lost",
+    "actions": "Selected Sex again; custom participant_age was replaced",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:39:43.975Z"
+  },
+  {
+    "name": "01-initial-stored",
+    "actions": "Opened R12 stored IZTECH metadata default",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:41:44.546Z"
+  },
+  {
+    "name": "02-sex-default",
+    "actions": "Selected raw participant_sex field",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:41:46.729Z"
+  },
+  {
+    "name": "03-age-default",
+    "actions": "Automatic field switched Sex→Age",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:08.000Z"
+  },
+  {
+    "name": "04-custom-equals-field-kept",
+    "actions": "Typed participant_sex then immediately cleared and selected Sex then Age; custom retained",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:11.607Z"
+  },
+  {
+    "name": "05-custom-source",
+    "actions": "Set custom my_metadata and Original source",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:31.166Z"
+  },
+  {
+    "name": "06-collision",
+    "actions": "Attempted duplicate MEDI; local error, no step saved",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:31.566Z"
+  },
+  {
+    "name": "07-metadata-saved",
+    "actions": "Corrected duplicate name, saved metadata step once",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:33.211Z"
+  },
+  {
+    "name": "08-metadata-ready",
+    "actions": "Waited for new 7→8 summary and preview ready",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:50.836Z"
+  },
+  {
+    "name": "09-saved-name",
+    "actions": "Reopened saved metadata step",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:42:51.173Z"
+  },
+  {
+    "name": "10-large-ready",
+    "actions": "Switched to full IZTECH; Review result; opened Comparison/day and participant",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:43:25.503Z"
+  },
+  {
+    "name": "11-rapid-participant",
+    "actions": "Selected S002 then immediately S003; retained full preview shell",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:44:00.600Z"
+  },
+  {
+    "name": "12-rapid-settled",
+    "actions": "Observed rapid S003 selection reverted to S002; held for correction",
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 325.5555725097656,
+      "width": 1422
+    },
+    "url": "http://127.0.0.1:7529/?session=independent-feedback-r10",
+    "tab": "24",
+    "time": "2026-12-01T13:45:00.000Z"
+  }
+]

@@ -1,0 +1,213 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Temporal grouping
+  - generic: Live recipe execution · Slice 4
+  - code: m9-s4-r2-82724f84bfdc
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 50 groups
+      - paragraph: Participant → Time interval
+      - paragraph: "Participant: 1 · Time interval: 50"
+      - paragraph: "Observed combinations at each level: 1 → 50"
+      - paragraph: "Rows per group: 30–30; median 30."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: 30 elapsed-minute intervals from local midnight; last interval may be shorter.
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 1,500–1,500; median 1,500."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 1,500 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-10-25 to 2026-10-25"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 20 observed groups":
+        - table "First 20 observed groups":
+          - caption: First 20 observed groups
+          - rowgroup:
+            - row "Participant Time interval Rows":
+              - columnheader "Participant"
+              - columnheader "Time interval"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "A 2026-10-25 00:00:00 +0200 / 00:30:00 +0200 30":
+              - cell "A"
+              - cell "2026-10-25 00:00:00 +0200 / 00:30:00 +0200"
+              - cell "30"
+            - row "A 2026-10-25 00:30:00 +0200 / 01:00:00 +0200 30":
+              - cell "A"
+              - cell "2026-10-25 00:30:00 +0200 / 01:00:00 +0200"
+              - cell "30"
+            - row "A 2026-10-25 01:00:00 +0200 / 01:30:00 +0200 30":
+              - cell "A"
+              - cell "2026-10-25 01:00:00 +0200 / 01:30:00 +0200"
+              - cell "30"
+            - row "A 2026-10-25 01:30:00 +0200 / 02:00:00 +0200 30":
+              - cell "A"
+              - cell "2026-10-25 01:30:00 +0200 / 02:00:00 +0200"
+              - cell "30"
+            - row "A 2026-10-25 02:00:00 +0100 / 02:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 02:00:00 +0100 / 02:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 02:00:00 +0200 / 02:30:00 +0200 30":
+              - cell "A"
+              - cell "2026-10-25 02:00:00 +0200 / 02:30:00 +0200"
+              - cell "30"
+            - row "A 2026-10-25 02:30:00 +0100 / 03:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 02:30:00 +0100 / 03:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 02:30:00 +0200 / 02:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 02:30:00 +0200 / 02:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 03:00:00 +0100 / 03:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 03:00:00 +0100 / 03:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 03:30:00 +0100 / 04:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 03:30:00 +0100 / 04:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 04:00:00 +0100 / 04:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 04:00:00 +0100 / 04:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 04:30:00 +0100 / 05:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 04:30:00 +0100 / 05:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 05:00:00 +0100 / 05:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 05:00:00 +0100 / 05:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 05:30:00 +0100 / 06:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 05:30:00 +0100 / 06:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 06:00:00 +0100 / 06:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 06:00:00 +0100 / 06:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 06:30:00 +0100 / 07:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 06:30:00 +0100 / 07:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 07:00:00 +0100 / 07:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 07:00:00 +0100 / 07:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 07:30:00 +0100 / 08:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 07:30:00 +0100 / 08:00:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 08:00:00 +0100 / 08:30:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 08:00:00 +0100 / 08:30:00 +0100"
+              - cell "30"
+            - row "A 2026-10-25 08:30:00 +0100 / 09:00:00 +0100 30":
+              - cell "A"
+              - cell "2026-10-25 08:30:00 +0100 / 09:00:00 +0100"
+              - cell "30"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · 25-hour day
+  - combobox "Offline example"
+  - strong: Synthetic · 25-hour day
+  - paragraph: 1,500 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: A | synthetic-recording
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · 25-hour day
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

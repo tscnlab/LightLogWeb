@@ -1,0 +1,117 @@
+Browser tab: 10, Title: "LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc", URL: "http://127.0.0.1:7506/?session=review-s4-r4-empty".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc, URL: 127.0.0.1:7506/?session=review-s4-r4-empty
+	1 container
+		485 button Toggle navigation
+			486 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+	10 container
+		597 text Development showcase · Temporal grouping
+		598 text Live recipe execution · Slice 4
+		599 text m9-s4-r4-3fdbff2a14cc
+		600 container
+			601 text Empty source. There are no observed temporal groups.
+			602 container Description: Prepare dataset, ID: prepare-flow_root
+				603 container
+					604 heading Prepare your data, Value: 2
+						605 text Prepare your data
+					606 text Build a recipe. Review its effect. Apply when ready.
+				607 container prepare-heading
+					608 text WORKING DATASET
+					609 text Empty prepared dataset
+					610 text 0 source rows 0 currently prepared
+				611 container Recipe workspace
+					612 heading list-check icon Your recipe, Value: 3
+						613 container list-check icon
+							700 text 
+						615 text Your recipe
+					616 container prepare-recipe_list
+						617 text 1 saved step(s) · 1 enabled
+						618 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					619 button Original data, show recipe help
+						620 container database icon
+							701 text 
+						622 text Original data
+						623 container circle-info icon
+							702 text 
+					625 Description: Select a step to edit, ID: prepare-selected_step
+						626 text Select a step to edit
+						627 container
+							628 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Time interval · 60 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							629 container object-group icon
+								703 text 
+							631 text  1. Group observations: set Time interval · 60 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					632 button (disabled) plus icon Add step, ID: prepare-flow_add
+						633 container plus icon
+							704 text +
+						635 text Add step
+					636 button chart-line icon Review result, ID: prepare-flow_result
+						637 container chart-line icon
+							705 text 
+						639 text Review result
+					640 button (collapsed) Recipe actions, Secondary Actions: Expand
+						641 text Recipe actions
+				642 text This source has no observations. Choose a dataset containing observations before preparing data.
+				643 container tab-4226-1
+					644 text REVIEW & APPLY
+					645 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						646 text See the effect of your recipe
+					647 text Inspect the saved recipe, then apply it to your prepared dataset.
+				648 container Recipe preview
+					649 container
+						650 heading chart-line icon Recipe preview, Value: 3
+							651 container chart-line icon
+								706 text 
+							653 text Recipe preview
+						654 text Save a step to refresh. Apply when ready.
+						655 button (disabled) Apply, ID: prepare-apply
+					656 container
+						657 text No rows remain. Edit, disable or remove a recipe step before Apply.
+						658 container prepare-grouping_preview
+							659 text Grouping after this recipe
+							660 text 0 groups
+							661 text Time interval
+							662 text Time interval: 0
+							663 text Observed combinations at each level: 0
+							664 text No observations remain. There are no observed groups.
+							665 text Calendar timezone: Europe/Istanbul
+							666 text 60 elapsed-minute intervals from local midnight; last interval may be shorter.
+						667 container prepare-impact_summary
+							668 text Rows retained
+							669 text 0
+							670 text from 0 source rows
+							671 text Rows removed
+							672 text 0
+							673 text 0% of source rows
+							674 text Participants
+							675 text 0
+							676 text of 0 in source
+						677 tab group
+							678 tab (selected, settable, boolean) Plot, Value: 1
+							679 tab (selectable, settable, boolean) Variable history, Value: 0
+							680 tab (selectable, settable, boolean) Measures, Value: 0
+							681 tab (selectable, settable, boolean) Source sample, Value: 0
+							682 tab (selectable, settable, boolean) Preview sample, Value: 0
+						683 container tab-1999-1
+							684 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								685 container sliders icon
+									707 text 
+								687 text  Comparison and day
+							688 Description: Plot view, ID: prepare-plot_layout
+								689 text Plot view
+								690 container
+									691 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									692 text Overlay
+								693 container
+									694 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									695 text Split view
+							696 text No finite measurements on this day. Choose another participant or date.
+						697 button (collapsed) Preview details, Secondary Actions: Expand
+							698 text Preview details
+					699 text Grey source · Teal preview · Symlog, threshold 1
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	484 text A | synthetic-recording
+	184 text Pacific/Honolulu
+	596 text Empty prepared dataset
+
+The focused UI element is 65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand

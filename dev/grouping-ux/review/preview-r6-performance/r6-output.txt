@@ -1,0 +1,187 @@
+BUILD r6 
+SOURCE /private/tmp/llw-m9-s6-preview-r6-vbnc9d2b/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+ggplot2 4.0.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+ROWS 27360 IDS 3 RECIPE_STEPS 1 
+[[1]]
+[[1]]$id
+[1] "IZTECH_S001"
+
+[[1]]$day
+[1] "2024-12-25"
+
+[[1]]$step
+[1] "all"
+
+
+[[2]]
+[[2]]$id
+[1] "IZTECH_S002"
+
+[[2]]$day
+[1] "2025-01-08"
+
+[[2]]$step
+[1] "all"
+
+
+[[3]]
+[[3]]$id
+[1] "IZTECH_S003"
+
+[[3]]$day
+[1] "2025-01-08"
+
+[[3]]$step
+[1] "all"
+
+
+
+TIMING worker_view_full 
+ build             case median minimum maximum runs
+    r6 worker_view_full  1.942   1.887     2.1    5
+[1] 2.100 1.887 1.926 1.942 1.972
+
+TIMING record_validate 
+ build            case median minimum maximum runs
+    r6 record_validate  0.037   0.037   0.037    5
+[1] 0.037 0.037 0.037 0.037 0.037
+
+TIMING context_construct 
+ build              case median minimum maximum runs
+    r6 context_construct  0.264   0.262   0.279    5
+[1] 0.263 0.262 0.279 0.267 0.264
+
+TIMING recipe_evaluate 
+ build            case median minimum maximum runs
+    r6 recipe_evaluate  0.678   0.674   0.682    5
+[1] 0.679 0.674 0.678 0.677 0.682
+
+TIMING recipe_view_recompute 
+ build                  case median minimum maximum runs
+    r6 recipe_view_recompute  1.614   1.603   1.624    5
+[1] 1.616 1.624 1.605 1.614 1.603
+
+TIMING recipe_view_evaluated_argument 
+ build                           case median minimum maximum runs
+    r6 recipe_view_evaluated_argument  0.932   0.925   1.003    5
+[1] 0.932 0.930 1.003 0.925 0.944
+
+TIMING base_day_slice 
+ build           case median minimum maximum runs
+    r6 base_day_slice  0.067   0.067   0.069    5
+[1] 0.069 0.067 0.068 0.067 0.067
+GROUPS before/after 19 22 
+
+TIMING group_stage_before_full 
+ build                    case median minimum maximum runs
+    r6 group_stage_before_full  0.238   0.235   0.239    5
+[1] 0.239 0.239 0.238 0.237 0.235
+
+TIMING group_stage_after_full 
+ build                   case median minimum maximum runs
+    r6 group_stage_after_full  0.555   0.551   0.559    5
+[1] 0.551 0.555 0.559 0.558 0.553
+
+TIMING group_signature_full 
+ build                 case median minimum maximum runs
+    r6 group_signature_full  0.008   0.008    0.01    5
+[1] 0.008 0.008 0.010 0.009 0.008
+
+TIMING cached_stage_day_slice_pair 
+ build                        case median minimum maximum runs
+    r6 cached_stage_day_slice_pair  0.025   0.024   0.027    5
+[1] 0.027 0.024 0.025 0.025 0.025
+PASS cached full-stage membership slices equal existing path on each participant selection
+
+TIMING measurement_plot_build_groups_on 
+ build                             case median minimum maximum runs
+    r6 measurement_plot_build_groups_on  0.039   0.038   0.041    5
+[1] 0.038 0.039 0.039 0.040 0.041
+
+TIMING membership_strip_build 
+ build                   case median minimum maximum runs
+    r6 membership_strip_build  0.028   0.027   0.028    5
+[1] 0.027 0.028 0.028 0.028 0.028
+Fontconfig error: No writable cache directories
+
+TIMING measurement_plot_png_groups_on 
+ build                           case median minimum maximum runs
+    r6 measurement_plot_png_groups_on  0.061   0.061   0.063    5
+[1] 0.063 0.061 0.061 0.062 0.061
+
+TIMING membership_strip_png 
+ build                 case median minimum maximum runs
+    r6 membership_strip_png  0.054   0.054   0.055    5
+[1] 0.054 0.054 0.055 0.054 0.054
+
+PROFILE by total
+                          total.time total.pct self.time self.pct
+"preparation_task_worker"      7.220    100.00     0.000     0.00
+"preparation_recipe_view"      5.940     82.27     0.000     0.00
+"grouping_key_frame"           4.125     57.13     0.000     0.00
+"preparation_group_view"       3.005     41.62     0.000     0.00
+"preparation_group_stage"      2.885     39.96     0.005     0.07
+"data.frame"                   2.855     39.54     0.005     0.07
+"grouping_evaluate"            2.850     39.47     0.000     0.00
+"evaluate_preparation"         2.475     34.28     0.000     0.00
+"grouping_materialize"         2.245     31.09     0.000     0.00
+"preparation_group_data"       2.245     31.09     0.000     0.00
+"strptime"                     2.130     29.50     2.130    29.50
+"cbind"                        2.130     29.50     0.000     0.00
+"grouping_temporal_frame"      2.130     29.50     0.000     0.00
+"as.POSIXct"                   1.945     26.94     0.000     0.00
+"as.Date"                      1.755     24.31     0.000     0.00
+"as.POSIXct.default"           1.695     23.48     0.000     0.00
+"as.POSIXlt"                   1.580     21.88     0.040     0.55
+"grouping_local_boundary"      1.560     21.61     0.000     0.00
+"as.Date.character"            1.470     20.36     0.000     0.00
+"structure"                    1.345     18.63     0.005     0.07
+"format.POSIXct"               1.340     18.56     0.000     0.00
+"format"                       1.340     18.56     0.000     0.00
+"format.POSIXlt"               1.335     18.49     0.855    11.84
+"FUN"                          1.210     16.76     0.010     0.14
+"preparation_context"          1.125     15.58     0.000     0.00
+"charToDate"                   1.080     14.96     0.005     0.07
+"lapply"                       1.060     14.68     0.000     0.00
+"as.POSIXlt.character"         1.055     14.61     0.000     0.00
+"["                            0.705      9.76     0.005     0.07
+"as.POSIXct.POSIXlt"           0.635      8.80     0.635     8.80
+
+PROFILE by self
+                     self.time self.pct total.time total.pct
+"strptime"               2.130    29.50      2.130     29.50
+"format.POSIXlt"         0.855    11.84      1.335     18.49
+"as.POSIXct.POSIXlt"     0.635     8.80      0.635      8.80
+"as.POSIXlt.POSIXct"     0.480     6.65      0.480      6.65
+"digest::digest"         0.420     5.82      0.560      7.76
+"as.Date.POSIXlt"        0.390     5.40      0.390      5.40
+"list.files"             0.310     4.29      0.310      4.29
+"sprintf"                0.210     2.91      0.210      2.91
+"serialize"              0.140     1.94      0.140      1.94
+"mapply"                 0.130     1.80      0.395      5.47
+"file.exists"            0.120     1.66      0.120      1.66
+"NextMethod"             0.095     1.32      0.100      1.39
+"unique.default"         0.095     1.32      0.095      1.32
+"%in%"                   0.090     1.25      0.565      7.83
+"unserialize"            0.090     1.25      0.090      1.25
+"[["                     0.075     1.04      0.295      4.09
+"C_force_tz"             0.055     0.76      0.055      0.76
+"is.na"                  0.045     0.62      0.045      0.62
+"as.POSIXlt"             0.040     0.55      1.580     21.88
+"paste"                  0.040     0.55      0.275      3.81
+"[[.Date"                0.040     0.55      0.180      2.49
+"sort.int"               0.040     0.55      0.055      0.76
+"duplicated.default"     0.040     0.55      0.040      0.55
+".Date"                  0.035     0.48      0.140      1.94
+"ifelse"                 0.025     0.35      0.030      0.42
+"sub"                    0.025     0.35      0.025      0.35
+"mode"                   0.020     0.28      0.030      0.42
+"is.finite"              0.020     0.28      0.020      0.28
+"unique"                 0.015     0.21      0.555      7.69
+"<Anonymous>"            0.015     0.21      0.475      6.58

@@ -1,0 +1,14 @@
+{
+  "build": "m9-s6-combined-r9-aefd7e1294a5",
+  "source": "/private/tmp/llw-m9-s6-combined-r9-9e8udnnq/source",
+  "index_sha256": "aefd7e1294a59b7eebd0a3bc7c392dd34c4be7bb673dae4c80b2cdd4b2cf4c33",
+  "expected_index_sha256": "aefd7e1294a59b7eebd0a3bc7c392dd34c4be7bb673dae4c80b2cdd4b2cf4c33",
+  "indexed_files": 189,
+  "mismatches": [],
+  "changed_from_r8": [
+    "R/m_prepare.R",
+    "dev/grouping-ux/README.md",
+    "tests/testthat/test-preparation-group-preview.R"
+  ],
+  "checked_at": "2026-12-01T12:42:18.509555+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "cards": [
+    {
+      "card": {
+        "height": 118.19445037841795,
+        "width": 530.8159790039062,
+        "x": 281.5364685058594,
+        "y": 728.9236450195312
+      },
+      "children": [
+        {
+          "display": "block",
+          "height": 23.99305725097656,
+          "label": "Drag step 1",
+          "width": 19.392362594604492,
+          "x": 292.3350830078125,
+          "y": 739.4705200195312
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Edit step 1",
+          "width": 27.994792938232425,
+          "x": 318.4288330078125,
+          "y": 737.4739990234375
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Move step 1 earlier",
+          "width": 27.994792938232425,
+          "x": 288.0382080078125,
+          "y": 767.8646240234375
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Move step 1 later",
+          "width": 27.994792938232425,
+          "x": 318.4288330078125,
+          "y": 767.8646240234375
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Remove step 1",
+          "width": 27.994792938232425,
+          "x": 288.0382080078125,
+          "y": 798.2552490234375
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Step 1 enabled",
+          "width": 27.994792938232425,
+          "x": 318.4288330078125,
+          "y": 798.2552490234375
+        }
+      ],
+      "label": {
+        "height": 93.09896087646484,
+        "width": 445.1041870117187,
+        "x": 358.69793701171875,
+        "y": 737.4739990234375
+      },
+      "selected": true,
+      "text": "1. Group observations: set Participant → Recording day · start 06:00:00\nPreview\n0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total",
+      "tools": {
+        "columns": "27.9948px 27.9948px",
+        "display": "grid",
+        "height": 101.09375762939452,
+        "width": 63.99305725097656,
+        "x": 287.5086975097656,
+        "y": 737.4739990234375
+      }
+    }
+  ],
+  "viewport": {
+    "height": 1200,
+    "scrollWidth": 869,
+    "width": 885
+  }
+}

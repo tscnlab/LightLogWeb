@@ -46,7 +46,7 @@ preparation_call_map <- function() {
       "Transform measurement",
       "Variability"
     ),
-    version = c(1L, 2L, 2L, 2L, 1L, 1L, 1L, 3L, 3L, 2L, 3L, 3L),
+    version = c(1L, 2L, 2L, 2L, 1L, 1L, 1L, 4L, 3L, 2L, 3L, 3L),
     public_call = c(
       "dplyr::semi_join",
       "LightLogR::filter_Date",
@@ -55,7 +55,7 @@ preparation_call_map <- function() {
       "dplyr::group_by; LightLogR::filter_Datetime; lubridate::days/dseconds",
       "base::[; base::is.na; typed comparisons",
       "LightLogR::add_photoperiod; base::[",
-      "LightLogR::remove_partial_data",
+      "LightLogR::remove_partial_data; manual interval adapter using LightLogR::gap_handler and row durations",
       "base::[<-; base::is.na; base::%in%; inclusive numeric comparisons",
       "base::`*`; base::`+`; base::[[<-",
       "base::log; base::`^`; base::sign; base::abs; LightLogR::log_zero_inflated/exp_zero_inflated; base::[[<-",
@@ -79,6 +79,15 @@ preparation_call_map <- function() {
   )
   rbind(
     base,
+    data.frame(type = preparation_column_types(),
+      label = c("Choose variables", "Add photoperiod", "Add metadata"), version = 1L,
+      public_call = c("base::[; protected current columns", "LightLogR::add_photoperiod", "glcdp::add_metadata"),
+      boundary = c("Keep required columns at this recipe position; retain rows",
+        "Source-qualified coordinates or explicit location; retain rows",
+        "Exact source-qualified identity match; retain rows and unmatched NA")),
+    data.frame(type = "grouping", label = "Group observations", version = 4L,
+      public_call = "dplyr::group_by / ungroup; semantic calendar keys",
+      boundary = "Set, add or remove keys at this recipe position; retain rows"),
     data.frame(
       type = c("timezone", "dst", "gaps", "aggregate"),
       label = c(
@@ -197,6 +206,11 @@ preparation_local_instant <- function(date, time, timezone) {
 }
 
 preparation_arguments <- function(type, args) {
+  if (type %in% preparation_column_types()) return(preparation_column_arguments(type, args))
+  if (type == "group_coverage")
+    abort_llw("Group coverage has been retired. Replace this step with Coverage and choose its basis explicitly; the old fixed-source denominator is not converted automatically.", "preparation")
+  if (type == "grouping")
+    return(preparation_grouping_arguments(type, args))
   if (type %in% preparation_time_types())
     return(preparation_time_arguments(type, args))
   if (type %in% c("invalidate", "calibrate", "transform", "variability"))
@@ -330,6 +344,10 @@ preparation_arguments <- function(type, args) {
 }
 
 preparation_mapping_version <- function(type, args) {
+  if (type == "grouping" && !is.null(args$other$category$columns)) return(4L)
+  if (type == "grouping" && "other" %in% names(args)) return(3L)
+  if (type == "grouping" && "timezone" %in% names(args)) return(2L)
+  if (type == "coverage" && "epoch_seconds" %in% names(args)) return(4L)
   if (type == "variability" &&
       ("no_change" %in% names(args) || identical(args$alignment, "leading")))
     return(4L)
@@ -405,13 +423,14 @@ validate_preparation_recipe <- function(recipe, context) {
               "invalidate",
               "calibrate",
               "transform",
-              "variability"
+              "variability",
+              "grouping"
             ) &&
             identical(p$mapping_version, 2L)) ||
           (step$type %in%
-            c("coverage", "variability", "invalidate", "transform") &&
+            c("coverage", "variability", "invalidate", "transform", "grouping") &&
             identical(p$mapping_version, 3L)) ||
-          (step$type == "variability" && identical(p$mapping_version, 4L))) ||
+          (step$type %in% c("variability", "coverage", "grouping") && identical(p$mapping_version, 4L))) ||
         !identical(p$dataset_id, context$dataset_id) ||
         !identical(p$raw_checksum, context$raw_checksum)
     )
@@ -420,6 +439,15 @@ validate_preparation_recipe <- function(recipe, context) {
         "preparation"
       )
     args <- preparation_arguments(step$type, p$arguments)
+    if (step$enabled && step$type == "grouping" && args$action != "remove") {
+      required <- c(if ("category" %in% args$keys) args$other$category$columns,
+        if ("numeric_bin" %in% args$keys) args$other$numeric_bin$variable)
+      absent <- setdiff(required, names(available$variables))
+      if (length(absent)) abort_llw(paste("Grouping variables are unavailable at this step:",
+        paste(absent, collapse = ", "), ". Move Choose variables later or retain these columns."), "preparation")
+    }
+    if (step$type == "grouping" && !identical(p$mapping_version, preparation_mapping_version(step$type, args)))
+      abort_llw("Grouping settings do not match their recipe mapping version.", "preparation")
     if (
       step$type == "transform" &&
         (identical(p$mapping_version, 3L) != ("offset" %in% names(args)))
@@ -498,10 +526,12 @@ validate_preparation_recipe <- function(recipe, context) {
     }
     if (
       step$type == "coverage" &&
-        (identical(p$mapping_version, 3L) != ("mode" %in% names(args)))
+        ((identical(p$mapping_version, 4L) != ("epoch_seconds" %in% names(args))) ||
+          (p$mapping_version < 4L &&
+            (identical(p$mapping_version, 3L) != ("mode" %in% names(args)))))
     )
       abort_llw(
-        "Duration coverage requires coverage version 3; percentage coverage uses version 1 or 2.",
+        "Manual intervals require coverage version 4. Automatic duration coverage uses version 3; percentage coverage uses version 1 or 2.",
         "preparation"
       )
     if (
@@ -549,7 +579,7 @@ validate_preparation_recipe <- function(recipe, context) {
     if (
       step$type == "photoperiod" &&
         args$method == "existing" &&
-        !context$has_photoperiod
+        step$enabled && !available$has_photoperiod
     )
       abort_llw(
         "No photoperiod.state column is available. Supply coordinates to derive day/night.",
@@ -624,6 +654,18 @@ evaluate_preparation <- function(
 ) {
   recipe <- validate_preparation_recipe(recipe, context)
   data <- raw_data
+  # An initial grouping belongs to the source contract, never to a scan of
+  # future steps. Legacy records retain their original groups until an explicit
+  # grouping operation is reached.
+  grouping_enabled <- !is.null(context$initial_grouping)
+  group_spec <- context$initial_grouping %||% new_grouping_spec()
+  group_columns <- character()
+  coverage_notes <- list()
+  if (grouping_enabled) {
+    grouped <- preparation_group_data(data, group_spec, context = context)
+    data <- grouped$data
+    group_columns <- grouped$columns
+  }
   marker <- utils::tail(
     make.unique(c(names(data), ".llw_prepare_source_row")),
     1L
@@ -638,6 +680,7 @@ evaluate_preparation <- function(
   variables_after <- list()
   time_after <- list()
   time_notes <- list()
+  column_notes <- list()
   working_bytes <- 0
   if (
     is.null(variability_reference) &&
@@ -651,6 +694,7 @@ evaluate_preparation <- function(
   for (i in seq_along(recipe$steps)) {
     step <- recipe$steps[[i]]
     before <- nrow(data)
+    columns_before <- setdiff(names(data), c(marker, unname(group_columns)))
     before_index <- if (details) data[[marker]] else integer()
     args <- step$parameters$arguments
     before_times <- data$Datetime
@@ -663,16 +707,44 @@ evaluate_preparation <- function(
     variability_diagnostics <- NULL
     changes_values <- step$enabled &&
       step$type %in% c("invalidate", "calibrate", "transform", "variability")
+    keep_empty <- isTRUE(group_spec$other$category$include_unused)
+    # Empty factor combinations describe analysis units, not observations to
+    # transform, aggregate or gap-fill. Restore their metadata after the step.
+    if (step$enabled && step$type != "grouping" && keep_empty)
+      data <- dplyr::group_by(data, dplyr::across(dplyr::all_of(dplyr::group_vars(data))), .drop = TRUE)
     before_values <- if (details && changes_values) data[[args$variable]] else
       NULL
     if (
       step$enabled &&
         (nrow(data) > 0L ||
           changes_values ||
-          step$type %in% preparation_time_types())
+          step$type %in% c(preparation_time_types(), preparation_column_types(), "grouping"))
     )
       data <- switch(
         step$type,
+        select_variables = {
+          stage_context <- context
+          stage_context$grouping <- group_spec
+          keep <- preparation_selected_columns(stage_context, args)
+          removed_columns <- setdiff(stage_context$columns, keep)
+          column_notes[[length(column_notes) + 1L]] <- list(step = i,
+            text = paste("Removed", length(removed_columns), "variables:",
+              paste(removed_columns, collapse = ", "), ". Required variables retained."))
+          data[union(keep, intersect(names(data), c(marker, unname(group_columns))))]
+        },
+        add_photoperiod = , add_metadata = {
+          result <- if (step$type == "add_photoperiod") preparation_add_photoperiod(data, args, context) else
+            preparation_add_metadata(data, args, context)
+          column_notes[[length(column_notes) + 1L]] <- list(step = i, text = result$note)
+          result$data
+        },
+        grouping = {
+          grouping_enabled <- TRUE
+          group_spec <- preparation_change_grouping(group_spec, args)
+          grouped <- preparation_group_data(data, group_spec, group_columns, context)
+          group_columns <- grouped$columns
+          grouped$data
+        },
         timezone = preparation_change_timezone(data, args),
         dst = preparation_correct_dst(data),
         gaps = {
@@ -739,12 +811,18 @@ evaluate_preparation <- function(
         },
         variable = preparation_filter_variable(data, args),
         photoperiod = preparation_filter_photoperiod(data, args),
-        coverage = preparation_filter_coverage(
-          data,
-          args,
-          context,
-          step$parameters$mapping_version
-        ),
+        coverage = {
+          result <- preparation_filter_coverage(data, args, context,
+            step$parameters$mapping_version, details = details)
+          if (details) {
+            names(result$note$coverage) <- vapply(names(result$note$coverage), function(name) {
+              position <- match(name, group_columns)
+              if (!is.na(position)) unname(grouping_keys()[[names(group_columns)[[position]]]]) else if (name == ".date") "Local date" else name
+            }, character(1))
+            coverage_notes[[length(coverage_notes) + 1L]] <- c(list(step = i, id = step$id), result$note)
+            result$data
+          } else result
+        },
         participants = {
           # Join only on explicit stored identities, never labels or row positions.
           keys <- data[args$identity_columns]
@@ -798,6 +876,14 @@ evaluate_preparation <- function(
           dplyr::filter(data, .env$keep[dplyr::cur_group_rows()])
         }
       )
+    if (step$enabled && (changes_values || step$type %in% preparation_column_types()))
+      context <- preparation_recipe_context(context, new_recipe(list(step)))
+    context$grouping <- group_spec
+    if (grouping_enabled && step$enabled && (step$type %in% preparation_time_types() || changes_values || keep_empty)) {
+      grouped <- preparation_group_data(data, group_spec, group_columns, context)
+      data <- grouped$data
+      group_columns <- grouped$columns
+    }
     if (
       step$enabled &&
         step$type %in% c("timezone", "dst") &&
@@ -812,9 +898,11 @@ evaluate_preparation <- function(
         end = if (nrow(data)) max(data$Datetime) else as.POSIXct(NA)
       )
       time_notes[[i]] <- time_note %||% list()
-      variables_after[[i]] <- preparation_variable_context(
-        data[setdiff(names(data), marker)]
-      )
+      visible_columns <- setdiff(names(data), c(marker, unname(group_columns)))
+      variables_after[[i]] <- preparation_variable_context(data[visible_columns])
+      stage_units <- grouping_stage_units(data, context$grouping_units)
+      for (name in intersect(names(variables_after[[i]]), names(stage_units)))
+        variables_after[[i]][[name]]$grouping_unit <- stage_units[[name]][c("unit", "conflict")]
       lost <- if (step$enabled && step$type == "aggregate") integer() else
         setdiff(before_index, data[[marker]])
       lost_sources <- !is.na(source_tokens) & source_tokens %in% lost
@@ -824,6 +912,10 @@ evaluate_preparation <- function(
         max(0L, before - nrow(data))
       step_counts[[i]] <- data.frame(
         id = step$id,
+        variables_before = length(columns_before),
+        variables_after = length(visible_columns),
+        variables_added = length(setdiff(visible_columns, columns_before)),
+        variables_removed = length(setdiff(columns_before, visible_columns)),
         before = before,
         after = nrow(data),
         removed = removed,
@@ -875,7 +967,7 @@ evaluate_preparation <- function(
     source_membership[is.na(source_tokens)] <- NA_integer_
     data[[marker]] <- NULL
     if (
-      !any(removed_at) &&
+      !grouping_enabled && !any(removed_at) &&
         !any(vapply(
           recipe$steps,
           function(x)
@@ -889,7 +981,7 @@ evaluate_preparation <- function(
                   "timezone",
                   "dst",
                   "gaps",
-                  "aggregate"
+                  "aggregate", preparation_column_types()
                 ),
           logical(1)
         ))
@@ -897,12 +989,16 @@ evaluate_preparation <- function(
       data <- raw_data
     return(list(
       data = data,
+      columns = setdiff(names(data), unname(group_columns)),
       removed_at = removed_at,
       source_rows = source_rows,
       source_membership = source_membership,
       aggregated = aggregated,
       time_after = time_after,
       time_notes = time_notes,
+      column_notes = column_notes,
+      grouping = if (grouping_enabled) group_spec else NULL,
+      coverage_notes = coverage_notes,
       working_bytes = working_bytes,
       steps = dplyr::bind_rows(step_counts),
       variables_after = variables_after,
@@ -1059,24 +1155,32 @@ preparation_task_worker <- function(payload, spec = NULL) {
   record <- payload$record
   budget <- payload$budget
   preparation_check_budget(record, budget)
+  cache_key <- preparation_view_cache_key(record, payload$recipe, payload$focus_variable,
+    payload$view$step %||% "all")
+  if (action == "view" && identical(payload$view_cache$key, cache_key)) {
+    cache <- payload$view_cache
+    if (as.numeric(utils::object.size(cache)) > budget / 2)
+      abort_llw("The cached comparison exceeds the preview memory budget.", "resource")
+    return(list(action = action, view_cache = cache,
+      view = preparation_recipe_view(NULL, NULL, NULL, payload$view, cache = cache$data)))
+  }
   record <- validate_dataset_record(record)
   raw <- unserialize(record$raw_payload)
   preparation_check_budget(record, budget, raw)
   context <- preparation_context(record, raw)
   context <- preparation_focus_request(context, record, payload$focus_variable)
-  if (action == "view")
-    return(list(
-      action = action,
-      view = preparation_recipe_view(
-        raw,
-        payload$recipe,
-        context,
-        payload$view,
-        budget = budget
-      )
-    ))
+  if (action == "view") {
+    view <- preparation_recipe_view(raw, payload$recipe, context, payload$view,
+      budget = budget, retain_cache = TRUE)
+    cache <- attr(view, "comparison_cache"); attr(view, "comparison_cache") <- NULL
+    return(list(action = action, view = view,
+      view_cache = preparation_bounded_view_cache(cache_key, cache, budget)))
+  }
   if (action == "inspect") {
-    context$prepared_rows <- nrow(unserialize(record$prepared_payload))
+    prepared <- unserialize(record$prepared_payload)
+    context$prepared_rows <- nrow(prepared)
+    context$prepared_columns <- length(setdiff(names(prepared),
+      setdiff(dplyr::group_vars(prepared), names(raw))))
     inspected_recipe <- payload$recipe %||% preparation_saved_recipe(record)
     catalogs <- if (length(inspected_recipe$steps)) {
       evaluated <- evaluate_preparation(
@@ -1111,8 +1215,15 @@ preparation_task_worker <- function(payload, spec = NULL) {
       evaluated$data
     })
     after <- unserialize(draft$draft$preview$prepared_payload)
+    # Keep the committed column inventory with the recipe snapshot. Metadata
+    # edits can then resolve retained creators without decoding measurements.
+    draft$draft$preview$values$analysis_settings$preparation_schema <- list(
+      recipe = recipe_fingerprint(recipe), columns = evaluated$columns)
     candidate <- apply_dataset_draft(draft)
     comparison_context <- preparation_focus_context(context, recipe)
+    comparison_context$added_columns <- intersect(preparation_output_names(recipe), names(after))
+    columns_after <- evaluated$columns
+    comparison_context$sample_columns <- union(names(raw), columns_after)
     comparison <- preparation_comparison(raw, after, comparison_context, recipe)
     comparison$value_impact <- preparation_value_impact(
       raw,
@@ -1141,6 +1252,15 @@ preparation_task_worker <- function(payload, spec = NULL) {
       )
     comparison$time_after <- evaluated$time_after
     comparison$time_notes <- evaluated$time_notes
+    comparison$column_notes <- evaluated$column_notes
+    comparison$column_changes <- preparation_column_changes(names(raw), columns_after)
+    comparison$grouping <- evaluated$grouping
+    comparison$grouping_summary <- if (!is.null(evaluated$grouping)) {
+      summary <- grouping_evaluate(grouping_source(candidate), evaluated$grouping)
+      summary$group_rows <- summary$group_index <- NULL
+      summary
+    } else NULL
+    comparison$coverage_notes <- evaluated$coverage_notes
     aggregation <- Filter(
       function(x) identical(x$type, "aggregate"),
       evaluated$time_notes
@@ -1177,14 +1297,17 @@ preparation_task_worker <- function(payload, spec = NULL) {
       recipe,
       context,
       payload$view %||% list(),
-      evaluated
+      evaluated, retain_cache = TRUE
     )
+    view_cache <- attr(comparison$view, "comparison_cache")
+    attr(comparison$view, "comparison_cache") <- NULL
     preparation_check_budget(candidate, budget)
     return(list(
       action = action,
       context = context,
       binding = preparation_binding(record, recipe),
       candidate = candidate,
+      view_cache = preparation_bounded_view_cache(cache_key, view_cache, budget),
       comparison = comparison,
       elapsed_seconds = proc.time()[["elapsed"]] - started,
       estimated_working_bytes = max(
@@ -1201,4 +1324,16 @@ preparation_task_worker <- function(payload, spec = NULL) {
     binding = preparation_binding(record),
     candidate = candidate
   )
+}
+
+# A single session-owned comparison, bounded independently of the raw-data budget.
+# Metadata and focus participate in the key because both affect labels and results.
+preparation_view_cache_key <- function(record, recipe, focus, step) {
+  list(binding = preparation_binding(record, recipe %||% record$recipe),
+    metadata = metadata_fingerprint(list(record$metadata_bundle, record$factual_metadata,
+      record$analysis_settings)), focus = focus, step = step)
+}
+preparation_bounded_view_cache <- function(key, data, budget) {
+  if (as.numeric(utils::object.size(data)) > budget / 2) return(NULL)
+  list(key = key, data = data)
 }

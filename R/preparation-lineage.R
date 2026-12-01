@@ -18,17 +18,11 @@ preparation_output_name <- function(name) {
 }
 
 preparation_output_names <- function(recipe) {
-  unname(vapply(
-    Filter(
-      function(s)
-        s$type %in%
-          c("invalidate", "calibrate", "transform", "variability") &&
-          !is.null(s$parameters$arguments$output),
-      recipe$steps
-    ),
-    function(s) s$parameters$arguments$output,
-    character(1)
-  ))
+  unname(unlist(lapply(recipe$steps, function(s) {
+    args <- s$parameters$arguments
+    if (s$type == "add_photoperiod") return(preparation_photoperiod_names(args))
+    if (s$type %in% c("invalidate", "calibrate", "transform", "variability", "add_metadata")) args$output else NULL
+  }), use.names = FALSE))
 }
 
 preparation_suggest_name <- function(variable, existing) {
@@ -47,12 +41,13 @@ preparation_variable_choices <- function(available, selected, labels = NULL) {
     available,
     vapply(available, function(name) labels[[name]] %||% name, character(1))
   )
-  if (length(selected) == 1L && nzchar(selected) && !selected %in% available)
+  missing <- setdiff(selected[nzchar(selected)], available)
+  if (length(missing))
     choices <- c(
       choices,
       stats::setNames(
-        selected,
-        paste0(selected, " (unavailable at this step)")
+        missing,
+        paste0(missing, " (unavailable at this step)")
       )
     )
   choices
@@ -287,6 +282,15 @@ preparation_variable_lineage <- function(recipe) {
   lineage <- list()
   shared_history <- list()
   for (step in recipe$steps) {
+    if (step$enabled && step$type %in% c("add_metadata", "add_photoperiod")) {
+      args <- step$parameters$arguments
+      outputs <- if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+      for (name in outputs) lineage[[name]] <- list(source = name,
+        history = list(list(step_id = step$id, type = step$type,
+          mapping_version = step$parameters$mapping_version, arguments = args)))
+      next
+    }
+
     if (step$enabled && step$type == "aggregate") {
       event <- list(list(
         step_id = step$id,
@@ -331,6 +335,8 @@ preparation_derived_metadata <- function(
   variable,
   include_overlay = TRUE
 ) {
+  added <- preparation_added_metadata(record, variable, include_overlay)
+  if (!is.null(added)) return(added)
   lineage <- preparation_variable_lineage(record$recipe)[[variable]]
   if (is.null(lineage) || identical(lineage$source, variable)) return(NULL)
   creation <- Filter(
@@ -423,6 +429,23 @@ preparation_metadata_identities <- function(record) {
       source = info$source
     )
   }
+  for (step in record$recipe$steps) {
+    if (!step$enabled || !step$type %in% c("add_metadata", "add_photoperiod")) next
+    args <- step$parameters$arguments
+    outputs <- if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+    for (variable in outputs) result[[variable]] <- list(
+      source_scope = metadata_overlay_scope(c("llw_preparation", record$id)), dataset_id = record$id,
+      file_group_id = paste0("llw:prepare:", step$id), name = variable, source = variable)
+  }
+  # The effective prepared-variable layer follows retained columns. Source
+  # inventories and source metadata remain immutable and inspectable.
+  if (length(result) && any(vapply(record$recipe$steps, function(step)
+    step$enabled && step$type == "select_variables", logical(1)))) {
+    schema <- record$analysis_settings$preparation_schema
+    present <- if (identical(schema$recipe, recipe_fingerprint(record$recipe)))
+      schema$columns else names(unserialize(record$prepared_payload))
+    result <- result[intersect(names(result), present)]
+  }
   result
 }
 
@@ -440,7 +463,13 @@ preparation_metadata_override <- function(record, variable) {
 # Extend only the schema here. Actual numeric/category summaries are returned
 # by the preview worker and do not run on the Shiny session thread.
 preparation_recipe_context <- function(context, recipe) {
+  context["grouping"] <- list(context[["grouping"]] %||% context$initial_grouping)
   for (step in recipe$steps) {
+    if (step$enabled && step$type == "grouping")
+      context$grouping <- preparation_change_grouping(context[["grouping"]] %||%
+        context$initial_grouping %||% new_grouping_spec(), step$parameters$arguments)
+    if (step$enabled && step$type %in% preparation_column_types())
+      context <- preparation_column_context(context, step)
     if (step$enabled && step$type == "timezone") {
       args <- step$parameters$arguments
       context$timezone <- args$timezone
@@ -459,9 +488,18 @@ preparation_recipe_context <- function(context, recipe) {
     args <- step$parameters$arguments
     target <- args$output %||% args$variable
     if (!args$variable %in% context$measurements) next
+    units <- context$grouping_units[[args$variable]]
+    if (!is.null(units)) {
+      if (step$type == "transform" && !startsWith(units$unit, "transformed values; source:"))
+        units$unit <- paste0("transformed values; source: ", units$unit)
+      if (step$type == "transform") units$transformed <- TRUE
+      context$grouping_units[[target]] <- units
+    }
     context$measurements <- union(context$measurements, target)
+    context$columns <- union(context$columns, target)
     context$variables[[target]] <- list(
       numeric = TRUE,
+      categorical = FALSE, binary = FALSE,
       categories = character(),
       categories_complete = FALSE,
       lower = 0,
@@ -479,6 +517,8 @@ preparation_recipe_context <- function(context, recipe) {
       )
     }
     context$variable_labels[[target]] <- context$measurement_labels[[target]]
+    if (is.null(context$requested_variable)) context$variable <- target else
+      context$variable <- preparation_follow_focus(context$variable, new_recipe(list(step)))
   }
   context
 }

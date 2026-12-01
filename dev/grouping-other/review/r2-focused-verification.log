@@ -1,0 +1,59 @@
+grouping-other: .................................................................Loading required package: shiny
+...........
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-grouping-other.R assertions 76 failed 0 errors 0 skipped 0 
+grouping: ....................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-grouping.R assertions 132 failed 0 errors 0 skipped 0 
+grouping-temporal: ................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-grouping-temporal.R assertions 128 failed 0 errors 0 skipped 0 
+preparation-derived: ............................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+..`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+.......................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+............................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-derived.R assertions 241 failed 0 errors 0 skipped 0 
+prepare-module: .....................................................................................W.W............W.....................................................................................................................................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:414:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:423:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:447:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-prepare-module.R assertions 266 failed 0 errors 0 skipped 0 
+prepare-flow: .................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-prepare-flow.R assertions 65 failed 0 errors 0 skipped 0 
+FIXTURE IZTECH · 3 participants rows 27360 groups 12 
+FIXTURE Synthetic · numeric boundaries rows 13 groups 8 
+FIXTURE Synthetic · categories and overlapping states rows 13 groups 6 
+FIXTURE Synthetic · reused recording identities rows 8 groups 6 
+FIXTURE Synthetic · derived variable dependency rows 4 groups 2 
+FIXTURE Synthetic · conflicting unit metadata rows 4 groups 1 
+FIXTURE Synthetic · filter to one source unit rows 2 groups 2 
+FIXTURE Empty source · configured keys rows 0 groups 0 
+TOTAL 908 assertions, no failures/errors/skips

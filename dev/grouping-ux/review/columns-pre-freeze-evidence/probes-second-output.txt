@@ -1,0 +1,23 @@
+R version 4.6.1 (2026-06-24) 
+R/preparation-columns.R 1f166a5684d1cd52f2ab17b4e6d152ee433e584ca0d55af31f50ab369ff03746 
+R/preparation-columns-ui.R c2e7aa7f9a86fd8afc75cb440e2326528770807965f689b10d23e2a61afb3154 
+R/preparation.R f41b3452bf7d2221dbfcf0c579814a96cd59cbff822fde0e94b789fc7eafdbed 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R 20349cf09c287578c47b6cfc284ec5b4f99a8681ed29466da87732b3f360d8a4 
+
+CASE metadata dot-identity output 
+[1] "Morning" "Morning" "Morning" "Morning" "Morning" "Morning"
+
+CASE legacy grouped variable becomes droppable after Set participant 
+required after Set participant:                                 Id                            Datetime 
+"Observation identity / provenance"                          "Datetime" 
+                               MEDI                       file_group_id 
+                   "Focus variable" "Observation identity / provenance" 
+state still present: FALSE group variables: .llw_group_participant 
+
+CASE search includes third observed value 
+[1] "Example study · Participants · Cohort · [Morning, Evening]"
+contains third: FALSE 
+
+CASE no rows photoperiod only 
+add_photoperiod 0 .llw_group_participant,.llw_group_local_date,dawn,dusk,photoperiod,photoperiod.state 

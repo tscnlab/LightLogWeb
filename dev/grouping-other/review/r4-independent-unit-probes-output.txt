@@ -1,0 +1,116 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+jsonlite 2.0.0 
+lubridate 1.9.5 
+Declared synthetic rows and metadata only.
+
+CASE: known source filter resolves a 
+$unit
+[1] "lx"
+
+$conflict
+[1] FALSE
+
+PASS
+
+CASE: known source filter resolves b 
+$unit
+[1] "W/m2"
+
+$conflict
+[1] FALSE
+
+PASS
+
+CASE: moving grouping before the resolving filter rejects conflict 
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: unknown source and file preserve conflict 
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: unmatched source remains a conflict despite a familiar file 
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: unknown source does not use an unqualified file to exclude other sources 
+$unit
+[1] "varies by retained source"
+
+$conflict
+[1] TRUE
+
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: known source with two file units resolves at file position 
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+$unit
+[1] "lx"
+
+$conflict
+[1] FALSE
+
+PASS
+
+CASE: derived unit resolves at the filtered prefix and final prepared state 
+$unit
+[1] "transformed values; source: lx"
+
+$conflict
+[1] FALSE
+
+$unit
+[1] "transformed values; source: lx"
+
+$conflict
+[1] FALSE
+
+PASS
+
+CASE: record and original rows unchanged 
+PASS
+
+CASE: absent row source permits file qualification only within one proven metadata source 
+$unit
+[1] "lx"
+
+$conflict
+[1] FALSE
+
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: missing or blank metadata identity cannot qualify a file: NA_character_ 
+$unit
+[1] "varies by retained source"
+
+$conflict
+[1] TRUE
+
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: missing or blank metadata identity cannot qualify a file: "" 
+$unit
+[1] "varies by retained source"
+
+$conflict
+[1] TRUE
+
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+CASE: missing or blank metadata identity cannot qualify a file: " " 
+$unit
+[1] "varies by retained source"
+
+$conflict
+[1] TRUE
+
+Numeric bins: 'MEDI' has conflicting or incomplete units across retained sources. Resolve its units before using common cut points. 
+PASS
+
+FAILED CASES: 0 

@@ -1,0 +1,430 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selected, settable, boolean) Dashboard, Value: 1
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		16 text Main content
+		1516 container Inspect the selected dataset
+			1517 container
+				1518 text SELECTED SESSION DATASET
+				1697 heading IZTECH · stored participant metadata, Value: 1
+					1698 text IZTECH · stored participant metadata
+				1521 text Inspect source or pre-processed measurements without changing the stored dataset. Every preview reduction and scale is labelled.
+			1522 container
+				1523 button About Focus metric
+					1524 container bullseye icon
+						1699 text 
+				1526 text Focus metric
+				1527 container
+					1528 text Melanopic equivalent daylight illuminance [MEDI] · lx
+					1529 combo box (collapsed, opacity: 0) Secondary Actions: Expand
+			1530 container dashboard-summary_participants
+				1700 button About Participants
+					1701 container users icon
+						1702 text 
+				1703 text Participants
+				1704 text 5
+			1536 container dashboard-summary_date_span
+				1705 button About Date span
+					1706 container calendar icon
+						1707 text 
+				1708 text Date span
+				1709 text 23 Dec 2024 – 21 Jan 2025
+			1542 container dashboard-summary_sampling
+				1710 button About Sampling
+					1711 container clock-rotate-left icon
+						1712 text 
+				1713 text Sampling
+				1714 text 10 s
+			1715 container
+				1716 button About Missing MEDI
+					1717 container circle-question icon
+						1718 text 
+				1719 text Missing MEDI
+				1720 button Change missingness denominator; current selection: Within full local days
+					1721 container chevron-down icon
+						1722 text 
+				1723 text 51,808 (99.94%)
+			1557 container
+				1558 tab group dashboard-dashboard_tabs
+					1559 tab (selectable, settable, boolean) Explore, Value: 0
+					1560 tab (selectable, settable, boolean) Quality & coverage, Value: 0
+					1561 tab (selected, settable, boolean) Pre-processed data, Value: 1
+					1562 tab (selectable, settable, boolean) Source data, Value: 0
+				1724 container Pre-processed data
+					1725 text ACTIVE ANALYSIS TABLE
+					1726 heading Pre-processed data, Value: 2, ID: dashboard-prepared_heading
+						1727 text Pre-processed data
+					1728 text This is the active result used by later analyses. Search, sort, paginate, and choose a compact or full column view without changing the data.
+					1729 text Rows
+					1730 text 192
+					1731 text Revision
+					1732 text r1
+					1733 text Time zone
+					1734 text Europe/Istanbul
+					1794 container dashboard-prepared_state_note
+						1795 text 3 of 3 recipe step(s) enabled
+						1796 text Pre-processed data were materialized from the source data using the committed recipe. Recipe schema v1; dataset/recipe revision r1. Grouping active: Participant → Local date
+					1735 container
+						1736 switch (settable, boolean) Description: Main columns only, Value: 1, ID: dashboard-preprocessed_main_only
+						1737 text Main columns only
+					1738 text Grouping / Id · Datetime · focus metric
+					1739 button (disabled) table-columns icon Choose columns, Help: Turn off Main columns only to choose additional columns.
+						1797 container table-columns icon
+							1798 text 
+						1799 text  Choose columns
+					1740 container Pre-processed dataset table with server-side search, sorting, column visibility, and pagination
+						1741 container DataTables_Table_0_wrapper
+							1742 container
+								1800 text Search all columns:
+								1743 search text field (settable) Search all columns:
+							1744 table
+								1745 row
+									1746 cell Id: activate to sort column ascending
+										1801 text Id
+									1747 cell Datetime: activate to sort column ascending
+										1802 text Datetime
+									1748 cell Melanopic equivalent daylight illuminance [MEDI] · lx: activate to sort column ascending
+										1803 text Melanopic equivalent daylight illuminance [MEDI] · lx
+							1804 table DataTables_Table_0
+								1805 row
+									1806 cell Id: activate to sort column ascending
+										1807 text Id
+									1808 cell Datetime: activate to sort column ascending
+										1809 text Datetime
+									1810 cell Melanopic equivalent daylight illuminance [MEDI] · lx: activate to sort column ascending
+										1811 text Melanopic equivalent daylight illuminance [MEDI] · lx
+								1812 row
+									1813 cell
+										1814 text MELIDOS_IZTECH_S001
+									1815 cell
+										1816 text 2024-12-23, 00:00:00
+								1817 row
+									1818 cell
+										1819 text MELIDOS_IZTECH_S001
+									1820 cell
+										1821 text 2024-12-23, 00:00:10
+								1822 row
+									1823 cell
+										1824 text MELIDOS_IZTECH_S001
+									1825 cell
+										1826 text 2024-12-23, 00:00:20
+								1827 row
+									1828 cell
+										1829 text MELIDOS_IZTECH_S001
+									1830 cell
+										1831 text 2024-12-23, 00:00:30
+								1832 row
+									1833 cell
+										1834 text MELIDOS_IZTECH_S001
+									1835 cell
+										1836 text 2024-12-23, 00:00:40
+								1837 row
+									1838 cell
+										1839 text MELIDOS_IZTECH_S001
+									1840 cell
+										1841 text 2024-12-23, 00:00:50
+								1842 row
+									1843 cell
+										1844 text MELIDOS_IZTECH_S001
+									1845 cell
+										1846 text 2024-12-23, 00:01:00
+								1847 row
+									1848 cell
+										1849 text MELIDOS_IZTECH_S001
+									1850 cell
+										1851 text 2024-12-23, 00:01:10
+								1852 row
+									1853 cell
+										1854 text MELIDOS_IZTECH_S001
+									1855 cell
+										1856 text 2024-12-23, 00:01:20
+								1857 row
+									1858 cell
+										1859 text MELIDOS_IZTECH_S001
+									1860 cell
+										1861 text 2024-12-23, 00:01:30
+							1862 table Active pre-processed data; timestamps displayed in Europe/Istanbul
+								1863 text Active pre-processed data; timestamps displayed in Europe/Istanbul
+							1864 text Showing 1 to 10 of 192 entries
+							1865 content list
+								1866 link (disabled) Previous
+									1867 text Previous
+								1868 link Description: 1, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1869 link Description: 2, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1870 link Description: 3, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1871 link Description: 4, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1872 link Description: 5, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1873 link (disabled) …
+									1874 text …
+								1875 link Description: 20, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+								1876 link Description: Next, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#
+					1749 container bslib-card-9712
+						1750 heading Recipe & grouping state, Value: 2, ID: dashboard-preprocessed_state_heading
+							1751 text Recipe & grouping state
+						1752 container Recipe & grouping state
+							1877 table
+								1878 row
+									1879 cell
+										1880 text Field
+									1881 cell
+										1882 text Value
+								1883 row
+									1884 cell
+										1885 text Pre-processed-data state
+									1886 cell
+										1887 text 3 of 3 recipe step(s) enabled
+								1888 row
+									1889 cell
+										1890 text Recipe schema version
+									1891 cell
+										1892 text 1
+								1893 row
+									1894 cell
+										1895 text Dataset / recipe revision
+									1896 cell
+										1897 text 1
+								1898 row
+									1899 cell
+										1900 text Committed recipe steps
+									1901 cell
+										1902 text 3
+								1903 row
+									1904 cell
+										1905 text Pre-processed equals source data
+									1906 cell
+										1907 text No
+								1908 row
+									1909 cell
+										1910 text Grouping state
+									1911 cell
+										1912 text Grouping active
+								1913 row
+									1914 cell
+										1915 text Grouping detail
+									1916 cell
+										1917 text Participant → Local date
+								1918 row
+									1919 cell
+										1920 text Primary measurement
+									1921 cell
+										1922 text MEDI
+								1923 row
+									1924 cell
+										1925 text Primary unit
+									1926 cell
+										1927 text lx
+								1928 row
+									1929 cell
+										1930 text Label and unit provenance
+									1931 cell
+										1932 text Immutable source
+								1933 row
+									1934 cell
+										1935 text Calibration evidence
+									1936 cell
+										1937 text not specified
+								1938 row
+									1939 cell
+										1940 text Calibration provenance
+									1941 cell
+										1942 text Not specified
+						1753 button (collapsed, opacity: 0) Description: Expand card, Secondary Actions: Expand
+					1754 container bslib-card-1367
+						1755 heading Pre-processed integrity, Value: 2, ID: dashboard-preprocessed_integrity_heading
+							1756 text Pre-processed integrity
+						1757 text Checks the active result after recipe application. These are not source import diagnostics.
+						1758 container Pre-processed integrity
+							1759 content list
+								1760 container
+									1761 heading Active rows, Value: 3
+										1943 text Active rows
+									1944 text Pass 192 active row(s); the row count matches the source. Equal row counts do not imply equal values; recipe provenance below remains authoritative.
+								1762 container
+									1763 heading Participant identity, Value: 3
+										1945 text Participant identity
+									1946 text Pass 5 participant identity value(s); 0 row(s) have a missing or blank Id. Grouping active Participant → Local date
+								1764 container
+									1765 heading Participant timestamps, Value: 3
+										1947 text Participant timestamps
+									1948 text Pass POSIXct timestamps; 0 missing or non-finite timestamp(s); 0 repeated participant–timestamp key(s). Checks the active Id-Datetime key after recipe application. Repeated keys are reported for review and are not removed here.
+								1766 container
+									1767 heading Focus metric: MEDI, Value: 3
+										1949 text Focus metric: MEDI
+									1950 text Info 32 finite value(s); 160 missing; 0 non-finite. Missing values can be an intentional result of masking. Exact zero remains a valid finite observation and is not called missing.
+								1768 container
+									1769 heading Recipe traceability, Value: 3
+										1951 text Recipe traceability
+									1952 text Info 3 of 3 recipe step(s) enabled; 3 enabled step(s), revision r1. Pre-processed data were materialized from the source data using the committed recipe. Participant → Local date
+						1770 button (collapsed, opacity: 0) Description: Expand card, Secondary Actions: Expand
+			1674 container Metadata context and crosslinks
+				1953 container dashboard-metadata_context
+					1954 text METADATA CONTEXT
+					1955 container
+						1956 text Melanopic equivalent daylight illuminance  [MEDI] · lx
+					1957 text Label and unit provenance: Immutable source. Source metadata stay immutable; settings do not alter it.
+				1680 button database icon Source metadata, ID: dashboard-open_source_metadata
+					1681 container database icon
+						1771 text 
+					1683 text Source metadata
+				1684 button table-list icon Dataset metadata, ID: dashboard-open_dataset_metadata
+					1685 container table-list icon
+						1772 text 
+					1687 text Dataset metadata
+				1688 button bullseye icon Focus variable metadata, ID: dashboard-open_variable_metadata
+					1689 container bullseye icon
+						1773 text 
+					1691 text Focus variable metadata
+				1692 button bullseye icon Adjust, Help: Set the focus variable label and unit in the LightLogWeb overlay, ID: dashboard-adjust_variable_metadata
+					1693 container bullseye icon
+						1774 text 
+					1695 text Adjust
+				1696 container dashboard-metadata_entities
+					1775 container Participants metadata links
+						1776 heading PARTICIPANTS, Value: 4
+							1958 text PARTICIPANTS
+						1777 button user icon Participant IZTECH_S001, ID: dashboard-open_participant_metadata_a3f5bead9d8f417fac869a845b63e0849457fa7801f2aa03cf3d2c5f66e13bea, Help: Open Participant IZTECH_S001 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							1959 container user icon
+								1960 text 
+							1961 text Participant IZTECH_S001
+						1778 button user icon Participant IZTECH_S002, ID: dashboard-open_participant_metadata_c571895203f14c49be3030a83de869d4b5ba7fcdcd378996e98fcf92b211ce75, Help: Open Participant IZTECH_S002 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							1962 container user icon
+								1963 text 
+							1964 text Participant IZTECH_S002
+						1779 button user icon Participant IZTECH_S003, ID: dashboard-open_participant_metadata_026378a219282e9d0f1eff0cd25bc4d16660ebb3205a434dfa59be62609da01d, Help: Open Participant IZTECH_S003 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							1965 container user icon
+								1966 text 
+							1967 text Participant IZTECH_S003
+						1780 button user icon Participant IZTECH_S004, ID: dashboard-open_participant_metadata_490aca6cfa20289f5af008eeca17ea4db165261cdd5b21c9efc059aafc60b9fc, Help: Open Participant IZTECH_S004 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							1968 container user icon
+								1969 text 
+							1970 text Participant IZTECH_S004
+					1781 container Devices metadata links
+						1782 heading DEVICES, Value: 4
+							1971 text DEVICES
+						1783 button microchip icon Device IZTECH_AL03, Help: Open Device IZTECH_AL03 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab, ID: dashboard-open_device_metadata_e5c7232d4a12d9e024644eeaf4dde92e2c348b8f9dbb380e8d184e45b9a75006
+							1972 container microchip icon
+								1973 text 
+							1974 text Device IZTECH_AL03
+						1784 button microchip icon Device IZTECH_AL05_FW1_7, ID: dashboard-open_device_metadata_e1169905c7d76508c83ec7c52a99ac1fee2d28ecf89cfc59950d2a2b5e81d896, Help: Open Device IZTECH_AL05_FW1_7 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							1975 container microchip icon
+								1976 text 
+							1977 text Device IZTECH_AL05_FW1_7
+						1785 button microchip icon Device IZTECH_AL04, Help: Open Device IZTECH_AL04 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab, ID: dashboard-open_device_metadata_5928f0e7afcb80d46154fd0151547896fbc25705f70c798e5ed5731aa6932d56
+							1978 container microchip icon
+								1979 text 
+							1980 text Device IZTECH_AL04
+		133 container bslib-sidebar-3454
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				190 container
+					191 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 1
+					192 text IZTECH · stored participant metadata
+				193 container
+					194 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					195 text IZTECH · 3 participants
+				196 container
+					197 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					198 text Synthetic · variables and metadata
+				199 container
+					200 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					201 text Synthetic · several keys together
+				202 container
+					203 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					204 text Synthetic · repeated and overlapping groups
+				205 container
+					206 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					207 text Synthetic · many short groups
+				208 container
+					209 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					210 text Synthetic · 25-hour day
+				211 container
+					212 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					213 text Synthetic · shared solar settings
+				214 container
+					215 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					216 text Synthetic · numeric boundaries
+				217 container
+					218 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					219 text Synthetic · factor combinations
+				220 container
+					221 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					222 text Synthetic · filter to one source unit
+				223 container
+					224 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					225 text Empty source · configured keys
+				226 container
+					227 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					228 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					1786 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					1787 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					1788 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					1789 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					1790 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					1791 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					1792 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					1793 text 
+				177 text Delete dataset
+			229 container datasets-selected_summary
+				1508 text Selected dataset
+				1509 text 192 rows | 5 participant(s)
+				1510 text Source: derived_glc_fixture | Zone: Europe/Istanbul
+				1511 text Primary: Melanopic equivalent daylight illuminance [MEDI] · lx
+				1512 text Metadata: Immutable source
+				1513 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1514 text MELIDOS_IZTECH_S005
+	431 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	573 text Drop everything unnecessary
+	1515 text Offline production integration m9-final-r5-12de90fd6c4e
+	1294 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex · [Female]
+
+The focused UI element is 1561 tab (selected, settable, boolean) Pre-processed data, Value: 1

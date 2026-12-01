@@ -1,0 +1,181 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9", URL: "http://127.0.0.1:7517/?session=review-s6-editor-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping editor · Slice 6
+		12 text Editor and help prototype. Group distinction in the preview follows after this design review.
+		13 text m9-s6-editor-r2-84638317f5f9
+		14 container
+			67 text Start with the gear beside Recording day. Change its start, return to the step, then Save to see the updated preview. The info button illustrates what the key does.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					68 text Build a recipe. Review its effect. Apply when ready.
+				69 container prepare-heading
+					70 text WORKING DATASET
+					71 text IZTECH · 3 participants
+					72 text 27,360 source rows 27,360 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							73 text 
+						24 text Your recipe
+					74 container prepare-recipe_list
+						75 text 1 saved step(s) · 1 enabled
+						76 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							77 text 
+						28 text Original data
+						29 container circle-info icon
+							78 text 
+					79 Description: Select a step to edit, ID: prepare-selected_step
+						80 text Select a step to edit
+						81 container
+							82 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Recording day · start 06:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							83 container object-group icon
+								84 text 
+							85 text  1. Group observations: set Participant → Recording day · start 06:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					31 button (disabled) plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							86 text +
+						34 text Add step
+					87 text Selected step
+					88 button pen icon Edit, ID: prepare-edit
+						89 container pen icon
+							90 text 
+						91 text Edit
+					92 button arrow-up icon Earlier, ID: prepare-up
+						93 container arrow-up icon
+							94 text 
+						95 text Earlier
+					96 button arrow-down icon Later, ID: prepare-down
+						97 container arrow-down icon
+							98 text 
+						99 text Later
+					100 button Enable / disable, ID: prepare-toggle
+					101 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							102 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				103 text Editing the selected step. Save it to update the recipe.
+				104 container tab-1027-3
+					105 container
+						106 heading Value: 3, ID: prepare-flow_heading_edit
+						107 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							108 container arrows-rotate icon
+								109 text 
+							110 text Change operation
+						111 container tab-9778-2
+							112 text ENTERING THIS STEP
+							113 text How should this step change the groups?
+							114 container
+								115 text Set these keys
+								116 combo box (collapsed) How should this step change the groups?, Secondary Actions: Expand
+							117 container prepare-grouping_chain
+								118 text Drag the grip to reorder grouping keys.
+								119 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									120 container prepare-group_keys-recipe_order
+										121 text Participant
+										122 button About Participant grouping
+											123 container circle-info icon
+												124 text 
+										125 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											126 container trash-can icon
+												127 text 
+										128 text One group per participant
+										129 text Recording day
+										130 button About Recording day grouping
+											131 container circle-info icon
+												132 text 
+										133 button Description: Recording day settings, ID: prepare-grouping_open_recording_day
+											134 container gear icon
+												135 text 
+										136 button Description: Remove Recording day grouping key, ID: prepare-group_keys-remove_recording_day
+											137 container trash-can icon
+												138 text 
+										139 text Day starts at 06:00
+							140 text Add a grouping key
+							141 container
+								142 text Local hour
+								143 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							144 button Add key, ID: prepare-grouping_add
+							145 container
+								146 container globe icon
+									147 text 
+								148 text  Shared calendar
+							149 button Description: Shared calendar settings, ID: prepare-grouping_open_calendar
+								150 container gear icon
+									151 text 
+							152 container
+								153 container arrow-down icon
+									154 text 
+								155 text  Save this step to see the result in Recipe preview. Apply when ready.
+						156 container clock icon
+							157 text 
+						158 text Loading the step controls...
+					159 container
+						160 button (disabled) pen icon Save changes and preview, ID: prepare-save_step
+							161 container pen icon
+								162 text 
+							163 text Save changes and preview
+						164 button (disabled) plus icon Save as another step, ID: prepare-save_new
+							165 container plus icon
+								166 text +
+							167 text Save as another step
+						168 button (disabled) Discard changes, ID: prepare-new_step
+				46 container Recipe preview
+					47 container
+						48 heading chart-line icon Recipe preview, Value: 3
+							49 container chart-line icon
+								169 text 
+							51 text Recipe preview
+						170 text Save a step to refresh. Apply when ready.
+						53 button (disabled) Apply, ID: prepare-apply
+					171 button expand icon Expand preview, ID: prepare-flow_expand
+						172 container expand icon
+							173 text 
+						174 text Expand preview
+					54 container
+						175 container prepare-grouping_preview
+							176 text Grouping after this recipe
+							177 text 22 groups
+							178 text Participant → Recording day
+							179 text Participant: 3 · Recording day: 15
+							180 text Observed combinations at each level: 3 → 22
+							181 text Rows per group: 360–1,440; median 1,440.
+							182 text Calendar timezone: Europe/Istanbul
+							183 text Recording days start at 06:00:00 local time and use the start date.
+						55 button (disabled) rotate-right icon Preview recipe, ID: prepare-preview
+							56 container rotate-right icon
+								184 text 
+							185 text Preview recipe
+					186 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-4349
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			187 container source_context
+				188 text IZTECH · 3 participants
+				189 text 27,360 applied rows
+				190 text Europe/Istanbul
+				191 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	192 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 106 heading Value: 3, ID: prepare-flow_heading_edit

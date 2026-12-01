@@ -1,0 +1,65 @@
+{
+  "issue": "New R12 names saved in R10 directory, with images of old R10 tab; programmer notified. Not valid R12 visual evidence.",
+  "files": [
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/01-initial-stored.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/02-sex-default.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/03-age-default.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/04-custom-equals-field-kept.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/04-custom-name-race.jpg",
+      "sha256": "e0ce9fa93d5d8212933a3312dc6349109744570b87a120e19df0fef79b43ca9b"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/05-custom-equals-field.jpg",
+      "sha256": "5eb5d221440dd197c9120c3a9799ded9e29992b0097bed328a05b817ab0d1d43"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/05-custom-source.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/06-collision.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/06-custom-equality-lost.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/07-metadata-saved.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/08-metadata-ready.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/09-saved-name.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/10-large-ready.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/11-rapid-participant.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    },
+    {
+      "path": "dev/grouping-ux/review/feedback-r10-browser/12-rapid-settled.jpg",
+      "sha256": "222a4516b0f53f1262837dbe237d83f8858e6d4698efc6289a380d61117e8b38"
+    }
+  ]
+}

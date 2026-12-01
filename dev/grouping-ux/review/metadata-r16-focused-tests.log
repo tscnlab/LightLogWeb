@@ -1,0 +1,25 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | preparation-review-feedback                                    
+⠋ |          1 | preparation-review-feedback                                    
+⠏ |         10 | preparation-review-feedback                                    Loading required package: shiny
+
+⠴ |         16 | preparation-review-feedback                                    
+⠧ |         18 | preparation-review-feedback                                    
+⠏ |         20 | preparation-review-feedback                                    
+⠙ |         22 | preparation-review-feedback                                    
+⠼ |         25 | preparation-review-feedback                                    
+⠴ |         26 | preparation-review-feedback                                    
+⠧ |         28 | preparation-review-feedback                                    
+⠇ |         29 | preparation-review-feedback                                    
+⠙ |         32 | preparation-review-feedback                                    
+⠹ |         33 | preparation-review-feedback                                    
+⠧ |         38 | preparation-review-feedback                                    
+⠇ |         39 | preparation-review-feedback                                    
+⠏ |         40 | preparation-review-feedback                                    
+✔ |         40 | preparation-review-feedback [16.4s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 16.4 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 40 ]

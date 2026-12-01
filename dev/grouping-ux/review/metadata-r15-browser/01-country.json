@@ -1,0 +1,16 @@
+{
+  "name": "01-country",
+  "actions": "Selected Country; default variable name country",
+  "tab": "30",
+  "url": "http://127.0.0.1:7534/?session=independent-metadata-r15",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r15-151e7deeffbf",
+  "time": "2026-12-01T15:20:08.729Z",
+  "state": {
+    "field": "metadata_9ab53949e5c5e440045db29b1d25b4cc18aedca892f1d39cca3b981589a2934a",
+    "height": 800,
+    "layer": "effective",
+    "name": "country",
+    "scrollY": 325.5555725097656,
+    "width": 1422
+  }
+}

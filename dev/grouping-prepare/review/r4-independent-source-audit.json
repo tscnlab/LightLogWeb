@@ -1,0 +1,20 @@
+{
+  "time_utc": "2026-11-25T12:31:12.554292+00:00",
+  "build": "m9-s3-r4-93745a022d2d",
+  "source": "/private/tmp/llw-m9-s3-r4-2_7503qx/source",
+  "index_sha256": "93745a022d2dba58752dbc1041ab06acdd208c5c7d28deed37238e2641363e5e",
+  "matches_release": true,
+  "files_checked": 162,
+  "mismatches": [],
+  "changed_from_r3": [
+    "R/preparation-ui.R",
+    "dev/milestone-9-prepare-grouping.md"
+  ],
+  "method": "Independent Python stdlib integrity comparison only; no scientific calculation.",
+  "final_recheck": {
+    "time_utc": "2026-11-25T12:36:23.889845+00:00",
+    "files_checked": 162,
+    "mismatches": [],
+    "index_sha256": "93745a022d2dba58752dbc1041ab06acdd208c5c7d28deed37238e2641363e5e"
+  }
+}

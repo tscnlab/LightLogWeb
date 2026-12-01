@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-11-26T07:49:09.409982+00:00",
+  "build": "m9-s4-r5-62443de9ecef",
+  "source": "/private/tmp/llw-m9-s4-r5-ve80w3dh/source",
+  "index_sha256": "62443de9ecefa4ffcf71d90f79c8a741fb7f83814ea961d2884792c4000d337d",
+  "matches_accepted_index": true,
+  "indexed_files": 169,
+  "mismatches": [],
+  "restart_script_retained": true,
+  "handoff_status": "ready_for_owner_review",
+  "independent_review": "accepted_for_owner_final_check",
+  "owner_acceptance": {
+    "status": "pending"
+  }
+}

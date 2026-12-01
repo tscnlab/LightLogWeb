@@ -1,0 +1,12 @@
+{
+  "build": "m9-s6-sidebar-r14-92dbe40ac94d",
+  "index_sha256": "92dbe40ac94dd2dcd8c9a1b0041e93dbec2353c72c4a90b7c6651ea054251c3b",
+  "files": 190,
+  "mismatches": [],
+  "changed_from_r13": [
+    "dev/grouping-ux/README.md",
+    "dev/milestone-9-integration-ux.md",
+    "inst/app/www/css/grouping.css"
+  ],
+  "removed_from_r13": []
+}

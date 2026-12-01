@@ -1,0 +1,101 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize" [active] [selected]
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source identity, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r7-8d19612af781
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Plot grouping context" [level=1]
+      - strong: Applied plot default
+      - strong: 6 groups
+      - paragraph: Source dataset → Categories
+      - paragraph: "Source dataset: 2 + missing · Categories: 3"
+      - paragraph: "Observed combinations at each level: 3 → 6"
+      - paragraph: "file_group_id: 2 observed values + missing · Id: 1 observed values"
+      - paragraph: "Rows per group: 1–2; median 1."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: Source dataset. Uses row source identity. Missing provenance stays unknown; only a single-source record can supply an absent source column.
+      - paragraph: "Categories: file_group_id, Id; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · recording identifier columns
+  - combobox "Offline example"
+  - strong: Synthetic · recording identifier columns
+  - paragraph: 8 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | source_A | one | fallback.csv
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Local hour
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · recording identifier columns
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

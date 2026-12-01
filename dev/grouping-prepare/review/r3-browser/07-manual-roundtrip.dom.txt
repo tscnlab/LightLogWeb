@@ -1,0 +1,469 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping in Prepare
+  - generic: Live recipe execution · Slice 3
+  - code: m9-s3-r3-b7efe9cb25e9
+  - tabpanel:
+    - main:
+      - generic: "Synthetic one-day example: 10:00 has 25% coverage; 11:00 has exactly 50%. The starting recipe groups by hour, requires 50% of the observed rows, then regroups by day. Its initial preview retains 1,380 rows. Edited recipes are assessed in the preview below."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · hourly coverage recipe
+        - generic: 1,440 source rows
+        - generic: 1,380 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 3 saved step(s) · 3 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "object-group icon 1. Group observations: add Local hour Applied"'
+            - generic "object-group icon": 
+            - text: "1. Group observations: add Local hour"
+            - generic: Applied
+            - generic: 
+            - 'radio "chart-bar icon 2. Coverage: MEDI ≥ 50% available per whole group (observed data) · interval 60 s Applied 60 removed · 4.2% of previous step · 4.2% of source · 4.2% removed in total" [checked]'
+            - generic "chart-bar icon": 
+            - text: "2. Coverage: MEDI ≥ 50% available per whole group (observed data) · interval 60 s"
+            - generic: Applied
+            - generic: 60 removed · 4.2% of previous step · 4.2% of source · 4.2% removed in total
+            - generic: 
+            - 'radio "object-group icon 3. Group observations: remove Local hour Applied"'
+            - generic "object-group icon": 
+            - text: "3. Group observations: remove Local hour"
+            - generic: Applied
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - strong: Selected step
+          - button "pen icon Edit":
+            - generic "pen icon": 
+            - text: Edit
+          - button "arrow-up icon Earlier":
+            - generic "arrow-up icon": 
+            - text: Earlier
+          - button "arrow-down icon Later":
+            - generic "arrow-down icon": 
+            - text: Later
+          - button "Enable / disable"
+          - button "Remove"
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Editing the selected step. Save it to update the recipe.
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Coverage" [active] [level=3]:
+            - generic: Coverage
+          - generic: Edit step 2
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - tabpanel:
+            - generic:      
+            - generic: Assess available values in
+            - generic: MEDI (unit not specified)
+            - combobox "Assess available values in"
+            - generic: Threshold
+            - generic: Minimum available percentage
+            - combobox "Threshold"
+            - generic: Minimum available data (%)
+            - spinbutton "Minimum available data (%)": "50"
+            - generic: Coverage basis
+            - generic: Whole observed group
+            - combobox "Coverage basis"
+            - paragraph
+            - generic: "Current grouping: Participant → Local date → Local hour . The entire current group is removed if it fails the threshold."
+            - paragraph
+            - 'generic "Advanced: sampling interval"'
+            - generic: Sampling interval
+            - generic: Set manually
+            - combobox "Sampling interval"
+            - generic: Interval (seconds)
+            - spinbutton "Interval (seconds)": "60"
+            - paragraph: Manual uses this duration for each row and for any temporary gap grid. Timestamps stay unchanged. Use Gaps earlier in the recipe to make missing timestamps explicit.
+            - generic "How coverage is assessed"
+          - text:             
+          - generic "Function documentation"
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: UTC"
+          - generic: Saved in your recipe.
+          - alert
+          - button "pen icon Save changes and preview":
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Applied" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - strong: Grouping after this recipe
+          - strong: 1 group
+          - paragraph: Participant → Local date
+          - paragraph: "Participant: 1 · Local date: 1"
+          - paragraph: "Observed combinations at each level: 1 → 1"
+          - paragraph: "Rows per group: 1,380–1,380; median 1,380."
+          - paragraph: "Calendar timezone: UTC"
+          - 'generic "Step 2 · Coverage: 23 of 24 groups pass"'
+          - paragraph: Observed rows within each whole current group.
+          - paragraph: "Measurement: MEDI · Sampling interval: Manual: 60 seconds per row."
+          - region "Coverage at this recipe step (first 100 groups)":
+            - table "Coverage at this recipe step (first 100 groups)":
+              - caption: Coverage at this recipe step (first 100 groups)
+              - rowgroup:
+                - row "Participant Local date Local hour Available hours Missing hours Interval (s) Coverage (%) Result":
+                  - columnheader "Participant"
+                  - columnheader "Local date"
+                  - columnheader "Local hour"
+                  - columnheader "Available hours"
+                  - columnheader "Missing hours"
+                  - columnheader "Interval (s)"
+                  - columnheader "Coverage (%)"
+                  - columnheader "Result"
+              - rowgroup:
+                - row "A 2026-01-05 2026-01-05 00:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 00:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 01:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 01:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 02:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 02:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 03:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 03:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 04:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 04:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 05:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 05:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 06:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 06:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 07:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 07:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 08:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 08:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 09:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 09:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 10:00 +0000 0.25 0.75 60 25 Remove":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 10:00 +0000"
+                  - cell "0.25"
+                  - cell "0.75"
+                  - cell "60"
+                  - cell "25"
+                  - cell "Remove"
+                - row "A 2026-01-05 2026-01-05 11:00 +0000 0.5 0.5 60 50 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 11:00 +0000"
+                  - cell "0.5"
+                  - cell "0.5"
+                  - cell "60"
+                  - cell "50"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 12:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 12:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 13:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 13:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 14:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 14:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 15:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 15:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 16:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 16:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 17:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 17:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 18:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 18:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 19:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 19:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 20:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 20:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 21:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 21:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 22:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 22:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+                - row "A 2026-01-05 2026-01-05 23:00 +0000 1 0 60 100 Keep":
+                  - cell "A"
+                  - cell "2026-01-05"
+                  - cell "2026-01-05 23:00 +0000"
+                  - cell "1"
+                  - cell "0"
+                  - cell "60"
+                  - cell "100"
+                  - cell "Keep"
+          - generic: Rows retained
+          - strong: 1,380
+          - generic: from 1,440 source rows
+          - generic: Rows removed
+          - strong: "60"
+          - generic: 4.2% of source rows
+          - generic: Participants
+          - strong: "1"
+          - generic: of 1 in source
+          - tablist:
+            - tab "Plot" [selected]
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample"
+          - tabpanel:
+            - generic "sliders icon Comparison and day":
+              - generic "sliders icon": 
+              - text: Comparison and day
+            - text: 
+            - radiogroup "Plot view":
+              - generic: Plot view
+              - radio "Overlay" [checked]
+              - generic: Overlay
+              - radio "Split view"
+              - generic: Split view
+            - 'img "Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 Automatic: a day closest to 51% of source rows affected. 60 of 1440 source rows removed; 0 retained MEDI values changed on this day (4.2% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled."'
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · hourly coverage recipe
+  - combobox "Offline example"
+  - strong: Synthetic · hourly coverage recipe
+  - paragraph: 1,380 applied rows
+  - paragraph: UTC
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: A | synthetic:A
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Set manually
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

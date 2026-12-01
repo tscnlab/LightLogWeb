@@ -1,0 +1,17 @@
+{
+  "desktop_screenshot_pixels": {
+    "width": 1406,
+    "height": 791
+  },
+  "narrow_requested_css": [
+    {
+      "width": 320,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 900
+    }
+  ],
+  "note": "R3 capture metadata did not record CSS geometry. Narrow widths are requested viewport sizes; screenshots retained unaltered. R4 measured geometry is recorded in captures."
+}

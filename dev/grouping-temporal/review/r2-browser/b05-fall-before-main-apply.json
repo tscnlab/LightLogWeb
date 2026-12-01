@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r2-82724f84bfdc",
+  "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+  "action": "Group still shows the initial applied daily grouping while temporal preview has50 groups",
+  "time": "2026-11-25T14:17:32.314Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

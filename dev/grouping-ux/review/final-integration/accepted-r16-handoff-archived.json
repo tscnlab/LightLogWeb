@@ -1,0 +1,115 @@
+{
+  "milestone": 9,
+  "slice": 6,
+  "checkpoint": "metadata_field_naming_and_applied_variable_counts",
+  "date": "2026-12-01",
+  "status": "independently_reviewed_awaiting_owner_check",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4",
+    "source": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4/source",
+    "build": "m9-s6-metadata-r16-71e54fb051a2",
+    "index_sha256": "71e54fb051a26e44f7b68d4e376500b1e9e6c817786ef3e1cbda6351ed402ba3",
+    "files": 190,
+    "port": 7535,
+    "status": "independently_accepted_for_owner_prototype_check"
+  },
+  "owner_url": "http://127.0.0.1:7535/?session=owner-s6-metadata-r16-20261201",
+  "scope": [
+    "Update the new variable name whenever a different metadata field is selected, including after saving another metadata step",
+    "Preserve a custom name for the same field on reopen, layer changes and clear/reselect",
+    "Refresh the prepared-variable header count on Apply; keep source and committed counts stable during preview edits",
+    "Retain the accepted R13 preview/metadata refinements and R14 compact step actions"
+  ],
+  "required_next_checkpoints": [
+    "Owner review of the refined Slice 6 prototype",
+    "R18: make Only-step color wording follow Show groups",
+    "Owner-accepted production integration and final Slice 6 gates"
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-grouping-ux-app.R",
+      "7535",
+      "m9-s6-metadata-r16-71e54fb051a2"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 72864,
+    "runtime_status": "running",
+    "pid": 56427,
+    "server_log": "/private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4/server.log"
+  },
+  "verification": {
+    "record": "dev/grouping-ux/review/metadata-r16-programmer-verification.md",
+    "focused_feedback_assertions": 40,
+    "failures": 0,
+    "warnings": 0,
+    "skipped_tests": 0,
+    "log": "dev/grouping-ux/review/metadata-r16-focused-tests.log",
+    "independent_naming_checks": 14,
+    "independent_applied_count_checks": 12,
+    "browser_console_errors": 0,
+    "full_project_check": "deferred until prototype direction accepted",
+    "prior_behavior_record": "dev/grouping-ux/review/sidebar-r14-programmer-verification.md",
+    "current_delta": "Metadata field-change naming and Apply header count; focused module and native browser checks"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_owner_check_of_metadata_naming_and_applied_counts",
+    "report": "dev/grouping-ux/review/metadata-r16-report.md",
+    "source_audit": "dev/grouping-ux/review/metadata-r16-source-audit.json",
+    "method": "Independent source/R review and reviewer-directed operator-assisted browser evidence",
+    "open_checkpoint_blockers": 0,
+    "closed_findings": [
+      "M9-S6-UX-R17",
+      "M9-S6-UX-R20",
+      "M9-S6-UX-R21"
+    ],
+    "superseded_contracts": [
+      "M9-S6-UX-R19 across-field name preservation superseded by owner instruction to follow each different field"
+    ],
+    "nonblocking_followups": [
+      "M9-S6-UX-R18"
+    ],
+    "prior_naming_report": "dev/grouping-ux/review/metadata-r15-report.md"
+  },
+  "performance": {
+    "current_claim": "View updates preserve the preview shell and latest selection; no new latency benchmark claimed",
+    "previous_benchmark_record": "dev/grouping-ux/review/combined-r9-report.md"
+  },
+  "owner_entry": {
+    "tab": "32",
+    "url": "http://127.0.0.1:7535/?session=owner-s6-metadata-r16-20261201",
+    "build": "m9-s6-metadata-r16-71e54fb051a2",
+    "fixture": "IZTECH \u00b7 stored participant metadata",
+    "rows": 192,
+    "variables": 7,
+    "groups": 6,
+    "unmodified": true,
+    "geometry": {
+      "field": "",
+      "height": 800,
+      "layer": "effective",
+      "name": "",
+      "scrollY": 0,
+      "width": 1422
+    },
+    "evidence": "dev/grouping-ux/review/metadata-r16-browser/07-owner-entry.json"
+  },
+  "preserved_owner_sessions": [
+    "http://127.0.0.1:7533/?session=owner-s6-sidebar-r14-20261201",
+    "http://127.0.0.1:7532/?session=owner-s6-feedback-r13-20261201",
+    "http://127.0.0.1:7527/?session=owner-s6-combined-r9-20261201",
+    "http://127.0.0.1:7523/?session=owner-s6-sidebar-r6-20261201",
+    "http://127.0.0.1:7518/?session=programmer-s6-preview",
+    "http://127.0.0.1:7521/?session=independent-s6-preview-r4",
+    "http://127.0.0.1:7517/?session=owner-s6-editor-r2-20261130",
+    "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+    "http://127.0.0.1:7512/?session=owner-s5-r4-restart-20261130"
+  ],
+  "previous_handoff": "dev/grouping-ux/review/sidebar-r14-handoff-archived.json",
+  "owner_checks": "dev/grouping-ux/owner-checks.md",
+  "slice_closed": false,
+  "responsive_trigger": "28rem recipe-container width is a proxy for short wide cards, not a measured50% content-height ratio"
+}

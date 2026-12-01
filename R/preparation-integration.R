@@ -56,6 +56,11 @@ preparation_commit_record <- function(record, candidate, expected) {
       "This preparation result does not belong to the current dataset revision.",
       "preparation"
     )
+  # A plot preference can be applied while this preparation preview is open.
+  # Applying or undoing the recipe must retain the current display preference.
+  candidate$analysis_settings["plot_grouping"] <- list(record$analysis_settings$plot_grouping)
+  if (is.null(record$analysis_settings$plot_grouping))
+    candidate$analysis_settings$plot_grouping <- NULL
   candidate
 }
 

@@ -1,0 +1,103 @@
+{
+  "build": "m9-s6-preview-r6-138b5120235c",
+  "review_date": "2026-12-01",
+  "method": "reviewer-directed, operator-assisted Chrome; fresh owner entry in in-app browser",
+  "scope": "provisional sidebar direction",
+  "files": [
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/01-selected-first.json",
+      "bytes": 3018,
+      "sha256": "dd919d2eac44d0343a0e0c6753e9e3751b4bf182fb32640ba938dd2c7d709f32"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/01-selected-first.png",
+      "bytes": 109350,
+      "sha256": "5bd79b90ddfd589e28e9a2c154e91e00ba57442c29776541794d8ef1f56c4235"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/01-selected-first.txt",
+      "bytes": 10178,
+      "sha256": "41d1033efe745abd91d8e86f697ff63ddd652336e4b46a7c9ef40dcdc77bcf3d"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/02-keyboard-selected-second.json",
+      "bytes": 2999,
+      "sha256": "ce58f2edea60e0bf937e3ac71e8b09de45c41c482428fa75bdbb8d39a88b5558"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/02-keyboard-selected-second.png",
+      "bytes": 129960,
+      "sha256": "36a092ca9894cf0410d5b6e60833739cb9f168b1adc46ce6db4aa3f056a25603"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/02-keyboard-selected-second.txt",
+      "bytes": 10178,
+      "sha256": "75448d8526ed0c6d000f7a8a3c0e5634ce35aa034df6dbad057bdc8eaead0ae7"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/03-selected-second-edit.json",
+      "bytes": 3021,
+      "sha256": "3436eaf087f855373ece5798e41d472e1cdef42601081d0ab029a0dbc89843a5"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/03-selected-second-edit.txt",
+      "bytes": 9999,
+      "sha256": "531af56f53c151169e6527648507a0b39c9b8f8540cf1e3c46f0bd5fa646de38"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/04-unselected-keyboard-toggle.json",
+      "bytes": 3011,
+      "sha256": "44f5e1ccfc8207897defa46621315bd506298db2d136bc484f89884bdda2b685"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/04-unselected-keyboard-toggle.png",
+      "bytes": 133254,
+      "sha256": "ece4591471542ac473104c04e6b501a0a28eaed04c2ae2f12be32b43ae97b058"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/04-unselected-keyboard-toggle.txt",
+      "bytes": 8210,
+      "sha256": "feebea02faaaa7b696345be479ab41ae33adcd8cb1c7d19d10c2d993025d7098"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/05-category-icon-reorder.json",
+      "bytes": 2995,
+      "sha256": "d3325e050fcde3a0102596ea27832dd4d110243bf105328fc17b7e3156862444"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/05-category-icon-reorder.png",
+      "bytes": 131622,
+      "sha256": "932a2ec7df72ddd686449c73a3618306987b7f74d2ea0602ea24c628ddf29d99"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/05-category-icon-reorder.txt",
+      "bytes": 8412,
+      "sha256": "2b4569e046dc66a502407b8ac342b49675b887305491ef4d5fc04f7cbf7489ab"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/06-keyboard-visible-actions.json",
+      "bytes": 3052,
+      "sha256": "feebe29cb1c66fd5fc484aa43f441aaba56690a8b5dea2b24996628f9cf2e3be"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/06-keyboard-visible-actions.txt",
+      "bytes": 9989,
+      "sha256": "ff0ece8704af393a0e8d49f1c40dba330c042cfab079d70d5a5e249a7f8393f0"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/07-owner-entry.json",
+      "bytes": 602,
+      "sha256": "2c614885bd8c0b4f7be38200b922aa5c73bbc000802355334e3dd37ebb681a12"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/07-owner-entry.png",
+      "bytes": 115850,
+      "sha256": "21c9568528aa7b4f2af51c0e632335b14f554e82fb64d90d9a1f646447e98c66"
+    },
+    {
+      "path": "dev/grouping-ux/review/preview-r6-browser/07-owner-entry.txt",
+      "bytes": 10178,
+      "sha256": "41d1033efe745abd91d8e86f697ff63ddd652336e4b46a7c9ef40dcdc77bcf3d"
+    }
+  ]
+}

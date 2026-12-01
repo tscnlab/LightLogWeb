@@ -1,0 +1,171 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018", URL: "http://127.0.0.1:7514/?session=review-s5-r6-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		876 tab group workflow
+			877 tab (selectable, settable, boolean) Prepare, Value: 0
+			878 tab (selectable, settable, boolean) Group, Value: 0
+			879 tab (selectable, settable, boolean) Visualize, Value: 0
+			880 tab (selected, settable, boolean) Metrics, Value: 1
+			881 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		607 text Development showcase · Other grouping keys
+		608 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		609 text m9-s5-r6-c64f4596b018
+		882 container
+			883 heading Metric grouping context, Value: 1
+				884 text Metric grouping context
+			885 text Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+			886 container metric_context
+				887 text Applied metric grouping
+				888 text 2 groups
+				889 text Categories
+				890 text Categories: 2
+				891 text Observed combinations at each level: 2
+				892 text activity: 2 observed values · location: 2 observed values
+				893 text Rows per group: 2–2; median 2.
+				894 text Calendar timezone: Europe/Berlin
+				895 text Categories: activity, location; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only.
+				896 text 4 rows retained
+				897 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				898 text Date range: 2026-01-05 to 2026-01-05
+				899 text Coverage requires an intended recording window. Grouping alone does not define one.
+				900 container First 2 observed groups
+					901 table First 2 observed groups
+						902 text First 2 observed groups
+						903 row
+							904 cell
+								905 text Categories
+							906 cell
+								907 text Rows
+						908 row
+							909 cell
+								910 text "activity"="asleep"; "location"="outdoors"
+							911 cell
+								912 text 2
+						913 row
+							914 cell
+								915 text "activity"="awake"; "location"="indoors"
+							916 cell
+								917 text 2
+				918 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					919 text Participant days and missing measurements
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	603 text A | recording1
+	428 text Synthetic · factor combinations
+	848 text Id (unit not specified)
+
+The focused UI element is 0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics" [selected]
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r6-c64f4596b018
+  - text:      +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Metric grouping context" [level=1]
+      - paragraph: Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+      - strong: Applied metric grouping
+      - strong: 2 groups
+      - paragraph: Categories
+      - paragraph: "Categories: 2"
+      - paragraph: "Observed combinations at each level: 2"
+      - paragraph: "activity: 2 observed values · location: 2 observed values"
+      - paragraph: "Rows per group: 2–2; median 2."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: "Categories: activity, location; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+      - paragraph:
+        - strong: 4 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 2 observed groups":
+        - table "First 2 observed groups":
+          - caption: First 2 observed groups
+          - rowgroup:
+            - row "Categories Rows":
+              - columnheader "Categories"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"activity\"=\"asleep\"; \"location\"=\"outdoors\" 2":
+              - cell "\"activity\"=\"asleep\"; \"location\"=\"outdoors\""
+              - cell "2"
+            - row "\"activity\"=\"awake\"; \"location\"=\"indoors\" 2":
+              - cell "\"activity\"=\"awake\"; \"location\"=\"indoors\""
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- button "Toggle sidebar":
+- log
+- generic: location
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · factor combinations
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Id (unit not specified)
+- log
+- log
+- log
+- log

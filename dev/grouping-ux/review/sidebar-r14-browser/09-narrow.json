@@ -1,0 +1,14 @@
+{
+  "name": "09-narrow",
+  "actions": "320x800CSS; collapsed session sidebar; narrow cards keep single-column actions",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:11:12.744Z",
+  "geometry": {
+    "height": 800,
+    "scrollWidth": 303,
+    "scrollY": 830.5556030273438,
+    "width": 320
+  }
+}

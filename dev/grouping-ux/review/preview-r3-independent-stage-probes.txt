@@ -1,0 +1,41 @@
+R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+ggplot2 4.0.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+
+MIDNIGHT 2018-11-03 strip rows 720 
+Main: PASS 
+Strip: PASS 
+
+MIDNIGHT 2018-11-04 strip rows 660 
+Main: PASS 
+Strip: PASS 
+
+STAGE 1 whole keys category only keys category whole/only groups 2 2 
+
+STAGE 2 whole keys  only keys  whole/only groups 1 1 
+
+STAGE 3 whole keys local_date only keys local_date whole/only groups 1 1 
+
+Only-step explicit pooling and relative Add match full-prefix evaluation.
+
+EMPTY groups: 0  hierarchy: <p>No observations remain. There are no groups.</p> 
+
+ENABLED TOOLBAR:
+ <div class="llw-flow-step-tools" role="group" aria-label="Actions for step 1">
+  <span class="llw-prepare-drag-handle llw-flow-step-category" title="Drag step 1" aria-hidden="true">
+    <i class="far fa-object-group" role="presentation" aria-label="object-group icon"></i>
+  </span>
+  <span class="llw-prepare-drag-handle" title="Drag step 1" aria-hidden="true">
+    <i class="fas fa-grip-vertical" role="presentation" aria-label="grip-vertical icon"></i>
+  </span>
+  <button aria-label="Edit step 1" class="btn btn-default action-button llw-flow-step-tool llw-flow-step-edit" id="recipe_edit_step_id13eba56558641" title="Edit step 1" type="button"><span class="action-icon"><i class="fas fa-gear" role="presentation" aria-label="gear icon"></i></span></button>
+  <button aria-label="Move step 1 earlier" class="btn btn-default action-button llw-flow-step-tool llw-flow-step-up" disabled id="recipe_up_step_id13eba56558641" title="Move step 1 earlier" type="button"><span class="action-icon"><i class="fas fa-arrow-up" role="presentation" aria-label="arrow-up icon"></i></span></button>
+  <button aria-label="Move step 1 later" class="btn btn-default action-button llw-flow-step-tool llw-flow-step-down" id="recipe_down_step_id13eba56558641" title="Move step 1 later" type="button"><span class="action-icon"><i class="fas fa-arrow-down" role="presentation" aria-label="arrow-down icon"></i></span></button>
+  <button aria-label="Remove step 1" class="btn btn-default action-button llw-flow-step-tool llw-flow-step-remove" id="recipe_remove_step_id13eba56558641" title="Remove step 1" type="button"><span class="action-icon"><i class="far fa-trash-can" role="presentation" aria-label="trash-can icon"></i></span></button>
+  <button aria-checked="true" aria-label="Step 1 enabled" class="btn btn-default action-button llw-flow-step-tool llw-flow-step-toggle" id="recipe_toggle_step_id13eba56558641" role="checkbox" title="Step 1 enabled" type="button"><span class="action-icon"><i class="far fa-square-check" role="presentation" aria-label="square-check icon"></i></span></button>
+</div> 
+
+UNITS source: MEDI (varies by retained source)  preview: MEDI (lx) 

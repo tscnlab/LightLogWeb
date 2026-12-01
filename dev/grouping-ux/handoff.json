@@ -1,0 +1,96 @@
+{
+  "milestone": 9,
+  "slice": 6,
+  "checkpoint": "production_integration_and_milestone_closeout",
+  "date": "2026-12-01",
+  "status": "closed",
+  "slice_closed": true,
+  "milestone_closed": true,
+  "owner_acceptance": {
+    "instruction": "great - slice accepted. Wrap up the milestone, close running instances, commit, and push to GH.",
+    "record": "dev/grouping-ux/owner-acceptance.md"
+  },
+  "candidate": {
+    "root": "/private/tmp/llw-m9-final-r7-b8suufxy",
+    "source": "/private/tmp/llw-m9-final-r7-b8suufxy/source",
+    "build": "m9-final-r7-7ebb4ad619f9",
+    "index_sha256": "7ebb4ad619f9b7ca890274a9631ef67b1a5b357920d747a3e3115311606ffebb",
+    "files": 182,
+    "runtime": "Byte-identical to browser-reviewed R5; R7 changes only two test contracts",
+    "source_index": "dev/grouping-ux/review/final-integration/r7-source-index.json"
+  },
+  "scope": [
+    "Production Group route, session store, Prepare navigation and Dashboard integration",
+    "Applied main grouping and separately applied plotting default",
+    "Ordered grouping operations, temporal and categorical keys, exact group summaries",
+    "Accepted connected recipe editor, local settings, illustrated help and group-visible previews",
+    "Choose variables, Add photoperiod and Add metadata within Save, preview and Apply",
+    "Metadata field-name updates, applied variable counts and stable participant/day previews"
+  ],
+  "launch": {
+    "runtime_status": "stopped",
+    "stopped_milestone_instances": 15,
+    "cleanup_record": "dev/grouping-ux/review/final-integration/runtime-cleanup.json",
+    "relaunch_command": "Rscript --vanilla dev/milestone-9-integration-app.R 7538",
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23"
+  },
+  "verification": {
+    "record": "dev/grouping-ux/review/final-integration/programmer-verification.md",
+    "full_r5_package_tests": {
+      "passed": 8739,
+      "failed": 2,
+      "warnings": 5,
+      "skipped": 3
+    },
+    "r7_corrections": "Two test-only contract corrections; runtime unchanged. Full unchanged suite was not rerun.",
+    "r7_dashboard": "40 tests pass; no failures, warnings or skips",
+    "r7_glc_retry": "34 assertions pass with original deadlines; no failures, warnings or skips",
+    "r7_warning_classification": "35 assertions pass; five expected warnings from deliberately failed worker/import and cancellation paths",
+    "r7_package_check": "R CMD check --no-tests --no-manual --no-build-vignettes: Status OK, zero errors/warnings/notes. Tests verified separately.",
+    "independent_runtime_checks": "27 boundary checks and 10 actual-app simulated-session checks pass on R5 and carry to byte-identical R7 runtime",
+    "browser_console_errors": 0,
+    "browser_method": "Reviewer-directed, programmer-operated sessions; independent source/R review and evidence inspection"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_milestone_closure",
+    "report": "dev/grouping-ux/review/final-integration/r7-report.md",
+    "source_audit": "dev/grouping-ux/review/final-integration/r7-source-audit.json",
+    "open_blockers": 0,
+    "closed_findings": [
+      "M9-FINAL-R01",
+      "M9-FINAL-R02",
+      "M9-FINAL-R03",
+      "M9-FINAL-R04",
+      "M9-S6-UX-R18"
+    ],
+    "nonblocking_followups": [
+      "M9-FINAL-R05: subdued group-count badges in dark mode"
+    ]
+  },
+  "performance": {
+    "record": "dev/grouping-ux/review/final-integration/browser-r5/day-switch-timing.json",
+    "claim": "One populated warm day change settled by 1.833 seconds; an upper bound including polling, not a latency distribution"
+  },
+  "remaining_limits": [
+    "Grouping-key reorder is pointer-only by owner direction; recipe arrows retain their scope",
+    "Compact recipe actions use the accepted 28rem container-width proxy",
+    "Coverage still requires an intended recording window",
+    "Visualization, summary and exposure-metric engines remain later milestones"
+  ],
+  "delivery": {
+    "authorized_target": "origin/dev",
+    "verification": "Final staged index is independently checked before commit; push result is verified against the remote ref",
+    "excluded_unrelated_changes": [
+      "manifest.json",
+      "renv.lock",
+      "dev/brand/candidates/",
+      "Rplots.pdf",
+      "man/man.Rproj"
+    ],
+    "deployment": false
+  },
+  "required_next_checkpoints": [],
+  "previous_handoff": "dev/grouping-ux/review/final-integration/accepted-r16-handoff-archived.json",
+  "owner_checks": "dev/grouping-ux/owner-checks.md"
+}

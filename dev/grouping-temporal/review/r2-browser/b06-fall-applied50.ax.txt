@@ -1,0 +1,54 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc", URL: "http://127.0.0.1:7504/?session=review-s4-r2-batch-b".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc, URL: 127.0.0.1:7504/?session=review-s4-r2-batch-b
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r2-82724f84bfdc
+		551 container
+			552 heading Your groups at a glance, Value: 1
+				553 text Your groups at a glance
+			554 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			555 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			556 heading Default for plotting, Value: 2
+				557 text Default for plotting
+			558 container grouping-plot_controls
+				559 Display grouping rule
+					560 container
+						561 radio button 1
+					562 container
+						563 radio button 0
+					564 container
+						565 radio button 0
+					566 container
+						567 radio button 0
+			568 button (disabled) Apply plot default
+			569 text Plot defaults do not change the main grouping or prepared observations.
+			570 container grouping-overview
+				571 container First 20 observed groups
+				572 button (collapsed) Secondary Actions: Expand
+		59 container bslib-sidebar-1532
+			60 text Session dataset
+			61 text Offline example
+			192 container
+				193 text Synthetic · 25-hour day
+				194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			159 container source_context
+				547 text Synthetic · 25-hour day
+				548 text 1,500 applied rows
+				549 text Europe/Berlin
+				550 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	199 text A | synthetic-recording
+	200 text Synthetic · 25-hour day
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

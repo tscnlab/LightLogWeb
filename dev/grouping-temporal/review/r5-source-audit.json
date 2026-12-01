@@ -1,0 +1,18 @@
+{
+  "build": "m9-s4-r5-62443de9ecef",
+  "source": "/private/tmp/llw-m9-s4-r5-ve80w3dh/source",
+  "date_utc": "2026-11-25T14:45:07.885564+00:00",
+  "files_checked": 169,
+  "index_sha256": "62443de9ecefa4ffcf71d90f79c8a741fb7f83814ea961d2884792c4000d337d",
+  "matches_release": true,
+  "mismatches": [],
+  "changed_from_r4": [
+    "R/m_prepare.R",
+    "R/preparation-flow.R",
+    "R/preparation-ui.R",
+    "tests/testthat/test-prepare-module.R"
+  ],
+  "method": "Independent Python stdlib checksum audit only, no scientific calculation.",
+  "final_recheck_utc": "2026-11-25T14:50:00.284585+00:00",
+  "final_recheck_mismatches": []
+}

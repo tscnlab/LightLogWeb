@@ -1,0 +1,155 @@
+--- r12/R/m_prepare.R
++++ r13/R/m_prepare.R
+@@ -739,6 +739,7 @@
+     recipe_render <- shiny::reactiveVal(0L)
+     auto_preview <- shiny::reactiveVal(FALSE)
+     view_loading <- shiny::reactiveVal(NULL)
++    view_loading_origin <- NULL
+     automatic_day <- shiny::reactiveVal(TRUE)
+     last_view <- shiny::reactiveVal(NULL)
+     group_display <- shiny::reactiveVal(FALSE)
+@@ -1697,23 +1698,22 @@
+         step = input$plot_step %||% "all"
+       )
+       # Unchanged browser values do not send another input event.
++      view_loading_origin <<- selected
+       view_loading(if (identical(selected, expected)) NULL else expected)
+       steps <- recipe()$steps
+       choices <- preparation_comparison_choices(recipe())
+-      shiny::updateSelectInput(
+-        session,
++      update_choices(
+         "plot_step",
+         choices = choices,
+-        selected = expected$step
+-      )
+-      shiny::updateSelectizeInput(
+-        session,
++        selected = expected$step,
++        fun = shiny::updateSelectInput
++      )
++      update_choices(
+         "plot_id",
+         choices = unique(view$days$Id),
+         selected = expected$id
+       )
+-      shiny::updateSelectizeInput(
+-        session,
++      update_choices(
+         "plot_day",
+         choices = view$days$Day[view$days$Id == expected$id],
+         selected = expected$day
+@@ -1821,9 +1821,6 @@
+         current$comparison$view <- value$view
+         preview(current)
+         publish_view(value$view)
+-        notice(
+-          "Day view updated. Recipe counts still describe all observations."
+-        )
+       } else {
+         on_commit(value$candidate, value$binding)
+         notice(
+@@ -1939,7 +1936,7 @@
+         focus_variable = requested_focus(),
+         view_cache = if (action == "view") view_cache else NULL
+       ))
+-      notice(
++      if (action != "view") notice(
+         if (task$state() == "cancelled" && busy())
+           "Retry queued. Waiting for the cancelled worker to release." else
+           paste("Queued:", action, "from immutable source data.")
+@@ -2391,8 +2388,18 @@
+         )
+         expected <- view_loading()
+         if (!is.null(expected)) {
+-          if (identical(selected, expected)) view_loading(NULL)
+-          return()
++          if (identical(selected, expected)) {
++            view_loading(NULL)
++            return()
++          }
++          # A browser acknowledgement may arrive one control at a time. Only
++          # old/expected values belong to that transaction. A different choice
++          # is a new user request and must replace the in-flight view.
++          acknowledging <- all(vapply(names(expected), function(name)
++            identical(selected[[name]], expected[[name]]) ||
++              identical(selected[[name]], view_loading_origin[[name]]), logical(1)))
++          if (acknowledging) return()
++          view_loading(NULL)
+         }
+         if (
+           !preparation_preview_matches(preview(), dataset(), recipe()) ||
+@@ -3047,7 +3054,7 @@
+             "Browsing another operation. Adjust current step replaces the selected step; Save as new step adds it." else
+           "Saved in your recipe."
+         ui_state$has_steps <- if (has_steps) "yes" else "no"
+-        ui_state$work_active <- if (active) "yes" else "no"
++        ui_state$work_active <- if (active && !view_updating()) "yes" else "no"
+         ui_state$preview_ready <- if (current) "yes" else "no"
+         ui_state$preview_visible <- if (!loading && !dirty() &&
+           preparation_preview_matches(value, record, saved) &&
+@@ -3079,7 +3086,7 @@
+             value$comparison$after$rows == 0L ||
+             identical(saved, record$recipe),
+           label = if (has_steps && identical(saved, record$recipe))
+-            "Applied" else if (active) "Updating preview\u2026" else "Apply"
++            "Applied" else if (active && !view_updating()) "Updating preview\u2026" else "Apply"
+         )
+         update_button("undo_edit", disabled = !length(recipe_history()))
+         update_button(
+@@ -3132,7 +3139,7 @@
+     shiny::outputOptions(output, "form_loading", suspendWhenHidden = FALSE)
+     status_message <- shiny::reactive({
+       status <- task$status()
+-      text <- if (isTRUE(ui_state$pending)) notice() else if (busy()) {
++      text <- if (view_updating()) notice() else if (isTRUE(ui_state$pending)) notice() else if (busy()) {
+         if (status$state == "cancelled")
+           "Cancelled worker is draining. You may queue one retry." else
+           paste(
+@@ -3141,7 +3148,7 @@
+             "- you may cancel or switch datasets."
+           )
+       } else notice()
+-      active <- isTRUE(ui_state$active)
++      active <- isTRUE(ui_state$active) && !view_updating()
+       severity <- if (active) "info" else notice_level()
+       recovery <- if (
+         severity == "error" && status$state == "error" && !dirty()
+--- r12/tests/testthat/test-preparation-review-feedback.R
++++ r13/tests/testthat/test-preparation-review-feedback.R
+@@ -95,6 +95,7 @@
+       session$flushReact()
+       expect_identical(output$preview_visible, "yes")
+       expect_identical(output$preview_ready, "no")
++      expect_identical(output$work_active, "no")
+       expect_identical(impact_snapshot(), summary)
+       pending(NULL); session$flushReact()
+       expect_identical(output$preview_ready, "yes")
+@@ -104,3 +105,27 @@
+       pending(NULL)
+     })
+ })
++
++test_that("a new participant is not discarded while a normalized day awaits acknowledgement", {
++  record <- shiny::reactiveVal(m8_record())
++  runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0), start_workers = FALSE)
++  on.exit(runtime$cleanup(), add = TRUE)
++  shiny::testServer(prepare_server,
++    args = list(dataset = shiny::reactive(record()), runtime = runtime, on_commit = m8_commit(record)), {
++      result <- session$getReturned()
++      m8_wait(session, function() !is.null(result$context()))
++      m8_set_form(session, result$context())
++      session$setInputs(preview = 1L)
++      m8_wait(session, function() !is.null(result$preview()) && !result$active())
++      initial <- result$preview()$comparison$view
++      session$setInputs(plot_id = initial$id, plot_day = as.character(initial$day), plot_step = "all")
++      normalized <- initial
++      normalized$day <- setdiff(initial$days$Day[initial$days$Id == initial$id], as.character(initial$day))[[1L]]
++      publish_view(normalized)
++      expect_false(is.null(view_loading()))
++      target <- setdiff(unique(initial$days$Id), initial$id)[[1L]]
++      session$setInputs(plot_id = target)
++      m8_wait(session, function() identical(result$preview()$comparison$view$id, target) && !result$active())
++      expect_identical(result$preview()$comparison$view$id, target)
++    })
++})

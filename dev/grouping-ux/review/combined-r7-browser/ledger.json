@@ -1,0 +1,40 @@
+{
+  "build": "m9-s6-combined-r7-7650abe0e367",
+  "tab": "18",
+  "url": "http://127.0.0.1:7525/?session=independent-directed-r7",
+  "geometry_css": {
+    "width": 1422,
+    "height": 800
+  },
+  "method": "Root operated CUA under independent reviewer directions; screenshots are raw viewport JPG and full DOM TXT, taken consecutively after actions. Reviewer has no direct browser access.",
+  "captures": {
+    "01-default": "Fresh review tab on default IZTECH; initial settled build.",
+    "02-choose-required": "Selected variables/metadata fixture; Choose variables, Drop selected temperature; confirmed 6 of 7 retained and required reasons.",
+    "03-variables-saved": "Clicked Add step and preview once; waited ready; opened Preview sample, 96 retained rows.",
+    "04a-photoperiod-click-unsettled": "Add step followed immediately by photoperiod catalogue click in same CUA call did not leave catalogue. Captured before retry; no Save or Apply retry.",
+    "04-photoperiod-plan": "Separate settled catalogue click opened Add photoperiod; metadata 2 of 2 location matches.",
+    "05-photoperiod-saved": "Clicked Add step and preview once, waited 2 saved and ready; generated columns shown.",
+    "06-search-reset": "Default selected Sex field; fill participant_sex then Ctrl/Meta+A + pressSequentially produced empty query and full list.",
+    "06b-search-after-clearing-selection": "Native Backspace cleared selected field. Native pressSequentially participant_sex yielded only Sex result. Subsequent fill cohort yielded only Cohort.",
+    "07-metadata-source": "Clicked Cohort result, selected Original source layer.",
+    "08-metadata-effective": "Selected Effective layer and typed output cohort.",
+    "09-metadata-saved": "Clicked Add step and preview once; waited 3 saved and ready.",
+    "10-group-before-apply": "Group tab before Apply, 96rows, 2groups.",
+    "11-metrics-before-apply": "Metrics tab before Apply, 96rows, 2groups.",
+    "12-applied": "Returned Prepare and clicked Apply exactly once. Settled button renamed Applied; all three cards Applied.",
+    "13-group-applied": "Group after Apply, same grouping/rows as these operations retain observations.",
+    "14-metrics-applied": "Metrics after Apply, same grouping/rows.",
+    "15-metadata-retained": "Returned Prepare, Edit step3, retained Cohort field / Effective layer / output cohort.",
+    "16-overlap-overlay": "Repeated/overlapping fixture, Show groups on; overlay.",
+    "17-only-step2-identities": "Only step 2, B3 missing and G1 asleep selected, 3 before and 5 after.",
+    "18-only-step2-split": "Immediate split transition; transient empty plot. Superseded by18b.",
+    "18b-split-settled": "Two rendered split images,3\u21925context,2-row strip; additional full-page screenshot.",
+    "19-whole-restored": "Whole recipe restored, Source1\u2192After5.",
+    "20-g100-search": "Many-groups fixture. Prior G1 index carried on fixture switch, so Backspace cleared it first; typed G100 directly, exact option returned beyond first50.",
+    "21-g100-selected": "ArrowDown+Enter selected G100; exact01:39\u201301:40identity,6rows; density legend max5; full screenshot.",
+    "22-participant-switch": "S001\u2192S002. Fast polling capped too early; not a valid latency observation.",
+    "23-date-switch": "S002 Jan12; both plot and strip rendered image src changed in1065ms including CUA/polling overhead.",
+    "24-participant-settled": "S002\u2192S003 retained Jan12. Both-image-change condition did not complete because strip may remain identical on same date.15s timeout is not app latency; selectedparticipant/plot state captured.",
+    "25-show-groups-retained-off": "Turned groups off, switched to variables fixture and back to IZTECH; checkbox remains unchecked."
+  }
+}

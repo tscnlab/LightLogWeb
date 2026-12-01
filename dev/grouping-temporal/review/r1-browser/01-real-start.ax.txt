@@ -1,0 +1,145 @@
+Browser tab: 6, Title: "LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c", URL: "http://127.0.0.1:7503/?session=review-s4-r1".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r1-5376f0eb4b2c
+		14 container
+			67 text Full offline IZTECH recordings. The starting recipe uses recording days beginning at 06:00. Only grouping changes; all original rows remain.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					19 text Build a recipe. Review its effect. Apply when ready.
+				68 container prepare-heading
+					69 text WORKING DATASET
+					70 text IZTECH · 3 participants
+					71 text 27,360 source rows 27,360 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							72 text 
+						24 text Your recipe
+					73 container prepare-recipe_list
+						74 text 1 saved step(s) · 1 enabled
+						75 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							76 text 
+						28 text Original data
+						29 container circle-info icon
+							77 text 
+					78 Description: Select a step to edit, ID: prepare-selected_step
+						79 text Select a step to edit
+						80 container
+							81 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Recording day · start 06:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							82 container object-group icon
+								83 text 
+							84 text  1. Group observations: set Participant → Recording day · start 06:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					31 button plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							85 text +
+						34 text Add step
+					86 text Selected step
+					87 button pen icon Edit, ID: prepare-edit
+						88 container pen icon
+							89 text 
+						90 text Edit
+					91 button arrow-up icon Earlier, ID: prepare-up
+						92 container arrow-up icon
+							93 text 
+						94 text Earlier
+					95 button arrow-down icon Later, ID: prepare-down
+						96 container arrow-down icon
+							97 text 
+						98 text Later
+					99 button Enable / disable, ID: prepare-toggle
+					100 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							101 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				102 text Preview is ready. Review the comparison before Apply.
+				41 container tab-3880-1
+					42 text REVIEW & APPLY
+					43 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						44 text See the effect of your recipe
+					45 text Inspect the saved recipe, then apply it to your prepared dataset.
+				46 container Recipe preview
+					47 container
+						48 heading chart-line icon Recipe preview, Value: 3
+							49 container chart-line icon
+								103 text 
+							51 text Recipe preview
+						52 text Save a step to refresh. Apply when ready.
+						53 button Apply, ID: prepare-apply
+					54 container
+						104 container prepare-grouping_preview
+							105 text Grouping after this recipe
+							106 text 22 groups
+							107 text Participant → Recording day
+							108 text Participant: 3 · Recording day: 15
+							109 text Observed combinations at each level: 3 → 22
+							110 text Rows per group: 360–1,440; median 1,440.
+							111 text Calendar timezone: Europe/Istanbul
+							112 text Recording days start at 06:00:00 local time and use the start date.
+						113 container prepare-impact_summary
+							114 text Rows retained
+							115 text 27,360
+							116 text from 27,360 source rows
+							117 text Rows removed
+							118 text 0
+							119 text 0% of source rows
+							120 text Participants
+							121 text 3
+							122 text of 3 in source
+						123 tab group
+							124 tab (selected, settable, boolean) Plot, Value: 1
+							125 tab (selectable, settable, boolean) Variable history, Value: 0
+							126 tab (selectable, settable, boolean) Measures, Value: 0
+							127 tab (selectable, settable, boolean) Source sample, Value: 0
+							128 tab (selectable, settable, boolean) Preview sample, Value: 0
+						129 container tab-9864-1
+							130 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								131 container sliders icon
+									132 text 
+								133 text  Comparison and day
+							134 Description: Plot view, ID: prepare-plot_layout
+								135 text Plot view
+								136 container
+									137 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									138 text Overlay
+								139 container
+									140 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									141 text Split view
+							142 image Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 1440 source rows removed; 0 retained EVENT values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. 
+						143 button (collapsed) Preview details, Secondary Actions: Expand
+							144 text Preview details
+					145 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-3828
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			146 container source_context
+				147 text IZTECH · 3 participants
+				148 text 27,360 applied rows
+				149 text Europe/Istanbul
+				150 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	151 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1

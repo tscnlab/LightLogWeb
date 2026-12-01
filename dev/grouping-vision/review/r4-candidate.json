@@ -1,0 +1,8 @@
+{
+  "build": "m9-s1-r4-59829f187a54",
+  "frozen_source": "/private/tmp/llw-m9-s1-r4-mgriphwn/source",
+  "source_index_sha256": "59829f187a545133a7fde513e91e49307203c2cfcb6005b5d628041e95c9b0ac",
+  "url": "http://127.0.0.1:7485/",
+  "review": "pending",
+  "next_gate": "owner direction; Slice 2 not authorized"
+}

@@ -1,0 +1,177 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | preparation-review-feedback                                    
+⠋ |          1 | preparation-review-feedback                                    
+⠏ | 5        5 | preparation-review-feedback                                    Loading required package: shiny
+
+⠴ | 5       11 | preparation-review-feedback                                    
+⠧ | 5       13 | preparation-review-feedback                                    
+⠇ | 5       14 | preparation-review-feedback                                    
+⠋ | 5       16 | preparation-review-feedback                                    
+⠼ | 5       20 | preparation-review-feedback                                    
+✖ | 5       20 | preparation-review-feedback [9.7s]
+────────────────────────────────────────────────────────────────────────────────
+Failure ('test-preparation-review-feedback.R:12:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_after` to equal `c(4, 8, 9)`.
+Differences:
+  `actual`: 3.0 5.0 6.0
+`expected`: 4.0 8.0 9.0
+
+
+Failure ('test-preparation-review-feedback.R:13:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_added` to equal `c(0, 4, 1)`.
+Differences:
+  `actual`: 0.0 2.0 1.0
+`expected`: 0.0 4.0 1.0
+
+
+Failure ('test-preparation-review-feedback.R:14:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_removed` to equal `c(ncol(raw) - 4, 0, 0)`.
+Differences:
+  `actual`: 4.0 1.0 3.0
+`expected`: 3.0 0.0 0.0
+
+
+Failure ('test-preparation-review-feedback.R:15:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$column_changes$retained` to have the same values as `c("Id", "Datetime", "MEDI", "file_group_id")`.
+Actual: "Id", "MEDI", "file_group_id"
+Expected: "Id", "Datetime", "MEDI", "file_group_id"
+Absent: "Datetime"
+
+Failure ('test-preparation-review-feedback.R:16:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$column_changes$added` to have the same values as `c("dawn", "dusk", "photoperiod", "photoperiod.state", "cohort")`.
+Actual: "photoperiod", "photoperiod.state", "cohort"
+Expected: "dawn", "dusk", "photoperiod", "photoperiod.state", "cohort"
+Absent: "dawn", "dusk"
+────────────────────────────────────────────────────────────────────────────────
+
+⠏ |          0 | prepare-module                                                 
+⠋ |          1 | prepare-module                                                 
+⠙ |          2 | prepare-module                                                 
+⠸ |          4 | prepare-module                                                 
+⠼ |          5 | prepare-module                                                 
+⠹ |         13 | prepare-module                                                 
+⠼ |         15 | prepare-module                                                 
+⠹ |         23 | prepare-module                                                 
+⠴ |         26 | prepare-module                                                 
+⠦ |         27 | prepare-module                                                 
+⠙ |         32 | prepare-module                                                 
+⠇ |         39 | prepare-module                                                 
+⠋ |         41 | prepare-module                                                 
+⠸ |         44 | prepare-module                                                 
+⠴ |         46 | prepare-module                                                 
+⠦ |         47 | prepare-module                                                 
+⠋ |         51 | prepare-module                                                 
+⠴ |         56 | prepare-module                                                 
+⠦ |         57 | prepare-module                                                 
+⠏ |         60 | prepare-module                                                 
+⠋ |         61 | prepare-module                                                 
+⠙ |         62 | prepare-module                                                 
+⠹ |         63 | prepare-module                                                 
+⠼ |         65 | prepare-module                                                 
+⠴ |         66 | prepare-module                                                 
+⠙ |         72 | prepare-module                                                 
+⠹ |         73 | prepare-module                                                 
+⠏ |         80 | prepare-module                                                 
+⠙ |      1  81 | prepare-module                                                 
+⠋ |      1  90 | prepare-module                                                 
+⠸ |      1  93 | prepare-module                                                 
+⠦ |      1  96 | prepare-module                                                 
+⠇ |      1  98 | prepare-module                                                 
+⠙ |      1 101 | prepare-module                                                 
+⠸ |      1 103 | prepare-module                                                 
+⠴ |      1 105 | prepare-module                                                 
+⠧ |      1 107 | prepare-module                                                 
+⠇ |      1 108 | prepare-module                                                 
+⠴ |      1 115 | prepare-module                                                 
+⠇ |      1 118 | prepare-module                                                 
+⠋ |      1 120 | prepare-module                                                 
+⠹ |      1 122 | prepare-module                                                 
+⠸ |      1 123 | prepare-module                                                 
+⠧ |      1 127 | prepare-module                                                 
+⠏ |      1 129 | prepare-module                                                 
+⠋ |      1 130 | prepare-module                                                 
+⠹ |      1 132 | prepare-module                                                 
+⠸ |      1 133 | prepare-module                                                 
+⠧ |      1 137 | prepare-module                                                 
+⠏ |      1 139 | prepare-module                                                 
+⠋ |      1 140 | prepare-module                                                 
+⠼ |      1 144 | prepare-module                                                 
+⠋ |      1 150 | prepare-module                                                 
+⠼ |      1 154 | prepare-module                                                 
+⠴ |      1 155 | prepare-module                                                 
+⠇ |      1 158 | prepare-module                                                 
+⠹ |      1 162 | prepare-module                                                 
+⠼ |      1 164 | prepare-module                                                 
+⠴ |      1 165 | prepare-module                                                 
+⠧ |      1 167 | prepare-module                                                 
+⠏ |      1 169 | prepare-module                                                 
+⠙ |      1 171 | prepare-module                                                 
+⠹ |      1 172 | prepare-module                                                 
+⠦ |      1 176 | prepare-module                                                 
+⠙ |      1 191 | prepare-module                                                 
+⠦ |      1 196 | prepare-module                                                 
+⠧ |      1 197 | prepare-module                                                 
+⠇ |      1 198 | prepare-module                                                 
+⠹ |      1 202 | prepare-module                                                 
+⠴ |      1 205 | prepare-module                                                 
+⠧ |      1 207 | prepare-module                                                 
+⠏ |      1 209 | prepare-module                                                 
+⠹ |      1 212 | prepare-module                                                 
+⠧ |      1 217 | prepare-module                                                 
+⠏ |      1 219 | prepare-module                                                 
+⠙ |      1 221 | prepare-module                                                 
+⠹ |      1 222 | prepare-module                                                 
+⠦ |      1 226 | prepare-module                                                 
+⠇ |      1 228 | prepare-module                                                 
+⠋ |      1 230 | prepare-module                                                 
+⠹ |      1 232 | prepare-module                                                 
+⠴ |      1 235 | prepare-module                                                 
+⠦ |      1 236 | prepare-module                                                 
+⠙ |      1 241 | prepare-module                                                 
+✔ |      1 242 | prepare-module [83.3s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 93.0 s
+
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• mirai worker sockets are unavailable (1): 'test-prepare-module.R:385:3'
+
+── Failed tests ────────────────────────────────────────────────────────────────
+Failure ('test-preparation-review-feedback.R:12:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_after` to equal `c(4, 8, 9)`.
+Differences:
+  `actual`: 3.0 5.0 6.0
+`expected`: 4.0 8.0 9.0
+
+
+Failure ('test-preparation-review-feedback.R:13:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_added` to equal `c(0, 4, 1)`.
+Differences:
+  `actual`: 0.0 2.0 1.0
+`expected`: 0.0 4.0 1.0
+
+
+Failure ('test-preparation-review-feedback.R:14:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$steps$variables_removed` to equal `c(ncol(raw) - 4, 0, 0)`.
+Differences:
+  `actual`: 4.0 1.0 3.0
+`expected`: 3.0 0.0 0.0
+
+
+Failure ('test-preparation-review-feedback.R:15:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$column_changes$retained` to have the same values as `c("Id", "Datetime", "MEDI", "file_group_id")`.
+Actual: "Id", "MEDI", "file_group_id"
+Expected: "Id", "Datetime", "MEDI", "file_group_id"
+Absent: "Datetime"
+
+Failure ('test-preparation-review-feedback.R:16:3'): variable impact counts real columns at every step and for the whole recipe
+Expected `c$column_changes$added` to have the same values as `c("dawn", "dusk", "photoperiod", "photoperiod.state", "cohort")`.
+Actual: "photoperiod", "photoperiod.state", "cohort"
+Expected: "dawn", "dusk", "photoperiod", "photoperiod.state", "cohort"
+Absent: "dawn", "dusk"
+
+[ FAIL 5 | WARN 0 | SKIP 1 | PASS 262 ]
+Error:
+! Test failures.
+Execution halted

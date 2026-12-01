@@ -1,0 +1,178 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+shiny 1.14.0 
+bslib 0.11.0 
+sortable 0.6.0 
+testthat 3.3.2 
+Input dev/fixtures/melidos-iztech-light-glasses-1minute.rds SHA256 sha256:939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8 
+grouping: ...............................................................................................Loading required package: shiny
+.....................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-grouping.R assertions 132 failed 0 errors 0 skipped 0 
+preparation-aggregation: ................................................................................................................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-aggregation.R assertions 320 failed 0 errors 0 skipped 0 
+preparation-derived: ............................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+..`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+.......................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+............................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-derived.R assertions 241 failed 0 errors 0 skipped 0 
+preparation-filters: ............No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..No groups are left after removing insufficient groups
+...This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+...No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..No groups are left after removing insufficient groups
+...This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+.........This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+...No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..No groups are left after removing insufficient groups
+...This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+.........This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+...No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..No groups are left after removing insufficient groups
+...This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+....This dataset has implicit gaps. Please make sure to convert them to explicit gaps or that you really know what you are doing
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has implicit gaps. Please make sure to convert them to explicit gaps or that you really know what you are doing
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+No groups are left after removing insufficient groups
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+...................No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+....This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+....This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+......This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+....No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+......This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+....No groups are left after removing insufficient groups
+No groups are left after removing insufficient groups
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+This dataset has irregular or singular data. Singular data will automatically be removed. If you are uncertain about irregular data, you can check them with `gap_finder`, `gap_table`, and `gg_gaps`.
+..........................No groups are left after removing insufficient groups
+...
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-filters.R assertions 171 failed 0 errors 0 skipped 0 
+preparation-gap-preview: ................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-gap-preview.R assertions 32 failed 0 errors 0 skipped 0 
+preparation-grouping: .............................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-grouping.R assertions 93 failed 0 errors 0 skipped 0 
+preparation-integration: ...............................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-integration.R assertions 79 failed 0 errors 0 skipped 0 
+preparation-owner-review: ..........................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-owner-review.R assertions 154 failed 0 errors 0 skipped 0 
+preparation-time: .....................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-time.R assertions 229 failed 0 errors 0 skipped 0 
+preparation-values: ........................................................................................................................................................................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+...................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-values.R assertions 331 failed 0 errors 0 skipped 0 
+preparation-variability: .............................................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation-variability.R assertions 253 failed 0 errors 0 skipped 0 
+preparation: ................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-preparation.R assertions 192 failed 0 errors 0 skipped 0 
+prepare-flow: ......................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-prepare-flow.R assertions 54 failed 0 errors 0 skipped 0 
+prepare-module: ..................................................................................W.W............W.....................................................................................................................................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:411:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:420:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:444:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-prepare-module.R assertions 263 failed 0 errors 0 skipped 0 
+session-model: .............................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-session-model.R assertions 141 failed 0 errors 0 skipped 0 
+FIXTURE Synthetic · hourly coverage recipe source rows 1440 preview rows 1380 groups 1 
+FIXTURE IZTECH · 3 participants source rows 27360 preview rows 27360 groups 19 
+FIXTURE IZTECH · 1 participant source rows 10080 preview rows 10080 groups 7 
+FIXTURE Empty prepared dataset source rows 0 preview rows 0 groups 0 
+TOTAL assertions 2685 skipped 0 failed FALSE 

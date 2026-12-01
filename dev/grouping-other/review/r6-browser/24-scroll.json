@@ -1,0 +1,26 @@
+{
+  "horizontal": {
+    "before": {
+      "clientWidth": 212,
+      "scrollLeft": 0,
+      "scrollWidth": 212
+    },
+    "after": {
+      "clientWidth": 212,
+      "scrollLeft": 0,
+      "scrollWidth": 212
+    }
+  },
+  "vertical": {
+    "before": {
+      "clientHeight": 367,
+      "scrollHeight": 785,
+      "scrollTop": 0
+    },
+    "after": {
+      "clientHeight": 367,
+      "scrollHeight": 785,
+      "scrollTop": 15.555556297302246
+    }
+  }
+}

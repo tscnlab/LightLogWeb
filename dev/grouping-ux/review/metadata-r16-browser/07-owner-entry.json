@@ -1,0 +1,16 @@
+{
+  "name": "07-owner-entry",
+  "actions": "Fresh untouched owner entry. Default stored IZTECH metadata; 192 rows, 7 variables, 6 groups.",
+  "tab": "32",
+  "url": "http://127.0.0.1:7535/?session=owner-s6-metadata-r16-20261201",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r16-71e54fb051a2",
+  "time": "2026-12-01T15:31:46.955Z",
+  "state": {
+    "field": "",
+    "height": 800,
+    "layer": "effective",
+    "name": "",
+    "scrollY": 0,
+    "width": 1422
+  }
+}

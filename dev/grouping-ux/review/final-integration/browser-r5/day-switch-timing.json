@@ -1,0 +1,19 @@
+{
+  "elapsed_ms": 1833,
+  "day": "2024-12-25",
+  "plots": [
+    {
+      "changed": true,
+      "id": "prepare-plot",
+      "ready": true
+    },
+    {
+      "changed": true,
+      "id": "prepare-group_strip",
+      "ready": true
+    }
+  ],
+  "status": [],
+  "method": "Single warm-run upper bound: selected Date equals 2024-12-25 and both updated plot images are loaded, nonempty and no longer recalculating by 1833 ms. Thirty bounded DOM checks included an unavailable status-role predicate, so this is not an exact first-settle time. Full-page screenshot verifies both plotted date labels. No latency distribution claim.",
+  "status_role_available": false
+}

@@ -1,0 +1,35 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+shiny 1.15.0 
+jsonlite 2.0.0 
+Inputs: declared synthetic records in this script. Frozen source: /private/tmp/llw-m9-s5-r7-vt9yljmh/source 
+
+CASE: fresh choices omit Recording, saved registry and named removal remain 
+PASS
+
+CASE: saved Recording still qualifies reused identifiers and retains missing components 
+  source               recording rows
+1    "a"       "a" / "p" / "one"    1
+2    "a"       "a" / "p" / "two"    2
+3    "a"   "a" / "p" / (unknown)    1
+4    "a"       "a" / "q" / "one"    1
+5    "b"       "b" / "p" / "one"    1
+6    "b"       "b" / "p" / "two"    1
+7   <NA> (unknown) / "p" / "one"    1
+PASS
+
+CASE: legacy relative replay and JSON preserve the original key rather than converting columns 
+PASS
+
+CASE: legacy custom copy survives main edit, deselection and source rebind 
+PASS
+
+CASE: Prepare loads and saves unchanged legacy step, applies it, and still permits removal 
+Loading required package: shiny
+PASS
+
+CASE: Group module offers saved Recording only when present in the loaded template 
+PASS
+
+FAILED CASES: 0 

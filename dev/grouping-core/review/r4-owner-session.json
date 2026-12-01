@@ -1,0 +1,16 @@
+{
+  "url": "http://127.0.0.1:7496/?session=owner-closed-s2-r4",
+  "title": "LightLogWeb · Grouping core m9-s2-r4-c5337ffac95b",
+  "actions": "Fresh owner session at normal viewport; no state carried over from reviewer or previous owner build.",
+  "viewport": {
+    "active": {
+      "id": "",
+      "tag": "BODY",
+      "text": null
+    },
+    "documentWidth": 1405,
+    "height": 800,
+    "width": 1422
+  },
+  "console": []
+}

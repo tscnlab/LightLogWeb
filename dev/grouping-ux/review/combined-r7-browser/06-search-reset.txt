@@ -1,0 +1,1116 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-combined-r7-7650abe0e367
+  - tabpanel:
+    - main:
+      - generic: "Work on measurement values: choose variables, add photoperiod from two recording locations, or search for cohort in metadata. Save to preview, then Apply. The original date.for.photoperiod column is intentionally present."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · variables and metadata
+        - generic: 96 source rows
+        - generic: 96 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 2 saved step(s) · 2 enabled
+          - paragraph: Select a step to show its actions. Drag its category icon to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - text:    
+              - checkbox "Step 1 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "1. Choose variables: drop temperature Preview"'
+            - generic: "1. Choose variables: drop temperature"
+            - generic: Preview
+            - group "Actions for step 2":
+              - generic: 
+              - button "Edit step 2":
+                - generic "gear icon": 
+              - button "Move step 2 earlier":
+                - generic "arrow-up icon": 
+              - button "Move step 2 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 2":
+                - generic "trash-can icon": 
+              - checkbox "Step 2 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "2. Add photoperiod: metadata coordinates · 6 degrees Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total" [checked]'
+            - generic: "2. Add photoperiod: metadata coordinates · 6 degrees"
+            - generic: Preview
+            - generic: 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Preview is ready. Review the comparison before Apply.
+        - text: 
+        - text:                                =   
+        - tabpanel:
+          - heading "Add metadata" [level=3]:
+            - generic: Add metadata
+          - generic: Define next step
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:               
+          - tabpanel:
+            - generic:      
+            - text:    
+            - generic: Find a metadata field
+            - generic: Example study · Participants · Participant Sex · [female, male]
+            - combobox "Find a metadata field" [expanded] [active]:
+              - listbox:
+                - option "Example study · Participants · Participant Sex · [female, male]"
+                - option "Example study · Participants · Cohort · [Morning, Evening]"
+                - option "Example study · Participants · Participant Label · [no matched values]"
+                - option "Example study · Devices · Device Model · [Example logger]"
+                - option "Example study · Devices · Device Manufacturer · [no matched values]"
+                - option "Example study · Dataset / site · Latitude · [48.14, 60.17]"
+                - option "Example study · Dataset / site · Longitude · [11.58, 24.94]"
+                - option "Example study · Dataset / site · Timezone · [Europe/Berlin]"
+                - option "Example study · Dataset / site · Title · [no matched values]"
+                - option "Example study · Dataset / site · Site · [no matched values]"
+                - option "Example study · Dataset / site · Country · [no matched values]"
+                - option "Example study · Recordings · Id · [P1, P2]"
+                - option "Example study · Recordings · Participant Internal Id · [P1, P2]"
+                - option "Example study · Recordings · Dataset Internal Id · [D1, D2]"
+                - option "Example study · Recordings · Device Internal Id · [L1, L2]"
+                - option "Example study · Datasets · Participant Internal Id · [P1, P2]"
+                - option "Example study · Datasets · Dataset Internal Id · [D1, D2]"
+            - generic: Metadata values
+            - generic: Effective (including edits)
+            - combobox "Metadata values"
+            - generic: New variable name
+            - textbox "New variable name": metadata_value
+            - strong: Example study · Participants · Participant Sex
+            - paragraph: "Source scope: study"
+            - paragraph: "Join identity: Id + file_group_id"
+            - paragraph: 2 of 2 source recording identities have a value. 0 ambiguous matches.
+            - paragraph: "Examples: female, male"
+            - paragraph: Adds one value per observation using its recorded identity. Unmatched observations keep NA; duplicate metadata matches must be resolved first.
+            - generic "How this step works"
+          - text:    
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Ready to add a new step.
+          - alert
+          - text: 
+          - button "plus icon Add step and preview":
+            - generic "plus icon": +
+            - text: Add step and preview
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply"
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - generic "▸ Grouping after this recipe 2 groups":
+            - text: ▸
+            - strong: Grouping after this recipe
+            - strong: 2 groups
+          - generic: Rows retained
+          - strong: "96"
+          - generic: from 96 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "2"
+          - generic: of 2 in source
+          - tablist:
+            - tab "Plot"
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample" [selected]
+          - text:  
+          - tabpanel:
+            - table:
+              - rowgroup:
+                - row "Id Datetime MEDI dawn dusk photoperiod photoperiod.state file_group_id":
+                  - columnheader "Id"
+                  - columnheader "Datetime"
+                  - columnheader "MEDI"
+                  - columnheader "dawn"
+                  - columnheader "dusk"
+                  - columnheader "photoperiod"
+                  - columnheader "photoperiod.state"
+                  - columnheader "file_group_id"
+              - rowgroup:
+                - row "P1 2026-03-20 00:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 00:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 00:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 00:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 01:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 01:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 01:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 01:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 02:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 02:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 02:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 02:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 03:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 03:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 03:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 03:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 04:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 04:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 04:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 04:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 05:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 05:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 05:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 05:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 06:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 06:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 06:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 06:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 07:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 07:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 07:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 07:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 08:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 08:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 08:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 08:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 09:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 09:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 09:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 09:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 10:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 10:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 10:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 10:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 11:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 11:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 11:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 11:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 12:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 12:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 12:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 12:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 13:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 13:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 13:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 13:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 14:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 14:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 14:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 14:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 15:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 15:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 15:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 15:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 16:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 16:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 16:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 16:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 17:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 17:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 17:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 17:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 18:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 18:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 18:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 day F1":
+                  - cell "P1"
+                  - cell "2026-03-20 18:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "day"
+                  - cell "F1"
+                - row "P1 2026-03-20 19:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 19:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 19:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 19:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 20:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 20:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 20:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 20:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 21:00:00 +0100 0.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 21:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 21:30:00 +0100 5.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 21:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 22:00:00 +0100 50.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 22:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 22:30:00 +0100 250.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 22:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 23:00:00 +0100 100.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 23:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P1 2026-03-20 23:30:00 +0100 10.00 2026-03-20 05:45:50 +0100 2026-03-20 18:57:18 +0100 13.19 night F1":
+                  - cell "P1"
+                  - cell "2026-03-20 23:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 05:45:50 +0100"
+                  - cell "2026-03-20 18:57:18 +0100"
+                  - cell "13.19"
+                  - cell "night"
+                  - cell "F1"
+                - row "P2 2026-03-20 00:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 00:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 00:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 00:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 01:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 01:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 01:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 01:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 02:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 02:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 02:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 02:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 03:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 03:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 03:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 03:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 04:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 04:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 04:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 04:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 05:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 05:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 05:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 05:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 06:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 06:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 06:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 06:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 07:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 07:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 07:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 07:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 08:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 08:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 08:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 08:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 09:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 09:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 09:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 09:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 10:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 10:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 10:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 10:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 11:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 11:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 11:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 11:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 12:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 12:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 12:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 12:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 13:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 13:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 13:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 13:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 14:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 14:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 14:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 14:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 15:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 15:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 15:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 15:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 16:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 16:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 16:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 16:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 17:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 17:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 17:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 17:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 18:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 day F2":
+                  - cell "P2"
+                  - cell "2026-03-20 18:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "day"
+                  - cell "F2"
+                - row "P2 2026-03-20 18:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 18:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 19:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 19:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 19:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 19:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 20:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 20:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 20:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 20:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 21:00:00 +0100 0.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 21:00:00 +0100"
+                  - cell "0.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 21:30:00 +0100 5.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 21:30:00 +0100"
+                  - cell "5.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 22:00:00 +0100 50.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 22:00:00 +0100"
+                  - cell "50.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 22:30:00 +0100 250.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 22:30:00 +0100"
+                  - cell "250.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 23:00:00 +0100 100.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 23:00:00 +0100"
+                  - cell "100.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+                - row "P2 2026-03-20 23:30:00 +0100 10.00 2026-03-20 04:40:26 +0100 2026-03-20 18:16:21 +0100 13.60 night F2":
+                  - cell "P2"
+                  - cell "2026-03-20 23:30:00 +0100"
+                  - cell "10.00"
+                  - cell "2026-03-20 04:40:26 +0100"
+                  - cell "2026-03-20 18:16:21 +0100"
+                  - cell "13.60"
+                  - cell "night"
+                  - cell "F2"
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · variables and metadata
+  - combobox "Offline example"
+  - strong: Synthetic · variables and metadata
+  - paragraph: 96 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: P1 | F1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · variables and metadata
+- log
+- log
+- log
+- log:
+  - generic: Example study · Participants · Participant Sex · [female, male]
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

@@ -1,0 +1,14 @@
+{
+  "root": "/private/tmp/llw-m9-s6-editor-r2-0jih0t2d",
+  "source": "/private/tmp/llw-m9-s6-editor-r2-0jih0t2d/source",
+  "build": "m9-s6-editor-r2-84638317f5f9",
+  "index_sha256": "84638317f5f9f094504f3a2607c090489efe4158bea1095ddf6aa74dcb0f2ab5",
+  "files": 183,
+  "port": 7517,
+  "changed_from_r1": [
+    "R/grouping-editor-ui.R",
+    "dev/grouping-ux/README.md",
+    "inst/app/www/css/grouping.css",
+    "tests/testthat/test-grouping-editor.R"
+  ]
+}

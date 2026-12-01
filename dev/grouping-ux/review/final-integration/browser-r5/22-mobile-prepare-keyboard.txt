@@ -1,0 +1,234 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		371 button Toggle navigation
+			372 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+	14 container
+		373 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		374 text Main content
+		375 container Prepare the selected dataset
+			376 container Description: Prepare dataset, ID: prepare-flow_root
+				377 container
+					378 heading Prepare your data, Value: 2
+						379 text Prepare your data
+					380 text Build a recipe. Review its effect. Apply when ready.
+				381 container prepare-heading
+					382 text WORKING DATASET
+					383 text IZTECH · stored participant metadata
+					384 text 192 source rows · 7 variables 192 prepared rows · 10 variables
+				385 container Recipe workspace
+					386 heading list-check icon Your recipe, Value: 3
+						387 container list-check icon
+							542 text 
+						389 text Your recipe
+					390 container prepare-recipe_list
+						391 text 3 saved step(s) · 3 enabled
+						392 text Select a step to show its actions. Drag its category icon to reorder.
+					393 button Original data, show recipe help
+						394 container database icon
+							543 text 
+						396 text Original data
+						397 container circle-info icon
+							544 text 
+					399 Description: Select a step to edit, ID: prepare-selected_step
+						400 text Select a step to edit
+						401 container prepare-recipe_order
+							402 container Actions for step 1
+								403 button Description: Edit step 1, ID: prepare-recipe_edit_step_id1159f3ba9d6ce
+									404 container gear icon
+										545 text 
+								406 button (disabled) Description: Move step 1 earlier, ID: prepare-recipe_up_step_id1159f3ba9d6ce
+									407 container arrow-up icon
+										546 text 
+								409 button Description: Move step 1 later, ID: prepare-recipe_down_step_id1159f3ba9d6ce
+									410 container arrow-down icon
+										547 text 
+								412 button Description: Remove step 1, ID: prepare-recipe_remove_step_id1159f3ba9d6ce
+									413 container trash-can icon
+										548 text 
+								415 checkbox Description: Step 1 enabled, Value: 1, ID: prepare-recipe_toggle_step_id1159f3ba9d6ce
+									416 container square-check icon
+										549 text 
+							418 container
+								419 radio button (settable, integer, opacity: 0) Value: 1, Description: 1. Choose variables: required variables only Applied 7 → 5 variables · 0 added · 2 removed · 192 rows unchanged
+								420 text 1. Choose variables: required variables only Applied 7 → 5 variables · 0 added · 2 removed · 192 rows unchanged
+							421 container Actions for step 2
+								422 checkbox Description: Step 2 enabled, Value: 1, ID: prepare-recipe_toggle_step_id1159f15480f19
+									423 container square-check icon
+										550 text 
+							425 container
+								426 radio button (settable, integer, opacity: 0) Description: 2. Add photoperiod: metadata coordinates · 6 degrees Applied, Value: 0
+								427 text 2. Add photoperiod: metadata coordinates · 6 degrees Applied
+							428 container Actions for step 3
+								429 checkbox Description: Step 3 enabled, Value: 1, ID: prepare-recipe_toggle_step_id1159f7ec6625e
+									430 container square-check icon
+										551 text 
+							432 container
+								433 radio button (settable, integer, opacity: 0) Description: 3. Add metadata: participant_sex · effective metadata Applied, Value: 0
+								434 text 3. Add metadata: participant_sex · effective metadata Applied
+					435 button plus icon Add step, ID: prepare-flow_add
+						436 container plus icon
+							552 text +
+						438 text Add step
+					439 button chart-line icon Review result, ID: prepare-flow_result
+						440 container chart-line icon
+							553 text 
+						442 text Review result
+					443 button (collapsed) Recipe actions, Secondary Actions: Expand
+						444 text Recipe actions
+				445 text Preview is ready. Review the comparison before Apply.
+				446 container tab-7012-3
+					447 container
+						448 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							554 text Group observations
+						450 text DEFINE NEXT STEP
+						451 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							452 container arrows-rotate icon
+								555 text 
+							454 text Change operation
+						556 container tab-2458-2
+							557 text ENTERING THIS STEP
+							558 text Participant → Local date
+							559 Description: How should this step change the groups?, ID: prepare-grouping_action
+								560 text How should this step change the groups?
+								561 container
+									562 radio button (settable, integer, opacity: 0) Description: Remove, Value: 0
+									563 text Remove
+								564 container
+									565 radio button (settable, integer, opacity: 0) Description: Set, Value: 1
+									566 text Set
+								567 container
+									568 radio button (settable, integer, opacity: 0) Description: Add, Value: 0
+									569 text Add
+							570 container prepare-grouping_intent
+								571 text Keep observations separate by
+								572 text Adjust a key with its gear. Use the info button to see how it groups your data.
+							573 container prepare-grouping_chain
+								574 text Drag the grip to reorder grouping keys.
+								575 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									576 container prepare-group_keys-recipe_order
+										577 text Participant
+										578 button About Participant grouping
+											579 container circle-info icon
+												580 text 
+										581 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											582 container trash-can icon
+												583 text 
+										584 text One group per participant
+										585 text Local date
+										586 button About Local date grouping
+											587 container circle-info icon
+												588 text 
+										589 button Description: Remove Local date grouping key, ID: prepare-group_keys-remove_local_date
+											590 container trash-can icon
+												591 text 
+										592 text One group per calendar date
+							593 text Add a grouping key
+							594 container
+								595 text Local hour
+								596 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							597 button Add key, ID: prepare-grouping_add
+							598 container
+								599 container globe icon
+									600 text 
+								601 text  Shared calendar
+							602 text Prepared timezone · Europe/Istanbul
+							603 button Description: Shared calendar settings, ID: prepare-grouping_open_calendar
+								604 container gear icon
+									605 text 
+							606 container
+								607 container arrow-down icon
+									608 text 
+								609 text  Save this step to see the result in Recipe preview. Apply when ready.
+						461 container clock icon
+							610 text 
+						463 text Time zone entering this step: Europe/Istanbul
+						464 text Ready to add a new step.
+					465 container
+						466 button plus icon Add step and preview, ID: prepare-save_new
+							467 container plus icon
+								611 text +
+							612 text Add step and preview
+						470 button (disabled) Discard changes, ID: prepare-new_step
+				471 container Recipe preview
+					472 container
+						473 heading chart-line icon Recipe preview, Value: 3
+							474 container chart-line icon
+								613 text 
+							476 text Recipe preview
+						477 text Save a step to refresh. Apply when ready.
+						478 button (disabled) Applied, ID: prepare-apply
+					479 button expand icon Expand preview, ID: prepare-flow_expand
+						480 container expand icon
+							614 text 
+						482 text Expand preview
+					483 container
+						484 button (collapsed) ▸ Grouping after this recipe 6 groups, Secondary Actions: Expand
+							615 text ▸
+							486 text Grouping after this recipe
+							487 text 6 groups
+						488 container prepare-impact_summary
+							489 text Rows retained
+							490 text 192
+							491 text from 192 source rows
+							492 text Rows removed
+							493 text 0
+							494 text 0% of source rows
+							495 text Participants
+							496 text 5
+							497 text of 5 in source
+							498 container
+								499 text Variables: 7 → 10  · Whole recipe · 5 added · 2 removed
+							500 button (collapsed) Variable changes, Secondary Actions: Expand
+								501 text Variable changes
+						502 tab group
+							503 tab (selectable, settable, boolean) Plot, Value: 0
+							504 tab (selected, settable, boolean) Variable history, Value: 1
+							505 tab (selectable, settable, boolean) Measures, Value: 0
+							506 tab (selectable, settable, boolean) Source sample, Value: 0
+							507 tab (selectable, settable, boolean) Preview sample, Value: 0
+						508 container prepare-variable_history
+							509 container
+								510 text dawn Source: dawn · dawn · Unit: unit not specified · Calibration: not specified
+								511 content list
+									512 container
+										616 AXListMarker • 
+										514 text 1. Add photoperiod: metadata coordinates · 6 degrees
+							515 container
+								516 text dusk Source: dusk · dusk · Unit: unit not specified · Calibration: not specified
+								517 content list
+									518 container
+										617 AXListMarker • 
+										520 text 1. Add photoperiod: metadata coordinates · 6 degrees
+							521 container
+								522 text photoperiod Source: photoperiod · photoperiod · Unit: hours · Calibration: not specified
+								523 content list
+									524 container
+										618 AXListMarker • 
+										526 text 1. Add photoperiod: metadata coordinates · 6 degrees
+							527 container
+								528 text photoperiod.state Source: photoperiod.state · photoperiod.state · Unit: unit not specified · Calibration: not specified
+								529 content list
+									530 container
+										619 AXListMarker • 
+										532 text 1. Add photoperiod: metadata coordinates · 6 degrees
+							533 container
+								534 text participant_sex Source: participant_sex · participant_sex · Unit: unit not specified · Calibration: not specified
+								535 content list
+									536 container
+										620 AXListMarker • 
+										538 text 1. Add metadata: participant_sex · effective metadata
+						539 button (collapsed) Preview details, Secondary Actions: Expand
+							540 text Preview details
+					541 text Grey source · Teal preview · Symlog, threshold 1
+		296 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	298 text MELIDOS_IZTECH_S005
+	299 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	300 text Drop everything unnecessary
+	301 text Offline production integration m9-final-r5-12de90fd6c4e
+	302 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Age · [27, 24]
+	370 text Only step 2
+
+The focused UI element is 448 heading Group observations, Value: 3, ID: prepare-flow_heading_edit

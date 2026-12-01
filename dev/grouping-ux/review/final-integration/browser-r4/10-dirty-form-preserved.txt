@@ -1,0 +1,257 @@
+Browser tab: 35, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7537/?session=independent-final-r4-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7537/?session=independent-final-r4-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selected, settable, boolean) Prepare, Value: 1
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7537/?session=independent-final-r4-20261201#llw-main-content
+		16 text Main content
+		234 container Prepare the selected dataset
+			235 container Description: Prepare dataset, ID: prepare-flow_root
+				236 container
+					237 heading Prepare your data, Value: 2
+						238 text Prepare your data
+					239 text Build a recipe. Review its effect. Apply when ready.
+				240 container prepare-heading
+					241 text WORKING DATASET
+					242 text IZTECH · 3 participants
+					243 text 27,360 source rows · 37 variables 27,360 prepared rows · 37 variables
+				244 container Recipe workspace
+					245 heading list-check icon Your recipe, Value: 3
+						246 container list-check icon
+							247 text 
+						248 text Your recipe
+					249 container prepare-recipe_list
+						250 text 1 saved step(s) · 1 enabled
+						251 text Select a step to show its actions. Drag its category icon to reorder.
+					252 button Original data, show recipe help
+						253 container database icon
+							254 text 
+						255 text Original data
+						256 container circle-info icon
+							257 text 
+					258 Description: Select a step to edit, ID: prepare-selected_step
+						259 text Select a step to edit
+						260 container prepare-recipe_order
+							261 container Actions for step 1
+								262 button (disabled) Description: Edit step 1, ID: prepare-recipe_edit_step_id108266c95cc41
+									263 container gear icon
+										264 text 
+								265 button (disabled) Description: Move step 1 earlier, ID: prepare-recipe_up_step_id108266c95cc41
+									266 container arrow-up icon
+										267 text 
+								268 button (disabled) Description: Move step 1 later, ID: prepare-recipe_down_step_id108266c95cc41
+									269 container arrow-down icon
+										270 text 
+								271 button (disabled) Description: Remove step 1, ID: prepare-recipe_remove_step_id108266c95cc41
+									272 container trash-can icon
+										273 text 
+								274 checkbox (disabled) Description: Step 1 enabled, Value: 1, ID: prepare-recipe_toggle_step_id108266c95cc41
+									275 container square-check icon
+										276 text 
+							277 container
+								278 radio button (settable, integer, opacity: 0) Description: 1. Group observations: set Local date Applied Save and preview to calculate step impact., Value: 1
+								279 text 1. Group observations: set Local date Applied Save and preview to calculate step impact.
+					280 button plus icon Add step, ID: prepare-flow_add
+						281 container plus icon
+							282 text +
+						283 text Add step
+					284 button chart-line icon Review result, ID: prepare-flow_result
+						285 container chart-line icon
+							286 text 
+						287 text Review result
+					288 button (collapsed) Recipe actions, Secondary Actions: Expand
+						289 text Recipe actions
+				290 text Your current step has unsaved changes. Save or discard them before editing grouping.
+				291 container tab-9887-3
+					292 container
+						293 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							294 text Group observations
+						295 text EDIT STEP 1
+						296 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							297 container arrows-rotate icon
+								298 text 
+							299 text Change operation
+						300 container tab-7606-2
+							301 text ENTERING THIS STEP
+							302 text Source grouping is retained until a Group observations step is saved.
+							303 Description: How should this step change the groups?, ID: prepare-grouping_action
+								304 text How should this step change the groups?
+								305 container
+									306 radio button (settable, integer, opacity: 0) Description: Remove, Value: 0
+									307 text Remove
+								308 container
+									309 radio button (settable, integer, opacity: 0) Description: Set, Value: 1
+									310 text Set
+								311 container
+									312 radio button (settable, integer, opacity: 0) Description: Add, Value: 0
+									313 text Add
+							314 container prepare-grouping_intent
+								315 text Keep observations separate by
+								316 text Adjust a key with its gear. Use the info button to see how it groups your data.
+							317 text No grouping keys. All retained observations are pooled.
+							318 text Add a grouping key
+							319 container
+								320 text Local hour
+								321 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							322 button Add key, ID: prepare-grouping_add
+							323 container
+								324 container arrow-down icon
+									325 text 
+								326 text  Save this step to see the result in Recipe preview. Apply when ready.
+						327 container clock icon
+							328 text 
+						329 text Time zone entering this step: Europe/Istanbul
+						330 text Unsaved changes. Save the step to update the preview.
+					331 container
+						332 button pen icon Save changes and preview, ID: prepare-save_step
+							333 container pen icon
+								334 text 
+							335 text Save changes and preview
+						336 button plus icon Save as another step, ID: prepare-save_new
+							337 container plus icon
+								338 text +
+							339 text Save as another step
+						340 button Discard changes, ID: prepare-new_step
+				341 container Recipe preview
+					342 container
+						343 heading chart-line icon Recipe preview, Value: 3
+							344 container chart-line icon
+								345 text 
+							346 text Recipe preview
+						347 text Save a step to refresh. Apply when ready.
+						348 button (disabled) Applied, ID: prepare-apply
+					349 button expand icon Expand preview, ID: prepare-flow_expand
+						350 container expand icon
+							351 text 
+						352 text Expand preview
+					353 container
+						354 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						355 container prepare-grouping_preview
+							356 container
+								357 button (expanded) ▾ Grouping after this recipe 13 groups, Secondary Actions: Collapse
+									358 text ▾
+									359 text Grouping after this recipe
+									360 text 13 groups
+								361 text How the keys divide the observations
+								362 content list
+									363 container
+										364 text 13 Local date
+								365 text Observed combinations after each key. Counts include the preceding keys. Local date Local date: 13 Observed combinations at each level: 13 Rows per group: 1,440–2,880; median 1,440. Calendar timezone: Europe/Istanbul
+							366 text Grouping summary shows the saved preview. Save this step to update it.
+						367 button rotate-right icon Save step and preview, ID: prepare-preview
+							368 container rotate-right icon
+								369 text 
+							370 text Save step and preview
+					371 text Grey source · Colored preview groups · Symlog, threshold 1
+		135 container bslib-sidebar-9474
+			136 text Session datasets
+			137 heading Session datasets, Value: 2
+				138 text Session datasets
+			139 datasets-dataset_select
+				140 container
+					141 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					142 text IZTECH · stored participant metadata
+				143 container
+					144 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 1
+					145 text IZTECH · 3 participants
+				146 container
+					147 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					148 text Synthetic · variables and metadata
+				149 container
+					150 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					151 text Synthetic · several keys together
+				152 container
+					153 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					154 text Synthetic · repeated and overlapping groups
+				155 container
+					156 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					157 text Synthetic · many short groups
+				158 container
+					159 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					160 text Synthetic · 25-hour day
+				161 container
+					162 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					163 text Synthetic · shared solar settings
+				164 container
+					165 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					166 text Synthetic · numeric boundaries
+				167 container
+					168 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					169 text Synthetic · factor combinations
+				170 container
+					171 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					172 text Synthetic · filter to one source unit
+				173 container
+					174 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					175 text Empty source · configured keys
+				176 container
+					177 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					178 text Legacy recipe with source groups
+			179 heading Add datasets, Value: 3
+				180 text Add datasets
+			181 text Ready-to-use example
+			182 container
+				183 text LightLogR test data (small)
+				184 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			185 button flask icon Load selected example, ID: datasets-load_example
+				186 container flask icon
+					187 text 
+				188 text Load selected example
+			189 button file-import icon Start new import, ID: datasets-import_newdata
+				190 container file-import icon
+					191 text 
+				192 text Start new import
+			193 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			194 heading Dataset actions, Value: 3
+				195 text Dataset actions
+			196 button code-merge icon Append datasets, ID: datasets-append_datasets
+				197 container code-merge icon
+					198 text 
+				199 text Append datasets
+			200 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				201 container magnifying-glass icon
+					202 text 
+				203 text Explore metadata
+			204 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				205 container file-signature icon
+					206 text 
+				207 text Rename dataset
+			208 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				209 container copy icon
+					210 text 
+				211 text Duplicate dataset
+			212 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				213 container rotate-left icon
+					214 text 
+				215 text Reset pre-processed data
+			216 button trash icon Delete dataset, ID: datasets-delete_dataset
+				217 container trash icon
+					218 text 
+				219 text Delete dataset
+			220 container datasets-selected_summary
+				221 text Selected dataset
+				222 text 27,360 rows | 3 participant(s)
+				223 text Source: offline-fixture | Zone: Europe/Istanbul
+				224 text Primary: MEDI · unit not specified
+				225 text Metadata: Not specified
+				226 text No recorded warnings
+			227 text  Session data are kept only for this browser session.
+		228 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		229 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	230 text MELIDOS_IZTECH_S005
+	231 text IZTECH_S001 | IZTECH_S001_h
+	232 text Offline production integration m9-final-r4-746050d1183a
+	233 text IZTECH · 3 participants · Participants · Label · [no matched values]
+
+The focused UI element is 293 heading Group observations, Value: 3, ID: prepare-flow_heading_edit

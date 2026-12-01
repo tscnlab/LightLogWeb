@@ -1,0 +1,24 @@
+R version 4.6.1 (2026-06-24) 
+prepare-flow: ...........Loading required package: shiny
+......................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+😸
+RESULT test-prepare-flow.R assertions 65 failed 0 errors 0 skipped 0 
+prepare-module: .....................................................................................W.W............W.....................................................................................................................................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:414:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:423:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:447:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT test-prepare-module.R assertions 266 failed 0 errors 0 skipped 0 

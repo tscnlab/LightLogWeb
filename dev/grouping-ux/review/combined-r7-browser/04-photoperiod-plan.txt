@@ -1,0 +1,1085 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-combined-r7-7650abe0e367
+  - tabpanel:
+    - main:
+      - generic: "Work on measurement values: choose variables, add photoperiod from two recording locations, or search for cohort in metadata. Save to preview, then Apply. The original date.for.photoperiod column is intentionally present."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · variables and metadata
+        - generic: 96 source rows
+        - generic: 96 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to show its actions. Drag its category icon to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - button "Edit step 1":
+                - generic "gear icon": 
+              - button "Move step 1 earlier" [disabled]:
+                - generic "arrow-up icon": 
+              - button "Move step 1 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 1":
+                - generic "trash-can icon": 
+              - checkbox "Step 1 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "1. Choose variables: drop temperature Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total" [checked]'
+            - generic: "1. Choose variables: drop temperature"
+            - generic: Preview
+            - generic: 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Preview is ready. Review the comparison before Apply.
+        - text: 
+        - text:                                =   
+        - tabpanel:
+          - heading "Add photoperiod" [active] [level=3]:
+            - generic: Add photoperiod
+          - generic: Define next step
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:               
+          - tabpanel:
+            - generic:      
+            - text:    
+            - generic: Where are the observations recorded?
+            - generic: Use metadata coordinates
+            - combobox "Where are the observations recorded?"
+            - generic: Twilight boundary
+            - generic: Civil · 6°
+            - combobox "Twilight boundary"
+            - generic: Column prefix (optional)
+            - textbox "Column prefix (optional)"
+            - paragraph: 2 of 2 source recording identities have a location. Example study · Source metadata
+            - paragraph: Adds dawn, dusk, photoperiod length and day/night state. Coordinates are matched by source and recording identity. Missing or conflicting locations need an explicit fallback.
+            - generic "How this step works"
+          - text:    
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Ready to add a new step.
+          - alert
+          - text: 
+          - button "plus icon Add step and preview":
+            - generic "plus icon": +
+            - text: Add step and preview
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply"
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - generic "▸ Grouping after this recipe 2 groups":
+            - text: ▸
+            - strong: Grouping after this recipe
+            - strong: 2 groups
+          - generic: Rows retained
+          - strong: "96"
+          - generic: from 96 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "2"
+          - generic: of 2 in source
+          - tablist:
+            - tab "Plot"
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample" [selected]
+          - text:  
+          - tabpanel:
+            - table:
+              - rowgroup:
+                - row "Id Datetime MEDI file_group_id state date.for.photoperiod .llw_group_participant .llw_group_local_date":
+                  - columnheader "Id"
+                  - columnheader "Datetime"
+                  - columnheader "MEDI"
+                  - columnheader "file_group_id"
+                  - columnheader "state"
+                  - columnheader "date.for.photoperiod"
+                  - columnheader ".llw_group_participant"
+                  - columnheader ".llw_group_local_date"
+              - rowgroup:
+                - row "P1 2026-03-20 00:00:00 +0100 0.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 00:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 00:30:00 +0100 5.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 00:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 01:00:00 +0100 50.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 01:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 01:30:00 +0100 250.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 01:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 02:00:00 +0100 100.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 02:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 02:30:00 +0100 10.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 02:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 03:00:00 +0100 0.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 03:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 03:30:00 +0100 5.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 03:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 04:00:00 +0100 50.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 04:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 04:30:00 +0100 250.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 04:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 05:00:00 +0100 100.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 05:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 05:30:00 +0100 10.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 05:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 06:00:00 +0100 0.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 06:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 06:30:00 +0100 5.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 06:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 07:00:00 +0100 50.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 07:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 07:30:00 +0100 250.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 07:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 08:00:00 +0100 100.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 08:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 08:30:00 +0100 10.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 08:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 09:00:00 +0100 0.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 09:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 09:30:00 +0100 5.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 09:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 10:00:00 +0100 50.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 10:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 10:30:00 +0100 250.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 10:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 11:00:00 +0100 100.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 11:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 11:30:00 +0100 10.00 F1 indoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 11:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 12:00:00 +0100 0.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 12:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 12:30:00 +0100 5.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 12:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 13:00:00 +0100 50.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 13:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 13:30:00 +0100 250.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 13:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 14:00:00 +0100 100.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 14:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 14:30:00 +0100 10.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 14:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 15:00:00 +0100 0.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 15:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 15:30:00 +0100 5.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 15:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 16:00:00 +0100 50.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 16:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 16:30:00 +0100 250.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 16:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 17:00:00 +0100 100.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 17:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 17:30:00 +0100 10.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 17:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 18:00:00 +0100 0.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 18:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 18:30:00 +0100 5.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 18:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 19:00:00 +0100 50.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 19:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 19:30:00 +0100 250.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 19:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 20:00:00 +0100 100.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 20:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 20:30:00 +0100 10.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 20:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 21:00:00 +0100 0.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 21:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 21:30:00 +0100 5.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 21:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 22:00:00 +0100 50.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 22:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 22:30:00 +0100 250.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 22:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 23:00:00 +0100 100.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 23:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P1 2026-03-20 23:30:00 +0100 10.00 F1 outdoors user column P1 20532.00":
+                  - cell "P1"
+                  - cell "2026-03-20 23:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F1"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P1"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 00:00:00 +0100 0.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 00:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 00:30:00 +0100 5.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 00:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 01:00:00 +0100 50.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 01:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 01:30:00 +0100 250.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 01:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 02:00:00 +0100 100.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 02:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 02:30:00 +0100 10.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 02:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 03:00:00 +0100 0.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 03:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 03:30:00 +0100 5.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 03:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 04:00:00 +0100 50.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 04:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 04:30:00 +0100 250.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 04:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 05:00:00 +0100 100.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 05:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 05:30:00 +0100 10.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 05:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 06:00:00 +0100 0.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 06:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 06:30:00 +0100 5.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 06:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 07:00:00 +0100 50.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 07:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 07:30:00 +0100 250.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 07:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 08:00:00 +0100 100.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 08:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 08:30:00 +0100 10.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 08:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 09:00:00 +0100 0.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 09:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 09:30:00 +0100 5.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 09:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 10:00:00 +0100 50.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 10:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 10:30:00 +0100 250.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 10:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 11:00:00 +0100 100.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 11:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 11:30:00 +0100 10.00 F2 indoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 11:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "indoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 12:00:00 +0100 0.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 12:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 12:30:00 +0100 5.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 12:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 13:00:00 +0100 50.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 13:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 13:30:00 +0100 250.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 13:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 14:00:00 +0100 100.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 14:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 14:30:00 +0100 10.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 14:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 15:00:00 +0100 0.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 15:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 15:30:00 +0100 5.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 15:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 16:00:00 +0100 50.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 16:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 16:30:00 +0100 250.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 16:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 17:00:00 +0100 100.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 17:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 17:30:00 +0100 10.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 17:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 18:00:00 +0100 0.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 18:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 18:30:00 +0100 5.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 18:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 19:00:00 +0100 50.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 19:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 19:30:00 +0100 250.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 19:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 20:00:00 +0100 100.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 20:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 20:30:00 +0100 10.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 20:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 21:00:00 +0100 0.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 21:00:00 +0100"
+                  - cell "0.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 21:30:00 +0100 5.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 21:30:00 +0100"
+                  - cell "5.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 22:00:00 +0100 50.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 22:00:00 +0100"
+                  - cell "50.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 22:30:00 +0100 250.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 22:30:00 +0100"
+                  - cell "250.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 23:00:00 +0100 100.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 23:00:00 +0100"
+                  - cell "100.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+                - row "P2 2026-03-20 23:30:00 +0100 10.00 F2 outdoors user column P2 20532.00":
+                  - cell "P2"
+                  - cell "2026-03-20 23:30:00 +0100"
+                  - cell "10.00"
+                  - cell "F2"
+                  - cell "outdoors"
+                  - cell "user column"
+                  - cell "P2"
+                  - cell "20532.00"
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · variables and metadata
+  - combobox "Offline example"
+  - strong: Synthetic · variables and metadata
+  - paragraph: 96 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: P1 | F1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · variables and metadata
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

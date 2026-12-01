@@ -1,0 +1,277 @@
+Browser tab: 35, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7537/?session=independent-final-r4-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7537/?session=independent-final-r4-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selected, settable, boolean) Dashboard, Value: 1
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7537/?session=independent-final-r4-20261201#llw-main-content
+		16 text Main content
+		234 container Inspect the selected dataset
+			235 container
+				236 text SELECTED SESSION DATASET
+				237 heading IZTECH · 3 participants, Value: 1
+				238 text Inspect source or pre-processed measurements without changing the stored dataset. Every preview reduction and scale is labelled.
+			239 container
+				240 button About Focus metric
+					241 container bullseye icon
+						242 text 
+				243 text Focus metric
+				244 container
+					245 text MEDI · unit not specified
+					246 combo box (collapsed, opacity: 0) Secondary Actions: Expand
+			247 container dashboard-summary_participants
+				248 button About Participants
+			249 container dashboard-summary_date_span
+				250 button About Date span
+			251 container dashboard-summary_sampling
+				252 button About Sampling
+			253 container
+				254 button
+				255 button
+			256 container
+				257 tab group dashboard-dashboard_tabs
+					258 tab (selectable, settable, boolean) Explore, Value: 0
+					259 tab (selectable, settable, boolean) Quality & coverage, Value: 0
+					260 tab (selected, settable, boolean) Pre-processed data, Value: 1
+					261 tab (selectable, settable, boolean) Source data, Value: 0
+				262 container Pre-processed data
+					263 text ACTIVE ANALYSIS TABLE
+					264 heading Pre-processed data, Value: 2, ID: dashboard-prepared_heading
+						265 text Pre-processed data
+					266 text This is the active result used by later analyses. Search, sort, paginate, and choose a compact or full column view without changing the data.
+					267 text Rows
+					268 text 27,360
+					269 text Revision
+					270 text r1
+					271 text Time zone
+					272 text Europe/Istanbul
+					273 container
+						274 switch (settable, boolean) Description: Main columns only, Value: 1, ID: dashboard-preprocessed_main_only
+						275 text Main columns only
+					276 text Grouping / Id · Datetime · focus metric
+					277 button (disabled) table-columns icon Choose columns
+					278 container Pre-processed dataset table with server-side search, sorting, column visibility, and pagination
+						279 container
+							280 container
+								281 search text field (settable)
+							282 table
+								283 row
+									284 cell
+									285 cell
+									286 cell
+					287 container bslib-card-7304
+						288 heading Recipe & grouping state, Value: 2, ID: dashboard-preprocessed_state_heading
+							289 text Recipe & grouping state
+						290 container Recipe & grouping state
+							291 table
+								292 row
+									293 cell
+										294 text Field
+									295 cell
+										296 text Value
+								297 row
+									298 cell
+										299 text Pre-processed-data state
+									300 cell
+										301 text 1 of 1 recipe step(s) enabled
+								302 row
+									303 cell
+										304 text Recipe schema version
+									305 cell
+										306 text 1
+								307 row
+									308 cell
+										309 text Dataset / recipe revision
+									310 cell
+										311 text 1
+								312 row
+									313 cell
+										314 text Committed recipe steps
+									315 cell
+										316 text 1
+								317 row
+									318 cell
+										319 text Pre-processed equals source data
+									320 cell
+										321 text No
+								322 row
+									323 cell
+										324 text Grouping state
+									325 cell
+										326 text Grouping active
+								327 row
+									328 cell
+										329 text Grouping detail
+									330 cell
+										331 text Local date
+								332 row
+									333 cell
+										334 text Primary measurement
+									335 cell
+										336 text MEDI
+								337 row
+									338 cell
+										339 text Primary unit
+									340 cell
+										341 text unit not specified
+								342 row
+									343 cell
+										344 text Label and unit provenance
+									345 cell
+										346 text Not specified
+								347 row
+									348 cell
+										349 text Calibration evidence
+									350 cell
+										351 text not specified
+								352 row
+									353 cell
+										354 text Calibration provenance
+									355 cell
+										356 text Not specified
+						357 button (collapsed, opacity: 0) Description: Expand card, Secondary Actions: Expand
+					358 container bslib-card-2005
+						359 heading Pre-processed integrity, Value: 2, ID: dashboard-preprocessed_integrity_heading
+							360 text Pre-processed integrity
+						361 text Checks the active result after recipe application. These are not source import diagnostics.
+						362 container Pre-processed integrity
+							363 content list
+								364 container
+									365 heading 3
+								366 container
+									367 heading 3
+								368 container
+									369 heading 3
+								370 container
+									371 heading 3
+								372 container
+									373 heading 3
+						374 button (collapsed, opacity: 0) Description: Expand card, Secondary Actions: Expand
+			375 container Metadata context and crosslinks
+				376 button (disabled) database icon Source metadata, ID: dashboard-open_source_metadata
+					377 container database icon
+						378 text 
+					379 text Source metadata
+				380 button (disabled) table-list icon Dataset metadata, ID: dashboard-open_dataset_metadata
+					381 container table-list icon
+						382 text 
+					383 text Dataset metadata
+				384 button (disabled) bullseye icon Focus variable metadata, ID: dashboard-open_variable_metadata
+					385 container bullseye icon
+						386 text 
+					387 text Focus variable metadata
+				388 button bullseye icon Create, Help: Set the focus variable label and unit in the LightLogWeb overlay, ID: dashboard-adjust_variable_metadata
+					389 container bullseye icon
+						390 text 
+					391 text Create
+		135 container bslib-sidebar-9474
+			136 text Session datasets
+			137 heading Session datasets, Value: 2
+				138 text Session datasets
+			139 datasets-dataset_select
+				140 container
+					141 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					142 text IZTECH · stored participant metadata
+				143 container
+					144 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 1
+					145 text IZTECH · 3 participants
+				146 container
+					147 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					148 text Synthetic · variables and metadata
+				149 container
+					150 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					151 text Synthetic · several keys together
+				152 container
+					153 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					154 text Synthetic · repeated and overlapping groups
+				155 container
+					156 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					157 text Synthetic · many short groups
+				158 container
+					159 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					160 text Synthetic · 25-hour day
+				161 container
+					162 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					163 text Synthetic · shared solar settings
+				164 container
+					165 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					166 text Synthetic · numeric boundaries
+				167 container
+					168 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					169 text Synthetic · factor combinations
+				170 container
+					171 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					172 text Synthetic · filter to one source unit
+				173 container
+					174 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					175 text Empty source · configured keys
+				176 container
+					177 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					178 text Legacy recipe with source groups
+			179 heading Add datasets, Value: 3
+				180 text Add datasets
+			181 text Ready-to-use example
+			182 container
+				183 text LightLogR test data (small)
+				184 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			185 button flask icon Load selected example, ID: datasets-load_example
+				186 container flask icon
+					187 text 
+				188 text Load selected example
+			189 button file-import icon Start new import, ID: datasets-import_newdata
+				190 container file-import icon
+					191 text 
+				192 text Start new import
+			193 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			194 heading Dataset actions, Value: 3
+				195 text Dataset actions
+			196 button code-merge icon Append datasets, ID: datasets-append_datasets
+				197 container code-merge icon
+					198 text 
+				199 text Append datasets
+			200 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				201 container magnifying-glass icon
+					202 text 
+				203 text Explore metadata
+			204 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				205 container file-signature icon
+					206 text 
+				207 text Rename dataset
+			208 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				209 container copy icon
+					210 text 
+				211 text Duplicate dataset
+			212 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				213 container rotate-left icon
+					214 text 
+				215 text Reset pre-processed data
+			216 button trash icon Delete dataset, ID: datasets-delete_dataset
+				217 container trash icon
+					218 text 
+				219 text Delete dataset
+			220 container datasets-selected_summary
+				221 text Selected dataset
+				222 text 27,360 rows | 3 participant(s)
+				223 text Source: offline-fixture | Zone: Europe/Istanbul
+				224 text Primary: MEDI · unit not specified
+				225 text Metadata: Not specified
+				226 text No recorded warnings
+			227 text  Session data are kept only for this browser session.
+		228 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		229 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	230 text MELIDOS_IZTECH_S005
+	231 text IZTECH_S001 | IZTECH_S001_h
+	232 text Offline production integration m9-final-r4-746050d1183a
+	233 text IZTECH · 3 participants · Participants · Label · [no matched values]
+
+The focused UI element is 7 tab (selected, settable, boolean) Dashboard, Value: 1

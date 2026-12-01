@@ -1,0 +1,21 @@
+BUILD m9-s6-combined-r7-7650abe0e367
+SOURCE /private/tmp/llw-m9-s6-combined-r7-vbiif82a/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+ggplot2 4.0.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+Input rows 27360 participants 3 saved steps 1 
+fresh_worker : 1.957, 1.959, 1.955, 1.955, 1.959 seconds
+cached_worker : 0.128, 0.125, 0.126000000000001, 0.125, 0.125 seconds
+PASS exact cached/fresh view equality IZTECH_S001 2024-12-25 
+PASS exact cached/fresh view equality IZTECH_S002 2025-01-08 
+PASS exact cached/fresh view equality IZTECH_S003 2025-01-08 
+PASS last-day cached/fresh equality
+Cache bytes 22618472 MiB 21.57066 
+           case median minimum maximum runs
+1  fresh_worker  1.957   1.955   1.959    5
+2 cached_worker  0.125   0.125   0.128    5
+Median fresh/cached ratio 15.656 

@@ -1,0 +1,25 @@
+{
+  "build": "m9-s1-r4b-8dd5d9c92cce",
+  "frozen_source": "/private/tmp/llw-m9-s1-r4b-kyo0kxgn/source",
+  "source_index_sha256": "8dd5d9c92cce88e6d4bd6670cb9910d7c43d4c183d804aacf193088f8f0720db",
+  "url": "http://127.0.0.1:7486/",
+  "review": "accepted for owner direction; reviewer-directed operator-assisted review",
+  "next_gate": "owner direction; Slice 2 not authorized",
+  "baseline": "dev a13bce7",
+  "findings_closed": [
+    "M9-UX-R04"
+  ],
+  "open_nonblocking": [
+    "M9-UX-R05: preserve focus through hierarchy reordering"
+  ],
+  "previous_review": "r4-report.md supplies changed-flow evidence; r4b-report.md closes the feedback correction",
+  "review_evidence": [
+    "/private/tmp/llw-m9-review-r4",
+    "/private/tmp/llw-m9-review-r4b"
+  ],
+  "runtime_changed_since_freeze": [],
+  "documentation_only_updates_since_freeze": [
+    "dev/grouping-vision/README.md",
+    "dev/grouping-vision/programmer-verification.md"
+  ]
+}

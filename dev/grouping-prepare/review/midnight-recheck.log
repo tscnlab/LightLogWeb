@@ -1,0 +1,23 @@
+R version 4.6.1 (2026-06-24) 
+Olson database: 2026f 
+lubridate 1.9.5 
+Source hash: f17f2b7511d9b4dd6abc3f794b568bd8610e43caf740397b7f60183766cd9121 
+2024-11-03 independent minutes 1500 offsets -0400,-0500 intended 90000 observed 90000 groups 25 passed 25 
+  Participant             Local hour Intended participant-hours
+1           A 2024-11-03 00:00 -0400                          1
+2           A 2024-11-03 00:00 -0500                          1
+  Available participant-hours Coverage (%) Result
+1                           1          100   Keep
+2                           1          100   Keep
+2025-11-02 independent minutes 1500 offsets -0400,-0500 intended 90000 observed 90000 groups 25 passed 25 
+  Participant             Local hour Intended participant-hours
+1           A 2025-11-02 00:00 -0400                          1
+2           A 2025-11-02 00:00 -0500                          1
+  Available participant-hours Coverage (%) Result
+1                           1          100   Keep
+2                           1          100   Keep
+2026-11-01 independent minutes 1440 offsets -0400 intended 86400 observed 86400 groups 24 passed 24 
+  Participant             Local hour Intended participant-hours
+1           A 2026-11-01 00:00 -0400                          1
+  Available participant-hours Coverage (%) Result
+1                           1          100   Keep

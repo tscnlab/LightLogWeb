@@ -1,0 +1,17 @@
+{
+  "participant_attempt": {
+    "duration_ms": 516,
+    "settled": false,
+    "note": "25 fast DOM checks ended before both images changed; not a valid latency measurement"
+  },
+  "date": {
+    "duration_ms": 1065,
+    "settled": true,
+    "checks": 38,
+    "method": "From native date selection until both plot and strip rendered image src changed; includes CUA/DOM polling overhead"
+  },
+  "geometry_css": {
+    "width": 1422,
+    "height": 800
+  }
+}

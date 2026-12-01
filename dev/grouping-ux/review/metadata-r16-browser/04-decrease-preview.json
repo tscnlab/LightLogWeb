@@ -1,0 +1,16 @@
+{
+  "name": "04-decrease-preview",
+  "actions": "Disable Country. Preview returns to 8, committed header remains 9, source remains 7.",
+  "tab": "31",
+  "url": "http://127.0.0.1:7535/?session=independent-metadata-r16",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r16-71e54fb051a2",
+  "time": "2026-12-01T15:29:33.058Z",
+  "state": {
+    "field": "",
+    "height": 1200,
+    "layer": "effective",
+    "name": "",
+    "scrollY": 237.96295166015625,
+    "width": 1334
+  }
+}

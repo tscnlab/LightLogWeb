@@ -1,0 +1,88 @@
+{
+  "tab": "20",
+  "url": "http://127.0.0.1:7527/?session=independent-directed-r9",
+  "build": "m9-s6-combined-r9-aefd7e1294a5",
+  "method": "Reviewer-directed root CUA; native controls; raw screenshots and DOM",
+  "captures": [
+    {
+      "name": "01-g1-selected",
+      "action": "Selected repeated-fixture G1 asleep;5observations.",
+      "geometry": {
+        "height": 800,
+        "width": 1422
+      }
+    },
+    {
+      "name": "02-new-dataset-cleared",
+      "action": "Switched to720groups; oldG1 selection cleared without manual reset.",
+      "geometry": {
+        "height": 800,
+        "width": 1422
+      }
+    },
+    {
+      "name": "02b-cleared-settled",
+      "action": "Settled720-groupview; both group search fields empty.",
+      "geometry": {
+        "height": 800,
+        "width": 1422
+      }
+    },
+    {
+      "name": "03-g100-keyboard",
+      "action": "TypedG100 directly into cleared field; ArrowDown+Enter;6rows exactidentity.",
+      "geometry": {
+        "height": 800,
+        "width": 1422
+      }
+    },
+    {
+      "name": "04-narrow-collision-form",
+      "action": "ActualCSS320×800;sidebarclosed;editedappliedCohortoutputtoMEDI;Tabbedout.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    },
+    {
+      "name": "05-narrow-collision-error",
+      "action": "KeyboardEnterSaveonce;localexistingnameerror;appliedCohortrecipeunchanged.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    },
+    {
+      "name": "06-narrow-recovered",
+      "action": "Correctedcohort_review;TabtoSaveandEnteronce;96rowpreviewready.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    },
+    {
+      "name": "07-narrow-applied-column",
+      "action": "TabreachedApply;Enteronce;Applied96rowsandcohort_reviewcolumninpreviewtable.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    },
+    {
+      "name": "08-narrow-show-groups",
+      "action": "ActualCSS320×800;Showgroupschecked;controlspacing.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    },
+    {
+      "name": "09-narrow-two-rows",
+      "action": "Scrolledbynativeimageclicktotwo-rowBefore/AfterstripatCSS320.",
+      "geometry": {
+        "height": 800,
+        "width": 320
+      }
+    }
+  ]
+}

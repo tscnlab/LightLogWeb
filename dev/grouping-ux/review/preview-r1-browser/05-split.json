@@ -1,0 +1,24 @@
+{
+  "details": [
+    {
+      "open": true,
+      "text": "Grouping after this recipe\n22 groups\nHow the keys divide the observations\n3\nParticipant\n22\nRecording day\nObserved combinations after each key. Counts include the preceding keys.\n\nParticipant → Recording day\n\nParticipant: 3 · Recording day: 15\n\nObserved combinations at each level: 3 → 22\n\nRows per group: 480–1,440; median 1,440.\n\nCalendar timezone: Europe/Istanbul\n\nRecording days start at 08:00:00 local time and use the start date."
+    }
+  ],
+  "errors": [],
+  "focus": {
+    "id": "",
+    "label": null,
+    "tag": "INPUT"
+  },
+  "scroll": [
+    0,
+    942.77783203125
+  ],
+  "url": "http://127.0.0.1:7519/?session=independent-s6-preview-r1",
+  "viewport": [
+    1422,
+    800
+  ],
+  "width": 1405
+}

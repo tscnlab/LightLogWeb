@@ -1,0 +1,189 @@
+Browser tab: 11, Title: "LightLogWeb · Ordered grouping m9-s4-r5-62443de9ecef", URL: "http://127.0.0.1:7507/?session=review-s4-r5-guidance".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r5-62443de9ecef, URL: 127.0.0.1:7507/?session=review-s4-r5-guidance
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r5-62443de9ecef
+		580 container
+			987 text Synthetic Munich-area coordinates (48.1, 11.5), civil dawn/dusk. Each physical day/night period stays separate; nights span midnight. Solar grouping uses prepared timestamps.
+			582 container Description: Prepare dataset, ID: prepare-flow_root
+				583 container
+					584 heading Prepare your data, Value: 2
+						585 text Prepare your data
+					621 text Build a recipe. Review its effect. Apply when ready.
+				587 container prepare-heading
+					622 text WORKING DATASET
+					623 text Synthetic · consecutive solar periods
+					624 text 4,320 source rows 4,320 currently prepared
+				590 container Recipe workspace
+					591 heading list-check icon Your recipe, Value: 3
+						592 container list-check icon
+							988 text 
+						594 text Your recipe
+					595 container prepare-recipe_list
+						989 text 2 saved step(s) · 1 enabled
+						990 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					598 button Original data, show recipe help
+						599 container database icon
+							991 text 
+						601 text Original data
+						602 container circle-info icon
+							992 text 
+					993 Description: Select a step to edit, ID: prepare-selected_step
+						994 text Select a step to edit
+						995 container prepare-recipe_order
+							996 container
+								997 radio button (settable, integer) Value: 0, Description: object-group icon 1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied
+								998 container object-group icon
+									999 text 
+								1000 text  1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied
+							1001 container
+								1002 radio button (settable, integer) Value: 1, Description: filter icon 2. [disabled] Variable condition: MEDI matching 200 to 200 (NA: keep) Disabled 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+								1003 container filter icon
+									1004 text 
+								1005 text  2. [disabled] Variable condition: MEDI matching 200 to 200 (NA: keep) Disabled 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					611 button plus icon Add step, ID: prepare-flow_add
+						612 container plus icon
+							1006 text +
+						614 text Add step
+					638 text Selected step
+					639 button pen icon Edit, ID: prepare-edit
+						640 container pen icon
+							1007 text 
+						642 text Edit
+					643 button arrow-up icon Earlier, ID: prepare-up
+						644 container arrow-up icon
+							1008 text 
+						646 text Earlier
+					647 button arrow-down icon Later, ID: prepare-down
+						648 container arrow-down icon
+							1009 text 
+						650 text Later
+					651 button Enable / disable, ID: prepare-toggle
+					652 button Remove, ID: prepare-remove
+					615 button chart-line icon Review result, ID: prepare-flow_result
+						616 container chart-line icon
+							1010 text 
+						618 text Review result
+					619 button (collapsed) Recipe actions, Secondary Actions: Expand
+						620 text Recipe actions
+				1011 text Preview is ready. Review the comparison before Apply.
+				793 container tab-4421-3
+					794 container
+						795 heading Variable condition, Value: 3, ID: prepare-flow_heading_edit
+							888 text Variable condition
+						940 text EDIT STEP 2
+						798 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							799 container arrows-rotate icon
+								1012 text 
+							801 text Change operation
+						802 container tab-4784-1
+							803 text Dataset variable
+							804 container
+								805 text MEDI (unit not specified)
+								806 combo box (collapsed) Dataset variable, Secondary Actions: Expand
+							807 text Filter using
+							808 container
+								809 text Numeric interval
+								810 combo box (collapsed) Filter using, Secondary Actions: Expand
+							811 text Lower bound (included)
+							812 stepper (settable, integer) Lower bound (included), Value: 200, ID: prepare-variable_lower
+							813 text Upper bound (included)
+							814 stepper (settable, integer) Upper bound (included), Value: 200, ID: prepare-variable_upper
+							815 text The interval creates two categories for this filter: inside and outside. Source values stay unchanged.
+							816 text Keep
+							942 container
+								943 text Matching values
+								944 combo box (collapsed, opacity: 0) Keep, Secondary Actions: Expand
+							820 text Missing values (NA)
+							821 container
+								822 text Keep missing values
+								823 combo box (collapsed) Missing values (NA), Secondary Actions: Expand
+							890 text 0 missing value(s) entering this step.
+						824 container clock icon
+							1013 text 
+						826 text Time zone entering this step: Europe/Berlin
+						946 text Saved in your recipe.
+					828 container
+						947 button pen icon Save changes and preview, ID: prepare-save_step
+							948 container pen icon
+								1014 text 
+							950 text Save changes and preview
+						829 button plus icon Save as another step, ID: prepare-save_new
+							830 container plus icon
+								1015 text +
+							952 text Save as another step
+						833 button (disabled) Discard changes, ID: prepare-new_step
+				834 container Recipe preview
+					835 container
+						836 heading chart-line icon Recipe preview, Value: 3
+							837 container chart-line icon
+								1016 text 
+							839 text Recipe preview
+						840 text Save a step to refresh. Apply when ready.
+						841 button Apply, ID: prepare-apply
+					842 button expand icon Expand preview, ID: prepare-flow_expand
+						843 container expand icon
+							1017 text 
+						845 text Expand preview
+					846 container
+						956 container prepare-grouping_preview
+							1018 text Grouping after this recipe
+							1019 text 7 groups
+							1020 text Participant → Consecutive solar period
+							1021 text Participant: 1 · Consecutive solar period: 7
+							1022 text Observed combinations at each level: 1 → 7
+							1023 text Rows per group: 406–856; median 585.
+							1024 text Calendar timezone: Pacific/Honolulu
+							1025 text Solar coordinates: 48.1 , 11.5 · depression 6 degrees below the horizon. One location applies to all rows.
+							1026 text Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+						966 tab group
+							967 tab (selected, settable, boolean) Plot, Value: 1
+							968 tab (selectable, settable, boolean) Variable history, Value: 0
+							969 tab (selectable, settable, boolean) Measures, Value: 0
+							970 tab (selectable, settable, boolean) Source sample, Value: 0
+							971 tab (selectable, settable, boolean) Preview sample, Value: 0
+						972 container tab-7612-1
+							973 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								974 container sliders icon
+									1027 text 
+								976 text  Comparison and day
+							977 Description: Plot view, ID: prepare-plot_layout
+								978 text Plot view
+								979 container
+									980 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									981 text Overlay
+								982 container
+									983 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									984 text Split view
+						985 button (collapsed) Preview details, Secondary Actions: Expand
+							986 text Preview details
+					879 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-6884
+			60 text Session dataset
+			61 text Offline example
+			572 container
+				573 text Synthetic · consecutive solar periods
+				574 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			162 container source_context
+				1028 text Synthetic · consecutive solar periods
+				1029 text 4,320 applied rows
+				1030 text Europe/Berlin
+				1031 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	776 text A | synthetic-recording
+	914 text Matching values
+	372 text Pacific/Honolulu
+	579 text Synthetic · consecutive solar periods
+
+The focused UI element is 651 button Enable / disable, ID: prepare-toggle

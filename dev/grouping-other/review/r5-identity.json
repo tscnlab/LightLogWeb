@@ -1,0 +1,27 @@
+{
+  "root": "/private/tmp/llw-m9-s5-r5-p7s41dus",
+  "source": "/private/tmp/llw-m9-s5-r5-p7s41dus/source",
+  "build": "m9-s5-r5-1664a89bbdd7",
+  "index_sha256": "1664a89bbdd779d5dab6cb28e4efea94416f89034d5c9e96e4ad518ba249f517",
+  "files": 178,
+  "port": 7513,
+  "changed_from_r4": [
+    "R/grouping-other.R",
+    "R/grouping-state.R",
+    "R/grouping-ui.R",
+    "R/grouping.R",
+    "R/m_grouping.R",
+    "R/m_preparation_grouping.R",
+    "R/m_prepare.R",
+    "R/preparation-grouping-ui.R",
+    "R/preparation-grouping.R",
+    "R/preparation-lineage.R",
+    "R/preparation-summary.R",
+    "R/preparation.R",
+    "dev/grouping-other/README.md",
+    "dev/grouping-other/fixtures.R",
+    "dev/milestone-9-other-grouping.md",
+    "tests/testthat/test-grouping-categories.R",
+    "tests/testthat/test-grouping-other.R"
+  ]
+}

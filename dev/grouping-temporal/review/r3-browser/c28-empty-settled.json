@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r3-23e0d54976a8",
+  "url": "http://127.0.0.1:7505/?session=review-s4-r3-final",
+  "action": "Ordinary return to Empty dataset followed by settled Prepare observation; no edits or Apply",
+  "time": "2026-11-25T14:34:47.668Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

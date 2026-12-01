@@ -1,0 +1,24 @@
+grouping-other: ............................................................Loading required package: shiny
+...........
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+😀
+                                  file assertions failed errors skipped
+1 tests/testthat/test-grouping-other.R         71      0      0       0
+grouping: ....................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                            file assertions failed errors skipped
+1 tests/testthat/test-grouping.R        132      0      0       0
+grouping-temporal: ................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                     file assertions failed errors skipped
+1 tests/testthat/test-grouping-temporal.R        128      0      0       0
+FIXTURE IZTECH · 3 participants rows 27360 groups 12 
+FIXTURE Synthetic · numeric boundaries rows 13 groups 8 
+FIXTURE Synthetic · categories and overlapping states rows 13 groups 6 
+FIXTURE Synthetic · reused recording identities rows 8 groups 6 
+FIXTURE Synthetic · derived variable dependency rows 4 groups 2 
+FIXTURE Synthetic · conflicting unit metadata rows 4 groups 1 
+FIXTURE Empty source · configured keys rows 0 groups 0 

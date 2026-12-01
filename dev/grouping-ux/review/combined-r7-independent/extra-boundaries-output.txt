@@ -1,0 +1,15 @@
+BUILD m9-s6-combined-r7-7650abe0e367
+ R version 4.6.1 (2026-06-24) 
+
+CASE Source versus effective metadata 
+ERROR: length(target) == 1L is not TRUE 
+
+CASE Metadata empty unmatched and internal-looking name 
+PASS typed empty, wholly unmatched and collision-safe output
+
+CASE Raw grouping protection released after semantic Set 
+PASS prior state grouping column can be removed
+
+CASE Midnight transition strip draws valid Local hour observations 
+PASS strip drawn on 2018-11-03 with 720 observations
+PASS strip drawn on 2018-11-04 with 660 observations

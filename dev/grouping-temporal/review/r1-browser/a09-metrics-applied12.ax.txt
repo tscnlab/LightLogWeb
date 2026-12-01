@@ -1,0 +1,200 @@
+Browser tab: 7, Title: "LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c", URL: "http://127.0.0.1:7503/?session=review-s4-r1-batch-a".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1-batch-a
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selected, settable, boolean) Metrics, Value: 1
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r1-5376f0eb4b2c
+		317 container
+			318 heading Metric grouping context, Value: 1
+				319 text Metric grouping context
+			320 text Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+			321 container metric_context
+				322 text Applied metric grouping
+				323 text 22 groups
+				324 text Participant → Recording day
+				325 text Participant: 3 · Recording day: 15
+				326 text Observed combinations at each level: 3 → 22
+				327 text Rows per group: 720–1,440; median 1,440.
+				328 text Calendar timezone: Europe/Istanbul
+				329 text Recording days start at 12:00:00 local time and use the start date.
+				330 text 27,360 rows retained
+				331 text 3 known participants, 13 distinct calendar dates and 19 participant-days.
+				332 text Date range: 2024-12-24 to 2025-01-12
+				333 text Coverage requires an intended recording window. Grouping alone does not define one.
+				334 container First 20 observed groups
+					335 table First 20 observed groups
+						336 text First 20 observed groups
+						337 row
+							338 cell
+								339 text Participant
+							340 cell
+								341 text Recording day
+							342 cell
+								343 text Rows
+						344 row
+							345 cell
+								346 text IZTECH_S001
+							347 cell
+								348 text 2024-12-23
+							349 cell
+								350 text 720
+						351 row
+							352 cell
+								353 text IZTECH_S001
+							354 cell
+								355 text 2024-12-24
+							356 cell
+								357 text 1440
+						358 row
+							359 cell
+								360 text IZTECH_S001
+							361 cell
+								362 text 2024-12-25
+							363 cell
+								364 text 1440
+						365 row
+							366 cell
+								367 text IZTECH_S001
+							368 cell
+								369 text 2024-12-26
+							370 cell
+								371 text 1440
+						372 row
+							373 cell
+								374 text IZTECH_S001
+							375 cell
+								376 text 2024-12-27
+							377 cell
+								378 text 1440
+						379 row
+							380 cell
+								381 text IZTECH_S001
+							382 cell
+								383 text 2024-12-28
+							384 cell
+								385 text 1440
+						386 row
+							387 cell
+								388 text IZTECH_S001
+							389 cell
+								390 text 2024-12-29
+							391 cell
+								392 text 1440
+						393 row
+							394 cell
+								395 text IZTECH_S001
+							396 cell
+								397 text 2024-12-30
+							398 cell
+								399 text 720
+						400 row
+							401 cell
+								402 text IZTECH_S002
+							403 cell
+								404 text 2025-01-06
+							405 cell
+								406 text 720
+						407 row
+							408 cell
+								409 text IZTECH_S002
+							410 cell
+								411 text 2025-01-07
+							412 cell
+								413 text 1440
+						414 row
+							415 cell
+								416 text IZTECH_S002
+							417 cell
+								418 text 2025-01-08
+							419 cell
+								420 text 1440
+						421 row
+							422 cell
+								423 text IZTECH_S002
+							424 cell
+								425 text 2025-01-09
+							426 cell
+								427 text 1440
+						428 row
+							429 cell
+								430 text IZTECH_S002
+							431 cell
+								432 text 2025-01-10
+							433 cell
+								434 text 1440
+						435 row
+							436 cell
+								437 text IZTECH_S002
+							438 cell
+								439 text 2025-01-11
+							440 cell
+								441 text 1440
+						442 row
+							443 cell
+								444 text IZTECH_S002
+							445 cell
+								446 text 2025-01-12
+							447 cell
+								448 text 720
+						449 row
+							450 cell
+								451 text IZTECH_S003
+							452 cell
+								453 text 2025-01-06
+							454 cell
+								455 text 720
+						456 row
+							457 cell
+								458 text IZTECH_S003
+							459 cell
+								460 text 2025-01-07
+							461 cell
+								462 text 1440
+						463 row
+							464 cell
+								465 text IZTECH_S003
+							466 cell
+								467 text 2025-01-08
+							468 cell
+								469 text 1440
+						470 row
+							471 cell
+								472 text IZTECH_S003
+							473 cell
+								474 text 2025-01-09
+							475 cell
+								476 text 1440
+						477 row
+							478 cell
+								479 text IZTECH_S003
+							480 cell
+								481 text 2025-01-10
+							482 cell
+								483 text 1440
+				484 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					485 text Participant days and missing measurements
+		59 container bslib-sidebar-3828
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			111 container source_context
+				313 text IZTECH · 3 participants
+				314 text 27,360 applied rows
+				315 text Europe/Istanbul
+				316 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	116 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 8 tab (selected, settable, boolean) Metrics, Value: 1

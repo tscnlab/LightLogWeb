@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r5-62443de9ecef",
+  "url": "http://127.0.0.1:7507/?session=review-s4-r5-guidance",
+  "action": "Saved Honolulu calendar and applied once. Settled Group shows solar grouping at 6 degrees, Honolulu timezone and 7 groups, with 4320 rows. A wait selector matched a hidden duplicate; fresh DOM confirmed this state, without repeating Apply.",
+  "time": "2026-11-25T14:46:29.284Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

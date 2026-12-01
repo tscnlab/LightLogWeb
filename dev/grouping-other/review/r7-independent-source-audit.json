@@ -1,0 +1,15 @@
+{
+  "candidate": "m9-s5-r7-8d19612af781",
+  "index_sha256": "8d19612af781c034d07b606b21a998917130a933027f02e9119ad6daab95c6c5",
+  "files": 178,
+  "mismatches": [],
+  "changed_from_r6": [
+    "R/grouping-other.R",
+    "R/m_grouping.R",
+    "R/m_preparation_grouping.R",
+    "R/m_prepare.R",
+    "R/preparation-grouping-ui.R",
+    "dev/grouping-other/fixtures.R",
+    "tests/testthat/test-grouping-other.R"
+  ]
+}

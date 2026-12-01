@@ -1,0 +1,51 @@
+Source: /private/tmp/llw-m9-final-review/baseline-a13bce7 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+mirai 2.7.2 
+promises 1.5.0 
+later 1.4.8 
+testthat 3.3.2 
+Isolated unmodified expression: /private/tmp/llw-m9-final-review/baseline-isolated-glc-retry-test.R 
+baseline-isolated-glc-retry-test: ....................1
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Error ('baseline-isolated-glc-retry-test.R:116:17'): bounded preview worke
+Error in `glc_preview_wait_for(session, function() {     identical(returned$apply_status()$state, "complete") })`: Timed out while waiting for the module lifecycle state.
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...) at baseline-isolated-glc-retry-test.R:45:5
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─glc_preview_wait_for(...) at baseline-isolated-glc-retry-test.R:116:17
+ 29. │ └─base::stop("Timed out while waiting for the module lifecycle state.")
+ 30. └─base::.handleSimpleError(...)
+ 31.   └─shiny (local) h(simpleError(msg, call))
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Error:
+! Test failures.
+Execution halted

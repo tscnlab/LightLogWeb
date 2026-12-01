@@ -1,0 +1,12 @@
+{
+  "dialogs": [],
+  "focus": {
+    "id": "prepare-grouping_open_photoperiod_counter",
+    "label": "Consecutive solar period settings",
+    "text": "\n              \n            "
+  },
+  "height": 768,
+  "scrollWidth": 303,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 320
+}

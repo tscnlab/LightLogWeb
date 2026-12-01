@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-11-25T08:49:45.493106+00:00",
+  "build": "m9-s3-r2-8f2e41f80549",
+  "source": "/private/tmp/llw-m9-s3-r2-1jmqq_ul/source",
+  "index_sha256": "8f2e41f8054977c05d522cbccfb060def03ae1bb8340bd0ea179080bbd07c213",
+  "matches_prior_accepted_digest": true,
+  "files_checked": 161,
+  "mismatches": [],
+  "method": "Independent Python stdlib integrity comparison only, no scientific calculation."
+}

@@ -1,0 +1,10 @@
+{
+  "duration_ms": 15003,
+  "settled": false,
+  "checks": 2146,
+  "method": "Native S003 selection until plot and strip rendered image src changed; includes CUA/DOM polling overhead",
+  "geometry_css": {
+    "width": 1422,
+    "height": 800
+  }
+}

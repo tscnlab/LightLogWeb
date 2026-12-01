@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r5-62443de9ecef",
+  "url": "http://127.0.0.1:7507/?session=review-s4-r5-guidance",
+  "action": "Added numeric filter 200 through 200 to the nonempty solar fixture. Zero-row preview retains edit/disable/remove advice and available step controls; Apply is blocked.",
+  "time": "2026-11-25T14:46:52.683Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

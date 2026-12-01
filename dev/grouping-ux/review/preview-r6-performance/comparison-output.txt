@@ -1,0 +1,4 @@
+Worker R6 / prior medians: 1.942 1.055 ; delta= 0.887 ; ratio= 1.840758 
+Before+after full membership medians: 0.793 
+PNG measurement+strip medians: 0.115 
+Base day+cached membership slice medians: 0.092 

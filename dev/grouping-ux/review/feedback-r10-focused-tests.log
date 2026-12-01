@@ -1,0 +1,37 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | preparation-columns                                            
+⠋ |          1 | preparation-columns                                            
+⠸ |          4 | preparation-columns                                            
+⠧ |          8 | preparation-columns                                            
+⠼ |         15 | preparation-columns                                            
+⠦ |         17 | preparation-columns                                            
+⠧ |         18 | preparation-columns                                            
+⠼ |         25 | preparation-columns                                            
+⠹ |         33 | preparation-columns                                            
+⠸ |         34 | preparation-columns                                            
+⠦ |         37 | preparation-columns                                            
+⠇ |         39 | preparation-columns                                            
+⠋ |         41 | preparation-columns                                            Loading required package: shiny
+
+⠏ |         50 | preparation-columns                                            
+⠋ |         51 | preparation-columns                                            
+⠙ |         52 | preparation-columns                                            
+⠸ |         54 | preparation-columns                                            
+⠇ |         59 | preparation-columns                                            
+✔ |         61 | preparation-columns [10.8s]
+
+⠏ |          0 | preparation-review-feedback                                    
+⠋ |          1 | preparation-review-feedback                                    
+⠏ |         10 | preparation-review-feedback                                    
+⠴ |         16 | preparation-review-feedback                                    
+⠧ |         18 | preparation-review-feedback                                    
+⠇ |         19 | preparation-review-feedback                                    
+⠋ |         21 | preparation-review-feedback                                    
+⠼ |         25 | preparation-review-feedback                                    
+✔ |         25 | preparation-review-feedback [7.9s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 18.7 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 86 ]

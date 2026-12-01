@@ -1,0 +1,258 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-metadata-r15-151e7deeffbf
+  - tabpanel:
+    - main:
+      - generic: "Stored Milestone 7 IZTECH example: 192 observations with participant age/sex, device details and location coordinates. This is a short excerpt of the public dataset, using its original values and coding. Add metadata under Work on measurement values; search participant_sex or participant_age. The original source and attribution are retained in Development."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: IZTECH · stored participant metadata
+        - generic: 192 source rows · 7 variables
+        - generic: 192 prepared rows · 7 variables
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 3 saved step(s) · 3 enabled
+          - paragraph: Select a step to show its actions. Drag its category icon to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - text:    
+              - checkbox "Step 1 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "1. Group observations: set Participant → Local date Preview"'
+            - generic: "1. Group observations: set Participant → Local date"
+            - generic: Preview
+            - group "Actions for step 2":
+              - generic: 
+              - text:    
+              - checkbox "Step 2 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "2. Add metadata: country · effective metadata Preview"'
+            - generic: "2. Add metadata: country · effective metadata"
+            - generic: Preview
+            - group "Actions for step 3":
+              - generic: 
+              - button "Edit step 3":
+                - generic "gear icon": 
+              - button "Move step 3 earlier":
+                - generic "arrow-up icon": 
+              - button "Move step 3 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 3":
+                - generic "trash-can icon": 
+              - checkbox "Step 3 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "3. Add metadata: sex_for_review · source metadata Preview 8 → 9 variables · 1 added · 0 removed · 192 rows unchanged" [checked]'
+            - generic: "3. Add metadata: sex_for_review · source metadata"
+            - generic: Preview
+            - generic: 8 → 9 variables · 1 added · 0 removed · 192 rows unchanged
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Editing this step. Save it to update the recipe.
+        - text: 
+        - text:                                =   
+        - tabpanel:
+          - heading "Add metadata" [active] [level=3]:
+            - generic: Add metadata
+          - generic: Edit step 3
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:               
+          - tabpanel:
+            - generic:      
+            - generic: Find a metadata field
+            - generic: tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex · [Female]
+            - combobox "Find a metadata field"
+            - generic "Clear": ×
+            - generic: Metadata values
+            - generic: Original source
+            - combobox "Metadata values"
+            - generic: New variable name
+            - textbox "New variable name": sex_for_review
+            - strong: tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex
+            - paragraph: "Source scope: glc:tscnlab/melidos-iztech-glc-dataset@abc456bdb418e6250b9c973813a190dc062c6e76"
+            - paragraph: "Join identity: Id + file_group_id + file.name"
+            - paragraph: 6 of 6 source recording identities have a value. 0 ambiguous matches.
+            - paragraph: "Examples: Female"
+            - paragraph: Adds one value per observation using its recorded identity. Unmatched observations keep NA; duplicate metadata matches must be resolved first.
+            - generic "How this step works"
+          - text:    
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Istanbul"
+          - generic: Saved in your recipe.
+          - alert
+          - button "pen icon Save changes and preview":
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply"
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - generic "▸ Grouping after this recipe 6 groups":
+            - text: ▸
+            - strong: Grouping after this recipe
+            - strong: 6 groups
+          - generic: Rows retained
+          - strong: "192"
+          - generic: from 192 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "5"
+          - generic: of 5 in source
+          - paragraph:
+            - strong: "Variables: 7 → 9"
+            - text: · Whole recipe · 2 added · 0 removed
+          - generic "Variable changes"
+          - tablist:
+            - tab "Plot" [selected]
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample"
+          - tabpanel:
+            - generic "sliders icon Comparison and day":
+              - generic "sliders icon": 
+              - text: Comparison and day
+            - text: 
+            - radiogroup "Plot view":
+              - generic: Plot view
+              - radio "Overlay" [checked]
+              - generic: Overlay
+              - radio "Split view"
+              - generic: Split view
+            - checkbox "Show groups" [checked]
+            - generic: Show groups
+            - 'img "Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 32 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Colors: preview groups. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled."'
+            - strong: Groups on this participant-day
+            - img "Group membership before and after the chosen comparison. Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences."
+            - strong: Source
+            - generic: 1 on this day · 6 in this stage
+            - generic: Participant → Local date
+            - strong: After recipe
+            - generic: 1 on this day · 6 in this stage
+            - generic: Participant → Local date
+            - generic: Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences.
+            - generic "Inspect a group"
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Colored preview groups · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: IZTECH · stored participant metadata
+  - combobox "Offline example"
+  - strong: IZTECH · stored participant metadata
+  - paragraph: 192 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Search field, source, table or example…
+- log:
+  - generic: MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Original source
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Sex · [Female]
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

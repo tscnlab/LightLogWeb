@@ -1,0 +1,9 @@
+R version 4.6.1 (2026-06-24) 
+columns source hash: 1f166a5684d1cd52f2ab17b4e6d152ee433e584ca0d55af31f50ab369ff03746 
+Empty metadata rows: 0 type: character 
+Nonsyntactic numeric variable catalog:List of 1
+ $ derived: logi TRUE
+Offered as measurement: FALSE 
+Actual value type: double 
+Error: The measurement step arguments are incomplete or unsupported.
+Execution halted

@@ -1,0 +1,337 @@
+{
+  "created_utc": "2026-11-25T14:43:48.142926+00:00",
+  "method": "Infrastructure inventory and SHA256 only; no scientific calculation",
+  "capture_count": 11,
+  "captures": [
+    {
+      "capture": "d01-solar-saved6",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Solar recipe saved/applied with angle6 and Honolulu before empty-state regression",
+      "classification": "initial Save/Apply transition, not settled applied-state proof",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d01-solar-saved6.json",
+          "sha256": "3bd2d81a376a0e40268f1feab62bcaac89e2da834c32bfdd7ed24df4a0723001"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d01-solar-saved6.jpg",
+          "sha256": "5bc20239f6aee6358b660dd50fa4bdbfa6b5d573fb00c2d4f5f49f5121a27439"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d01-solar-saved6.ax.txt",
+          "sha256": "3a333df16d9ef9a20c7979bfb79afb62d4522ec1ce325274854e21d8f37e4c1e"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d01-solar-saved6.dom.txt",
+          "sha256": "1a804aa0ee6acc21e85b474eb989cf5d7c29b60d6900f423a490e267683d8755"
+        }
+      }
+    },
+    {
+      "capture": "d02-solar-unsaved9",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Angle9 is unsaved, while the recipe remains angle6/Honolulu",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d02-solar-unsaved9.json",
+          "sha256": "86f4498bf348f2d7073f7496c2709477d1177d8f5409f2b853e32f85a609f388"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d02-solar-unsaved9.jpg",
+          "sha256": "cd763086dacd38d78f9cf6687a39fc15ccdbd1f967babcf160e3c83fb11ef10b"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d02-solar-unsaved9.ax.txt",
+          "sha256": "d59e1ab8afca8533832d72f56063cf0cde2d57f35ebf907302c9ad0793f3f9a5"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d02-solar-unsaved9.dom.txt",
+          "sha256": "ae9b59ec38a60a4b7a51a3e0ce32da5cf2027f41550fbf3d78c14038874b6fcf"
+        }
+      }
+    },
+    {
+      "capture": "d03-empty-result-only",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Empty source routes to result-only view; prior solar editor is hidden and Add/Apply unavailable",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d03-empty-result-only.json",
+          "sha256": "60bd553ec6eeec0d7ee72a10237c137fedc4b71a89c98895aedaa18763ee6550"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d03-empty-result-only.jpg",
+          "sha256": "031eb45372dc2951e8abc920ad8d4743734650b2dad04a9c49af91a781dfdd65"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d03-empty-result-only.ax.txt",
+          "sha256": "f302b69273b6303c52012143758b6549db3032ceefdd2da3b4f8b8df9981056d"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d03-empty-result-only.dom.txt",
+          "sha256": "fc77fe528f6a45e54882879f3fa2215a984fa18c70029ac81ac865a0fb99f38c"
+        }
+      }
+    },
+    {
+      "capture": "d04-empty-step-and-result",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Selected the saved Time interval step and used Review result. Editor and selected-step actions stay hidden; Add and Apply are disabled.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d04-empty-step-and-result.json",
+          "sha256": "2a792273f365b9a826699590b4ca933f0c2df4b8e38c79cf84633342b262c521"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d04-empty-step-and-result.jpg",
+          "sha256": "1fada5dc26f99afdadcae91b5b601970601bf05c3c3a36f7d96ed951cfdeef76"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d04-empty-step-and-result.ax.txt",
+          "sha256": "7624d8f43a5c2fb857422fbb4d19c4c63fbf24c4e7fe43be7e4a14a57b3c033c"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d04-empty-step-and-result.dom.txt",
+          "sha256": "fc77fe528f6a45e54882879f3fa2215a984fa18c70029ac81ac865a0fb99f38c"
+        }
+      }
+    },
+    {
+      "capture": "d05-empty-group",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Group shows empty applied main and plot summaries.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d05-empty-group.json",
+          "sha256": "6d75d76cd6bbd732254afd779fb365071ebd676b173431c3d5adbfd5c8ec41c1"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d05-empty-group.jpg",
+          "sha256": "8b48fb0b68817ed2bc436f6f494f5b83ccbf6829ee0446a796f892c74e5af36a"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d05-empty-group.ax.txt",
+          "sha256": "e0947305598820136f472d8f8b4e249e46f4f132cfe83e898df833ae8ded4bc6"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d05-empty-group.dom.txt",
+          "sha256": "0f66c0bf5617124ec071a170f61070413491d9015368d58361adab57e21ee044"
+        }
+      }
+    },
+    {
+      "capture": "d06-empty-group-return",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Returned from Group via Edit grouping step in Prepare. Empty result is retained without stale editor.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d06-empty-group-return.json",
+          "sha256": "7e30ff8f397c1a9ac1d92526f9536212fe51cf6a2627700cd32d164131c2c389"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d06-empty-group-return.jpg",
+          "sha256": "26be91dafab280f544c02e3f42f5e615fd779ec7df77ae3eafbdcae903ba5fc8"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d06-empty-group-return.ax.txt",
+          "sha256": "64b345658154560f9bb569800623841ece9ecb9e066055192518987f1269034d"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d06-empty-group-return.dom.txt",
+          "sha256": "566dcdd7426433004133e8776a3c0efa217d4f7468999e0c8e63f829ded85da3"
+        }
+      }
+    },
+    {
+      "capture": "d07-solar-unsaved9-return",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Returned from Empty to the populated solar dataset, then Return to step. Unsaved depression 9 and Honolulu timezone survive.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d07-solar-unsaved9-return.json",
+          "sha256": "060d0a11bbeefa1e2416c02fce87c6adec80853249ce13e44a475234c8bcb6cd"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d07-solar-unsaved9-return.jpg",
+          "sha256": "4a5fb71da9336e23d570a01dc6e274430ad7857ba0d8f24de36e38b0fddd2d14"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d07-solar-unsaved9-return.ax.txt",
+          "sha256": "dc4e0b9d63e1ec9849428fbc6b48471f884123d0c5e1da502d35efefda155a70"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d07-solar-unsaved9-return.dom.txt",
+          "sha256": "30bda775e8dbe1f6e0b15a32b2a36df57c4d0f6e20bdfb5d5506a44d900b2275"
+        }
+      }
+    },
+    {
+      "capture": "d08-solar-applied6-stable",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Applied Group still has 6-degree Honolulu solar periods while Prepare holds an unsaved 9-degree draft.",
+      "classification": "transition frame: rendered 0-group context contradicts optimistic action metadata; not an applied-solar pass",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d08-solar-applied6-stable.json",
+          "sha256": "a40e65b4902d810752f9c009d1c3733237ba981922939ee33b93fa707197e66b"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d08-solar-applied6-stable.jpg",
+          "sha256": "55716f7b5f7728de245b8591d27ad1efabb6265bb32df6a20b8c7436cbb54054"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d08-solar-applied6-stable.ax.txt",
+          "sha256": "777f8d674c76db16dd6cb396dead33e354bfe4979eb3237561634b15a2d0bbb6"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d08-solar-applied6-stable.dom.txt",
+          "sha256": "5ad3cf1f922735851e096e1144b06ad8b495c310f0a639fa777d3770e83587fd"
+        }
+      }
+    },
+    {
+      "capture": "d09-solar-discard6",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 768,
+        "width": 1365
+      },
+      "action": "Discard changes then Edit restores saved depression 6 and Honolulu calendar.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d09-solar-discard6.json",
+          "sha256": "cae15fab607d38bc31d7ea0bdb0672f1bd6ef8a664263f57d7f724bf4d103863"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d09-solar-discard6.jpg",
+          "sha256": "16923ed072c9052eb59720382f9481d8960ae475435fee89c7ccb3257a5131d2"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d09-solar-discard6.ax.txt",
+          "sha256": "ea72ffde1f5a9c24f1b0c10fb5c9f29cf24c4eeb0cfe34b327903c39270ff959"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d09-solar-discard6.dom.txt",
+          "sha256": "b28a1a25bc1c28e8a83d02eab974fd030cd8b71aa72ab0d2f2bc5b391db5acfc"
+        }
+      }
+    },
+    {
+      "capture": "d10-empty-320",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 800,
+        "width": 320
+      },
+      "action": "Empty result at CSS320 after normal sidebar close. No stale form; Add and Apply unavailable.",
+      "classification": "review evidence",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d10-empty-320.json",
+          "sha256": "d5a685f8ffda1bf3be488633634b4114fbdb051c27fbd69b9fc6059046c1127d"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d10-empty-320.jpg",
+          "sha256": "d9db1b24e73eb098e13753868df4b224780e702040b3e5db5b696ae02946ee97"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d10-empty-320.ax.txt",
+          "sha256": "41e9df593c6cdafd13cf101bbd67e4486d99e7208423befe5f92d5fa8b0747ab"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d10-empty-320.dom.txt",
+          "sha256": "523ffe48e04b22740b09a4719bb8023a0710a6ddf335e465d83c7f646288b6b8"
+        }
+      }
+    },
+    {
+      "capture": "d11-narrow-dataset-recovery",
+      "build": "m9-s4-r4-3fdbff2a14cc",
+      "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 800,
+        "width": 320
+      },
+      "action": "At CSS320 opened sidebar, selected populated solar dataset and closed sidebar normally. Saved 6-degree recipe restored.",
+      "classification": "narrow dataset recovery only; preview still updating",
+      "files": {
+        ".json": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d11-narrow-dataset-recovery.json",
+          "sha256": "8b192e679863c12e027933ec6c245d252fd27ca0e1735c6bb044891b7a18429e"
+        },
+        ".jpg": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d11-narrow-dataset-recovery.jpg",
+          "sha256": "af4cf6532ee37f6aaac6f035f9bd673ab84fae4c804452f6e1a8fdd3c7c17016"
+        },
+        ".ax.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d11-narrow-dataset-recovery.ax.txt",
+          "sha256": "4d8f2e42690176a521f33d717129e7c2f1021abe8331aac89d9345655a55232a"
+        },
+        ".dom.txt": {
+          "path": "/private/tmp/llw-m9-s4-r4-mm8acq9l/browser/d11-narrow-dataset-recovery.dom.txt",
+          "sha256": "970f9861f580af1a781cff13574b79f63fa7fe7f21e09e23edbfcd01d2d6d592"
+        }
+      }
+    }
+  ]
+}

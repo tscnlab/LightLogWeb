@@ -1,0 +1,20 @@
+{
+  "build": "m9-s4-r2-82724f84bfdc",
+  "source": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/source",
+  "date_utc": "2026-11-25T14:16:00.356428+00:00",
+  "index_sha256": "82724f84bfdc44e2303c40287d320c421521fb1533d5855cd740cd0a47b0f7e6",
+  "matches_release": true,
+  "files_checked": 169,
+  "mismatches": [],
+  "changed_from_r1": [
+    "R/grouping-state.R",
+    "R/grouping-temporal.R",
+    "R/m_grouping.R",
+    "R/m_prepare.R",
+    "R/preparation-lineage.R",
+    "dev/grouping-temporal/fixtures.R",
+    "dev/milestone-9-temporal-grouping.md",
+    "tests/testthat/test-grouping-temporal.R"
+  ],
+  "method": "Independent Python stdlib checksum audit, infrastructure only."
+}

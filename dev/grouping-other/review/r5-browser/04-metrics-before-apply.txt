@@ -1,0 +1,68 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7", URL: "http://127.0.0.1:7513/?session=review-s5-r5-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7, URL: 127.0.0.1:7513/?session=review-s5-r5-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selected, settable, boolean) Metrics, Value: 1
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r5-1664a89bbdd7
+		327 container
+			328 heading Metric grouping context, Value: 1
+				329 text Metric grouping context
+			330 text Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+			331 container metric_context
+				332 text Applied metric grouping
+				333 text 1 group
+				334 text Participant → Local date
+				335 text Participant: 1 · Local date: 1
+				336 text Observed combinations at each level: 1 → 1
+				337 text Rows per group: 13–13; median 13.
+				338 text Calendar timezone: Europe/Berlin
+				339 text 13 rows retained
+				340 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				341 text Date range: 2026-01-05 to 2026-01-05
+				342 text Coverage requires an intended recording window. Grouping alone does not define one.
+				343 container First 1 observed groups
+					344 table First 1 observed groups
+						345 text First 1 observed groups
+						346 row
+							347 cell
+								348 text Participant
+							349 cell
+								350 text Local date
+							351 cell
+								352 text Rows
+						353 row
+							354 cell
+								355 text A
+							356 cell
+								357 text 2026-01-05
+							358 cell
+								359 text 13
+				360 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					361 text Participant days and missing measurements
+		59 container bslib-sidebar-5886
+			60 text Session dataset
+			61 text Offline example
+			183 container
+				184 text Synthetic · categories and overlapping states
+				185 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				322 text Synthetic · categories and overlapping states
+				323 text 13 applied rows
+				324 text Europe/Berlin
+				325 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	190 text A | recording1
+	191 text Synthetic · categories and overlapping states
+	326 text Id (unit not specified)
+
+The focused UI element is 8 tab (selected, settable, boolean) Metrics, Value: 1

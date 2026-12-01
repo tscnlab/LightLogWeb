@@ -1,0 +1,159 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc", URL: "http://127.0.0.1:7504/?session=review-s4-r2-batch-b".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc, URL: 127.0.0.1:7504/?session=review-s4-r2-batch-b
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r2-82724f84bfdc
+		195 container
+			332 text Synthetic half-hour clock change: the starting 30-minute recipe produces 49 groups across 24.5 elapsed hours.
+			197 container Description: Prepare dataset, ID: prepare-flow_root
+				198 container
+					199 heading Prepare your data, Value: 2
+						200 text Prepare your data
+					201 text Build a recipe. Review its effect. Apply when ready.
+				202 container prepare-heading
+					333 text WORKING DATASET
+					334 text Synthetic · half-hour clock change
+					335 text 1,470 source rows 1,470 currently prepared
+				206 container Recipe workspace
+					207 heading list-check icon Your recipe, Value: 3
+						208 container list-check icon
+							336 text 
+						210 text Your recipe
+					211 container prepare-recipe_list
+						337 text 1 saved step(s) · 1 enabled
+						338 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					214 button Original data, show recipe help
+						215 container database icon
+							339 text 
+						217 text Original data
+						218 container circle-info icon
+							340 text 
+					341 Description: Select a step to edit, ID: prepare-selected_step
+						342 text Select a step to edit
+						343 container
+							344 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Time interval · 30 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							345 container object-group icon
+								346 text 
+							347 text  1. Group observations: set Participant → Time interval · 30 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					227 button plus icon Add step, ID: prepare-flow_add
+						228 container plus icon
+							348 text +
+						230 text Add step
+					231 text Selected step
+					232 button pen icon Edit, ID: prepare-edit
+						233 container pen icon
+							349 text 
+						235 text Edit
+					236 button arrow-up icon Earlier, ID: prepare-up
+						237 container arrow-up icon
+							350 text 
+						239 text Earlier
+					240 button arrow-down icon Later, ID: prepare-down
+						241 container arrow-down icon
+							351 text 
+						243 text Later
+					244 button Enable / disable, ID: prepare-toggle
+					245 button Remove, ID: prepare-remove
+					246 button chart-line icon Review result, ID: prepare-flow_result
+						247 container chart-line icon
+							352 text 
+						249 text Review result
+					250 button (collapsed) Recipe actions, Secondary Actions: Expand
+						251 text Recipe actions
+				353 text Preview is ready. Review the comparison before Apply.
+				253 container tab-3249-3
+					254 container
+						255 heading Participants, Value: 3, ID: prepare-flow_heading_edit
+							256 text Participants
+						257 text DEFINE NEXT STEP
+						258 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							259 container arrows-rotate icon
+								354 text 
+							261 text Change operation
+						262 container tab-9478-1
+							263 text Participants and sources to keep
+							264 combo box (collapsed) Participants and sources to keep, Secondary Actions: Expand
+							265 button Select all identities, ID: prepare-all_streams
+							266 button (collapsed) How participants and sources are identified, Secondary Actions: Expand
+								267 text How participants and sources are identified
+						268 container clock icon
+							355 text 
+						356 text Time zone entering this step: Australia/Lord_Howe
+						271 text Ready to add a new step.
+					272 container
+						273 button plus icon Add step and preview, ID: prepare-save_new
+							274 container plus icon
+								357 text +
+							358 text Add step and preview
+						277 button (disabled) Discard changes, ID: prepare-new_step
+				278 container Recipe preview
+					279 container
+						280 heading chart-line icon Recipe preview, Value: 3
+							281 container chart-line icon
+								359 text 
+							283 text Recipe preview
+						284 text Save a step to refresh. Apply when ready.
+						285 button Apply, ID: prepare-apply
+					286 button expand icon Expand preview, ID: prepare-flow_expand
+						287 container expand icon
+							360 text 
+						289 text Expand preview
+					290 container
+						291 container prepare-grouping_preview
+							361 text Grouping after this recipe
+							362 text 49 groups
+							363 text Participant → Time interval
+							364 text Participant: 1 · Time interval: 49
+							365 text Observed combinations at each level: 1 → 49
+							366 text Rows per group: 30–30; median 30.
+							367 text Calendar timezone: Australia/Lord_Howe
+							368 text 30 elapsed-minute intervals from local midnight; last interval may be shorter.
+						310 tab group
+							311 tab (selected, settable, boolean) Plot, Value: 1
+							312 tab (selectable, settable, boolean) Variable history, Value: 0
+							313 tab (selectable, settable, boolean) Measures, Value: 0
+							314 tab (selectable, settable, boolean) Source sample, Value: 0
+							315 tab (selectable, settable, boolean) Preview sample, Value: 0
+						316 container tab-2383-1
+							317 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								318 container sliders icon
+									369 text 
+								320 text  Comparison and day
+							321 Description: Plot view, ID: prepare-plot_layout
+								322 text Plot view
+								323 container
+									324 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									325 text Overlay
+								326 container
+									327 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									328 text Split view
+						329 button (collapsed) Preview details, Secondary Actions: Expand
+							330 text Preview details
+					331 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-1532
+			60 text Session dataset
+			61 text Offline example
+			192 container
+				370 text Synthetic · half-hour clock change
+				194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			159 container source_context
+				371 text Synthetic · half-hour clock change
+				372 text 1,470 applied rows
+				373 text Australia/Lord_Howe
+				374 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	375 text A | synthetic-recording
+	376 text Synthetic · half-hour clock change
+
+The focused UI element is 194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand

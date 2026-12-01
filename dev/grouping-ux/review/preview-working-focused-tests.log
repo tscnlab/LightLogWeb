@@ -1,0 +1,78 @@
+
+FILE: test-preparation-group-preview.R 
+preparation-group-preview: ........................................Loading required package: shiny
+......
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-grouping-editor.R 
+grouping-editor: ...............
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-preparation-gap-preview.R 
+preparation-gap-preview: ................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-preparation-grouping.R 
+preparation-grouping: ...........No groups are left after removing insufficient groups
+.............................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-preparation-time.R 
+preparation-time: .....................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-prepare-flow.R 
+prepare-flow: ................W  142: stats::setNames
+  141: observe [/Users/zauner/Documents/Arbeit/12-TUM/LightLogR/LightLogWeb/R/m_prepare.R#3530]
+  140: <observer:observeEvent(preview()$comparison$view$groups$after$details)>
+..1...........................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. empty dataset navigation hides the previous editor and preserves its draft ('test-prepare-flow.R:113:5') - Error in <-: 'names' attribute [1] must be the same length as the vector [0]
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Error ('test-prepare-flow.R:117:5'): empty dataset navigation hides the pr
+Error in `m8_wait(session, function() identical(context()$dataset_id, original$id))`: Timed out waiting for Prepare.
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...) at test-prepare-flow.R:97:3
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─m8_wait(session, function() identical(context()$dataset_id, original$id)) at test-prepare-flow.R:117:5
+ 29. │ └─base::stop("Timed out waiting for Prepare.") at ./helper-milestone-8.R:67:5
+ 30. └─base::.handleSimpleError(...)
+ 31.   └─shiny (local) h(simpleError(msg, call))
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Error:
+! Test failures.
+Execution halted

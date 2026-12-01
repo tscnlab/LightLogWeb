@@ -1,0 +1,12 @@
+{
+  "dialogs": [],
+  "focus": {
+    "id": "prepare-flow_heading_edit",
+    "label": null,
+    "text": "\n                                            Group observations\n                "
+  },
+  "height": 853,
+  "scrollWidth": 1501,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 1518
+}

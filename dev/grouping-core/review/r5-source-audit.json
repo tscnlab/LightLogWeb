@@ -1,0 +1,23 @@
+{
+  "build": "m9-s2-r5-09964fa354db",
+  "source": "/private/tmp/llw-m9-s2-r5-4q44aa90/source",
+  "date": "2026-11-24",
+  "manifest_sha256": "09964fa354dbdf17f5bd47fc582c6707a2c560267db62f8520957bf99c2f0170",
+  "matches_supplied_digest": true,
+  "files_checked": 153,
+  "mismatches": [],
+  "changed_from_r4": [
+    "R/grouping-state.R",
+    "R/grouping-ui.R",
+    "R/m_grouping.R",
+    "dev/milestone-9-core-grouping.md",
+    "tests/testthat/test-grouping.R"
+  ],
+  "method": "Independent file-integrity comparison with Python stdlib; no scientific values calculated.",
+  "post_review_recheck": {
+    "date": "2026-11-24",
+    "files_checked": 153,
+    "manifest_sha256": "09964fa354dbdf17f5bd47fc582c6707a2c560267db62f8520957bf99c2f0170",
+    "mismatches": []
+  }
+}

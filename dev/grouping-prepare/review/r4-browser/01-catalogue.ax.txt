@@ -1,0 +1,218 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d", URL: "http://127.0.0.1:7502/?session=review-s3-r4-gaps".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d, URL: 127.0.0.1:7502/?session=review-s3-r4-gaps
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r4-93745a022d2d
+		14 container
+			67 text Synthetic one-day example: 10:00 has 25% coverage; 11:00 has exactly 50%. The starting recipe groups by hour, requires 50% of the observed rows, then regroups by day. Its initial preview retains 1,380 rows. Edited recipes are assessed in the preview below.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					19 text Build a recipe. Review its effect. Apply when ready.
+				68 container prepare-heading
+					69 text WORKING DATASET
+					70 text Synthetic · hourly coverage recipe
+					71 text 1,440 source rows 1,440 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							72 text 
+						24 text Your recipe
+					73 container prepare-recipe_list
+						74 text 3 saved step(s) · 3 enabled
+						75 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							76 text 
+						28 text Original data
+						29 container circle-info icon
+							77 text 
+					78 Description: Select a step to edit, ID: prepare-selected_step
+						79 text Select a step to edit
+						80 container prepare-recipe_order
+							81 container
+								82 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: add Local hour Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+								83 container object-group icon
+									84 text 
+								85 text  1. Group observations: add Local hour Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							86 container
+								87 radio button (settable, integer) Description: chart-bar icon 2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview, Value: 0
+								88 container chart-bar icon
+									89 text 
+								90 text  2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview
+							91 container
+								92 radio button (settable, integer) Description: object-group icon 3. Group observations: remove Local hour Preview, Value: 0
+								93 container object-group icon
+									94 text 
+								95 text  3. Group observations: remove Local hour Preview
+					31 button plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							96 text +
+						34 text Add step
+					97 text Selected step
+					98 button pen icon Edit, ID: prepare-edit
+						99 container pen icon
+							100 text 
+						101 text Edit
+					102 button arrow-up icon Earlier, ID: prepare-up
+						103 container arrow-up icon
+							104 text 
+						105 text Earlier
+					106 button arrow-down icon Later, ID: prepare-down
+						107 container arrow-down icon
+							108 text 
+						109 text Later
+					110 button Enable / disable, ID: prepare-toggle
+					111 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							112 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				113 text Preview is ready. Review the comparison before Apply.
+				114 container tab-2704-2
+					115 text CHOOSE AN OPERATION
+					116 heading What would you like to do?, Value: 3, ID: prepare-flow_heading_choose
+						117 text What would you like to do?
+					118 container
+						119 heading Choose the groups for the next steps, Value: 4
+							120 text Choose the groups for the next steps
+						121 text Group observations here, apply filters, then regroup when needed.
+						122 button object-group icon Group observations Set, add or remove grouping keys arrow-right icon, ID: prepare-flow_pick_grouping
+							123 container object-group icon
+								124 text 
+							125 text Group observations
+							126 text Set, add or remove grouping keys
+							127 container arrow-right icon
+								128 text 
+					129 container
+						130 heading Keep the observations you need, Value: 4
+							131 text Keep the observations you need
+						132 text Remove rows by participant, time or a condition.
+						133 button users icon Participants Choose people and recordings arrow-right icon, ID: prepare-flow_pick_participants
+							134 container users icon
+								135 text 
+							136 text Participants
+							137 text Choose people and recordings
+							138 container arrow-right icon
+								139 text 
+						140 button calendar icon Date & time Choose dates or a daily time window arrow-right icon, ID: prepare-flow_pick_dates
+							141 container calendar icon
+								142 text 
+							143 text Date & time
+							144 text Choose dates or a daily time window
+							145 container arrow-right icon
+								146 text 
+						147 button hourglass-half icon Duration Keep a length from the start or end arrow-right icon, ID: prepare-flow_pick_duration
+							148 container hourglass-half icon
+								149 text 
+							150 text Duration
+							151 text Keep a length from the start or end
+							152 container arrow-right icon
+								153 text 
+						154 button sun icon Day / night Select light or dark periods arrow-right icon, ID: prepare-flow_pick_photoperiod
+							155 container sun icon
+								156 text 
+							157 text Day / night
+							158 text Select light or dark periods
+							159 container arrow-right icon
+								160 text 
+						161 button filter icon Variable condition Keep rows matching a condition arrow-right icon, ID: prepare-flow_pick_variable
+							162 container filter icon
+								163 text 
+							164 text Variable condition
+							165 text Keep rows matching a condition
+							166 container arrow-right icon
+								167 text 
+						168 button chart-bar icon Coverage Require enough available data arrow-right icon, ID: prepare-flow_pick_coverage
+							169 container chart-bar icon
+								170 text 
+							171 text Coverage
+							172 text Require enough available data
+							173 container arrow-right icon
+								174 text 
+					175 container
+						176 heading Work on measurement values, Value: 4
+							177 text Work on measurement values
+						178 text Keep the rows. Update a variable or write to a new one.
+						179 button ruler icon Valid range Mask values using a condition arrow-right icon, ID: prepare-flow_pick_invalidate
+							180 container ruler icon
+								181 text 
+							182 text Valid range
+							183 text Mask values using a condition
+							184 container arrow-right icon
+								185 text 
+						186 button sliders icon Transform Scale, offset or transform values arrow-right icon, ID: prepare-flow_pick_calibrate
+							187 container sliders icon
+								188 text 
+							189 text Transform
+							190 text Scale, offset or transform values
+							191 container arrow-right icon
+								192 text 
+						193 button wave-square icon Variability Mask using a moving-window check arrow-right icon, ID: prepare-flow_pick_variability
+							194 container wave-square icon
+								195 text 
+							196 text Variability
+							197 text Mask using a moving-window check
+							198 container arrow-right icon
+								199 text 
+					200 container
+						201 heading Adjust time and sampling, Value: 4
+							202 text Adjust time and sampling
+						203 text Change timestamps, declare gaps or combine readings.
+						204 button globe icon Time zone Change the zone or clock interpretation arrow-right icon, ID: prepare-flow_pick_timezone
+							205 container globe icon
+								206 text 
+							207 text Time zone
+							208 text Change the zone or clock interpretation
+							209 container arrow-right icon
+								210 text 
+						211 button clock icon Device DST Correct a device's daylight-saving shift arrow-right icon, ID: prepare-flow_pick_dst
+							212 container clock icon
+								213 text 
+							214 text Device DST
+							215 text Correct a device's daylight-saving shift
+							216 container arrow-right icon
+								217 text 
+						218 button equals icon Gaps Add rows for missing timestamps arrow-right icon, ID: prepare-flow_pick_gaps
+							219 container equals icon
+								220 text =
+							221 text Gaps
+							222 text Add rows for missing timestamps
+							223 container arrow-right icon
+								224 text 
+						225 button layer-group icon Aggregate Summarise into a longer interval arrow-right icon, ID: prepare-flow_pick_aggregate
+							226 container layer-group icon
+								227 text 
+							228 text Aggregate
+							229 text Summarise into a longer interval
+							230 container arrow-right icon
+								231 text 
+		59 container bslib-sidebar-5712
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text Synthetic · hourly coverage recipe
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			232 container source_context
+				233 text Synthetic · hourly coverage recipe
+				234 text 1,440 applied rows
+				235 text UTC
+				236 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	237 text A | synthetic:A
+
+The focused UI element is 116 heading What would you like to do?, Value: 3, ID: prepare-flow_heading_choose

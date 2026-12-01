@@ -1,0 +1,225 @@
+{
+  "milestone": 9,
+  "slice": 5,
+  "date": "2026-11-30",
+  "status": "closed_owner_accepted",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s5-r7-vt9yljmh",
+    "source": "/private/tmp/llw-m9-s5-r7-vt9yljmh/source",
+    "build": "m9-s5-r7-8d19612af781",
+    "index_sha256": "8d19612af781c034d07b606b21a998917130a933027f02e9119ad6daab95c6c5",
+    "files": 178,
+    "port": 7515,
+    "changed_from_r6": [
+      "R/grouping-other.R",
+      "R/m_grouping.R",
+      "R/m_preparation_grouping.R",
+      "R/m_prepare.R",
+      "R/preparation-grouping-ui.R",
+      "dev/grouping-other/fixtures.R",
+      "tests/testthat/test-grouping-other.R"
+    ]
+  },
+  "owner_url": "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+  "features": [
+    "Numeric bins with precise cut boundaries, outer/missing/infinite groups and prepared-unit checks",
+    "Source identity; recording identifiers use selected Categories columns",
+    "One Categories key combining multiple character, factor, logical or numeric 0/1 columns, replacing the separate Attached states editor",
+    "Optional unused factor combinations as zero-row groups, with observed-only default and explicit observed/empty counts",
+    "Legacy relative recipe replay and unchanged editor Save preserve existing scopes",
+    "Recipe-prefix dependencies and complete custom plot setting copies with separate Apply"
+  ],
+  "programmer_checks": {
+    "earlier_full_related_assertions": 2952,
+    "r2_focused_assertions": 908,
+    "r3_focused_assertions": 77,
+    "r4_focused_assertions": 80,
+    "final_failed": 0,
+    "final_errors": 0,
+    "final_skipped": 0,
+    "fixture_previews": 9,
+    "constructor": "passed",
+    "counts_overlap": true,
+    "full_R_CMD_check": "not_run",
+    "record": "dev/grouping-other/review/r6-programmer-verification.md",
+    "workspace_indexed_files_match": 178,
+    "r5_assertions": 1269,
+    "r6_assertions": 1282,
+    "log": "dev/grouping-other/review/r6-verification.log",
+    "expected_worker_cancellation_warnings": 3,
+    "r7_focused_assertions": 87,
+    "r7_log": "dev/grouping-other/review/r7-verification.log"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "method": "Reviewer-directed operator-assisted browser review plus independent source audit and R counterexamples",
+    "status": "accepted_for_closure_after_owner_cleanup",
+    "report": "dev/grouping-other/review/r6-report.md",
+    "closed_findings": [
+      "M9-S5-R01",
+      "M9-S5-R02",
+      "M9-S5-R03",
+      "M9-S5-R04",
+      "M9-S5-R06",
+      "M9-S5-R07",
+      "M9-S5-R08"
+    ],
+    "open_in_scope_findings": 0,
+    "deferred_nonblocking_findings": [
+      "M9-S5-R05"
+    ],
+    "owner_entry": "dev/grouping-other/review/r6-browser/owner-entry.json",
+    "owner_entry_check": "passed",
+    "owner_entry_addendum": "dev/grouping-other/review/r6-report.md",
+    "independent_r_cases": 10,
+    "cleanup_report": "dev/grouping-other/review/r7-report.md"
+  },
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s5-r7-vt9yljmh/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-other-grouping-app.R",
+      "7515",
+      "m9-s5-r7-8d19612af781"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 25397,
+    "runtime_status": "stopped_after_cleanup_review",
+    "server_log": "/private/tmp/llw-m9-s5-r7-vt9yljmh/server.log",
+    "pid": 30732
+  },
+  "owner_checks": [
+    "Fresh owner tab opens Synthetic factor combinations in its saved Categories step. Activity and location are preselected, Keep unused factor levels is off: two groups and four rows.",
+    "Enable Keep unused factor levels and Save: six groups, two observed and four empty; Apply then inspect zero-row entries in Group.",
+    "Synthetic categories and overlapping states: choose asleep alone for three groups, then add indoors for six combinations; all thirteen rows remain.",
+    "Clear all category columns while keeping Categories: named validation blocks Save; restore columns to recover.",
+    "Group: Choose display keys copies the complete applied main definition, including its unused-level policy; plotting retains its single Apply.",
+    "IZTECH retains the 12-group/27,360-row staged numeric-bin preview. Earlier numeric-boundary, unit and identity checks remain available."
+  ],
+  "known_limits": [
+    "One numeric-bin variable; Categories accepts multiple supported columns per definition.",
+    "Unused groups require stored factor levels; character/logical/0-1 columns stay observed-only. No artificial observations or metric zeros are created.",
+    "Factor combinations expand within observed joint contexts of other keys/selected nonfactor columns; ordinary missing codes stay observed-only, explicit NA levels expand; empty data has zero groups.",
+    "Possible factor combinations above 50,000 are rejected before allocation.",
+    "Existing columns are used; this slice does not attach metadata/states or convert units.",
+    "Unknown identity buckets may pool different unknown sources or recordings.",
+    "Prepare retains its existing block on applying an empty preview.",
+    "Visualize and Metrics expose grouping context; downstream engines are outside this slice.",
+    "Existing key reordering uses pointer grips; key-local gear/help/pictograms and group preview remain Slice 6.",
+    "A delayed Group render was captured at narrow width; it settled after the same Apply. Cause is unverified. A settled repeat reached correct visible Group/Metric states without duplicate Apply."
+  ],
+  "next_gate": "Slice 6 editor/help prototype, independent review before owner direction; grouping preview and production integration follow that checkpoint.",
+  "protected_prior_showcase": {
+    "build": "m9-s4-r5-62443de9ecef",
+    "url": "http://127.0.0.1:7507/?session=owner-s4-r5-temporal-20261126",
+    "status": "owner_accepted_closed"
+  },
+  "deferred_requirements": {
+    "target_slice": 6,
+    "record": "dev/milestone-9-integration-ux.md",
+    "required_for_acceptance": true,
+    "items": [
+      "Key-local settings gear and summary",
+      "Information button with explanation and pictogram",
+      "Auto-on Show groups preview with bounded legends and exact membership detail",
+      "M9-S5-R05: comparison plot unit labels follow the actual subset and recipe stage"
+    ]
+  },
+  "superseded_candidates": [
+    {
+      "build": "m9-s5-r2-02668ab5b9c2",
+      "port": 7510,
+      "runtime_status": "stopped",
+      "source_and_evidence": "preserved"
+    },
+    {
+      "build": "m9-s5-r3-3d0f94115853",
+      "port": 7511,
+      "runtime_status": "stopped",
+      "source_and_evidence": "preserved"
+    },
+    {
+      "build": "m9-s5-r5-1664a89bbdd7",
+      "port": 7513,
+      "runtime_status": "stopped",
+      "source_and_evidence": "preserved",
+      "reason": "Independent ordinary-NA cross-factor finding fixed in R6"
+    }
+  ],
+  "prior_owner_showcase": {
+    "candidate": {
+      "root": "/private/tmp/llw-m9-s5-r4-ph173q2b",
+      "source": "/private/tmp/llw-m9-s5-r4-ph173q2b/source",
+      "build": "m9-s5-r4-e2a7d9cf8822",
+      "index_sha256": "e2a7d9cf88223892762b5252f8fed0d27b9b3b5ef749e647f7c7c8d2afabf659",
+      "files": 177,
+      "port": 7512,
+      "changed_from_r3": [
+        "R/grouping-other.R",
+        "dev/grouping-other/README.md",
+        "tests/testthat/test-grouping-other.R"
+      ]
+    },
+    "owner_url": "http://127.0.0.1:7512/?session=owner-s5-r4-restart-20261130",
+    "launch": {
+      "working_directory": "/private/tmp/llw-m9-s5-r4-ph173q2b/source",
+      "argv": [
+        "Rscript",
+        "--vanilla",
+        "dev/milestone-9-other-grouping-app.R",
+        "7512",
+        "m9-s5-r4-e2a7d9cf8822"
+      ],
+      "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+      "running_exec_session": 32180,
+      "runtime_status": "running",
+      "browser_tab_status": "open",
+      "server_log": "/private/tmp/llw-m9-s5-r4-ph173q2b/server-20261130.log",
+      "restarted_on": "2026-11-30",
+      "pid": 8184
+    },
+    "restart_check": {
+      "date": "2026-11-30",
+      "status": "passed",
+      "evidence": "dev/grouping-other/review/restart-20261130",
+      "report": "dev/grouping-other/review/restart-20261130-review.md"
+    },
+    "status": "preserved_running_with_owner_edits"
+  },
+  "accepted_owner_showcase": {
+    "candidate": {
+      "root": "/private/tmp/llw-m9-s5-r6-3iqball1",
+      "source": "/private/tmp/llw-m9-s5-r6-3iqball1/source",
+      "build": "m9-s5-r6-c64f4596b018",
+      "index_sha256": "c64f4596b018f75ff82f7adc80728f4a1f29f65cf835e389199e77ec855d7fa0",
+      "files": 178,
+      "port": 7514,
+      "changed_from_r5": [
+        "R/grouping-other.R",
+        "R/grouping.R",
+        "tests/testthat/test-grouping-categories.R"
+      ]
+    },
+    "owner_url": "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+    "launch": {
+      "working_directory": "/private/tmp/llw-m9-s5-r6-3iqball1/source",
+      "argv": [
+        "Rscript",
+        "--vanilla",
+        "dev/milestone-9-other-grouping-app.R",
+        "7514",
+        "m9-s5-r6-c64f4596b018"
+      ],
+      "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+      "running_exec_session": 32034,
+      "runtime_status": "running",
+      "browser_tab_status": "open",
+      "server_log": "/private/tmp/llw-m9-s5-r6-3iqball1/server.log",
+      "started_on": "2026-11-30",
+      "pid": 19335
+    },
+    "status": "owner_accepted_with_Recording_cleanup; preserved with owner edits"
+  },
+  "owner_acceptance": "dev/grouping-other/owner-acceptance.md"
+}

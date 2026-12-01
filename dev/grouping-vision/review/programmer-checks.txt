@@ -1,0 +1,12 @@
+
+Attaching package: ‘bslib’
+
+The following object is masked from ‘package:utils’:
+
+    page
+
+Test passed with 39 successes 🎉.
+Test passed with 11 successes 🥳.
+Test passed with 3 successes 🎉.
+Test passed with 18 successes 🎉.
+All programmer checks passed. Browser acceptance remains separate.

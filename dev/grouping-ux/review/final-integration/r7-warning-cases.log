@@ -1,0 +1,57 @@
+Source: /private/tmp/llw-m9-final-r7-b8suufxy/source 
+ R version 4.6.1 (2026-06-24) 
+
+CASE a failed ExtendedTask can be retried in the same session 
+r7-warning-case-1: W......
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. a failed ExtendedTask can be retried in the same session ('r7-warning-case-1.R:16:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error:
+! private worker detail
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+CASE a malformed import can be corrected and retried in one module session 
+r7-warning-case-2: W........
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. a malformed import can be corrected and retried in one module session ('r7-warning-case-2.R:20:13') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error:
+! LightLogR could not parse `P01_bad.txt`: Could not find a line with this order of column names in the file: 'P01_bad.txt'.
+ Please check the correct order and spelling of the given columns: 'DATE/TIME'
+Caused by error in `detect_starting_row()`:
+! Could not find a line with this order of column names in the file: 'P01_bad.txt'.
+ Please check the correct order and spelling of the given columns: 'DATE/TIME'
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Test passed with 4 successes 🥳.
+
+CASE real Prepare workers cancel drain retry and reject changed-input completions 
+r7-warning-case-3: .....W.W............W...
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('r7-warning-case-3.R:28:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('r7-warning-case-3.R:34:13') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('r7-warning-case-3.R:58:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                 file
+1 r7-warning-case-1.R
+2 r7-warning-case-2.R
+3 r7-warning-case-3.R
+                                                                          test
+1                     a failed ExtendedTask can be retried in the same session
+2        a malformed import can be corrected and retried in one module session
+3 real Prepare workers cancel drain retry and reject changed-input completions
+  passed failed warning error skipped
+1      6      0       1 FALSE   FALSE
+2      8      0       1 FALSE   FALSE
+3     21      0       3 FALSE   FALSE

@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+  "action": "Recording day unchecked and rechecked within Custom without Apply",
+  "time": "2026-11-25T14:10:34.364Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

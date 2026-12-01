@@ -1,0 +1,11 @@
+Source: /private/tmp/llw-m9-final-r7-b8suufxy/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+mirai 2.7.2 
+promises 1.5.0 
+later 1.4.8 
+testthat 3.3.2 
+Isolated unmodified expression: /private/tmp/llw-m9-final-review/r7-isolated-glc-retry-test.R 
+r7-isolated-glc-retry-test: ..................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,14 @@
+{
+  "name": "01-wide-short",
+  "actions": "885x1200 CSS viewport; selected short IZTECH step, two-column actions",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:08:36.564Z",
+  "geometry": {
+    "height": 1200,
+    "scrollWidth": 869,
+    "scrollY": 0,
+    "width": 885
+  }
+}

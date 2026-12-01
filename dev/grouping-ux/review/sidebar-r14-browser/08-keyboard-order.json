@@ -1,0 +1,8 @@
+{
+  "order": [
+    "Move step 2 earlier",
+    "Remove step 2",
+    "Step 2 enabled"
+  ],
+  "note": "Edit then Tab: earlier, skip disabled later, remove, enabled; DOM row order matches visual pairs"
+}

@@ -1,0 +1,151 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Temporal grouping
+  - generic: Live recipe execution · Slice 4
+  - code: m9-s4-r3-23e0d54976a8
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 4 groups
+      - paragraph: Participant → Clock window
+      - paragraph: "Participant: 1 · Clock window: 4"
+      - paragraph: "Observed combinations at each level: 1 → 4"
+      - paragraph: "Rows per group: 480–960; median 720."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: Clock window 22:00:00 to 06:00:00 ; both Inside and Outside are retained and use the preceding start date.
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 2,880–2,880; median 2,880."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 2,880 rows retained
+      - paragraph: 1 known participants, 3 distinct calendar dates and 3 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-07"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 4 observed groups":
+        - table "First 4 observed groups":
+          - caption: First 4 observed groups
+          - rowgroup:
+            - row "Participant Clock window Rows":
+              - columnheader "Participant"
+              - columnheader "Clock window"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "A 2026-01-05 · 22:00–06:00 · Inside 480":
+              - cell "A"
+              - cell "2026-01-05 · 22:00–06:00 · Inside"
+              - cell "480"
+            - row "A 2026-01-05 · 22:00–06:00 · Outside 960":
+              - cell "A"
+              - cell "2026-01-05 · 22:00–06:00 · Outside"
+              - cell "960"
+            - row "A 2026-01-06 · 22:00–06:00 · Inside 480":
+              - cell "A"
+              - cell "2026-01-06 · 22:00–06:00 · Inside"
+              - cell "480"
+            - row "A 2026-01-06 · 22:00–06:00 · Outside 960":
+              - cell "A"
+              - cell "2026-01-06 · 22:00–06:00 · Outside"
+              - cell "960"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · across midnight
+  - combobox "Offline example"
+  - strong: Synthetic · across midnight
+  - paragraph: 2,880 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: A | synthetic-recording
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Time interval
+- log:
+  - generic: UTC
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · across midnight
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

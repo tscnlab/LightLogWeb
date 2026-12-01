@@ -1,0 +1,307 @@
+Browser tab: 35, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7537/?session=independent-final-r4-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7537/?session=independent-final-r4-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selected, settable, boolean) Group, Value: 1
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7537/?session=independent-final-r4-20261201#llw-main-content
+		16 text Main content
+		827 container
+			828 heading Your groups at a glance, Value: 1
+				829 text Your groups at a glance
+			830 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			831 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			832 heading Default for plotting, Value: 2
+				833 text Default for plotting
+			834 container grouping-plot_controls
+				835 Description: Display grouping rule, ID: grouping-g2_-plot_mode
+					836 text Display grouping rule
+					837 container
+						838 radio button (settable, integer) Description: Participant only, Value: 1
+						839 text Participant only
+					840 container
+						841 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						842 text Follow main grouping
+					843 container
+						844 radio button (settable, integer) Description: Choose display keys, Value: 0
+						845 text Choose display keys
+					846 container
+						847 radio button (settable, integer) Description: One pooled display group, Value: 0
+						848 text One pooled display group
+			849 button (disabled) Apply plot default, ID: grouping-g2_-apply_plot
+			850 text Plot defaults do not change the main grouping or prepared observations.
+			851 container grouping-overview
+				852 text Main grouping · metrics
+				853 text 19 groups
+				854 text Participant → Local date
+				855 text Participant: 3 · Local date: 13
+				856 text Observed combinations at each level: 3 → 19
+				857 text Rows per group: 1,440–1,440; median 1,440.
+				858 text Calendar timezone: Europe/Istanbul
+				859 text Plot default
+				860 text 3 groups
+				861 text Participant
+				862 text Participant: 3
+				863 text Observed combinations at each level: 3
+				864 text Rows per group: 8,640–10,080; median 8,640.
+				865 text Calendar timezone: Europe/Istanbul
+				866 text 27,360 rows retained
+				867 text 3 known participants, 13 distinct calendar dates and 19 participant-days.
+				868 text Date range: 2024-12-24 to 2025-01-12
+				869 text Coverage requires an intended recording window. Grouping alone does not define one.
+				870 container First 19 observed groups
+					871 table First 19 observed groups
+						872 text First 19 observed groups
+						873 row
+							874 cell
+								875 text Participant
+							876 cell
+								877 text Local date
+							878 cell
+								879 text Rows
+						880 row
+							881 cell
+								882 text IZTECH_S001
+							883 cell
+								884 text 2024-12-24
+							885 cell
+								886 text 1440
+						887 row
+							888 cell
+								889 text IZTECH_S001
+							890 cell
+								891 text 2024-12-25
+							892 cell
+								893 text 1440
+						894 row
+							895 cell
+								896 text IZTECH_S001
+							897 cell
+								898 text 2024-12-26
+							899 cell
+								900 text 1440
+						901 row
+							902 cell
+								903 text IZTECH_S001
+							904 cell
+								905 text 2024-12-27
+							906 cell
+								907 text 1440
+						908 row
+							909 cell
+								910 text IZTECH_S001
+							911 cell
+								912 text 2024-12-28
+							913 cell
+								914 text 1440
+						915 row
+							916 cell
+								917 text IZTECH_S001
+							918 cell
+								919 text 2024-12-29
+							920 cell
+								921 text 1440
+						922 row
+							923 cell
+								924 text IZTECH_S001
+							925 cell
+								926 text 2024-12-30
+							927 cell
+								928 text 1440
+						929 row
+							930 cell
+								931 text IZTECH_S002
+							932 cell
+								933 text 2025-01-07
+							934 cell
+								935 text 1440
+						936 row
+							937 cell
+								938 text IZTECH_S002
+							939 cell
+								940 text 2025-01-08
+							941 cell
+								942 text 1440
+						943 row
+							944 cell
+								945 text IZTECH_S002
+							946 cell
+								947 text 2025-01-09
+							948 cell
+								949 text 1440
+						950 row
+							951 cell
+								952 text IZTECH_S002
+							953 cell
+								954 text 2025-01-10
+							955 cell
+								956 text 1440
+						957 row
+							958 cell
+								959 text IZTECH_S002
+							960 cell
+								961 text 2025-01-11
+							962 cell
+								963 text 1440
+						964 row
+							965 cell
+								966 text IZTECH_S002
+							967 cell
+								968 text 2025-01-12
+							969 cell
+								970 text 1440
+						971 row
+							972 cell
+								973 text IZTECH_S003
+							974 cell
+								975 text 2025-01-07
+							976 cell
+								977 text 1440
+						978 row
+							979 cell
+								980 text IZTECH_S003
+							981 cell
+								982 text 2025-01-08
+							983 cell
+								984 text 1440
+						985 row
+							986 cell
+								987 text IZTECH_S003
+							988 cell
+								989 text 2025-01-09
+							990 cell
+								991 text 1440
+						992 row
+							993 cell
+								994 text IZTECH_S003
+							995 cell
+								996 text 2025-01-10
+							997 cell
+								998 text 1440
+						999 row
+							1000 cell
+								1001 text IZTECH_S003
+							1002 cell
+								1003 text 2025-01-11
+							1004 cell
+								1005 text 1440
+						1006 row
+							1007 cell
+								1008 text IZTECH_S003
+							1009 cell
+								1010 text 2025-01-12
+							1011 cell
+								1012 text 1440
+				1013 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1014 text Participant days and missing measurements
+		133 container bslib-sidebar-9474
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				418 container
+					419 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					420 text IZTECH · stored participant metadata
+				421 container
+					422 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 1
+					423 text IZTECH · 3 participants
+				424 container
+					425 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					426 text Synthetic · variables and metadata
+				427 container
+					428 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					429 text Synthetic · several keys together
+				430 container
+					431 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					432 text Synthetic · repeated and overlapping groups
+				433 container
+					434 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					435 text Synthetic · many short groups
+				436 container
+					437 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					438 text Synthetic · 25-hour day
+				439 container
+					440 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					441 text Synthetic · shared solar settings
+				442 container
+					443 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					444 text Synthetic · numeric boundaries
+				445 container
+					446 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					447 text Synthetic · factor combinations
+				448 container
+					449 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					450 text Synthetic · filter to one source unit
+				451 container
+					452 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					453 text Empty source · configured keys
+				454 container
+					455 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					456 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					819 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					820 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					821 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					822 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					823 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					824 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					825 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					826 text 
+				177 text Delete dataset
+			229 container datasets-selected_summary
+				457 text Selected dataset
+				458 text 27,360 rows | 3 participant(s)
+				459 text Source: offline-fixture | Zone: Europe/Istanbul
+				460 text Primary: MEDI · unit not specified
+				461 text Metadata: Not specified
+				462 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	236 text MELIDOS_IZTECH_S005
+	598 text IZTECH_S001 | IZTECH_S001_h
+	237 text Offline production integration m9-final-r4-746050d1183a
+	599 text IZTECH · 3 participants · Participants · Label · [no matched values]
+
+The focused UI element is 9 tab (selected, settable, boolean) Group, Value: 1

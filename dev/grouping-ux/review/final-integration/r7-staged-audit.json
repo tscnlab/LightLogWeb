@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "candidate": "m9-final-r7-7ebb4ad619f9",
+  "source_index_sha256": "7ebb4ad619f9b7ca890274a9631ef67b1a5b357920d747a3e3115311606ffebb",
+  "staged_files_before_addendum": 2051,
+  "indexed_files_checked": 182,
+  "indexed_mismatches": [],
+  "indexed_missing": [],
+  "excluded_paths_staged": [],
+  "outside_agreed_trees": [],
+  "closure_docs_differ_from_reviewed_worktree": [],
+  "excluded_unrelated_paths": [
+    "manifest.json",
+    "renv.lock",
+    "Rplots.pdf",
+    "man/man.Rproj",
+    "dev/brand/candidates/"
+  ],
+  "scope": "Pre-commit audit; adding this review addendum and refreshed evidence inventory requires restaging those review artifacts only."
+}

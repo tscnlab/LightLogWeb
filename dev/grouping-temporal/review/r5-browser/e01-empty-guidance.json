@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r5-62443de9ecef",
+  "url": "http://127.0.0.1:7507/?session=review-s4-r5-guidance",
+  "action": "Settled empty source shows read-only recipe and guidance to choose a dataset containing observations.",
+  "time": "2026-11-25T14:45:21.014Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

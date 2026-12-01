@@ -1,0 +1,143 @@
+Browser tab: 9, Title: "LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8", URL: "http://127.0.0.1:7505/?session=review-s4-r3-final".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8, URL: 127.0.0.1:7505/?session=review-s4-r3-final
+	1 container
+		902 button (expanded) Toggle navigation, Secondary Actions: Collapse
+			903 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+		1056 tab group workflow
+			1057 tab (selectable, settable, boolean) Prepare, Value: 0
+			1058 tab (selected, settable, boolean) Group, Value: 1
+			1059 tab (selectable, settable, boolean) Visualize, Value: 0
+			1060 tab (selectable, settable, boolean) Metrics, Value: 0
+			1061 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		1053 text Development showcase · Temporal grouping
+		1054 text Live recipe execution · Slice 4
+		1055 text m9-s4-r3-23e0d54976a8
+		1062 container
+			1063 heading Your groups at a glance, Value: 1
+				1064 text Your groups at a glance
+			1065 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			1066 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			1067 heading Default for plotting, Value: 2
+				1068 text Default for plotting
+			1069 container grouping-plot_controls
+				1070 Description: Display grouping rule, ID: grouping-g17_-plot_mode
+					1071 text Display grouping rule
+					1072 container
+						1073 radio button (settable, integer) Description: Participant only, Value: 0
+						1074 text Participant only
+					1075 container
+						1076 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						1077 text Follow main grouping
+					1078 container
+						1079 radio button (settable, integer) Description: Choose display keys, Value: 1
+						1080 text Choose display keys
+					1081 container
+						1082 radio button (settable, integer) Description: One pooled display group, Value: 0
+						1083 text One pooled display group
+				1084 container grouping-display_keys
+					1085 container Description: Display keys, ID: grouping-g17_-plot_keys_18
+						1086 text Display keys
+						1087 container
+							1088 checkbox (settable, integer) Description: Participant, Value: 0
+							1089 text Participant
+						1090 container
+							1091 checkbox (settable, integer) Description: Local date, Value: 0
+							1092 text Local date
+						1093 container
+							1094 checkbox (settable, integer) Description: Weekday/weekend, Value: 0
+							1095 text Weekday/weekend
+						1096 container
+							1097 checkbox (settable, integer) Description: Day of week, Value: 0
+							1098 text Day of week
+						1099 container
+							1100 checkbox (settable, integer) Description: Calendar week, Value: 0
+							1101 text Calendar week
+						1102 container
+							1103 checkbox (settable, integer) Description: Local hour, Value: 0
+							1104 text Local hour
+						1105 container
+							1106 checkbox (settable, integer) Description: Consecutive solar period, Value: 1
+							1107 text Consecutive solar period
+					1108 text Temporal settings are copied from the applied main grouping. Configure new temporal keys in Prepare. Follow main grouping tracks later changes.
+			1109 container grouping-plot_actions
+				1110 text Unapplied plot changes. Visualize still uses the applied default.
+				1111 button Apply plot default, ID: grouping-g17_-apply_plot
+			1112 text Plot defaults do not change the main grouping or prepared observations.
+			1113 container grouping-overview
+				1114 text Main grouping · metrics
+				1115 text 7 groups
+				1116 text Consecutive solar period
+				1117 text Consecutive solar period: 7
+				1118 text Observed combinations at each level: 7
+				1119 text Rows per group: 393–830; median 611.
+				1120 text Calendar timezone: Pacific/Honolulu
+				1121 text Solar coordinates: 48.1 , 11.5 · depression 8 degrees below the horizon. One location applies to all rows.
+				1122 text Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+				1123 text Plot default preview
+				1124 text 7 groups
+				1125 text Consecutive solar period
+				1126 text Consecutive solar period: 7
+				1127 text Observed combinations at each level: 7
+				1128 text Rows per group: 406–856; median 585.
+				1129 text Calendar timezone: Pacific/Honolulu
+				1130 text Solar coordinates: 48.1 , 11.5 · depression 6 degrees below the horizon. One location applies to all rows.
+				1131 text Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+				1132 text 4,320 rows retained
+				1133 text 1 known participants, 4 distinct calendar dates and 4 participant-days.
+				1134 text Date range: 2026-01-04 to 2026-01-07
+				1135 text Coverage requires an intended recording window. Grouping alone does not define one.
+				1136 container First 7 observed groups
+					1137 table First 7 observed groups
+						1138 text First 7 observed groups
+						1139 row
+							1140 cell
+								1141 text Consecutive solar period
+							1142 cell
+								1143 text Rows
+						1144 row
+							1145 cell
+								1146 text ["A","synthetic-recording"] · 2026-01-04 06:23:32 -1000 · period 1 · Night
+							1147 cell
+								1148 text 435
+						1149 row
+							1150 cell
+								1151 text ["A","synthetic-recording"] · 2026-01-04 20:14:25 -1000 · period 2 · Day
+							1152 cell
+								1153 text 610
+						1154 row
+							1155 cell
+								1156 text ["A","synthetic-recording"] · 2026-01-05 06:24:32 -1000 · period 3 · Night
+							1157 cell
+								1158 text 830
+						1159 row
+							1160 cell
+								1161 text ["A","synthetic-recording"] · 2026-01-05 20:14:17 -1000 · period 4 · Day
+							1162 cell
+								1163 text 611
+						1164 row
+							1165 cell
+								1166 text ["A","synthetic-recording"] · 2026-01-06 06:25:34 -1000 · period 5 · Night
+							1167 cell
+								1168 text 829
+						1169 row
+							1170 cell
+								1171 text ["A","synthetic-recording"] · 2026-01-06 20:14:06 -1000 · period 6 · Day
+							1172 cell
+								1173 text 612
+						1174 row
+							1175 cell
+								1176 text ["A","synthetic-recording"] · 2026-01-07 06:26:38 -1000 · period 7 · Night
+							1177 cell
+								1178 text 393
+				1179 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1180 text Participant days and missing measurements
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	1051 text A | synthetic-recording
+	261 text Time interval
+	901 text Pacific/Honolulu
+	1052 text Synthetic · consecutive solar periods
+
+The focused UI element is 1136 container First 7 observed groups

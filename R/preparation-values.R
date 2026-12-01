@@ -471,10 +471,15 @@ preparation_recipe_view <- function(
   context,
   selection = list(),
   evaluated = NULL,
-  budget = 1024^3
+  budget = 1024^3,
+  cache = NULL,
+  retain_cache = FALSE
 ) {
   through <- as.character(selection$step %||% "all")
+  if (is.null(cache)) {
   only <- startsWith(through, "only:")
+  before_spec <- context$initial_grouping
+  source_context <- context
   comparison_label <- NULL
   if (!identical(through, "all")) {
     index <- suppressWarnings(as.integer(sub("^only:", "", through)))
@@ -503,7 +508,12 @@ preparation_recipe_view <- function(
       variability_reference = reference
     )
     raw <- before$data
+    before_spec <- before$grouping
     context <- preparation_recipe_context(context, preceding)
+    # Evaluate this step with the grouping actually entering it, including an
+    # explicitly pooled definition. Later recipe steps cannot supply it.
+    context$initial_grouping <- before_spec
+    source_context <- context
     context$columns <- names(raw)
     context$variables <- preparation_variable_context(raw)
     context$measurements <- preparation_measurement_columns(raw)
@@ -541,6 +551,22 @@ preparation_recipe_view <- function(
       details = TRUE,
       budget = budget
     )
+  cache <- list(raw = raw, recipe = recipe, context = context,
+    source_context = source_context, plot_context = plot_context,
+    evaluated = evaluated, before_spec = before_spec, only = only,
+    index = if (exists("index", inherits = FALSE)) index else NULL,
+    comparison_label = comparison_label,
+    groups = list(before = preparation_group_stage(raw, before_spec, context),
+      after = preparation_group_stage(evaluated$data, evaluated$grouping, context)))
+  cache$groups$signature <- grouping_hash(list(cache$groups$before$spec,
+    cache$groups$after$spec, cache$groups$before$points, cache$groups$after$points))
+  } else {
+    raw <- cache$raw; recipe <- cache$recipe; context <- cache$context
+    source_context <- cache$source_context; plot_context <- cache$plot_context
+    evaluated <- cache$evaluated; before_spec <- cache$before_spec
+    only <- cache$only; index <- cache$index; comparison_label <- cache$comparison_label
+    if (only) selection$step <- "1"
+  }
   view <- if (isTRUE(evaluated$aggregated))
     preparation_time_day_view(
       raw,
@@ -563,17 +589,30 @@ preparation_recipe_view <- function(
   view$selection_step <- through
   view$comparison_label <- comparison_label
   view$before_label <- if (only) paste("Before step", index) else "Source"
-  view$after_label <- if (only) paste("After step", index) else "Preview"
-  source_values <- raw[[
-    plot_context$source_variable %||% plot_context$variable
-  ]]
-  preview_values <- evaluated$data[[plot_context$variable]]
+  view$after_label <- if (only) paste("After step", index) else if (through != "all")
+    paste("Through step", index) else "After recipe"
+  after_context <- preparation_recipe_context(context, recipe)
+  view$source_variable_label <- preparation_stage_plot_label(raw,
+    plot_context$source_variable %||% plot_context$variable, source_context, view$variable_label)
+  view$preview_variable_label <- preparation_stage_plot_label(evaluated$data,
+    plot_context$variable, after_context, view$variable_label)
+  view$group_source_gaps <- preparation_gap_marks(raw, raw, rep(FALSE, nrow(raw)),
+    plot_context$source_variable %||% plot_context$variable, view$id, view$day,
+    view$timezone %||% context$timezone)
+  view$variable_label <- if (identical(view$source_variable_label, view$preview_variable_label))
+    view$preview_variable_label else paste("Source:", view$source_variable_label,
+      " / Preview:", view$preview_variable_label)
+  source_variable <- plot_context$source_variable %||% plot_context$variable
+  source_values <- if (is.null(source_variable)) numeric() else raw[[source_variable]]
+  preview_values <- if (is.null(plot_context$variable)) numeric() else evaluated$data[[plot_context$variable]]
   view$domain <- preparation_plot_domain(source_values, preview_values)
   view$positive_domain <- preparation_plot_domain(
     source_values,
     preview_values,
     positive = TRUE
   )
+  view <- preparation_group_view(view, raw, evaluated$data, before_spec, evaluated$grouping, context, cache$groups)
+  if (retain_cache) attr(view, "comparison_cache") <- cache
   view
 }
 

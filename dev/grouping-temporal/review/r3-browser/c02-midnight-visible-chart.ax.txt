@@ -1,0 +1,145 @@
+Browser tab: 9, Title: "LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8", URL: "http://127.0.0.1:7505/?session=review-s4-r3-final".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8, URL: 127.0.0.1:7505/?session=review-s4-r3-final
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r3-23e0d54976a8
+		14 container
+			67 text Synthetic historical midnight change. Local hour remains valid. Replacing it with Time interval in the prepared timezone rejects the nonexistent next midnight on 2018-11-04; choosing UTC recovers without changing observation instants.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					19 text Build a recipe. Review its effect. Apply when ready.
+				68 container prepare-heading
+					69 text WORKING DATASET
+					70 text Synthetic · midnight clock change
+					71 text 1,380 source rows 1,380 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							72 text 
+						24 text Your recipe
+					73 container prepare-recipe_list
+						74 text 1 saved step(s) · 1 enabled
+						75 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							76 text 
+						28 text Original data
+						29 container circle-info icon
+							77 text 
+					78 Description: Select a step to edit, ID: prepare-selected_step
+						79 text Select a step to edit
+						80 container
+							81 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Local hour Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							82 container object-group icon
+								83 text 
+							84 text  1. Group observations: set Participant → Local hour Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					31 button plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							85 text +
+						34 text Add step
+					86 text Selected step
+					87 button pen icon Edit, ID: prepare-edit
+						88 container pen icon
+							89 text 
+						90 text Edit
+					91 button arrow-up icon Earlier, ID: prepare-up
+						92 container arrow-up icon
+							93 text 
+						94 text Earlier
+					95 button arrow-down icon Later, ID: prepare-down
+						96 container arrow-down icon
+							97 text 
+						98 text Later
+					99 button Enable / disable, ID: prepare-toggle
+					100 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							101 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				102 text Preview is ready. Review the comparison before Apply.
+				41 container tab-6202-1
+					42 text REVIEW & APPLY
+					43 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						44 text See the effect of your recipe
+					45 text Inspect the saved recipe, then apply it to your prepared dataset.
+				46 container Recipe preview
+					47 container
+						48 heading chart-line icon Recipe preview, Value: 3
+							49 container chart-line icon
+								142 text 
+							51 text Recipe preview
+						52 text Save a step to refresh. Apply when ready.
+						53 button Apply, ID: prepare-apply
+					54 container
+						104 container prepare-grouping_preview
+							105 text Grouping after this recipe
+							106 text 23 groups
+							107 text Participant → Local hour
+							108 text Participant: 1 · Local hour: 23
+							109 text Observed combinations at each level: 1 → 23
+							110 text Rows per group: 60–60; median 60.
+							111 text Calendar timezone: America/Sao_Paulo
+						143 container prepare-impact_summary
+							144 text Rows retained
+							145 text 1,380
+							146 text from 1,380 source rows
+							147 text Rows removed
+							148 text 0
+							149 text 0% of source rows
+							150 text Participants
+							151 text 1
+							152 text of 1 in source
+						112 tab group
+							113 tab (selected, settable, boolean) Plot, Value: 1
+							114 tab (selectable, settable, boolean) Variable history, Value: 0
+							115 tab (selectable, settable, boolean) Measures, Value: 0
+							116 tab (selectable, settable, boolean) Source sample, Value: 0
+							117 tab (selectable, settable, boolean) Preview sample, Value: 0
+						118 container tab-4234-1
+							119 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								120 container sliders icon
+									153 text 
+								122 text  Comparison and day
+							123 Description: Plot view, ID: prepare-plot_layout
+								124 text Plot view
+								125 container
+									126 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									127 text Overlay
+								128 container
+									129 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									130 text Split view
+							154 image Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 720 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. 
+						131 button (collapsed) Preview details, Secondary Actions: Expand
+							132 text Preview details
+					133 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-2310
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				134 text Synthetic · midnight clock change
+				64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			135 container source_context
+				136 text Synthetic · midnight clock change
+				137 text 1,380 applied rows
+				138 text America/Sao_Paulo
+				139 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	140 text A | synthetic-recording
+	141 text Synthetic · midnight clock change
+
+The focused UI element is 113 tab (selected, settable, boolean) Plot, Value: 1

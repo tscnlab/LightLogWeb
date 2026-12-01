@@ -1,0 +1,136 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9", URL: "http://127.0.0.1:7501/?session=review-s3-r3-coverage".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9, URL: 127.0.0.1:7501/?session=review-s3-r3-coverage
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r3-b7efe9cb25e9
+		14 container
+			601 text Synthetic one-day example: 10:00 has 25% coverage; 11:00 has exactly 50%. The starting recipe groups by hour, requires 50% of the observed rows, then regroups by day. Its initial preview retains 1,380 rows. Edited recipes are assessed in the preview below.
+			16 container Description: Prepare dataset, ID: prepare-flow_root
+				17 container
+					18 heading Prepare your data, Value: 2
+						19 text Prepare your data
+					20 text Build a recipe. Review its effect. Apply when ready.
+				21 container prepare-heading
+					22 text WORKING DATASET
+					23 text Synthetic · hourly coverage recipe
+					24 text 1,440 source rows 1,320 currently prepared
+				25 container Recipe workspace
+					26 heading list-check icon Your recipe, Value: 3
+						27 container list-check icon
+							602 text 
+						29 text Your recipe
+					30 container prepare-recipe_list
+						603 text 3 saved step(s) · 3 enabled
+						604 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					33 button Original data, show recipe help
+						34 container database icon
+							605 text 
+						36 text Original data
+						37 container circle-info icon
+							606 text 
+					607 Description: Select a step to edit, ID: prepare-selected_step
+						608 text Select a step to edit
+						609 container prepare-recipe_order
+							610 container
+								611 radio button (settable, integer) Description: object-group icon 1. Group observations: add Local hour Applied, Value: 0
+								612 container object-group icon
+									613 text 
+								614 text  1. Group observations: add Local hour Applied
+							615 container
+								616 radio button (settable, integer) Value: 1, Description: chart-bar icon 2. Coverage: MEDI ≥ 30 minutes available per whole group (observed data) · interval 30 s Applied Save and preview to calculate step impact.
+								617 container chart-bar icon
+									618 text 
+								619 text  2. Coverage: MEDI ≥ 30 minutes available per whole group (observed data) · interval 30 s Applied Save and preview to calculate step impact.
+							620 container
+								621 radio button (settable, integer) Description: object-group icon 3. Group observations: remove Local hour Applied, Value: 0
+								622 container object-group icon
+									623 text 
+								624 text  3. Group observations: remove Local hour Applied
+					57 button plus icon Add step, ID: prepare-flow_add
+						58 container plus icon
+							625 text +
+						60 text Add step
+					61 text Selected step
+					62 button pen icon Edit, ID: prepare-edit
+						63 container pen icon
+							626 text 
+						65 text Edit
+					66 button arrow-up icon Earlier, ID: prepare-up
+						67 container arrow-up icon
+							627 text 
+						69 text Earlier
+					70 button arrow-down icon Later, ID: prepare-down
+						71 container arrow-down icon
+							628 text 
+						73 text Later
+					74 button Enable / disable, ID: prepare-toggle
+					75 button Remove, ID: prepare-remove
+					76 button chart-line icon Review result, ID: prepare-flow_result
+						77 container chart-line icon
+							629 text 
+						79 text Review result
+					80 container
+						81 button (expanded) Recipe actions, Secondary Actions: Collapse
+							82 text Recipe actions
+						83 button rotate-left icon Undo recipe edit, ID: prepare-undo_edit
+							84 container rotate-left icon
+								630 text 
+							86 text Undo recipe edit
+						87 button (disabled) arrow-rotate-left icon Reset to source, ID: prepare-reset
+							88 container arrow-rotate-left icon
+								631 text 
+							90 text Reset to source
+						91 text Reset restores the original data and clears this recipe.
+				632 container
+					633 container hourglass-half icon
+						634 text 
+					635 text Updating preview… Preparation running - you may cancel or switch datasets.
+				93 container tab-2452-1
+					94 text REVIEW & APPLY
+					95 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						96 text See the effect of your recipe
+					97 text Inspect the saved recipe, then apply it to your prepared dataset.
+				102 container Recipe preview
+					103 container
+						104 heading chart-line icon Recipe preview, Value: 3
+							105 container chart-line icon
+								636 text 
+							107 text Recipe preview
+						108 text Save a step to refresh. Apply when ready.
+						109 button (disabled) Applied, ID: prepare-apply
+					110 container
+						637 button Cancel preview, ID: prepare-cancel
+						638 button (disabled) rotate-right icon Updating preview…, ID: prepare-preview
+							639 container rotate-right icon
+								640 text 
+							641 text Updating preview…
+					583 text Grey source · Teal preview · Symlog, threshold 1
+		584 container bslib-sidebar-1622
+			585 text Session dataset
+			586 text Offline example
+			587 container
+				588 text Synthetic · hourly coverage recipe
+				589 combo box (collapsed) Offline example, Secondary Actions: Expand
+			590 container source_context
+				642 text Synthetic · hourly coverage recipe
+				643 text 1,320 applied rows
+				644 text UTC
+				645 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		595 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		596 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	597 text A | synthetic:A
+	598 text Minimum available duration
+	599 text Minutes
+	600 text Automatic (from timestamps)
+
+The focused UI element is 0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9, URL: 127.0.0.1:7501/?session=review-s3-r3-coverage

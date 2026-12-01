@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r4-3fdbff2a14cc",
+  "url": "http://127.0.0.1:7506/?session=review-s4-r4-empty",
+  "action": "Empty result at CSS320 after normal sidebar close. No stale form; Add and Apply unavailable.",
+  "time": "2026-11-25T14:42:18.046Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 800,
+    "width": 320
+  }
+}

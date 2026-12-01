@@ -1,0 +1,172 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7", URL: "http://127.0.0.1:7513/?session=review-s5-r5-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7, URL: 127.0.0.1:7513/?session=review-s5-r5-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r5-1664a89bbdd7
+		640 container
+			641 text One Categories key combines activity, indoors and asleep. Literal labels, blank values and missing values stay distinct. TRUE/FALSE combinations retain every row, including overlaps; no rows are duplicated.
+			642 container Description: Prepare dataset, ID: prepare-flow_root
+				643 container
+					644 heading Prepare your data, Value: 2
+						645 text Prepare your data
+					646 text Build a recipe. Review its effect. Apply when ready.
+				647 container prepare-heading
+					648 text WORKING DATASET
+					649 text Synthetic · categories and overlapping states
+					650 text 13 source rows 13 currently prepared
+				651 container Recipe workspace
+					652 heading list-check icon Your recipe, Value: 3
+						653 container list-check icon
+							654 text 
+						655 text Your recipe
+					656 container prepare-recipe_list
+						657 text 1 saved step(s) · 1 enabled
+						658 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					659 button Original data, show recipe help
+						660 container database icon
+							661 text 
+						662 text Original data
+						663 container circle-info icon
+							664 text 
+					665 Description: Select a step to edit, ID: prepare-selected_step
+						666 text Select a step to edit
+						667 container
+							668 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Categories · asleep, indoors Applied Save and preview to calculate step impact.
+							669 container object-group icon
+								670 text 
+							671 text  1. Group observations: set Categories · asleep, indoors Applied Save and preview to calculate step impact.
+					672 button plus icon Add step, ID: prepare-flow_add
+						673 container plus icon
+							674 text +
+						675 text Add step
+					676 text Selected step
+					677 button pen icon Edit, ID: prepare-edit
+						678 container pen icon
+							679 text 
+						680 text Edit
+					681 button arrow-up icon Earlier, ID: prepare-up
+						682 container arrow-up icon
+							683 text 
+						684 text Earlier
+					685 button arrow-down icon Later, ID: prepare-down
+						686 container arrow-down icon
+							687 text 
+						688 text Later
+					689 button Enable / disable, ID: prepare-toggle
+					690 button Remove, ID: prepare-remove
+					691 button chart-line icon Review result, ID: prepare-flow_result
+						692 container chart-line icon
+							693 text 
+						694 text Review result
+					695 button (collapsed) Recipe actions, Secondary Actions: Expand
+						696 text Recipe actions
+				697 container
+					698 container triangle-exclamation icon
+						699 text 
+					700 text Check the settings Categories: select at least one distinct categorical column.
+				701 container tab-8061-3
+					702 container
+						703 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							704 text Group observations
+						705 text EDIT STEP 1
+						706 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							707 container arrows-rotate icon
+								708 text 
+							709 text Change operation
+						710 container tab-3625-2
+							711 text Grouping entering this step: Participant → Local date
+							712 text Change grouping
+							713 container
+								714 text Set these keys
+								715 combo box (collapsed) Change grouping, Secondary Actions: Expand
+							716 container prepare-grouping_chain
+								717 text Drag the grip to reorder grouping keys.
+								718 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									719 container prepare-group_keys-recipe_order
+										720 text Categories
+										721 button Description: Remove Categories grouping key, ID: prepare-group_keys-remove_category
+											722 container trash-can icon
+												723 text 
+							724 text Add a grouping key
+							725 container
+								726 text Local hour
+								727 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							728 button Add key, ID: prepare-grouping_add
+							729 text Calendar timezone
+							730 container
+								731 text Prepared timezone
+								732 combo box (collapsed) Calendar timezone, Secondary Actions: Expand
+							733 text One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+							734 button (collapsed) Time grouping boundaries, Secondary Actions: Expand
+								735 text Time grouping boundaries
+							736 container Categories settings
+								737 text Categories settings
+								738 text Categorical columns
+								739 combo box (collapsed) Categorical columns, Secondary Actions: Expand
+								740 container
+									741 checkbox (settable, integer) Description: Keep unused factor levels, Value: 0, ID: prepare-grouping_category_unused
+									742 text Keep unused factor levels
+								743 text Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only.
+							744 text Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+						745 container clock icon
+							746 text 
+						747 text Time zone entering this step: Europe/Berlin
+						748 text Unsaved changes. Save the step to update the preview.
+						749 text Categories: select at least one distinct categorical column.
+					750 container
+						751 button pen icon Save changes and preview, ID: prepare-save_step
+							752 container pen icon
+								753 text 
+							754 text Save changes and preview
+						755 button plus icon Save as another step, ID: prepare-save_new
+							756 container plus icon
+								757 text +
+							758 text Save as another step
+						759 button Discard changes, ID: prepare-new_step
+				760 container Recipe preview
+					761 container
+						762 heading chart-line icon Recipe preview, Value: 3
+							763 container chart-line icon
+								764 text 
+							765 text Recipe preview
+						766 text Save a step to refresh. Apply when ready.
+						767 button (disabled) Applied, ID: prepare-apply
+					768 button expand icon Expand preview, ID: prepare-flow_expand
+						769 container expand icon
+							770 text 
+						771 text Expand preview
+					772 container
+						773 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						774 button rotate-right icon Save step and preview, ID: prepare-preview
+							775 container rotate-right icon
+								776 text 
+							777 text Save step and preview
+					778 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-5886
+			60 text Session dataset
+			61 text Offline example
+			183 container
+				184 text Synthetic · categories and overlapping states
+				185 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				636 text Synthetic · categories and overlapping states
+				637 text 13 applied rows
+				638 text Europe/Berlin
+				639 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	190 text A | recording1
+	191 text Synthetic · categories and overlapping states
+	779 text Id (unit not specified)
+
+The focused UI element is 751 button pen icon Save changes and preview, ID: prepare-save_step

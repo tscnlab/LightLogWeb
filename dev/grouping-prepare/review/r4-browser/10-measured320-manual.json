@@ -1,0 +1,11 @@
+{
+  "build": "m9-s3-r4-93745a022d2d",
+  "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+  "action": "Calibrated measuredCSS320x900; AdvancedManual60 field and explanation; noSave",
+  "time": "2026-11-25T12:34:37.737Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 900,
+    "width": 320
+  }
+}

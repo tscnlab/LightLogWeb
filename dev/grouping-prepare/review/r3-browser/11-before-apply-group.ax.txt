@@ -1,0 +1,96 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9", URL: "http://127.0.0.1:7501/?session=review-s3-r3-coverage".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r3-b7efe9cb25e9, URL: 127.0.0.1:7501/?session=review-s3-r3-coverage
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r3-b7efe9cb25e9
+		1468 container
+			1469 heading Your groups at a glance, Value: 1
+				1470 text Your groups at a glance
+			1471 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			1472 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			1473 heading Default for plotting, Value: 2
+				1474 text Default for plotting
+			1475 container grouping-plot_controls
+				1476 Description: Display grouping rule, ID: grouping-g4_-plot_mode
+					1477 text Display grouping rule
+					1478 container
+						1479 radio button (settable, integer) Description: Participant only, Value: 1
+						1480 text Participant only
+					1481 container
+						1482 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						1483 text Follow main grouping
+					1484 container
+						1485 radio button (settable, integer) Description: Choose display keys, Value: 0
+						1486 text Choose display keys
+					1487 container
+						1488 radio button (settable, integer) Description: One pooled display group, Value: 0
+						1489 text One pooled display group
+			1490 button (disabled) Apply plot default, ID: grouping-g4_-apply_plot
+			1491 text Plot defaults do not change the main grouping or prepared observations.
+			1492 container grouping-overview
+				1493 text Main grouping · metrics
+				1494 text 1 group
+				1495 text Participant → Local date
+				1496 text Participant: 1 · Local date: 1
+				1497 text Observed combinations at each level: 1 → 1
+				1498 text Rows per group: 1,380–1,380; median 1,380.
+				1499 text Calendar timezone: UTC
+				1500 text Plot default
+				1501 text 1 group
+				1502 text Participant
+				1503 text Participant: 1
+				1504 text Observed combinations at each level: 1
+				1505 text Rows per group: 1,380–1,380; median 1,380.
+				1506 text Calendar timezone: UTC
+				1507 text 1,380 rows retained
+				1508 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				1509 text Date range: 2026-01-05 to 2026-01-05
+				1510 text Coverage requires an intended recording window. Grouping alone does not define one.
+				1511 container First 1 observed groups
+					1512 table First 1 observed groups
+						1513 text First 1 observed groups
+						1514 row
+							1515 cell
+								1516 text Participant
+							1517 cell
+								1518 text Local date
+							1519 cell
+								1520 text Rows
+						1521 row
+							1522 cell
+								1523 text A
+							1524 cell
+								1525 text 2026-01-05
+							1526 cell
+								1527 text 1380
+				1528 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1529 text Participant days and missing measurements
+		59 container bslib-sidebar-1622
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text Synthetic · hourly coverage recipe
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			588 container source_context
+				1464 text Synthetic · hourly coverage recipe
+				1465 text 1,380 applied rows
+				1466 text UTC
+				1467 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	593 text A | synthetic:A
+	1416 text Minimum available duration
+	1427 text Minutes
+	700 text Set manually
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

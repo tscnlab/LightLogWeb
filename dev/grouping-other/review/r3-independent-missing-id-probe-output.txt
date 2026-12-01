@@ -1,0 +1,31 @@
+R version 4.6.1 (2026-06-24) 
+Full context
+$unit
+[1] "varies by retained source"
+
+$conflict
+[1] TRUE
+
+$candidates
+# A tibble: 2 × 15
+  source_scope namespace_id dataset_id file_group_id name  label unit 
+  <chr>        <chr>        <chr>      <chr>         <chr> <chr> <chr>
+1 "[\"a\"]"    a            <NA>       f1            MEDI  <NA>  lx   
+2 "[\"a\"]"    a            <NA>       f2            MEDI  <NA>  W/m2 
+# ℹ 8 more variables: calibration <chr>, label_layer <chr>, unit_layer <chr>,
+#   calibration_layer <chr>, source_dataset_id <chr>, source_name <chr>,
+#   display_name <chr>, session_source_id <chr>
+
+$transformed
+[1] FALSE
+
+Source fallback
+NULL
+One retained file
+$unit
+[1] "lx"
+
+$conflict
+[1] FALSE
+
+BINS ACCEPTED despite missing metadata source identity

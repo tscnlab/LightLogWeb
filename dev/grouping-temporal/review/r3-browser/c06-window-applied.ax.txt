@@ -1,0 +1,118 @@
+Browser tab: 9, Title: "LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8", URL: "http://127.0.0.1:7505/?session=review-s4-r3-final".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8, URL: 127.0.0.1:7505/?session=review-s4-r3-final
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r3-23e0d54976a8
+		411 container
+			412 heading Your groups at a glance, Value: 1
+				413 text Your groups at a glance
+			414 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			415 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			416 heading Default for plotting, Value: 2
+				417 text Default for plotting
+			418 container grouping-plot_controls
+				419 Description: Display grouping rule, ID: grouping-g5_-plot_mode
+					420 text Display grouping rule
+					421 container
+						422 radio button (settable, integer) Description: Participant only, Value: 1
+						423 text Participant only
+					424 container
+						425 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						426 text Follow main grouping
+					427 container
+						428 radio button (settable, integer) Description: Choose display keys, Value: 0
+						429 text Choose display keys
+					430 container
+						431 radio button (settable, integer) Description: One pooled display group, Value: 0
+						432 text One pooled display group
+			433 button (disabled) Apply plot default, ID: grouping-g5_-apply_plot
+			434 text Plot defaults do not change the main grouping or prepared observations.
+			435 container grouping-overview
+				436 text Main grouping · metrics
+				437 text 4 groups
+				438 text Participant → Clock window
+				439 text Participant: 1 · Clock window: 4
+				440 text Observed combinations at each level: 1 → 4
+				441 text Rows per group: 480–960; median 720.
+				442 text Calendar timezone: Europe/Berlin
+				443 text Clock window 22:00:00 to 06:00:00 ; both Inside and Outside are retained and use the preceding start date.
+				444 text Plot default
+				445 text 1 group
+				446 text Participant
+				447 text Participant: 1
+				448 text Observed combinations at each level: 1
+				449 text Rows per group: 2,880–2,880; median 2,880.
+				450 text Calendar timezone: Europe/Berlin
+				451 text 2,880 rows retained
+				452 text 1 known participants, 3 distinct calendar dates and 3 participant-days.
+				453 text Date range: 2026-01-05 to 2026-01-07
+				454 text Coverage requires an intended recording window. Grouping alone does not define one.
+				455 container First 4 observed groups
+					456 table First 4 observed groups
+						457 text First 4 observed groups
+						458 row
+							459 cell
+								460 text Participant
+							461 cell
+								462 text Clock window
+							463 cell
+								464 text Rows
+						465 row
+							466 cell
+								467 text A
+							468 cell
+								469 text 2026-01-05 · 22:00–06:00 · Inside
+							470 cell
+								471 text 480
+						472 row
+							473 cell
+								474 text A
+							475 cell
+								476 text 2026-01-05 · 22:00–06:00 · Outside
+							477 cell
+								478 text 960
+						479 row
+							480 cell
+								481 text A
+							482 cell
+								483 text 2026-01-06 · 22:00–06:00 · Inside
+							484 cell
+								485 text 480
+						486 row
+							487 cell
+								488 text A
+							489 cell
+								490 text 2026-01-06 · 22:00–06:00 · Outside
+							491 cell
+								492 text 960
+				493 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					494 text Participant days and missing measurements
+		59 container bslib-sidebar-2310
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				404 text Synthetic · across midnight
+				64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			135 container source_context
+				495 text Synthetic · across midnight
+				496 text 2,880 applied rows
+				497 text Europe/Berlin
+				498 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	409 text A | synthetic-recording
+	261 text Time interval
+	262 text UTC
+	410 text Synthetic · across midnight
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

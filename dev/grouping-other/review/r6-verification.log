@@ -1,0 +1,84 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+shiny 1.15.0 
+bslib 0.11.0 
+sortable 0.6.0 
+testthat 3.3.2 
+jsonlite 2.0.0 
+Input dev/fixtures/melidos-iztech-light-glasses-1minute.rds SHA256 sha256:939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8 
+grouping-categories: ............................................................................Loading required package: shiny
+.........
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT grouping-categories assertions 85 failed 0 errors 0 skipped 0 
+grouping-other: ................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT grouping-other assertions 80 failed 0 errors 0 skipped 0 
+grouping: ....................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT grouping assertions 132 failed 0 errors 0 skipped 0 
+grouping-temporal: ................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT grouping-temporal assertions 128 failed 0 errors 0 skipped 0 
+preparation-grouping: ...........No groups are left after removing insufficient groups
+.............................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT preparation-grouping assertions 56 failed 0 errors 0 skipped 0 
+prepare-module: .....................................................................................W.W............W.....................................................................................................................................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:414:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:423:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:447:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT prepare-module assertions 266 failed 0 errors 0 skipped 0 
+prepare-flow: .................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT prepare-flow assertions 65 failed 0 errors 0 skipped 0 
+preparation-derived: ............................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+..`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+.......................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+............................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT preparation-derived assertions 241 failed 0 errors 0 skipped 0 
+preparation-time: .....................................................................................................................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Your tests are spectacular!
+RESULT preparation-time assertions 229 failed 0 errors 0 skipped 0 
+FIXTURE IZTECH · 3 participants rows 27360 groups 12 empty 0 
+FIXTURE Synthetic · numeric boundaries rows 13 groups 8 empty 0 
+FIXTURE Synthetic · categories and overlapping states rows 13 groups 6 empty 0 
+FIXTURE Synthetic · factor combinations rows 4 groups 2 empty 0 
+FIXTURE Synthetic · reused recording identities rows 8 groups 6 empty 0 
+FIXTURE Synthetic · derived variable dependency rows 4 groups 2 empty 0 
+FIXTURE Synthetic · conflicting unit metadata rows 4 groups 1 empty 0 
+FIXTURE Synthetic · filter to one source unit rows 2 groups 2 empty 0 
+FIXTURE Empty source · configured keys rows 0 groups 0 empty 0 
+TOTAL 1282 failed FALSE skipped 0 fixtures 9 

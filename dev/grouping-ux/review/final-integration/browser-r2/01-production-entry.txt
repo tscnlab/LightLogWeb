@@ -1,0 +1,329 @@
+Browser tab: 33, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7536/?session=independent-final-r2-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7536/?session=independent-final-r2-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selected, settable, boolean) Dashboard, Value: 1
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7536/?session=independent-final-r2-20261201#llw-main-content
+		16 text Main content
+		17 container Inspect the selected dataset
+			18 container
+				19 text SELECTED SESSION DATASET
+				181 heading IZTECH · stored participant metadata, Value: 1
+					182 text IZTECH · stored participant metadata
+				20 text Inspect source or pre-processed measurements without changing the stored dataset. Every preview reduction and scale is labelled.
+			21 container
+				22 button About Focus metric
+					23 container bullseye icon
+						24 text 
+				25 text Focus metric
+				183 container
+					184 text Melanopic equivalent daylight illuminance [MEDI] · lx
+					185 combo box (collapsed, opacity: 0) Secondary Actions: Expand
+			186 container dashboard-summary_participants
+				187 button About Participants
+					188 container users icon
+						189 text 
+				190 text Participants
+				191 text 5
+			192 container dashboard-summary_date_span
+				193 button About Date span
+					194 container calendar icon
+						195 text 
+				196 text Date span
+				197 text 23 Dec 2024 – 21 Jan 2025
+			198 container dashboard-summary_sampling
+				199 button About Sampling
+					200 container clock-rotate-left icon
+						201 text 
+				202 text Sampling
+				203 text 10 s
+			204 container
+				205 button About Missing MEDI
+					206 container circle-question icon
+						207 text 
+				208 text Missing MEDI
+				209 button Change missingness denominator; current selection: Within full local days
+					210 container chevron-down icon
+						211 text 
+				212 text 51,808 (99.94%)
+			27 container
+				28 tab group dashboard-dashboard_tabs
+					29 tab (selected, settable, boolean) Explore, Value: 1
+					30 tab (selectable, settable, boolean) Quality & coverage, Value: 0
+					31 tab (selectable, settable, boolean) Pre-processed data, Value: 0
+					32 tab (selectable, settable, boolean) Source data, Value: 0
+				33 container
+					34 container Focus metric over time
+						35 container
+							36 heading Focus metric over time, Value: 2, ID: dashboard-explorer_heading
+								37 text Focus metric over time
+							213 container
+								214 text Showing pre-processed data · focus metric Melanopic equivalent daylight illuminance [MEDI] · lx · 
+								215 container chart-line icon
+									216 text 
+								217 text Detailed timeline (automatic) .
+						38 container Dataset coverage and measurement preview
+							218 image Plot object
+					39 container bslib-sidebar-2148
+						40 container
+							41 container sliders icon
+								42 text 
+							43 text EXPLORER
+						44 heading View controls, Value: 2
+							45 text View controls
+						219 container
+							220 container wand-magic icon
+								221 text 
+							222 text Recommended view
+						46 container Display controls
+							47 Description: View, ID: dashboard-view_mode
+								48 text View
+								49 container
+									50 radio button (settable, integer, opacity: 0) Description: wand-magic-sparkles icon Auto, Value: 1
+									51 container Choose the view from the focus-metric span
+										52 container wand-magic-sparkles icon
+											223 text 
+										54 text Auto
+								55 container
+									56 radio button (settable, integer, opacity: 0) Description: chart-line icon Timeline, Value: 0
+									57 container Always show the detailed timeline
+										58 container chart-line icon
+											224 text 
+										60 text Timeline
+								61 container
+									62 radio button (settable, integer, opacity: 0) Description: Coverage overview, Value: 0
+									63 container Description: Coverage overview, Help: Always show the focus-coverage overview
+										64 container circle-half-stroke icon
+											225 text 
+										66 text Coverage
+							226 container dashboard-scale_control
+								227 text Scale
+								228 pop up button (collapsed, settable) Scale, Value: Symlog, ID: dashboard-plot_scale, Secondary Actions: Expand
+									229 menu
+										230 (selected) Symlog
+										231 Linear
+										232 Logarithmic
+							233 button sliders icon Y range
+								234 container sliders icon
+									235 text 
+								236 text  Y range
+						67 container Data controls
+							68 text Data stage
+							69 pop up button (collapsed, settable) Data stage, Value: Pre-processed, ID: dashboard-data_stage, Secondary Actions: Expand
+								70 menu
+									71 (selected) Pre-processed
+									72 Source
+						73 container Time controls
+							74 container
+								75 button Explain time scope and page navigation
+									76 container circle-info icon
+										77 text 
+								78 text Time reference
+								79 pop up button (collapsed, settable) Time reference, Value: Own recording dates, ID: dashboard-time_basis, Secondary Actions: Expand
+									80 menu
+										81 (selected) Own recording dates
+										82 Shared calendar dates
+										83 Days from first measurement
+										84 Day of week (calendar weeks)
+							237 container dashboard-date_window_ui
+								238 text Measurement duration (days from start)
+								239 text 1
+								240 text 2
+								241 text field Measurement duration (days from start), Value: 1;2, ID: dashboard-measurement_window
+							85 text Max. days per time page
+							86 pop up button (collapsed, settable) Max. days per time page, Value: 7 days, ID: dashboard-days_per_page, Secondary Actions: Expand
+								87 menu
+									88 1 day
+									89 3 days
+									90 (selected) 7 days
+									91 14 days
+									92 30 days
+									93 90 days
+									94 1 year
+							95 button Description: Fit the time window to the selected participants, ID: dashboard-fit_time_scope
+								96 container expand icon
+									97 text 
+								98 text Fit window
+						99 container Participant controls
+							100 text Participant IDs
+							242 container
+								243 text MELIDOS_IZTECH_S001 MELIDOS_IZTECH_S002 MELIDOS_IZTECH_S003 MELIDOS_IZTECH_S004
+								244 combo box (collapsed) Participant IDs, Secondary Actions: Expand
+							102 container
+								103 checkbox (settable, integer, opacity: 0) Description: Plot all participants Plot all, Value: 0, ID: dashboard-show_all_participants
+								104 text Plot all participants Plot all
+							105 text Max. participants per page
+							106 pop up button (collapsed, settable) Max. participants per page, Value: 4 participants, ID: dashboard-participants_per_page, Secondary Actions: Expand
+								107 menu
+									108 1 participant
+									109 2 participants
+									110 (selected) 4 participants
+									111 6 participants
+									112 8 participants
+									113 12 participants
+					114 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+					115 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+			116 container Metadata context and crosslinks
+				245 container dashboard-metadata_context
+					246 text METADATA CONTEXT
+					247 container
+						248 text Melanopic equivalent daylight illuminance  [MEDI] · lx
+					249 text Label and unit provenance: Immutable source. Source metadata stay immutable; settings do not alter it.
+				117 button database icon Source metadata, ID: dashboard-open_source_metadata
+					118 container database icon
+						250 text 
+					120 text Source metadata
+				121 button table-list icon Dataset metadata, ID: dashboard-open_dataset_metadata
+					122 container table-list icon
+						251 text 
+					124 text Dataset metadata
+				125 button bullseye icon Focus variable metadata, ID: dashboard-open_variable_metadata
+					126 container bullseye icon
+						252 text 
+					128 text Focus variable metadata
+				129 button bullseye icon Adjust, Help: Set the focus variable label and unit in the LightLogWeb overlay, ID: dashboard-adjust_variable_metadata
+					130 container bullseye icon
+						253 text 
+					254 text Adjust
+				255 container dashboard-metadata_entities
+					256 container Participants metadata links
+						257 heading PARTICIPANTS, Value: 4
+							258 text PARTICIPANTS
+						259 button user icon Participant IZTECH_S001, ID: dashboard-open_participant_metadata_a3f5bead9d8f417fac869a845b63e0849457fa7801f2aa03cf3d2c5f66e13bea, Help: Open Participant IZTECH_S001 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							260 container user icon
+								261 text 
+							262 text Participant IZTECH_S001
+						263 button user icon Participant IZTECH_S002, ID: dashboard-open_participant_metadata_c571895203f14c49be3030a83de869d4b5ba7fcdcd378996e98fcf92b211ce75, Help: Open Participant IZTECH_S002 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							264 container user icon
+								265 text 
+							266 text Participant IZTECH_S002
+						267 button user icon Participant IZTECH_S003, ID: dashboard-open_participant_metadata_026378a219282e9d0f1eff0cd25bc4d16660ebb3205a434dfa59be62609da01d, Help: Open Participant IZTECH_S003 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							268 container user icon
+								269 text 
+							270 text Participant IZTECH_S003
+						271 button user icon Participant IZTECH_S004, ID: dashboard-open_participant_metadata_490aca6cfa20289f5af008eeca17ea4db165261cdd5b21c9efc059aafc60b9fc, Help: Open Participant IZTECH_S004 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							272 container user icon
+								273 text 
+							274 text Participant IZTECH_S004
+					275 container Devices metadata links
+						276 heading DEVICES, Value: 4
+							277 text DEVICES
+						278 button microchip icon Device IZTECH_AL03, Help: Open Device IZTECH_AL03 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab, ID: dashboard-open_device_metadata_e5c7232d4a12d9e024644eeaf4dde92e2c348b8f9dbb380e8d184e45b9a75006
+							279 container microchip icon
+								280 text 
+							281 text Device IZTECH_AL03
+						282 button microchip icon Device IZTECH_AL05_FW1_7, ID: dashboard-open_device_metadata_e1169905c7d76508c83ec7c52a99ac1fee2d28ecf89cfc59950d2a2b5e81d896, Help: Open Device IZTECH_AL05_FW1_7 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab
+							283 container microchip icon
+								284 text 
+							285 text Device IZTECH_AL05_FW1_7
+						286 button microchip icon Device IZTECH_AL04, Help: Open Device IZTECH_AL04 from tscnlab/melidos-iztech-glc-dataset at abc456bdb418 in the Metadata tab, ID: dashboard-open_device_metadata_5928f0e7afcb80d46154fd0151547896fbc25705f70c798e5ed5731aa6932d56
+							287 container microchip icon
+								288 text 
+							289 text Device IZTECH_AL04
+		133 container bslib-sidebar-8499
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			290 datasets-dataset_select
+				291 container
+					292 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 1
+					293 text IZTECH · stored participant metadata
+				294 container
+					295 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					296 text IZTECH · 3 participants
+				297 container
+					298 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					299 text Synthetic · variables and metadata
+				300 container
+					301 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					302 text Synthetic · several keys together
+				303 container
+					304 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					305 text Synthetic · repeated and overlapping groups
+				306 container
+					307 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					308 text Synthetic · many short groups
+				309 container
+					310 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					311 text Synthetic · 25-hour day
+				312 container
+					313 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					314 text Synthetic · shared solar settings
+				315 container
+					316 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					317 text Synthetic · numeric boundaries
+				318 container
+					319 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					320 text Synthetic · factor combinations
+				321 container
+					322 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					323 text Synthetic · filter to one source unit
+				324 container
+					325 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					326 text Empty source · configured keys
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					145 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					149 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					156 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					160 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					164 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					168 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					172 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					176 text 
+				177 text Delete dataset
+			327 container datasets-selected_summary
+				328 text Selected dataset
+				329 text 192 rows | 5 participant(s)
+				330 text Source: derived_glc_fixture | Zone: Europe/Istanbul
+				331 text Primary: Melanopic equivalent daylight illuminance [MEDI] · lx
+				332 text Metadata: Immutable source
+				333 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	334 text MELIDOS_IZTECH_S005
+	335 text Offline production integration m9-final-r2-5402db9a9314
+
+The focused UI element is 0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7536/?session=independent-final-r2-20261201

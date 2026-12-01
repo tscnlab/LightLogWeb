@@ -1,0 +1,13 @@
+{
+  "root": "/private/tmp/llw-m9-s5-r4-ph173q2b",
+  "source": "/private/tmp/llw-m9-s5-r4-ph173q2b/source",
+  "build": "m9-s5-r4-e2a7d9cf8822",
+  "index_sha256": "e2a7d9cf88223892762b5252f8fed0d27b9b3b5ef749e647f7c7c8d2afabf659",
+  "files": 177,
+  "port": 7512,
+  "changed_from_r3": [
+    "R/grouping-other.R",
+    "dev/grouping-other/README.md",
+    "tests/testthat/test-grouping-other.R"
+  ]
+}

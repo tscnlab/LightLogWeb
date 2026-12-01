@@ -1,0 +1,12 @@
+{
+  "root": "/private/tmp/llw-m9-s4-r3-c00rbfly",
+  "source": "/private/tmp/llw-m9-s4-r3-c00rbfly/source",
+  "build": "m9-s4-r3-23e0d54976a8",
+  "index_sha256": "23e0d54976a8d91e62bffc2a50ed5606afeb38400d5143d502b5bd135ba32c50",
+  "files": 169,
+  "port": 7505,
+  "changed_from_r2": [
+    "R/preparation-preview.R",
+    "tests/testthat/test-grouping-temporal.R"
+  ]
+}

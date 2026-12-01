@@ -1,0 +1,21 @@
+R version 4.6.1 (2026-06-24) 
+R/preparation-columns.R 1f166a5684d1cd52f2ab17b4e6d152ee433e584ca0d55af31f50ab369ff03746 
+R/preparation-columns-ui.R c2e7aa7f9a86fd8afc75cb440e2326528770807965f689b10d23e2a61afb3154 
+R/preparation.R f41b3452bf7d2221dbfcf0c579814a96cd59cbff822fde0e94b789fc7eafdbed 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R 20349cf09c287578c47b6cfc284ec5b4f99a8681ed29466da87732b3f360d8a4 
+
+CASE nested sources with ambiguous retained inner identity 
+Inner one scope ["outer","inner1"] value Morning ambiguous FALSE 
+Inner two scope ["outer","inner2"] value Other morning ambiguous FALSE 
+Attached: Morning,Morning 
+
+CASE explicit missing source does not match 
+[1] "Morning" NA       
+
+CASE cache invalidation and Only-step reuse 
+participant cache hit= TRUE equal=TRUE
+focus cache hit= FALSE equal=TRUE
+comparison cache hit= FALSE equal=TRUE
+recipe cache hit= FALSE equal=TRUE
+metadata cache hit= FALSE equal=TRUE

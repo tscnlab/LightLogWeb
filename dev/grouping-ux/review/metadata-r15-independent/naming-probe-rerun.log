@@ -1,0 +1,25 @@
+Exact source: /private/tmp/llw-m9-s6-metadata-r15-sr250ozs/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+Loading required package: shiny
+PASS first valid selection suggests the raw field name 
+PASS layer changes retain the custom name 
+PASS clearing the selector retains the name 
+PASS reselecting the same stable field retains the name 
+PASS an invalid field cannot replace the name 
+PASS a different valid field replaces a custom name 
+PASS successive selections leave the final raw name suggested 
+PASS same-field reselection does not overwrite an intentionally empty name 
+PASS a different field recovers from an empty name 
+PASS restoring a saved step retains its custom name 
+Diagnostic testServer mask value:  
+Diagnostic closure value: metadata_fefa63aea629a03a34f5c4f515a10e9640c80c545805829d8c190096b8f02651 
+PASS restored saved name survives layer and same-field reselection 
+PASS a deliberate different selection replaces a restored custom name 
+PASS a saved raw-field name restores unchanged 
+PASS a different field also replaces a restored raw-field name 
+Independent naming checks passed: 14 
+Completed. No source or data files changed.

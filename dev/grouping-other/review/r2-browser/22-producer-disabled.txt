@@ -1,0 +1,332 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		1368 container
+			1513 text Synthetic four-row recipe: a calibration creates MEDI_twice, then Numeric bins uses it. Disabling, removing or moving the creator after grouping must report that MEDI_twice is unavailable. Recipe Undo restores it.
+			1370 container Description: Prepare dataset, ID: prepare-flow_root
+				1371 container
+					1372 heading Prepare your data, Value: 2
+						1373 text Prepare your data
+					1374 text Build a recipe. Review its effect. Apply when ready.
+				1375 container prepare-heading
+					1376 text WORKING DATASET
+					1377 text Synthetic · derived variable dependency
+					1378 text 4 source rows 4 currently prepared
+				1379 container Recipe workspace
+					1380 heading list-check icon Your recipe, Value: 3
+						1381 container list-check icon
+							1514 text 
+						1383 text Your recipe
+					1384 container prepare-recipe_list
+						1515 text 2 saved step(s) · 1 enabled
+						1516 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					1387 button Original data, show recipe help
+						1388 container database icon
+							1517 text 
+						1390 text Original data
+						1391 container circle-info icon
+							1518 text 
+					1541 Description: Select a step to edit, ID: prepare-selected_step
+						1542 text Select a step to edit
+						1543 container prepare-recipe_order
+							1544 container
+								1545 radio button (settable, integer) Value: 1, Description: sliders icon 1. [disabled] Calibrate measurement: MEDI × 2 + (0) · Synthetic example → MEDI_twice (new variable) Disabled Save and preview to calculate step impact.
+								1546 container sliders icon
+									1547 text 
+								1548 text  1. [disabled] Calibrate measurement: MEDI × 2 + (0) · Synthetic example → MEDI_twice (new variable) Disabled Save and preview to calculate step impact.
+							1549 container
+								1550 radio button (settable, integer) Description: object-group icon 2. Group observations: set Numeric bins · MEDI_twice bins Preview, Value: 0
+								1551 container object-group icon
+									1552 text 
+								1553 text  2. Group observations: set Numeric bins · MEDI_twice bins Preview
+					1406 button plus icon Add step, ID: prepare-flow_add
+						1407 container plus icon
+							1521 text +
+						1409 text Add step
+					1410 text Selected step
+					1411 button pen icon Edit, ID: prepare-edit
+						1412 container pen icon
+							1522 text 
+						1414 text Edit
+					1415 button arrow-up icon Earlier, ID: prepare-up
+						1416 container arrow-up icon
+							1523 text 
+						1418 text Earlier
+					1419 button arrow-down icon Later, ID: prepare-down
+						1420 container arrow-down icon
+							1524 text 
+						1422 text Later
+					1423 button Enable / disable, ID: prepare-toggle
+					1424 button Remove, ID: prepare-remove
+					1425 button chart-line icon Review result, ID: prepare-flow_result
+						1426 container chart-line icon
+							1525 text 
+						1428 text Review result
+					1429 button (collapsed) Recipe actions, Secondary Actions: Expand
+						1430 text Recipe actions
+				1554 container
+					1555 container triangle-exclamation icon
+						1556 text 
+					1557 text Preview failed Numeric bins: variable 'MEDI_twice' is unavailable at this recipe step. Keep its creating step enabled and earlier in the recipe. Applied data are unchanged. Edit and save the step, or choose Preview recipe to retry.
+				1432 container tab-8938-3
+					1433 container
+						1434 heading Participants, Value: 3, ID: prepare-flow_heading_edit
+							1435 text Participants
+						1436 text DEFINE NEXT STEP
+						1437 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							1438 container arrows-rotate icon
+								1558 text 
+							1440 text Change operation
+						1441 container tab-6110-1
+							1442 text Participants and sources to keep
+							1443 combo box (collapsed) Participants and sources to keep, Secondary Actions: Expand
+							1444 button Select all identities, ID: prepare-all_streams
+							1445 button (collapsed) How participants and sources are identified, Secondary Actions: Expand
+								1446 text How participants and sources are identified
+						1447 container clock icon
+							1559 text 
+						1449 text Time zone entering this step: Europe/Berlin
+						1450 text Ready to add a new step.
+					1451 container
+						1452 button plus icon Add step and preview, ID: prepare-save_new
+							1453 container plus icon
+								1560 text +
+							1529 text Add step and preview
+						1456 button (disabled) Discard changes, ID: prepare-new_step
+				1457 container Recipe preview
+					1458 container
+						1459 heading chart-line icon Recipe preview, Value: 3
+							1460 container chart-line icon
+								1561 text 
+							1462 text Recipe preview
+						1463 text Save a step to refresh. Apply when ready.
+						1464 button (disabled) Apply, ID: prepare-apply
+					1465 button expand icon Expand preview, ID: prepare-flow_expand
+						1466 container expand icon
+							1562 text 
+						1468 text Expand preview
+					1469 container
+						1533 button rotate-right icon Preview recipe, ID: prepare-preview
+							1534 container rotate-right icon
+								1563 text 
+							1564 text Preview recipe
+					1512 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			1291 container
+				1292 text Synthetic · derived variable dependency
+				1293 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				1537 text Synthetic · derived variable dependency
+				1538 text 4 applied rows
+				1539 text Europe/Berlin
+				1540 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1298 text A | recording1
+	1299 text Synthetic · derived variable dependency
+	1164 text indoors (unit not specified)
+
+The focused UI element is 1423 button Enable / disable, ID: prepare-toggle
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - tabpanel:
+    - main:
+      - generic: "Synthetic four-row recipe: a calibration creates MEDI_twice, then Numeric bins uses it. Disabling, removing or moving the creator after grouping must report that MEDI_twice is unavailable. Recipe Undo restores it."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · derived variable dependency
+        - generic: 4 source rows
+        - generic: 4 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 2 saved step(s) · 1 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "sliders icon 1. [disabled] Calibrate measurement: MEDI × 2 + (0) · Synthetic example → MEDI_twice (new variable) Disabled Save and preview to calculate step impact." [checked]'
+            - generic "sliders icon": 
+            - text: "1. [disabled] Calibrate measurement: MEDI × 2 + (0) · Synthetic example → MEDI_twice (new variable)"
+            - generic: Disabled
+            - generic: Save and preview to calculate step impact.
+            - generic: 
+            - 'radio "object-group icon 2. Group observations: set Numeric bins · MEDI_twice bins Preview"'
+            - generic "object-group icon": 
+            - text: "2. Group observations: set Numeric bins · MEDI_twice bins"
+            - generic: Preview
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - strong: Selected step
+          - button "pen icon Edit":
+            - generic "pen icon": 
+            - text: Edit
+          - button "arrow-up icon Earlier":
+            - generic "arrow-up icon": 
+            - text: Earlier
+          - button "arrow-down icon Later":
+            - generic "arrow-down icon": 
+            - text: Later
+          - button "Enable / disable" [active]
+          - button "Remove"
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - alert:
+          - strong:
+            - generic "triangle-exclamation icon": 
+            - text: Preview failed
+          - paragraph: "Numeric bins: variable 'MEDI_twice' is unavailable at this recipe step. Keep its creating step enabled and earlier in the recipe."
+          - paragraph: Applied data are unchanged. Edit and save the step, or choose Preview recipe to retry.
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Participants" [level=3]:
+            - generic: Participants
+          - generic: Define next step
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - tabpanel:
+            - generic:      
+            - generic: Participants and sources to keep
+            - combobox "Participants and sources to keep"
+            - button "Select all identities"
+            - generic "How participants and sources are identified"
+          - text:         
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Ready to add a new step.
+          - alert
+          - text: 
+          - button "plus icon Add step and preview":
+            - generic "plus icon": +
+            - text: Add step and preview
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - text:  
+          - button "rotate-right icon Preview recipe":
+            - generic "rotate-right icon": 
+            - text: Preview recipe
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · derived variable dependency
+  - combobox "Offline example"
+  - strong: Synthetic · derived variable dependency
+  - paragraph: 4 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · derived variable dependency
+- log
+- log
+- log:
+  - generic: indoors (unit not specified)
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

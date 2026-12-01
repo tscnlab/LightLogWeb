@@ -1,0 +1,228 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare" [selected]
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping editor · Slice 6
+  - generic: Editor and help prototype. Group distinction in the preview follows after this design review.
+  - code: m9-s6-editor-r2-84638317f5f9
+  - tabpanel:
+    - main:
+      - generic: Each key owns its settings. Try Time interval and Categories, then add Clock window. Settings stay with their key; Save updates the preview and Apply publishes the recipe.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · several keys together
+        - generic: 13 source rows
+        - generic: 13 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - generic: 
+            - 'radio "object-group icon 1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 60 min Preview Save and preview to calculate step impact." [checked]'
+            - generic "object-group icon": 
+            - text: "1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 60 min"
+            - generic: Preview
+            - generic: Save and preview to calculate step impact.
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - strong: Selected step
+          - button "pen icon Edit":
+            - generic "pen icon": 
+            - text: Edit
+          - button "arrow-up icon Earlier":
+            - generic "arrow-up icon": 
+            - text: Earlier
+          - button "arrow-down icon Later":
+            - generic "arrow-down icon": 
+            - text: Later
+          - button "Enable / disable"
+          - button "Remove"
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - alert:
+          - strong:
+            - generic "triangle-exclamation icon": 
+            - text: Check the settings
+          - paragraph: Interval minutes must be a finite number from 1 to 1440 .
+        - text: 
+        - text:                          =   
+        - tabpanel:
+          - heading "Group observations" [level=3]:
+            - generic: Group observations
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:      
+          - tabpanel:
+            - generic: ENTERING THIS STEP
+            - generic: Participant → Local date
+            - generic: How should this step change the groups?
+            - generic: Set these keys
+            - combobox "How should this step change the groups?"
+            - strong: Keep observations separate by
+            - paragraph: Adjust a key with its gear. Use the info button to see how it groups your data.
+            - paragraph: Drag the grip to reorder grouping keys.
+            - group "Grouping keys":
+              - generic: 
+              - strong: Participant
+              - button "About Participant grouping":
+                - generic "circle-info icon": 
+              - button "Remove Participant grouping key":
+                - generic "trash-can icon": 
+              - generic: One group per participant
+              - generic: 
+              - strong: Time interval
+              - button "About Time interval grouping":
+                - generic "circle-info icon": 
+              - button "Time interval settings":
+                - generic "gear icon": 
+              - button "Remove Time interval grouping key":
+                - generic "trash-can icon": 
+              - generic "circle-exclamation icon": 
+              - text: Needs settings ·
+              - text: Interval minutes must be a finite number from 1 to 1440 .
+              - generic: 
+              - strong: Categories
+              - button "About Categories grouping":
+                - generic "circle-info icon": 
+              - button "Categories settings":
+                - generic "gear icon": 
+              - button "Remove Categories grouping key":
+                - generic "trash-can icon": 
+              - generic: asleep + indoors · observed combinations
+            - generic: Add a grouping key
+            - generic: Local hour
+            - combobox "Add a grouping key"
+            - button "Add key"
+            - strong:
+              - generic "globe icon": 
+              - text: Shared calendar
+            - generic: Prepared timezone · Europe/Berlin
+            - button "Shared calendar settings":
+              - generic "gear icon": 
+            - paragraph:
+              - generic "arrow-down icon": 
+              - text: Save this step to see the result in Recipe preview. Apply when ready.
+          - text:       
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Unsaved changes. Save the step to update the preview.
+          - alert:
+            - generic: Interval minutes must be a finite number from 1 to 1440 .
+          - button "pen icon Save changes and preview" [active]:
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes"
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - paragraph: Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+          - text:  
+          - button "rotate-right icon Save step and preview":
+            - generic "rotate-right icon": 
+            - text: Save step and preview
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · several keys together
+  - combobox "Offline example"
+  - strong: Synthetic · several keys together
+  - paragraph: 13 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · several keys together
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

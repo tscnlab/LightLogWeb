@@ -1,0 +1,14 @@
+{
+  "name": "03-disabled",
+  "actions": "Space on enabled checkbox disables the step; unchecked state and zero enabled count visible",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:09:22.947Z",
+  "geometry": {
+    "height": 1200,
+    "scrollWidth": 869,
+    "scrollY": 212.22222900390625,
+    "width": 885
+  }
+}

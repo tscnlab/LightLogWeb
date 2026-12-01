@@ -1,0 +1,9 @@
+{
+  "root": "/private/tmp/llw-m9-s6-preview-r1-c_yet_vn",
+  "source": "/private/tmp/llw-m9-s6-preview-r1-c_yet_vn/source",
+  "build": "m9-s6-preview-r1-9b6d44d7d556",
+  "index_sha256": "9b6d44d7d5565daae39e7b8afc1966f6f407f0292972eb5f555ac69391c03ee7",
+  "files": 185,
+  "port": 7519,
+  "status": "frozen_pending_independent_review"
+}

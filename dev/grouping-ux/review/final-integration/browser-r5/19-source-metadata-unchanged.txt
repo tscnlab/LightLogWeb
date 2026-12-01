@@ -1,0 +1,206 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selected, settable, boolean) Metadata, Value: 1
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		16 text Main content
+		371 container Explore retained dataset metadata
+			372 text Offline integration showcase
+			373 text Offline integration showcase. Bounded derived fixtures, not complete published datasets or live evidence. Edits are disposable within this session.
+			374 container Dataset and metadata context
+				375 container
+					376 text Find metadata
+					377 text Search field names and values
+					378 text field (settable) Search field names and values, Value: participant_sex, ID: metadata-query
+					379 button circle-xmark icon Clear search, ID: metadata-clear_query
+						380 container circle-xmark icon
+							619 text 
+						382 text Clear search
+					383 container metadata-filter_grid
+						384 text Section
+						385 pop up button (collapsed, settable) Section, Value: All sections, ID: metadata-resource, Secondary Actions: Expand
+							386 menu
+								387 (selected) All sections
+								388 Core Metadata
+								389 Dataset Inventory
+								390 Variable Inventory
+						391 text Sort results by
+						392 pop up button (collapsed, settable) Sort results by, Value: Metadata location, ID: metadata-sort_by, Secondary Actions: Expand
+							393 menu
+								394 (selected) Metadata location
+								395 Field name
+								396 Value
+					397 checkbox (settable, integer) Description: Reverse sort order, Value: 0, ID: metadata-descending
+					398 text Reverse sort order
+					620 text 1 matching fields.
+					621 Description: Matching metadata fields, ID: metadata-group_id
+						622 text Matching metadata fields
+						623 container
+							624 radio button (settable, integer) Description: participant_sex 5 records Core Metadata / Participants / Participant Sex Female Source metadata, Value: 0
+							625 text participant_sex 5 records Core Metadata / Participants / Participant Sex Female Source metadata
+				429 container Description: Metadata explorer, ID: metadata-hierarchy_focus
+					430 text Metadata explorer
+					431 button Description: How to use the metadata explorer, ID: metadata-explorer_help_button
+						432 container circle-question icon
+							626 text 
+					584 text Choose a matching field to see its path and explore nearby metadata.
+					435 button (disabled) arrow-up icon One level up, ID: metadata-hierarchy_up
+						436 container arrow-up icon
+							627 text 
+						438 text One level up
+					439 button (disabled) Edit selected field, Help: Edit the selected supported metadata field. Source IDs and relationships remain read-only., ID: overlay-edit
+					440 button Add missing metadata, ID: overlay-add_missing, Help: Add supported missing metadata anywhere in this library dataset, including appended sources. This does not depend on the selected field.
+				441 container metadata-entry_detail
+					628 text No metadata field selected
+					629 text Choose a field in the matching-results list to inspect it.
+				444 heading Dataset and metadata context, Value: 2, ID: metadata-heading
+					445 text Dataset and metadata context
+				446 text Retained source facts and the LightLogWeb overlay for the selected dataset.
+				447 container metadata-dataset_state
+					588 text Partial metadata
+					589 text Some optional metadata are unavailable or incomplete. Retained values remain searchable, and missing values are not inferred.
+				590 container
+					591 text Selected dataset context
+					592 heading IZTECH · stored participant metadata, Value: 3
+						593 text IZTECH · stored participant metadata
+					594 text Derived offline fixture
+					595 definition list
+						596 container Record source
+							597 text Record source
+						598 text derived_glc_fixture
+						599 container Variable contract
+							600 text Variable contract
+						601 text Explicit subset: LIGHT, MEDI
+						602 container Public source package
+							603 text Public source package
+						604 text tscnlab/melidos-iztech-glc-dataset
+						605 container Exact source revision
+							606 text Exact source revision
+						607 text abc456bdb418e6250b9c973813a190dc062c6e76
+						608 container Selected source datasets
+							609 text Selected source datasets
+						610 text MELIDOS_IZTECH_S001, MELIDOS_IZTECH_S002, MELIDOS_IZTECH_S003, MELIDOS_IZTECH_S004, MELIDOS_IZTECH_S005
+						611 container Selected file group
+							612 text Selected file group
+						613 text MELIDOS_IZTECH_S001:18, MELIDOS_IZTECH_S002:18, MELIDOS_IZTECH_S003:18, MELIDOS_IZTECH_S004:19, MELIDOS_IZTECH_S004:20, MELIDOS_IZTECH_S005:18
+					614 text Derived, bounded public-data test fixture containing exact retained source values. It is not the complete published dataset and is not fresh or live measurement evidence.
+				458 container metadata-layer_summary
+					615 container
+						616 text Source metadata Immutable source 1 source namespace(s) Retained exactly by namespace. Appended sources are never flattened or silently reconciled.
+					617 container
+						618 text LightLogWeb overlay Overlay revision 0 0 overlay value(s) The versioned overlay is separate from the source. Edit selected field updates a supported selection. Add missing metadata offers approved fields without a selectable source field, when imported identities are available. Source facts stay unchanged.
+		203 container bslib-sidebar-3454
+			204 text Session datasets
+			205 heading Session datasets, Value: 2
+				206 text Session datasets
+			207 datasets-dataset_select
+				208 container
+					209 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 1
+					210 text IZTECH · stored participant metadata
+				211 container
+					212 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					213 text IZTECH · 3 participants
+				214 container
+					215 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					216 text Synthetic · variables and metadata
+				217 container
+					218 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					219 text Synthetic · several keys together
+				220 container
+					221 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					222 text Synthetic · repeated and overlapping groups
+				223 container
+					224 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					225 text Synthetic · many short groups
+				226 container
+					227 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					228 text Synthetic · 25-hour day
+				229 container
+					230 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					231 text Synthetic · shared solar settings
+				232 container
+					233 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					234 text Synthetic · numeric boundaries
+				235 container
+					236 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					237 text Synthetic · factor combinations
+				238 container
+					239 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					240 text Synthetic · filter to one source unit
+				241 container
+					242 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					243 text Empty source · configured keys
+				244 container
+					245 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					246 text Legacy recipe with source groups
+			247 heading Add datasets, Value: 3
+				248 text Add datasets
+			249 text Ready-to-use example
+			250 container
+				251 text LightLogR test data (small)
+				252 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			253 button flask icon Load selected example, ID: datasets-load_example
+				254 container flask icon
+					630 text 
+				256 text Load selected example
+			257 button file-import icon Start new import, ID: datasets-import_newdata
+				258 container file-import icon
+					631 text 
+				260 text Start new import
+			261 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			262 heading Dataset actions, Value: 3
+				263 text Dataset actions
+			264 button code-merge icon Append datasets, ID: datasets-append_datasets
+				265 container code-merge icon
+					632 text 
+				267 text Append datasets
+			268 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				269 container magnifying-glass icon
+					633 text 
+				271 text Explore metadata
+			272 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				273 container file-signature icon
+					634 text 
+				275 text Rename dataset
+			276 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				277 container copy icon
+					635 text 
+				279 text Duplicate dataset
+			280 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				281 container rotate-left icon
+					636 text 
+				283 text Reset pre-processed data
+			284 button trash icon Delete dataset, ID: datasets-delete_dataset
+				285 container trash icon
+					637 text 
+				287 text Delete dataset
+			288 container datasets-selected_summary
+				289 text Selected dataset
+				290 text 192 rows | 5 participant(s)
+				291 text Source: derived_glc_fixture | Zone: Europe/Istanbul
+				292 text Primary: Melanopic equivalent daylight illuminance [MEDI] · lx
+				293 text Metadata: Immutable source
+				294 text No recorded warnings
+			295 text  Session data are kept only for this browser session.
+		296 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		297 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	298 text MELIDOS_IZTECH_S005
+	299 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	300 text Drop everything unnecessary
+	301 text Offline production integration m9-final-r5-12de90fd6c4e
+	302 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Age · [27, 24]
+	370 text Only step 2
+
+The focused UI element is 378 text field (settable) Search field names and values, Value: participant_sex, ID: metadata-query

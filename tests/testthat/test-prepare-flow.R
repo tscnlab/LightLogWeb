@@ -63,6 +63,10 @@ test_that("the flow presentation retains every accepted operation control", {
   }
   before <- contract(accepted)
   after <- contract(experiment)
+  # Flow now puts these actions on each step instead of mounting a second
+  # toolbar for the selected step. All operation inputs keep their contract.
+  replaced <- paste0("prepare-", c("edit", "up", "down", "toggle", "remove"))
+  before <- before[!trimws(names(before)) %in% replaced]
   expect_identical(before, after[names(before)])
 })
 
@@ -86,6 +90,41 @@ test_that("the source and Add cards bound the sequence outside the sortable step
     tag$attribs[["data-rank-id"]] %||% "", character(1))
   expect_identical(captured, ids)
   expect_length(query$find("button")$selectedTags(), 0L)
+})
+
+test_that("empty dataset navigation hides the previous editor and preserves its draft", {
+  original <- m8_record()
+  empty <- new_dataset_record(m1_fixture_data()[FALSE, ], "Empty source", m1_source_manifest())
+  record <- shiny::reactiveVal(original)
+  runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0L), start_workers = FALSE)
+  on.exit(runtime$cleanup(), add = TRUE)
+  shiny::testServer(prepare_server, args = list(dataset = shiny::reactive(record()),
+    runtime = runtime, on_commit = m8_commit(record), active = shiny::reactive(TRUE), flow = TRUE), {
+    m8_wait(session, function() !is.null(context()))
+    m8_set_form(session, context())
+    session$setInputs(flow_pick_grouping = 1L, preparation_category = "grouping",
+      grouping_timezone = "Pacific/Honolulu", grouping_latitude = 48.1,
+      grouping_longitude = 11.5, grouping_depression = 9)
+    group_keys("photoperiod_counter")
+    session$flushReact()
+    expect_identical(flow_navigation$view(), "edit")
+    expect_true(dirty())
+    expect_identical(output$flow_has_observations, "yes")
+    record(empty)
+    m8_wait(session, function() identical(context()$dataset_id, empty$id))
+    expect_identical(flow_navigation$view(), "result")
+    expect_identical(output$flow_has_observations, "no")
+    session$setInputs(flow_add = 1L, flow_pick_grouping = 2L, flow_resume = 1L)
+    expect_identical(flow_navigation$view(), "result")
+    expect_identical(record(), empty)
+    record(original)
+    m8_wait(session, function() identical(context()$dataset_id, original$id))
+    restored <- loading_form() %||% form()
+    expect_equal(restored$grouping_depression, 9)
+    expect_identical(restored$grouping_timezone, "Pacific/Honolulu")
+    expect_identical(restored$grouping_keys, "photoperiod_counter")
+    expect_identical(output$flow_has_observations, "yes")
+  })
 })
 
 test_that("the flow saves the duration range and CV sequence and protects drafts", {

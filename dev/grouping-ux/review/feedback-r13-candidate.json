@@ -1,0 +1,9 @@
+{
+  "root": "/private/tmp/llw-m9-s6-feedback-r13-pwep7gm1",
+  "source": "/private/tmp/llw-m9-s6-feedback-r13-pwep7gm1/source",
+  "build": "m9-s6-feedback-r13-75585158e4f9",
+  "index_sha256": "75585158e4f9235a8c3450de0b411bf569172f0c7762cbd065c07c4e7c2c5b3d",
+  "files": 190,
+  "port": 7532,
+  "status": "independently_accepted_for_owner_prototype_check"
+}

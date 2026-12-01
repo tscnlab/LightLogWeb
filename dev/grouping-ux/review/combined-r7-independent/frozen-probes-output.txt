@@ -1,0 +1,91 @@
+
+INDEPENDENT PROBE FILE: adjacent.R 
+R version 4.6.1 (2026-06-24) 
+columns source hash: ad613e8710a8ec4562705c10011595b148c9df27c987f9d3ba6bc720a1b0738e 
+Empty metadata rows: 0 type: character 
+Nonsyntactic numeric variable catalog:List of 9
+ $ numeric            : logi TRUE
+ $ categorical        : logi FALSE
+ $ binary             : logi FALSE
+ $ categories         : chr [1:2] "48.14" "60.17"
+ $ categories_complete: logi TRUE
+ $ lower              : num 48.1
+ $ upper              : num 60.2
+ $ missing            : int 0
+ $ derived            : logi TRUE
+Offered as measurement: TRUE 
+Actual value type: double 
+Calibration succeeded
+
+INDEPENDENT PROBE FILE: qualification-cache.R 
+R version 4.6.1 (2026-06-24) 
+R/preparation-columns.R ad613e8710a8ec4562705c10011595b148c9df27c987f9d3ba6bc720a1b0738e 
+R/preparation-columns-ui.R dc4618d77085c80d96058af2c013dcb47eb9c86603b38f483ab9c9fc0676c08f 
+R/preparation.R f030681be418a76e9444c8b701bbd2f75f91e390bfa9bdffb0678cc225024e4d 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R c980366b382fbe5d565f6016027f6e173ed1ab1a61fdb9ebfb62479b158e54e8 
+
+CASE nested sources with ambiguous retained inner identity 
+Inner one scope ["outer","inner1"] value NA ambiguous TRUE 
+Inner two scope ["outer","inner2"] value NA ambiguous TRUE 
+ERROR: This metadata field has ambiguous or duplicate identity matches. Resolve the metadata before adding it. 
+
+CASE explicit missing source does not match 
+[1] "Morning" NA       
+
+CASE cache invalidation and Only-step reuse 
+participant cache hit= TRUE equal=TRUE
+focus cache hit= FALSE equal=TRUE
+comparison cache hit= FALSE equal=TRUE
+recipe cache hit= FALSE equal=TRUE
+metadata cache hit= FALSE equal=TRUE
+
+INDEPENDENT PROBE FILE: search-schema.R 
+R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+lubridate 1.9.5 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+glcdp 1.1.0 
+R/preparation-columns.R ad613e8710a8ec4562705c10011595b148c9df27c987f9d3ba6bc720a1b0738e 
+R/preparation-columns-ui.R dc4618d77085c80d96058af2c013dcb47eb9c86603b38f483ab9c9fc0676c08f 
+R/preparation.R f030681be418a76e9444c8b701bbd2f75f91e390bfa9bdffb0678cc225024e4d 
+R/preparation-values.R fcc7927e574f6e8542cb9b2b5acdac04099ddfb9f3f15e0d1f10a8cce9d8053b 
+R/m_prepare.R c980366b382fbe5d565f6016027f6e173ed1ab1a61fdb9ebfb62479b158e54e8 
+R/preparation-lineage.R 45d2fcf870e627c2ec7370bb3f5d8a3e9f1f07d68c6a06111e30a8a503b57da3 
+          value                                                      label
+example example Example study · Participants · Cohort · [Morning, Evening]
+                                                  search
+example cohort cohort morning evening thirddistinctvalue
+Third-value index retained separately from bounded visible label: PASS
+Native server-side Selectize update accepted structured search data: PASS
+Empty metadata choice update: PASS
+Photoperiod generated-variable schema: PASS
+
+INDEPENDENT PROBE FILE: extra-boundaries.R 
+BUILD m9-s6-combined-r7-7650abe0e367
+ R version 4.6.1 (2026-06-24) 
+
+CASE Source versus effective metadata 
+# A tibble: 2 × 2
+  Id    sex     
+  <chr> <chr>   
+1 P1    intersex
+2 P2    male    
+# A tibble: 2 × 2
+  Id    sex   
+  <chr> <chr> 
+1 P1    female
+2 P2    male  
+PASS effective/source divergence and immutable source metadata
+
+CASE Metadata empty unmatched and internal-looking name 
+PASS typed empty, wholly unmatched and collision-safe output
+
+CASE Raw grouping protection released after semantic Set 
+PASS prior state grouping column can be removed
+
+CASE Midnight transition strip draws valid Local hour observations 
+PASS strip drawn on 2018-11-03 with 720 observations
+PASS strip drawn on 2018-11-04 with 660 observations

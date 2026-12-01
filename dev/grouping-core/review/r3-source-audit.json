@@ -1,0 +1,16 @@
+{
+  "build": "m9-s2-r3-a8b6803c1ded",
+  "source": "/private/tmp/llw-m9-s2-r3-0ecj31ny/source",
+  "manifest_sha256": "a8b6803c1ded646c83833fc8b5784a492921c3434167422c1c9710a693e5f5e6",
+  "indexed_files": 153,
+  "mismatches": [],
+  "changed_from_r2": [
+    "R/m_grouping.R",
+    "inst/app/www/css/grouping.css",
+    "tests/testthat/test-grouping.R"
+  ],
+  "method": "Python stdlib file-integrity audit only; no scientific values calculated.",
+  "post_review_index_sha256": "a8b6803c1ded646c83833fc8b5784a492921c3434167422c1c9710a693e5f5e6",
+  "post_review_files_checked": 153,
+  "post_review_mismatches": []
+}

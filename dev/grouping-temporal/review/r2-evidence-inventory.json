@@ -1,0 +1,305 @@
+{
+  "method": "Infrastructure inventory only, no scientific calculation.",
+  "records": [
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b01-fall-initial",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "25-hour synthetic fixture opens with 25 saved hourly groups and 1500 retained rows",
+        "time": "2026-11-25T14:16:14.598Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b02-fall30-preview",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Save after the form visibly reports unsaved30 gives50 groups and all1500 rows",
+        "time": "2026-11-25T14:17:03.430Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b02a-fast-fill-pending",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Immediate automation fill followed by Save left 30-minute input unsaved with old60 saved; inspected before retrying, no Apply",
+        "time": "2026-11-25T14:17:02.413Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b03-fall-invalid0",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Invalid zero-minute Save reports validation and blocks Apply without replacing saved30",
+        "time": "2026-11-25T14:17:04.430Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b04-fall-recovered30",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Corrected0 to30 with native entry and blur, then one Save restores50 groups",
+        "time": "2026-11-25T14:17:31.864Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b05-fall-before-main-apply",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Group still shows the initial applied daily grouping while temporal preview has50 groups",
+        "time": "2026-11-25T14:17:32.314Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b06-fall-applied50",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Keyboard main Apply publishes50 interval groups; the table shows both02:00 offsets",
+        "time": "2026-11-25T14:18:11.382Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b07-spring23",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Unchanged spring recipe produces23 hourly groups and1380 rows",
+        "time": "2026-11-25T14:18:13.316Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b08-half49",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Unchanged half-hour transition recipe produces49 half-hour groups and1470 rows",
+        "time": "2026-11-25T14:18:14.948Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b09-midnight-local-hour",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Historical midnight fixture initially succeeds with Local hour and 1380 retained rows",
+        "time": "2026-11-25T14:18:26.115Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b10-midnight-error",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Time interval rejects nonexistent 2018-11-04 midnight in America/Sao_Paulo and disables Apply",
+        "time": "2026-11-25T14:18:37.764Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b11-midnight-utc-recovery",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Explicit UTC calendar recovers from midnight validation and retains all 1380 rows",
+        "time": "2026-11-25T14:19:02.081Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b12-custom12-applied",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Main and custom plot both applied with 12:00 recording days",
+        "time": "2026-11-25T14:19:56.664Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b12a-custom12-draft",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Custom mode entered after applied main12 has settled; selected Participant and Recording day",
+        "time": "2026-11-25T14:19:56.221Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b13-main06-custom12",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Applied main changes to06:00; custom plot stays at copied12:00",
+        "time": "2026-11-25T14:20:04.582Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b14-custom-return-reselect",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "After unchecking Recording day, switching datasets and returning, reselect retains copied12 and restores applied equality",
+        "time": "2026-11-25T14:20:22.083Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b15-custom-empty-reselect",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Deselecting all custom keys and reselecting the original keys retains copied12 with no pending Apply",
+        "time": "2026-11-25T14:20:23.415Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b16-custom-reentry06",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Deliberate Custom re-entry copies current main06 and shows unapplied plot changes",
+        "time": "2026-11-25T14:20:33.850Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b17-reentry-before-apply",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "Visualize still uses applied12 before plot Apply",
+        "time": "2026-11-25T14:20:34.265Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r2-ywi_xv2e/browser/b18-keyboard-plot-apply06",
+      "metadata": {
+        "build": "m9-s4-r2-82724f84bfdc",
+        "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+        "action": "One keyboard plot Apply publishes copied06 to Visualize",
+        "time": "2026-11-25T14:20:35.132Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc", URL: "http://127.0.0.1:7504/?session=review-s4-r2-batch-b".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc, URL: 127.0.0.1:7504/?session=review-s4-r2-batch-b
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r2-82724f84bfdc
+		862 container
+			863 heading Your groups at a glance, Value: 1
+				864 text Your groups at a glance
+			865 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			866 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			867 heading Default for plotting, Value: 2
+				868 text Default for plotting
+			869 container grouping-plot_controls
+				887 Description: Display grouping rule, ID: grouping-g12_-plot_mode
+					888 text Display grouping rule
+					889 container
+						890 radio button (settable, integer) Description: Participant only, Value: 0
+						891 text Participant only
+					892 container
+						893 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						894 text Follow main grouping
+					895 container
+						896 radio button (settable, integer) Description: Choose display keys, Value: 1
+						897 text Choose display keys
+					898 container
+						899 radio button (settable, integer) Description: One pooled display group, Value: 0
+						900 text One pooled display group
+				901 container grouping-display_keys
+					902 container Description: Display keys, ID: grouping-g12_-plot_keys_13
+						903 text Display keys
+						904 container
+							905 checkbox (settable, integer) Description: Participant, Value: 1
+							906 text Participant
+						907 container
+							908 checkbox (settable, integer) Description: Local date, Value: 0
+							909 text Local date
+						910 container
+							911 checkbox (settable, integer) Description: Weekday/weekend, Value: 0
+							912 text Weekday/weekend
+						913 container
+							914 checkbox (settable, integer) Description: Day of week, Value: 0
+							915 text Day of week
+						916 container
+							917 checkbox (settable, integer) Description: Calendar week, Value: 0
+							918 text Calendar week
+						919 container
+							920 checkbox (settable, integer) Description: Local hour, Value: 0
+							921 text Local hour
+						922 container
+							923 checkbox (settable, integer) Description: Recording day, Value: 1
+							924 text Recording day
+					925 text Temporal settings are copied from the applied main grouping. Configure new temporal keys in Prepare. Follow main grouping tracks later changes.
+			926 container grouping-plot_actions
+				927 text Unapplied plot changes. Visualize still uses the applied default.
+				928 button Apply plot default, ID: grouping-g12_-apply_plot
+			885 text Plot defaults do not change the main grouping or prepared observations.
+			886 container grouping-overview
+				929 text Main grouping · metrics
+				930 text 22 groups
+				931 text Participant → Recording day
+				932 text Participant: 3 · Recording day: 15
+				933 text Observed combinations at each level: 3 → 22
+				934 text Rows per group: 720–1,440; median 1,440.
+				935 text Calendar timezone: Europe/Istanbul
+				936 text Recording days start at 12:00:00 local time and use the start date.
+				937 text Plot default preview
+				938 text 22 groups
+				939 text Participant → Recording day
+				940 text Participant: 3 · Recording day: 15
+				941 text Observed combinations at each level: 3 → 22
+				942 text Rows per group: 720–1,440; median 1,440.
+				943 text Calendar timezone: Europe/Istanbul
+				944 text Recording days start at 12:00:00 local time and use the start date.
+				945 text 27,360 rows retained
+				946 text 3 known participants, 13 distinct calendar dates and 19 participant-days.
+				947 text Date range: 2024-12-24 to 2025-01-12
+				948 text Coverage requires an intended recording window. Grouping alone does not define one.
+				949 container First 20 observed groups
+					950 table First 20 observed groups
+						951 text First 20 observed groups
+						952 row
+							953 cell
+								954 text Participant
+							955 cell
+								956 text Recording day
+							957 cell
+								958 text Rows
+						959 row
+							960 cell
+								961 text IZTECH_S001
+							962 cell
+								963 text 2024-12-23
+							964 cell
+								965 text 720
+						966 row
+							967 cell
+								968 text IZTECH_S001
+							969 cell
+								970 text 2024-12-24
+							971 cell
+								972 text 1440
+						973 row
+							974 cell
+								975 text IZTECH_S001
+							976 cell
+								977 text 2024-12-25
+							978 cell
+								979 text 1440
+						980 row
+							981 cell
+								982 text IZTECH_S001
+							983 cell
+								984 text 2024-12-26
+							985 cell
+								986 text 1440
+						987 row
+							988 cell
+								989 text IZTECH_S001
+							990 cell
+								991 text 2024-12-27
+							992 cell
+								993 text 1440
+						994 row
+							995 cell
+								996 text IZTECH_S001
+							997 cell
+								998 text 2024-12-28
+							999 cell
+								1000 text 1440
+						1001 row
+							1002 cell
+								1003 text IZTECH_S001
+							1004 cell
+								1005 text 2024-12-29
+							1006 cell
+								1007 text 1440
+						1008 row
+							1009 cell
+								1010 text IZTECH_S001
+							1011 cell
+								1012 text 2024-12-30
+							1013 cell
+								1014 text 720
+						1015 row
+							1016 cell
+								1017 text IZTECH_S002
+							1018 cell
+								1019 text 2025-01-06
+							1020 cell
+								1021 text 720
+						1022 row
+							1023 cell
+								1024 text IZTECH_S002
+							1025 cell
+								1026 text 2025-01-07
+							1027 cell
+								1028 text 1440
+						1029 row
+							1030 cell
+								1031 text IZTECH_S002
+							1032 cell
+								1033 text 2025-01-08
+							1034 cell
+								1035 text 1440
+						1036 row
+							1037 cell
+								1038 text IZTECH_S002
+							1039 cell
+								1040 text 2025-01-09
+							1041 cell
+								1042 text 1440
+						1043 row
+							1044 cell
+								1045 text IZTECH_S002
+							1046 cell
+								1047 text 2025-01-10
+							1048 cell
+								1049 text 1440
+						1050 row
+							1051 cell
+								1052 text IZTECH_S002
+							1053 cell
+								1054 text 2025-01-11
+							1055 cell
+								1056 text 1440
+						1057 row
+							1058 cell
+								1059 text IZTECH_S002
+							1060 cell
+								1061 text 2025-01-12
+							1062 cell
+								1063 text 720
+						1064 row
+							1065 cell
+								1066 text IZTECH_S003
+							1067 cell
+								1068 text 2025-01-06
+							1069 cell
+								1070 text 720
+						1071 row
+							1072 cell
+								1073 text IZTECH_S003
+							1074 cell
+								1075 text 2025-01-07
+							1076 cell
+								1077 text 1440
+						1078 row
+							1079 cell
+								1080 text IZTECH_S003
+							1081 cell
+								1082 text 2025-01-08
+							1083 cell
+								1084 text 1440
+						1085 row
+							1086 cell
+								1087 text IZTECH_S003
+							1088 cell
+								1089 text 2025-01-09
+							1090 cell
+								1091 text 1440
+						1092 row
+							1093 cell
+								1094 text IZTECH_S003
+							1095 cell
+								1096 text 2025-01-10
+							1097 cell
+								1098 text 1440
+				1099 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1100 text Participant days and missing measurements
+		59 container bslib-sidebar-1532
+			60 text Session dataset
+			61 text Offline example
+			192 container
+				781 text IZTECH · 3 participants
+				194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			159 container source_context
+				1101 text IZTECH · 3 participants
+				1102 text 27,360 applied rows
+				1103 text Europe/Istanbul
+				1104 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	786 text IZTECH_S001 | IZTECH_S001_h
+	596 text Time interval
+	651 text UTC
+	787 text IZTECH · 3 participants
+
+The focused UI element is 896 radio button (settable, integer) Description: Choose display keys, Value: 1

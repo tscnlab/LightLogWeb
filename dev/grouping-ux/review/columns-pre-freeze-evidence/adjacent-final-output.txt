@@ -1,0 +1,16 @@
+R version 4.6.1 (2026-06-24) 
+columns source hash: f93a5964875f6c9f10c55ce1c7b77f173c4490c8a7441019c03a29682abedd36 
+Empty metadata rows: 0 type: character 
+Nonsyntactic numeric variable catalog:List of 9
+ $ numeric            : logi TRUE
+ $ categorical        : logi FALSE
+ $ binary             : logi FALSE
+ $ categories         : chr [1:2] "48.14" "60.17"
+ $ categories_complete: logi TRUE
+ $ lower              : num 48.1
+ $ upper              : num 60.2
+ $ missing            : int 0
+ $ derived            : logi TRUE
+Offered as measurement: TRUE 
+Actual value type: double 
+Calibration succeeded

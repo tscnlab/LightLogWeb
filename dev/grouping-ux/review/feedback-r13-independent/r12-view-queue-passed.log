@@ -1,0 +1,15 @@
+Loading required package: shiny
+During first view: visible=yes ready=no
+A-B-A settled: P01 2026-03-30 
+A-B-C settled: P02 2026-03-31 
+Dirty edit after view request: visible=no ready=no preview_null=TRUE
+Warning messages:
+1: In extended_task$invoke(spec) :
+  ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+2: In extended_task$invoke(spec) :
+  ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+Independent exact-R12 queued-view state probes passed.

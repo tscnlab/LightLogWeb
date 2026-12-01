@@ -1,0 +1,12 @@
+{
+  "dialogs": [],
+  "focus": {
+    "id": "prepare-save_step",
+    "label": null,
+    "text": "Save changes and preview"
+  },
+  "height": 768,
+  "scrollWidth": 1349,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 1365
+}

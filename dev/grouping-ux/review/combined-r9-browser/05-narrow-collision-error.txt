@@ -1,0 +1,193 @@
+- navigation:
+  - button "Toggle navigation":
+    - generic: Toggle navigation
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-combined-r9-aefd7e1294a5
+  - tabpanel:
+    - main:
+      - generic: "Work on measurement values: choose variables, add photoperiod from two recording locations, or search for cohort in metadata. Save to preview, then Apply. The original date.for.photoperiod column is intentionally present."
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · variables and metadata
+        - generic: 96 source rows
+        - generic: 96 currently prepared
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to show its actions. Drag its category icon to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - button "Edit step 1" [disabled]:
+                - generic "gear icon": 
+              - button "Move step 1 earlier" [disabled]:
+                - generic "arrow-up icon": 
+              - button "Move step 1 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 1" [disabled]:
+                - generic "trash-can icon": 
+              - checkbox "Step 1 enabled" [checked] [disabled]:
+                - generic "square-check icon": 
+            - 'radio "1. Add metadata: cohort · effective metadata Applied Save and preview to calculate step impact." [checked]'
+            - generic: "1. Add metadata: cohort · effective metadata"
+            - generic: Applied
+            - generic: Save and preview to calculate step impact.
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - alert:
+          - strong:
+            - generic "triangle-exclamation icon": 
+            - text: Check the settings
+          - paragraph: That variable name already exists in the source or recipe. Choose a new name.
+        - text: 
+        - text:                                =   
+        - tabpanel:
+          - heading "Add metadata" [level=3]:
+            - generic: Add metadata
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:               
+          - tabpanel:
+            - generic:      
+            - generic: Find a metadata field
+            - generic: Example study · Participants · Cohort · [Morning, Evening]
+            - combobox "Find a metadata field"
+            - generic "Clear": ×
+            - generic: Metadata values
+            - generic: Effective (including edits)
+            - combobox "Metadata values"
+            - generic: New variable name
+            - textbox "New variable name": MEDI
+            - strong: Example study · Participants · Cohort
+            - paragraph: "Source scope: study"
+            - paragraph: "Join identity: Id + file_group_id"
+            - paragraph: 2 of 2 source recording identities have a value. 0 ambiguous matches.
+            - paragraph: "Examples: Morning, Evening"
+            - paragraph: Adds one value per observation using its recorded identity. Unmatched observations keep NA; duplicate metadata matches must be resolved first.
+            - generic "How this step works"
+          - text:    
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Unsaved changes. Save the step to update the preview.
+          - alert:
+            - generic: That variable name already exists in the source or recipe. Choose a new name.
+          - button "pen icon Save changes and preview" [active]:
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes"
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Applied" [disabled]
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - paragraph: Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+          - generic "▸ Grouping after this recipe 2 groups":
+            - text: ▸
+            - strong: Grouping after this recipe
+            - strong: 2 groups
+          - paragraph: Grouping summary shows the saved preview. Save this step to update it.
+          - text:  
+          - button "rotate-right icon Save step and preview":
+            - generic "rotate-right icon": 
+            - text: Save step and preview
+          - generic: Grey source · Teal preview · Symlog, threshold 1
+- button "Toggle sidebar":
+- log
+- generic: Search field, source, table or example…
+- log:
+  - generic: P1 | F1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: "G100 · Participant: A · Time interval: 2026-01-05 01:39:00 +0100 / 01:40:00 +0100"
+- log:
+  - generic: Synthetic · variables and metadata
+- log
+- log
+- log
+- log
+- log:
+  - generic: Example study · Participants · Cohort · [Morning, Evening]
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

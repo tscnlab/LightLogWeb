@@ -1,0 +1,38 @@
+
+FILE: test-prepare-flow.R 
+prepare-flow: ...........Loading required package: shiny
+......................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+🎉🎊🎉🎊🎉🎊🎉🎊🎉🎊🎉
+
+FILE: test-prepare-module.R 
+prepare-module: .....................................................................................W.W............W.....................................................................................................................................................................
+
+══ Warnings ════════════════════════════════════════════════════════════════════
+1. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:414:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+2. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:423:9') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+3. real Prepare workers cancel drain retry and reject changed-input completions ('test-prepare-module.R:447:7') - ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+FILE: test-preparation-values.R 
+preparation-values: ........................................................................................................................................................................................................................................................`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+...................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════

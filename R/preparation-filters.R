@@ -23,6 +23,8 @@ preparation_filter_arguments <- function(type, args) {
       c("variable", "threshold", "basis", "mode", "unit") else
       c("variable", "minimum", "basis")
   )
+  if (type == "coverage" && is.list(args) && "epoch_seconds" %in% names(args))
+    expected <- c(expected, "epoch_seconds")
   if (
     !is.list(args) ||
       !setequal(names(args), expected) ||
@@ -108,6 +110,9 @@ preparation_filter_arguments <- function(type, args) {
       )
   } else {
     assert_scalar_string(args$variable, "coverage variable")
+    if ("epoch_seconds" %in% names(args) &&
+        (!finite_scalar(args$epoch_seconds) || args$epoch_seconds <= 0))
+      abort_llw("Enter a finite sampling interval greater than zero, in seconds.", "preparation")
     if (
       !args$basis %in%
         c("full_day", "observed_span", "full_group", "observed_group")
@@ -193,7 +198,8 @@ preparation_filter_photoperiod <- function(data, args) {
   ]
 }
 
-preparation_filter_coverage <- function(data, args, context, version = 2L) {
+preparation_filter_coverage <- function(data, args, context, version = 2L,
+                                      details = FALSE) {
   # Use the public LightLogR definition on a temporary analysis view. Return
   # only exact original rows, never the gap-expanded working table.
   keys <- if (identical(version, 1L)) context$identity_columns else
@@ -201,7 +207,8 @@ preparation_filter_coverage <- function(data, args, context, version = 2L) {
   by_date <- args$basis %in% c("full_day", "observed_span")
   handle_gaps <- args$basis %in% c("full_day", "full_group")
   work <- as.data.frame(data[unique(c(keys, "Datetime", args$variable))])
-  work$.llw_coverage_row <- seq_len(nrow(data))
+  marker <- utils::tail(make.unique(c(names(work), ".llw_coverage_row")), 1L)
+  work[[marker]] <- seq_len(nrow(data))
   if (length(keys))
     work <- dplyr::group_by(work, dplyr::across(dplyr::all_of(keys)))
   # Conservative expansion bound uses the shortest positive source interval.
@@ -213,7 +220,8 @@ preparation_filter_coverage <- function(data, args, context, version = 2L) {
         times <- sort(unique(as.numeric(work$Datetime[index])))
         gaps <- diff(times)
         if (!length(gaps)) return(1)
-        (diff(range(times)) + 2 * 90000) / min(gaps[gaps > 0]) + 1
+        epoch <- args$epoch_seconds %||% min(gaps[gaps > 0])
+        (diff(range(times)) + 2 * 90000) / epoch + 1
       },
       numeric(1)
     ))
@@ -224,16 +232,82 @@ preparation_filter_coverage <- function(data, args, context, version = 2L) {
       )
   }
   variable <- rlang::sym(args$variable)
-  kept <- LightLogR::remove_partial_data(
-    work,
-    Variable.colname = !!variable,
-    threshold.missing = preparation_coverage_threshold(args),
-    by.date = by_date,
-    Datetime.colname = Datetime,
-    show.result = FALSE,
-    handle.gaps = handle_gaps
-  )
-  data[sort(unique(kept$.llw_coverage_row)), , drop = FALSE]
+  if (is.null(args$epoch_seconds)) {
+    # Existing recipes continue to use the public function without changing
+    # its interval inference, grouping, missingness or threshold definitions.
+    automatic <- function(report) LightLogR::remove_partial_data(
+      work, Variable.colname = !!variable,
+      threshold.missing = preparation_coverage_threshold(args),
+      by.date = by_date, Datetime.colname = Datetime,
+      show.result = report, handle.gaps = handle_gaps)
+    kept <- automatic(FALSE)
+    report <- if (details) automatic(TRUE) else NULL
+  } else {
+    # Mirror durations(): each non-NA / NA row contributes one sampling
+    # interval. Duplicate and off-grid rows retain the public row-count policy.
+    assessment <- work
+    if (by_date) {
+      day <- utils::tail(make.unique(c(names(assessment), ".date")), 1L)
+      assessment[[day]] <- lubridate::date(assessment$Datetime)
+      assessment <- dplyr::group_by(assessment,
+        dplyr::across(dplyr::all_of(c(keys, day))))
+    }
+    report_keys <- dplyr::group_keys(assessment)
+    rows <- dplyr::group_rows(assessment)
+    records <- lapply(rows, function(index) {
+      part <- dplyr::ungroup(assessment[index, , drop = FALSE])
+      # Preserve Automatic's singleton policy. Supplying an interval does not
+      # make a one-timestamp group evaluable or give it full-day support.
+      evaluable <- length(unique(part$Datetime)) > 1L
+      if (handle_gaps && evaluable)
+        part <- LightLogR::gap_handler(part, Datetime.colname = Datetime,
+          epoch = lubridate::dseconds(args$epoch_seconds), full.days = TRUE)
+      available <- sum(!is.na(part[[args$variable]])) * args$epoch_seconds
+      missing <- sum(is.na(part[[args$variable]])) * args$epoch_seconds
+      total <- available + missing
+      if (!is.finite(total))
+        abort_llw("The sampling interval produces a duration that is too large. Choose a smaller interval.", "preparation")
+      missing_pct <- missing / total
+      pass <- evaluable && total > 0 && if (is.null(args$mode))
+        100 * available / total >= args$minimum else if (args$mode == "available_duration")
+        available >= args$threshold * preparation_coverage_seconds(args$unit) else
+        missing <= args$threshold * preparation_coverage_seconds(args$unit)
+      data.frame(duration = available, missing = missing, total = total,
+        interval = args$epoch_seconds, missing_pct = if (evaluable) missing_pct else NA_real_,
+        marked.for.removal = !pass, evaluable = evaluable)
+    })
+    report <- cbind(report_keys, dplyr::bind_rows(records))
+    passed <- which(!report$marked.for.removal)
+    kept <- assessment[unlist(rows[passed], use.names = FALSE), , drop = FALSE]
+  }
+  output <- data[sort(unique(kept[[marker]])), , drop = FALSE]
+  if (!details) return(output)
+  list(data = output, note = preparation_coverage_note(report, args))
+}
+
+preparation_coverage_note <- function(report, args) {
+  # Reports describe the actual assessment before the group filter, including
+  # failed groups. LightLogR durations and manual numeric seconds share this view.
+  report <- as.data.frame(report)
+  measures <- c("duration", "missing", "total", "interval", "missing_pct",
+    "threshold", "marked.for.removal", "evaluable")
+  table <- as.data.frame(report[setdiff(names(report), measures)])
+  table$`Available hours` <- as.numeric(report$duration) / 3600
+  table$`Missing hours` <- as.numeric(report$missing) / 3600
+  table$`Interval (s)` <- as.numeric(report$interval)
+  table$`Coverage (%)` <- round(100 * (1 - report$missing_pct), 3)
+  evaluable <- report$evaluable %||% is.finite(report$missing_pct)
+  table$Result <- ifelse(!evaluable, "Remove (unevaluable)",
+    ifelse(report$marked.for.removal, "Remove", "Keep"))
+  list(type = "coverage", variable = args$variable,
+    groups = nrow(report), passed = sum(!report$marked.for.removal),
+    coverage = table, basis = switch(args$basis,
+      full_day = "Each local day within the current groups, including gaps and full-day boundaries.",
+      observed_span = "Observed rows within each local day and current group.",
+      full_group = "Each whole current group, including gaps and full-day boundaries.",
+      observed_group = "Observed rows within each whole current group."),
+    interval = if (is.null(args$epoch_seconds)) "Automatic, inferred for each assessment group." else
+      paste("Manual:", args$epoch_seconds, "seconds per row."))
 }
 
 preparation_variable_context <- function(raw) {
@@ -249,6 +323,8 @@ preparation_variable_context <- function(raw) {
     finite <- if (is_numeric) x[is.finite(x)] else numeric()
     list(
       numeric = is_numeric,
+      categorical = is.character(x) || is.factor(x) || is.logical(x),
+      binary = (is.logical(x) || is_numeric) && all(is.na(x) | x %in% c(0, 1)),
       categories = utils::head(levels, 500L),
       categories_complete = length(values) <= 500L,
       lower = if (length(finite)) min(finite) else 0,

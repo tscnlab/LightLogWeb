@@ -1,0 +1,120 @@
+{
+  "errors": [],
+  "focus": {
+    "id": "prepare-flow_heading_edit",
+    "label": null,
+    "tag": "H3"
+  },
+  "steps": [
+    {
+      "buttons": [
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Edit step 1",
+          "visible": false
+        },
+        {
+          "checked": null,
+          "disabled": true,
+          "label": "Move step 1 earlier",
+          "visible": false
+        },
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Move step 1 later",
+          "visible": false
+        },
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Remove step 1",
+          "visible": false
+        },
+        {
+          "checked": "true",
+          "disabled": false,
+          "label": "Step 1 enabled",
+          "visible": true
+        }
+      ],
+      "handles": [
+        {
+          "html": "\n          <i class=\"far fa-object-group\" role=\"presentation\" aria-label=\"object-group icon\"></i>\n        ",
+          "rect": {
+            "bottom": 347.7890625,
+            "height": 24,
+            "left": 293.59375,
+            "right": 312.984375,
+            "top": 323.7890625,
+            "width": 19.390625,
+            "x": 293.59375,
+            "y": 323.7890625
+          }
+        }
+      ],
+      "id": "step_id144fd67cabbf",
+      "selected": false,
+      "text": "1. Group observations: set Participant → Categories · activity\nPreview"
+    },
+    {
+      "buttons": [
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Edit step 2",
+          "visible": true
+        },
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Move step 2 earlier",
+          "visible": true
+        },
+        {
+          "checked": null,
+          "disabled": true,
+          "label": "Move step 2 later",
+          "visible": true
+        },
+        {
+          "checked": null,
+          "disabled": false,
+          "label": "Remove step 2",
+          "visible": true
+        },
+        {
+          "checked": "true",
+          "disabled": false,
+          "label": "Step 2 enabled",
+          "visible": true
+        }
+      ],
+      "handles": [
+        {
+          "html": "\n          <i class=\"far fa-object-group\" role=\"presentation\" aria-label=\"object-group icon\"></i>\n        ",
+          "rect": {
+            "bottom": 468.5703125,
+            "height": 24,
+            "left": 293.59375,
+            "right": 312.984375,
+            "top": 444.5703125,
+            "width": 19.390625,
+            "x": 293.59375,
+            "y": 444.5703125
+          }
+        }
+      ],
+      "id": "step_id144fd62ef8bec",
+      "selected": true,
+      "text": "2. Group observations: add Local hour\nPreview\n0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total"
+    }
+  ],
+  "url": "http://127.0.0.1:7523/?session=independent-sidebar-r6",
+  "viewport": [
+    1200,
+    1223
+  ],
+  "width": 1185
+}

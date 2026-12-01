@@ -1,0 +1,54 @@
+[
+  {
+    "file": "adjacent-final-output.txt",
+    "sha256": "bdbe2426d8da83235dcf218f515a23cf62fbb092c5366a580dae686c38c43694"
+  },
+  {
+    "file": "adjacent-output.txt",
+    "sha256": "a6ef7abc5006719808e6100b83f46962228893468dcbd4bc50941e5b20d10c57"
+  },
+  {
+    "file": "adjacent-recheck-output.txt",
+    "sha256": "ecd27ce26fb92f6e0ca92f7be9d0c77dbfe11b3970f1d2bfa499a129cd2d6053"
+  },
+  {
+    "file": "adjacent.R",
+    "sha256": "2ac79790d01f7f1835e8fb1d1e39589b8fcb1e78dfc3a3b15525af7d3d599a29"
+  },
+  {
+    "file": "probes-output.txt",
+    "sha256": "8fdb7d8546689687eb676db6b58bb3e1a1f92a865f03ed1fe6e5641c2c130f71"
+  },
+  {
+    "file": "probes-second-output.txt",
+    "sha256": "814fd0fb76efa95379d9e5df0b70cac1b652ab442e0268b358e5e09ed1ba58fb"
+  },
+  {
+    "file": "probes.R",
+    "sha256": "72aef25e9dc05f4719b3bebe60414da8ad96e63f26d4742c0545c42436c49d0c"
+  },
+  {
+    "file": "qualification-cache-output.txt",
+    "sha256": "bf666809ffb1680bda26d0dc86ea5b8dc4dfc3490e952ad5b3ddf87400bd58b1"
+  },
+  {
+    "file": "qualification-cache-recheck-output.txt",
+    "sha256": "4fe301cb74d4e60df056c37e9d13b872453fda5af26fb0e04591c0cc304fabd9"
+  },
+  {
+    "file": "qualification-cache.R",
+    "sha256": "2c411444eff4663941141b0dbb2562ce44a36c14c50cee513dd182f35e313f9d"
+  },
+  {
+    "file": "search-schema-output.txt",
+    "sha256": "3f3a455787e4d8d236fb034ee1a43a2ccf03028c9753a3c1f4f41614fb0d5289"
+  },
+  {
+    "file": "search-schema-recheck-output.txt",
+    "sha256": "1d9b323d8d6b67855f9f59400b968ffcd81a2c388e80e273fe5eff60475bc1cf"
+  },
+  {
+    "file": "search-schema.R",
+    "sha256": "84a88060a98d0ca15d5fe95643b795ed13c57491e3cc10ec05523090b23d3d73"
+  }
+]

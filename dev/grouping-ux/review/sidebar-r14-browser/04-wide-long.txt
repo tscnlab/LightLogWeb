@@ -1,0 +1,272 @@
+- navigation:
+  - button "Toggle navigation":
+    - generic: Toggle navigation
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-sidebar-r14-92dbe40ac94d
+  - tabpanel:
+    - main:
+      - generic: Each key owns its settings. Try Time interval and Categories, then add Clock window. Settings stay with their key; Save updates the preview and Apply publishes the recipe.
+      - region "Prepare dataset":
+        - heading "Prepare your data" [level=2]
+        - paragraph: Build a recipe. Review its effect. Apply when ready.
+        - generic: Working dataset
+        - strong: Synthetic · several keys together
+        - generic: 13 source rows · 7 variables
+        - generic: 13 prepared rows · 7 variables
+        - complementary "Recipe workspace":
+          - heading "list-check icon Your recipe" [level=3]:
+            - generic "list-check icon": 
+            - text: Your recipe
+          - paragraph: 1 saved step(s) · 1 enabled
+          - paragraph: Select a step to show its actions. Drag its category icon to reorder.
+          - button "Original data, show recipe help":
+            - generic "database icon": 
+            - text: Original data
+            - generic "circle-info icon": 
+          - radiogroup "Select a step to edit":
+            - generic: Select a step to edit
+            - group "Actions for step 1":
+              - generic: 
+              - button "Edit step 1":
+                - generic "gear icon": 
+              - button "Move step 1 earlier" [disabled]:
+                - generic "arrow-up icon": 
+              - button "Move step 1 later" [disabled]:
+                - generic "arrow-down icon": 
+              - button "Remove step 1":
+                - generic "trash-can icon": 
+              - checkbox "Step 1 enabled" [checked]:
+                - generic "square-check icon": 
+            - 'radio "1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 60 min Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total" [checked] [active]'
+            - generic: "1. Group observations: set Participant → Time interval → Categories · asleep, indoors · 60 min"
+            - generic: Preview
+            - generic: 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+          - button "plus icon Add step":
+            - generic "plus icon": +
+            - generic: Add step
+          - button "chart-line icon Review result":
+            - generic "chart-line icon": 
+            - text: Review result
+          - generic "Recipe actions"
+          - text:  
+        - status:
+          - paragraph: Editing this step. Save it to update the recipe.
+        - text: 
+        - text:                                =   
+        - tabpanel:
+          - heading "Group observations" [level=3]:
+            - generic: Group observations
+          - generic: Edit step 1
+          - button "arrows-rotate icon Change operation":
+            - generic "arrows-rotate icon": 
+            - text: Change operation
+          - text:      
+          - tabpanel:
+            - generic: ENTERING THIS STEP
+            - generic: Source grouping is retained until a Group observations step is saved.
+            - radiogroup "How should this step change the groups?":
+              - generic: How should this step change the groups?
+              - radio "Remove"
+              - generic: Remove
+              - radio "Set" [checked]
+              - generic: Set
+              - radio "Add"
+              - generic: Add
+            - strong: Keep observations separate by
+            - paragraph: Adjust a key with its gear. Use the info button to see how it groups your data.
+            - paragraph: Drag the grip to reorder grouping keys.
+            - group "Grouping keys":
+              - generic: 
+              - strong: Participant
+              - button "About Participant grouping":
+                - generic "circle-info icon": 
+              - button "Remove Participant grouping key":
+                - generic "trash-can icon": 
+              - generic: One group per participant
+              - generic: 
+              - strong: Time interval
+              - button "About Time interval grouping":
+                - generic "circle-info icon": 
+              - button "Time interval settings":
+                - generic "gear icon": 
+              - button "Remove Time interval grouping key":
+                - generic "trash-can icon": 
+              - generic: 60 minutes · from local midnight
+              - generic: 
+              - strong: Categories
+              - button "About Categories grouping":
+                - generic "circle-info icon": 
+              - button "Categories settings":
+                - generic "gear icon": 
+              - button "Remove Categories grouping key":
+                - generic "trash-can icon": 
+              - generic: asleep + indoors · observed combinations
+            - generic: Add a grouping key
+            - generic: Local hour
+            - combobox "Add a grouping key"
+            - button "Add key"
+            - strong:
+              - generic "globe icon": 
+              - text: Shared calendar
+            - generic: Prepared timezone · Europe/Berlin
+            - button "Shared calendar settings":
+              - generic "gear icon": 
+            - paragraph:
+              - generic "arrow-down icon": 
+              - text: Save this step to see the result in Recipe preview. Apply when ready.
+          - text:          
+          - paragraph:
+            - generic "clock icon": 
+            - generic: "Time zone entering this step: Europe/Berlin"
+          - generic: Saved in your recipe.
+          - alert
+          - button "pen icon Save changes and preview":
+            - generic "pen icon": 
+            - text: Save changes and preview
+          - button "plus icon Save as another step":
+            - generic "plus icon": +
+            - text: Save as another step
+          - button "Discard changes" [disabled]
+        - region "Recipe preview":
+          - heading "chart-line icon Recipe preview" [level=3]:
+            - generic "chart-line icon": 
+            - text: Recipe preview
+          - paragraph: Save a step to refresh. Apply when ready.
+          - button "Apply"
+          - button "expand icon Expand preview":
+            - generic "expand icon": 
+            - text: Expand preview
+          - generic "▸ Grouping after this recipe 6 groups":
+            - text: ▸
+            - strong: Grouping after this recipe
+            - strong: 6 groups
+          - generic: Rows retained
+          - strong: "13"
+          - generic: from 13 source rows
+          - generic: Rows removed
+          - strong: "0"
+          - generic: 0% of source rows
+          - generic: Participants
+          - strong: "1"
+          - generic: of 1 in source
+          - paragraph:
+            - strong: "Variables: 7 → 7"
+            - text: · Whole recipe · 0 added · 0 removed
+          - tablist:
+            - tab "Plot" [selected]
+            - tab "Variable history"
+            - tab "Measures"
+            - tab "Source sample"
+            - tab "Preview sample"
+          - tabpanel:
+            - generic "sliders icon Comparison and day":
+              - generic "sliders icon": 
+              - text: Comparison and day
+            - text: 
+            - radiogroup "Plot view":
+              - generic: Plot view
+              - radio "Overlay" [checked]
+              - generic: Overlay
+              - radio "Split view"
+              - generic: Split view
+            - checkbox "Show groups" [checked]
+            - generic: Show groups
+            - 'img "Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 13 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Colors: preview groups. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled."'
+            - strong: Groups on this participant-day
+            - img "Group membership before and after the chosen comparison. Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences."
+            - strong: Source
+            - generic: 1 on this day · 1 in this stage
+            - generic: Participant → Local date
+            - strong: After recipe
+            - generic: 6 on this day · 6 in this stage
+            - generic: Participant → Time interval → Categories
+            - generic: Uses Comparison and day, including the selected participant. Marks show observed timestamps; gaps stay blank. Inspect a group to identify and highlight its occurrences.
+            - generic "Inspect a group"
+          - generic "Preview details"
+          - text: 
+          - generic: Grey source · Colored preview groups · Symlog, threshold 1
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · several keys together
+  - combobox "Offline example"
+  - strong: Synthetic · several keys together
+  - paragraph: 13 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · several keys together
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · categories and overlapping states · Participants · Label · [no matched values]
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

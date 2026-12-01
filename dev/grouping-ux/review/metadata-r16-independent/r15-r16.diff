@@ -1,0 +1,64 @@
+--- r15/R/m_prepare.R
++++ r16/R/m_prepare.R
+@@ -2942,6 +2942,8 @@
+         record_key <<- current_key(committed)
+         updated_context <- context()
+         updated_context$prepared_rows <- value$comparison$after$rows
++        updated_context$prepared_columns <- length(value$comparison$column_changes$retained) +
++          length(value$comparison$column_changes$added)
+         context(updated_context)
+         value$binding <- preparation_binding(committed, recipe())
+         preview(value)
+--- r15/dev/grouping-ux/README.md
++++ r16/dev/grouping-ux/README.md
+@@ -69,7 +69,11 @@
+ 
+ The initial example is **IZTECH · stored participant metadata**, reusing the
+ Milestone 7 public excerpt and its original values, identities and attribution.
+-Add metadata suggests the raw field name and preserves custom/saved names.
++Add metadata suggests the raw field name whenever a different field is selected,
++including after saving a preceding metadata step. A custom name stays with the
++same field during layer changes, clearing/reselecting that field and reopening
++its saved step. Selecting a different field replaces it with the new raw name.
++This owner correction supersedes the earlier across-field name-preservation rule.
+ The exact candidate and independent review are recorded in `handoff.json`.
+ 
+ 
+--- r15/tests/testthat/test-preparation-review-feedback.R
++++ r16/tests/testthat/test-preparation-review-feedback.R
+@@ -86,6 +86,35 @@
+     })
+ })
+ 
++test_that("prepared variable counts change on Apply and recover on Undo", {
++  source(testthat::test_path("..", "..", "dev", "grouping-ux", "column-fixtures.R"), local = TRUE)
++  record <- shiny::reactiveVal(m9_column_fixture())
++  runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0), start_workers = FALSE)
++  on.exit(runtime$cleanup(), add = TRUE)
++  shiny::testServer(prepare_server,
++    args = list(dataset = shiny::reactive(record()), runtime = runtime, on_commit = m8_commit(record)), {
++      result <- session$getReturned()
++      m8_wait(session, function() !is.null(result$context()))
++      m8_set_form(session, result$context())
++      original <- ncol(unserialize(record()$raw_payload))
++      field <- Filter(function(x) x$field == "cohort", result$context()$metadata_columns$fields)[[1L]]
++      session$setInputs(preparation_category = "values", value_type = "add_metadata",
++        metadata_field = field$id, metadata_output = field$field)
++      session$setInputs(save_step = 1L)
++      session$setInputs(preview = 1L)
++      m8_wait(session, function() !is.null(result$preview()) && !result$active())
++      expect_identical(result$context()$prepared_columns, original)
++      session$setInputs(apply = 1L)
++      expect_equal(record()$revision, 1L)
++      expect_equal(result$context()$prepared_columns, original + 1L)
++      expect_match(gsub("[[:space:]]+", " ", output$heading$html),
++        paste("prepared rows ·", original + 1L, "variables"), fixed = TRUE)
++      session$setInputs(undo = 1L)
++      m8_wait(session, function() record()$revision == 2L && !result$active())
++      expect_identical(result$context()$prepared_columns, original)
++    })
++})
++
+ test_that("view-only work preserves the shell and summary but cannot enable Apply", {
+   record <- shiny::reactiveVal(m8_record())
+   runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0), start_workers = FALSE)

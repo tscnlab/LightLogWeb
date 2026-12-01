@@ -1138,8 +1138,9 @@ dataset_record_size_account <- function(
   )
 }
 
-new_session_store <- function(profile) {
+new_session_store <- function(profile, initialize_record = identity) {
   assert_scalar_string(profile, "profile")
+  stopifnot(is.function(initialize_record))
   model_value <- shiny::reactiveVal(new_session_model(profile = profile))
 
   model <- shiny::reactive(model_value())
@@ -1198,6 +1199,7 @@ new_session_store <- function(profile) {
 
   dispatch <- function(event) {
     current_model <- shiny::isolate(model_value())
+    if (identical(event$type, "add")) event$value <- initialize_record(event$value)
     next_model <- reduce_session_model(current_model, event)
     set_model(next_model)
     invisible(next_model)
@@ -1261,6 +1263,16 @@ new_session_store <- function(profile) {
     set_model(current)
     updated
   }
+  commit_plot_grouping <- function(rule, expected) {
+    current <- shiny::isolate(model_value())
+    record <- current$datasets[[current$selected_dataset_id]]
+    updated <- grouping_store_plot(record, rule, expected)
+    if (!identical(record, updated)) {
+      current$datasets[[updated$id]] <- updated
+      set_model(current)
+    }
+    updated
+  }
 
   list(
     model = model,
@@ -1278,6 +1290,7 @@ new_session_store <- function(profile) {
     record_bytes = record_bytes,
     apply_overlay = apply_overlay,
     stage_preparation = stage_preparation,
-    commit_preparation = commit_preparation
+    commit_preparation = commit_preparation,
+    commit_plot_grouping = commit_plot_grouping
   )
 }

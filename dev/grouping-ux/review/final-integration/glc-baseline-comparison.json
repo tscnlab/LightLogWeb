@@ -1,0 +1,22 @@
+[
+  {
+    "path": "R/m_glc_preview.R",
+    "unchanged_from_a13bce7": true,
+    "sha256": "0a0460fd4742ed610e4f06068b62f093e8319d663905f5d2fb90753c5fd6f69f"
+  },
+  {
+    "path": "R/long-task.R",
+    "unchanged_from_a13bce7": true,
+    "sha256": "5431e46be7ed5b04ca3229b7a335db1de7b6cb79ca4db8da9b125ae46adb2759"
+  },
+  {
+    "path": "R/resource-profile.R",
+    "unchanged_from_a13bce7": true,
+    "sha256": "5cf767d6ef077ebd39a12e914d06cd115ee57c0a022e3ce9746158a3049ea483"
+  },
+  {
+    "path": "tests/testthat/test-glc-preview.R",
+    "unchanged_from_a13bce7": true,
+    "sha256": "79b053ff7caea8d8bd9e9cef3919684ca79a3dfad89e2b72245c0ebc2387e812"
+  }
+]

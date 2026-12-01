@@ -1,0 +1,2 @@
+active_grouping : new initial spec= participant,local_date ; old Dashboard= participant ; new Dashboard= Participant → Local date 
+grouping : new initial spec= participant,local_date ; old Dashboard= participant ; new Dashboard= Participant → Local date 

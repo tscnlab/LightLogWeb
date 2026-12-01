@@ -1,0 +1,14 @@
+{
+  "name": "10-desktop-rail",
+  "actions": "1422x800CSS desktop with session sidebar open; narrow recipe rail remains one column",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:11:31.630Z",
+  "geometry": {
+    "height": 800,
+    "scrollWidth": 1405,
+    "scrollY": 391.6666870117187,
+    "width": 1422
+  }
+}

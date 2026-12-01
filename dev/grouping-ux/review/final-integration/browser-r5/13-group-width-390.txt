@@ -1,0 +1,174 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2047 button Toggle navigation
+			2048 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+	14 container
+		2049 container (opacity: 0)
+			2050 link (opacity: 0) Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+			2051 text (opacity: 0) Main content
+			2052 container (opacity: 0)
+				2053 heading (opacity: 0) Your groups at a glance, Value: 1
+					2054 text (opacity: 0) Your groups at a glance
+				2055 text (opacity: 0) Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+				2056 button (opacity: 0) Edit grouping step in Prepare, ID: grouping-go_prepare
+				2057 heading (opacity: 0) Default for plotting, Value: 2
+					2058 text (opacity: 0) Default for plotting
+				2059 container (opacity: 0) grouping-plot_controls
+					2060 (opacity: 0) Description: Display grouping rule, ID: grouping-g3_-plot_mode
+						2061 text (opacity: 0) Display grouping rule
+						2062 container (opacity: 0)
+							2063 radio button (settable, integer, opacity: 0) Description: Participant only, Value: 1
+							2064 text (opacity: 0) Participant only
+						2065 container (opacity: 0)
+							2066 radio button (settable, integer, opacity: 0) Description: Follow main grouping, Value: 0
+							2067 text (opacity: 0) Follow main grouping
+						2068 container (opacity: 0)
+							2069 radio button (settable, integer, opacity: 0) Description: Choose display keys, Value: 0
+							2070 text (opacity: 0) Choose display keys
+						2071 container (opacity: 0)
+							2072 radio button (settable, integer, opacity: 0) Description: One pooled display group, Value: 0
+							2073 text (opacity: 0) One pooled display group
+				2074 button (disabled, opacity: 0) Apply plot default, ID: grouping-g3_-apply_plot
+				2075 text (opacity: 0) Plot defaults do not change the main grouping or prepared observations.
+				2076 container (opacity: 0) grouping-overview
+					2077 text (opacity: 0) Main grouping · metrics
+					2078 text (opacity: 0) 1 group
+					2079 text (opacity: 0) Participant → Local date
+					2080 text (opacity: 0) Participant: 1 · Local date: 1
+					2081 text (opacity: 0) Observed combinations at each level: 1 → 1
+					2082 text (opacity: 0) Rows per group: 1,500–1,500; median 1,500.
+					2083 text (opacity: 0) Calendar timezone: Europe/Berlin
+					2084 text (opacity: 0) Plot default
+					2085 text (opacity: 0) 1 group
+					2086 text (opacity: 0) Participant
+					2087 text (opacity: 0) Participant: 1
+					2088 text (opacity: 0) Observed combinations at each level: 1
+					2089 text (opacity: 0) Rows per group: 1,500–1,500; median 1,500.
+					2090 text (opacity: 0) Calendar timezone: Europe/Berlin
+					2091 text (opacity: 0) 1,500 rows retained
+					2092 text (opacity: 0) 1 known participants, 1 distinct calendar dates and 1 participant-days.
+					2093 text (opacity: 0) Date range: 2026-10-25 to 2026-10-25
+					2094 text (opacity: 0) Coverage requires an intended recording window. Grouping alone does not define one.
+					2095 container (opacity: 0) First 1 observed groups
+						2096 table (opacity: 0) First 1 observed groups
+							2097 text (opacity: 0) First 1 observed groups
+							2098 row (opacity: 0)
+								2099 cell (opacity: 0)
+									2100 text (opacity: 0) Participant
+								2101 cell (opacity: 0)
+									2102 text (opacity: 0) Local date
+								2103 cell (opacity: 0)
+									2104 text (opacity: 0) Rows
+							2105 row (opacity: 0)
+								2106 cell (opacity: 0)
+									2107 text (opacity: 0) A
+								2108 cell (opacity: 0)
+									2109 text (opacity: 0) 2026-10-25
+								2110 cell (opacity: 0)
+									2111 text (opacity: 0) 1500
+					2112 button (collapsed, opacity: 0) Participant days and missing measurements, Secondary Actions: Expand
+						2113 text (opacity: 0) Participant days and missing measurements
+		133 container bslib-sidebar-3454
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				1820 container
+					1821 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					1904 text IZTECH · stored participant metadata
+				1822 container
+					1823 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					1905 text IZTECH · 3 participants
+				1824 container
+					1825 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					1906 text Synthetic · variables and metadata
+				1826 container
+					1827 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					1907 text Synthetic · several keys together
+				1828 container
+					1829 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					1908 text Synthetic · repeated and overlapping groups
+				1830 container
+					1831 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					1909 text Synthetic · many short groups
+				1832 container
+					1833 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 1
+					1910 text Synthetic · 25-hour day
+				1834 container
+					1835 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					1911 text Synthetic · shared solar settings
+				1836 container
+					1837 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					1912 text Synthetic · numeric boundaries
+				1838 container
+					1839 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					1913 text Synthetic · factor combinations
+				1840 container
+					1841 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					1914 text Synthetic · filter to one source unit
+				1842 container
+					1843 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					1915 text Empty source · configured keys
+				1844 container
+					1845 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					1916 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					2114 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					2115 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					2116 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					2117 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					2118 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					2119 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					2120 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					2121 text 
+				177 text Delete dataset
+			1917 container datasets-selected_summary
+				1918 text Selected dataset
+				1919 text 1,500 rows | 1 participant(s)
+				1920 text Source: synthetic | Zone: Europe/Berlin
+				1921 text Primary: MEDI · unit not specified
+				1922 text Metadata: Not specified
+				1923 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+	1514 text MELIDOS_IZTECH_S005
+	2044 text A | synthetic-recording
+	573 text Drop everything unnecessary
+	2045 text Offline production integration m9-final-r5-12de90fd6c4e
+	2046 text Synthetic · 25-hour day · Participants · Label · [no matched values]
+
+The focused UI element is 0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201

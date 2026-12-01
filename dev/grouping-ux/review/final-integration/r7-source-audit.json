@@ -1,0 +1,11 @@
+{
+  "build": "m9-final-r7-7ebb4ad619f9",
+  "source": "/private/tmp/llw-m9-final-r7-b8suufxy/source",
+  "index_sha256": "7ebb4ad619f9b7ca890274a9631ef67b1a5b357920d747a3e3115311606ffebb",
+  "indexed_files": 182,
+  "mismatches": [],
+  "changed_from_r5": [
+    "tests/testthat/test-dashboard-data.R",
+    "tests/testthat/test-glc-preview.R"
+  ]
+}

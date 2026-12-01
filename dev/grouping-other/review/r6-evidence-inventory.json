@@ -1,0 +1,2136 @@
+{
+  "candidate": "m9-s5-r6-c64f4596b018",
+  "source_index_sha256": "c64f4596b018f75ff82f7adc80728f4a1f29f65cf835e389199e77ec855d7fa0",
+  "method": "Reviewer-directed, operator-assisted browser evidence; independently assessed R/source audit",
+  "qualifications": [
+    "R5 captures 01\u201307 carry unchanged UI passes into R6; R5 08\u201310 remain historical and are not final R6 acceptance evidence.",
+    "R6 18\u201322 preserve the delayed downstream render observation; no repeat Apply; settled six-group state follows. Cause is unverified.",
+    "R6 24 Right-arrow action did not move horizontally because the table wraps within its container; R6 25 demonstrates vertical keyboard scroll.",
+    "R6 26\u201327 repeat the single-Apply boundary after the programmer gate completed and reach the correct first visible Group and Metrics states.",
+    "Actual CSS geometry comes from metadata, not screenshot bitmap dimensions."
+  ],
+  "files": [
+    {
+      "path": "r5-browser/01-unified-columns.json",
+      "sha256": "79b0d58d85d0e28d1e16f19da281fa2aa229ab07c2959d7f6d46da50a091a69d",
+      "bytes": 1983,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Opened categorical/states step: one Categories key and multi-select; no Attached states control.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/01-unified-columns.png",
+      "sha256": "07b339c69bde08281b32a7f9635cfa73448dddec7b4e630860e6347348863017",
+      "bytes": 86264
+    },
+    {
+      "path": "r5-browser/01-unified-columns.txt",
+      "sha256": "4ac9575b8a673f3052cb04e214f9c3aec07800ef9b1224acafd63de45f61e23b",
+      "bytes": 11130
+    },
+    {
+      "path": "r5-browser/02-asleep-preview.json",
+      "sha256": "00c7ffe2c7e682c4e4edca6d67ba7e62cde92dfd1a6f0676dc76b674e576c906",
+      "bytes": 1969,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Selected only asleep and saved: three groups, all 13 rows; main Apply not clicked.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/02-asleep-preview.png",
+      "sha256": "25d1593aa06b79229cc005763ab096dbc99a6bcf41598d0210b57215994364c2",
+      "bytes": 68144
+    },
+    {
+      "path": "r5-browser/02-asleep-preview.txt",
+      "sha256": "9a6ae08706d297b44541432664015a91068605b8c21c6de04fa8026c8bb09417",
+      "bytes": 10970
+    },
+    {
+      "path": "r5-browser/03-main-before-apply.json",
+      "sha256": "bb69fac9e53e743f71425839ea8f9c9780d0b062898a2b58483af951107210ea",
+      "bytes": 1988,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Saved asleep preview; Group retains original applied Participant + Local date, one group and 13 rows.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/03-main-before-apply.png",
+      "sha256": "8ad032b129a7e525da7d033a7813d2774df4370bb7169c9fbe855f8a6c6169fc",
+      "bytes": 107591
+    },
+    {
+      "path": "r5-browser/03-main-before-apply.txt",
+      "sha256": "e6afa351fd69282da23bd28f56289169dbc80098d5434fe6a5637fff6dc669fc",
+      "bytes": 4355
+    },
+    {
+      "path": "r5-browser/04-metrics-before-apply.json",
+      "sha256": "0bd06aa26b7fe5d85052b5200e76d4baae3bb8ab6884ab8b370debc6620c091b",
+      "bytes": 1962,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Metrics remains original applied one group with 13 rows after preview save.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/04-metrics-before-apply.png",
+      "sha256": "ae18b6d91aae9aaf238406b1a738ce3abe2ddbe769f2f642ed44a8177ba0ad86",
+      "bytes": 89464
+    },
+    {
+      "path": "r5-browser/04-metrics-before-apply.txt",
+      "sha256": "d30d83a323a09b0aeff3a78fab63a8b525df7afc36ed00f7b2a94bb2a0bc9376",
+      "bytes": 3088
+    },
+    {
+      "path": "r5-browser/05-two-state-applied.json",
+      "sha256": "0d0c951e94405865c451419f332884198a720729b3b7618112a2e9303bbc9fbc",
+      "bytes": 1963,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "One main Apply after saving asleep + indoors; six groups retain all 13 rows.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/05-two-state-applied.png",
+      "sha256": "6fdcf31a32343993503a8ddd1978fccf6630742f0df17822e0608127ed2efceb",
+      "bytes": 106148
+    },
+    {
+      "path": "r5-browser/05-two-state-applied.txt",
+      "sha256": "1e4aae61a8d7598b5f7b21c5ebbbab85beea5658e292c1e9a7485d22202e4fd1",
+      "bytes": 5336
+    },
+    {
+      "path": "r5-browser/06-empty-columns-validation.json",
+      "sha256": "23c538c742f22bd7f96fcf8d64530918f8ced2e9eff97289a2ed2221ee18214f",
+      "bytes": 1980,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Cleared categorical columns and clicked Save once; named local validation and Apply disabled.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/06-empty-columns-validation.png",
+      "sha256": "cadfbbd34591861dda17458a9579841660ca0a7cd7d00df459ce529de6efce90",
+      "bytes": 71581
+    },
+    {
+      "path": "r5-browser/06-empty-columns-validation.txt",
+      "sha256": "348d81a81d34b2f3caa8b93dcad9b90628c973090816885501dd341f0dd89aeb",
+      "bytes": 8662
+    },
+    {
+      "path": "r5-browser/07-keyboard-recovery.json",
+      "sha256": "faf7ca9a8e681b552435759ad037bf4e8b1ca4b787c56edcfa3bc25f93d639c7",
+      "bytes": 1977,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Typed asleep, Enter to select, Enter on Save; validation recovered to three-group preview.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/07-keyboard-recovery.png",
+      "sha256": "9adf24b72ceac2b1a761838c3bbbac4562ec1db09a0c74f78c414db048f70ee6",
+      "bytes": 68658
+    },
+    {
+      "path": "r5-browser/07-keyboard-recovery.txt",
+      "sha256": "f69ccaa6aac7a71a911401e7243adb244f787a25dd2c7f8e9450cdb7cf208a55",
+      "bytes": 11011
+    },
+    {
+      "path": "r5-browser/08-factor-observed-default.json",
+      "sha256": "b52aee063f24616ebfcbe6480ecb972dae31ac5eb40ad1751dca66d37dcecbdc",
+      "bytes": 1985,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "New factor fixture has two observed groups and four rows, Keep unused factor levels initially off.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/08-factor-observed-default.png",
+      "sha256": "97d203e0ce9c5a8dd72b27a90d937f2995002642b89e5149091546990b71772a",
+      "bytes": 84911
+    },
+    {
+      "path": "r5-browser/08-factor-observed-default.txt",
+      "sha256": "db75dd37bcc227a8da39d1fdf5a589cc9463ba3436f429b3f6bbc2caf1c96c39",
+      "bytes": 11002
+    },
+    {
+      "path": "r5-browser/09-unused-factor-preview.json",
+      "sha256": "7c0df4c6c1ed020dd2072872c7263065e3a0128347fe39c6c8cce9c52d1f43dc",
+      "bytes": 1987,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "Tab to checkbox, Space on; Tab to Save, Enter: six total, two observed, four empty, still four rows.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:04:21.000Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:04:21.001Z",
+            "url": "http://127.0.0.1:7513/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r5-browser/09-unused-factor-preview.png",
+      "sha256": "646c4506f7dc99fd53ee473a9e7e620509f1e301ad9f47b699901881ee2f90e3",
+      "bytes": 72686
+    },
+    {
+      "path": "r5-browser/09-unused-factor-preview.txt",
+      "sha256": "687a7c7c03919b12d33ef733da082ae47c1b706327cfc677b179101da887aef2",
+      "bytes": 10348
+    },
+    {
+      "path": "r5-browser/10-preview-details-first-attempt.json",
+      "sha256": "bf6bae341203308f604063431262e042b383d9e9811de89aa46f1739d325bb4f",
+      "bytes": 410,
+      "metadata": {
+        "build": "m9-s5-r5-1664a89bbdd7",
+        "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+        "action": "First getByRole(button, Preview details) failed: DOM exposes this summary as generic, despite AX button role. No repeated click; subsequent DOM inspected. This was a locator mismatch, not a product failure.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        }
+      }
+    },
+    {
+      "path": "r5-browser/10-preview-details-first-attempt.png",
+      "sha256": "646c4506f7dc99fd53ee473a9e7e620509f1e301ad9f47b699901881ee2f90e3",
+      "bytes": 72686
+    },
+    {
+      "path": "r5-browser/10-preview-details-first-attempt.txt",
+      "sha256": "f00b5cc55750ca513ff4799bc255b71976d34be2e158b7ffe21fc1c222e81188",
+      "bytes": 11289
+    },
+    {
+      "path": "r6-browser/01-real-entry.json",
+      "sha256": "117e1e51681ac8a45c8c11ea6867ac1a843dc105a3f6d6f77d4749e8e7d5c6c7",
+      "bytes": 1950,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Fresh exact R6 owner-default real fixture:12 groups,27360 rows.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/01-real-entry.png",
+      "sha256": "f9120267bd905370dae45132466ac6de57a65576eaee9cb201da72723eef0b88",
+      "bytes": 100719
+    },
+    {
+      "path": "r6-browser/01-real-entry.txt",
+      "sha256": "6cf2d8409988e3ae89680510a48b6992d959049e1f94d3a03e11a3b960468b38",
+      "bytes": 14594
+    },
+    {
+      "path": "r6-browser/02-factor-default-keyboard.json",
+      "sha256": "0e93bc712cb8e8e5105e449c7bf742f8f4a3fdd8fce455b768cf611db8764eae",
+      "bytes": 1971,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "1366 CSS width, two selected columns, checkbox initially off and reachable with Tab.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/02-factor-default-keyboard.png",
+      "sha256": "f5747b05d8dd7439bbb4f7f3c7a452aabdd681129f410fc9819537e81790c9fb",
+      "bytes": 92869
+    },
+    {
+      "path": "r6-browser/02-factor-default-keyboard.txt",
+      "sha256": "68e5612ccef7d7c657550860bbe7da99e5c10d1c80be215158b5393850724873",
+      "bytes": 20897
+    },
+    {
+      "path": "r6-browser/03-factor-preview-six.json",
+      "sha256": "d7fa2ef0266c77f34385c1b57b67145158ddd1a5ef1bccfa1f40427c51cb2e75",
+      "bytes": 1989,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Keyboard Space, Tab, Enter saves option; six groups(two observed/four empty), four rows; no Apply yet.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/03-factor-preview-six.png",
+      "sha256": "66492bcc633f42090674ca9882cc5411cf1cb0a59a14eb3f9ec58c9ce99db627",
+      "bytes": 72753
+    },
+    {
+      "path": "r6-browser/03-factor-preview-six.txt",
+      "sha256": "f42833331ee13bbebf1c8fdb76c1c07be16a79bf146cf7d3ee820477329ca926",
+      "bytes": 20419
+    },
+    {
+      "path": "r6-browser/04-factor-before-apply.json",
+      "sha256": "17ddd571a9ac41fbc820f824da7d534ce64c72f55c2733403c9ad541bff5b14d",
+      "bytes": 1974,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Group remains original one applied Participant/date group after six-group preview save.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/04-factor-before-apply.png",
+      "sha256": "77b60ab2f194f780937200f67d0c86196e8bc9983868d6012f20574c721ee65d",
+      "bytes": 104808
+    },
+    {
+      "path": "r6-browser/04-factor-before-apply.txt",
+      "sha256": "0bcf93f4df4c7d140a08173b3a93bc99105146f235773d13c96911fac11ba34b",
+      "bytes": 8334
+    },
+    {
+      "path": "r6-browser/05-factor-applied-table.json",
+      "sha256": "eea7c508779b7985d365669afc831b34814583734445af0af1f5596328a179b1",
+      "bytes": 2007,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "One main Apply: six groups/two observed/four empty; table includes zero-row combinations, all four source rows retained.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/05-factor-applied-table.png",
+      "sha256": "f7bb96262e9047040b4ac7a2f27a400fdcb64e313a9081ddc18dae92d8b6e646",
+      "bytes": 100033
+    },
+    {
+      "path": "r6-browser/05-factor-applied-table.txt",
+      "sha256": "0bae5a203223a52232e6aa0f7835bb16d8dade9d235faddb811c73d6b6c14bbf",
+      "bytes": 11091
+    },
+    {
+      "path": "r6-browser/06-custom-copy-applied.json",
+      "sha256": "4c7f26c960f529ec57ea081c273688c083599ccf0fb311ec9cdefd5cd70cabc4",
+      "bytes": 1996,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Choose display keys copies both columns and include-unused policy; single plot Apply saves six-group default.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/06-custom-copy-applied.png",
+      "sha256": "c24bc5226b5e67cf680dc50404ed3a804f4b40dbcfb910ffa6a6c1913da214e5",
+      "bytes": 101634
+    },
+    {
+      "path": "r6-browser/06-custom-copy-applied.txt",
+      "sha256": "2e764a038582af27d8905618ad13d95dfb587dfafe69ad509392aa12054e1529",
+      "bytes": 14681
+    },
+    {
+      "path": "r6-browser/07-main-two-plot-six.json",
+      "sha256": "495c6557496d94f3d1a0e9d5fcd3434e692fd7e47e8894cff95e4b3d5fc0cf34",
+      "bytes": 1998,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Turned main unused-level option off, saved and applied once; main has2 groups while applied custom plot keeps6.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/07-main-two-plot-six.png",
+      "sha256": "9441ffb164e7b6af90010c931919a3e1cc82c8dea7c4e0bfbc3a5749fed6e671",
+      "bytes": 112821
+    },
+    {
+      "path": "r6-browser/07-main-two-plot-six.txt",
+      "sha256": "5b2d93f42e62cb27797054f21b56a7771d697d93f9434679e3e7529ee7a56a05",
+      "bytes": 12993
+    },
+    {
+      "path": "r6-browser/08-key-toggle-copy-retained.json",
+      "sha256": "fddd47679f26aa33c32e84591edf47ac0327abe4b709b724af1a701a9dea02aa",
+      "bytes": 1982,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Deselect/reselect Categories returns complete custom copy including unused levels; main2/plot6.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/08-key-toggle-copy-retained.png",
+      "sha256": "dcbfd9a266f13d4aea7e65e1b290dc69c6e97aa24368a188b90247e58be02d06",
+      "bytes": 118081
+    },
+    {
+      "path": "r6-browser/08-key-toggle-copy-retained.txt",
+      "sha256": "84e2ba47669eb2c3669230c9bd830bb0a80a83b9064022573fd1cef644382dbe",
+      "bytes": 13008
+    },
+    {
+      "path": "r6-browser/09-empty-source.json",
+      "sha256": "511f03ad5d2f367a921e1d633ca0d70fff80a9ce3eedb5879f85e54ce9ea07bd",
+      "bytes": 1960,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Empty configured source shows zero groups and zero rows. Read-only check.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/09-empty-source.png",
+      "sha256": "f6af28d9e6eaf9e553c9d3b0b25e8fbc839e0047b369ab447fd6f170c727d1b4",
+      "bytes": 110032
+    },
+    {
+      "path": "r6-browser/09-empty-source.txt",
+      "sha256": "556df0fcdba336daacc6ac201128c639a8ae77ba23c4e0913a521bc8217a2965",
+      "bytes": 8084
+    },
+    {
+      "path": "r6-browser/10-dataset-return.json",
+      "sha256": "dfedb60d069fded17d7475d82da08eb75bf9f1456d8bae411cb8c8069313e1fb",
+      "bytes": 1962,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Return from empty dataset preserves custom plot copied policy: main2/plot6.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/10-dataset-return.png",
+      "sha256": "4e5b018ab0afd21797d2f1f53c3ce8e458492507ab6df9104aaf2dc3c0264efd",
+      "bytes": 119563
+    },
+    {
+      "path": "r6-browser/10-dataset-return.txt",
+      "sha256": "9401bd90672994041d6f8b3f4e49fd82b953e4eb1a6935813c0c7cad46bca624",
+      "bytes": 13022
+    },
+    {
+      "path": "r6-browser/11-applied-definition-json.json",
+      "sha256": "f6e02ef1611c46a6d1c864238915acf62fde6ac6513bbd5d451b20b7be101696",
+      "bytes": 1971,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Development read-only grouping settings after dataset return, before custom reentry.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/11-applied-definition-json.png",
+      "sha256": "ba8dbef625373c89478da96166060b525e0ad05213db934c388d1aeb28e28551",
+      "bytes": 67005
+    },
+    {
+      "path": "r6-browser/11-applied-definition-json.txt",
+      "sha256": "262e31034453340d72799752e4a26f2413d809ec21d804a62efe59ddc4b2d304",
+      "bytes": 8156
+    },
+    {
+      "path": "r6-browser/12-custom-reentry.json",
+      "sha256": "13df5089f61ef0073cd7d4430a2427c97905c19a543842984f2493250d9ae85a",
+      "bytes": 2015,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Explicit Participant then custom reentry seeds current main observed-only policy as draft; applied plot remains six until Apply.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/12-custom-reentry.png",
+      "sha256": "abce9e4f6926259f7c6712cb5b98b46bad45991ffa845fddbe2649545f909b54",
+      "bytes": 138375
+    },
+    {
+      "path": "r6-browser/12-custom-reentry.txt",
+      "sha256": "ba15bfa991a4933a43081f639c66df2223fd8ced3e63d2f62e75e634ae481fd0",
+      "bytes": 12855
+    },
+    {
+      "path": "r6-browser/13-1024-category-form.json",
+      "sha256": "3e6be91ceea3f53bba2ba462277646534aa449f777c89328b3562da46d4688b6",
+      "bytes": 1963,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Adjacent1024 CSS width: populated multi-select, checkbox and Save reachable.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1008,
+          "width": 1024
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/13-1024-category-form.png",
+      "sha256": "a4af44a61ebd93a69b690c0f290097d0890d197355993c0d6a6df8841e6c368d",
+      "bytes": 68709
+    },
+    {
+      "path": "r6-browser/13-1024-category-form.txt",
+      "sha256": "d2a3aec621d09aaa33f81cdb23418e51eb5d42d095a9a33ee58c7ae47f1f6ed1",
+      "bytes": 20958
+    },
+    {
+      "path": "r6-browser/14-narrow-populated.json",
+      "sha256": "26952593b8a32862d19c72a2ded331d443af40ed24f7145cd5688d533e0baf7a",
+      "bytes": 1967,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "320 CSS width: sidebar closed, populated multi-select and keyboard-focus checkbox.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/14-narrow-populated.png",
+      "sha256": "ff2a9e8450b155448fb85d141bdb6fcce617838ee349e106b6f47760c745890c",
+      "bytes": 32662
+    },
+    {
+      "path": "r6-browser/14-narrow-populated.txt",
+      "sha256": "c286870847fa0473ea8fb90a6b1956b009fa58a7853b4b28fe0ab9e70e3ad802",
+      "bytes": 19566
+    },
+    {
+      "path": "r6-browser/15-narrow-selector.json",
+      "sha256": "8020108d03fa859e1f7331fc42cb29154ec6c2a3aff5eb9cdeb68a74f3cf8dd1",
+      "bytes": 1992,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "320 CSS width: clicked visible populated selector then Escape; inspected categorical controls after scroll.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/15-narrow-selector.png",
+      "sha256": "d5198f7026d0dcdc3c423a1dc3f7935df2a3fe8835150bb0662588f254b4150f",
+      "bytes": 31700
+    },
+    {
+      "path": "r6-browser/15-narrow-selector.txt",
+      "sha256": "87b3ac56301489b198c0f50bc27d382beee55e6d026cfa7432f27c9ebf68019a",
+      "bytes": 19519
+    },
+    {
+      "path": "r6-browser/16-narrow-validation.json",
+      "sha256": "272ffdbec168551272bf5230f7abcff05007a93108a2256cbc6ecf8b5ca41aa3",
+      "bytes": 2000,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "320 CSS width: clear both columns and Enter Save once; named local validation, disabled Apply, saved main retained.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/16-narrow-validation.png",
+      "sha256": "010ff66e863558e90d0b91e3eaf3f5c880d42fd545d1a85ca86fcb8250ac2b9c",
+      "bytes": 30979
+    },
+    {
+      "path": "r6-browser/16-narrow-validation.txt",
+      "sha256": "0c1ca738134d449b57d95f3cb857e00bd61808f05ce869d22b88353d6e1d173e",
+      "bytes": 15025
+    },
+    {
+      "path": "r6-browser/17-narrow-keyboard-recovery.json",
+      "sha256": "c684267cb488fe2834f7be816edd708ff01e2130637c556e32f9fe6eccd27b17",
+      "bytes": 1999,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "320 CSS width: keyboard restore activity+location, Tab/Space checkbox, Tab/Enter Save. Six-group preview restored.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/17-narrow-keyboard-recovery.png",
+      "sha256": "a76d06fdf47013cab981e78ee90df133d9dfdce528f61db34ca64c42f162ecf2",
+      "bytes": 19871
+    },
+    {
+      "path": "r6-browser/17-narrow-keyboard-recovery.txt",
+      "sha256": "3697d44bc13ee1611110e667b248579ea05c6eaf7ddf53e2823ba83e194f647d",
+      "bytes": 19059
+    },
+    {
+      "path": "r6-browser/18-narrow-table-first-attempt.json",
+      "sha256": "b2ba61faab9e89fac55cda20099b8071133ed288eeb247132d40ec0cc3aaee33",
+      "bytes": 2012,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "First attempt to locate six-group table after Apply found no matching region; inspecting actual settled state before any retry.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/18-narrow-table-first-attempt.png",
+      "sha256": "d41bcc33484e848d3f0d9ee8ac3f632d0d5b5e4ce8b9a7340d8da459149e73d4",
+      "bytes": 30188
+    },
+    {
+      "path": "r6-browser/18-narrow-table-first-attempt.txt",
+      "sha256": "db8b14684cee2149ee87b9cb0f841ab75c8ab5b8a45e380a4072b0db855c5f05",
+      "bytes": 11939
+    },
+    {
+      "path": "r6-browser/19-narrow-apply-diagnostic.json",
+      "sha256": "0c1eaee687991fe3861687acd0f36e2c8570e9f313a08beb150c5644412cbcb4",
+      "bytes": 2006,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Investigating mismatch: Prepare shows applied six-group step, Group retained two. Read-only applied settings and recipes.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/19-narrow-apply-diagnostic.png",
+      "sha256": "18b540735045a4176c8c450ca954402233546ede4e48c370e54b0738e2a5b133",
+      "bytes": 29090
+    },
+    {
+      "path": "r6-browser/19-narrow-apply-diagnostic.txt",
+      "sha256": "3b10650d48904e95dbcd7f2e584d77e7a24922580fc66a80999fcd32e07018d0",
+      "bytes": 7262
+    },
+    {
+      "path": "r6-browser/20-narrow-stale-table-left.json",
+      "sha256": "4a3aa4953bad8fa9027f19d1608cd9d5064606233ddc3e22aecff0caaf3f7790",
+      "bytes": 2063,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Confirmed stale Group summary after one Apply: Development/Prepare include_unused true but Group false; no repeated Apply. Focus existing2-group table to assess contained scroll.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/20-narrow-stale-table-left.png",
+      "sha256": "5f1719a4fe6ced2ea1c0685439cbbfcfa59152a8b15c4b7f4384aa7b634168e1",
+      "bytes": 21817
+    },
+    {
+      "path": "r6-browser/20-narrow-stale-table-left.txt",
+      "sha256": "ff1677827b176fae38f8f6ee0bb40b14f2afd3e264a6e3c474cc333ed2a57b43",
+      "bytes": 13679
+    },
+    {
+      "path": "r6-browser/22-stale-display-recheck.json",
+      "sha256": "d256b7fed8408cfa0d8ca691b5f89e31189c0b3a25949bc3b652918ea70efe99",
+      "bytes": 2005,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Preserved follow-up attempt: existing2-group table locator timed out, inspect current state rather than repeating Apply.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/22-stale-display-recheck.png",
+      "sha256": "5f1719a4fe6ced2ea1c0685439cbbfcfa59152a8b15c4b7f4384aa7b634168e1",
+      "bytes": 21817
+    },
+    {
+      "path": "r6-browser/22-stale-display-recheck.txt",
+      "sha256": "ff1677827b176fae38f8f6ee0bb40b14f2afd3e264a6e3c474cc333ed2a57b43",
+      "bytes": 13679
+    },
+    {
+      "path": "r6-browser/23-narrow-settled-table-left.json",
+      "sha256": "27864670c57096828be29aa7f3e6471afd16e94b6eca3d284ae4782d0ab04dce",
+      "bytes": 1967,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Settled six-group table at320 CSS width. Focused before contained keyboard scroll.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/23-narrow-settled-table-left.png",
+      "sha256": "a1862c33caa39c513c9e20d7b03993fdb03bea7c9b4a695e88a3ed98279b5ae3",
+      "bytes": 14592
+    },
+    {
+      "path": "r6-browser/23-narrow-settled-table-left.txt",
+      "sha256": "7dcd98e3ea28b786d30e27fdcb76f4d6a4df1cfb1ddabf257b5aeadd1c8607da",
+      "bytes": 13623
+    },
+    {
+      "path": "r6-browser/24-narrow-settled-table-right.json",
+      "sha256": "b10639ab802eb81f506b6a8f4c68048f628d3b0a1ba184b122a8a4bd93225fa5",
+      "bytes": 2010,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "ArrowRight had no effect: table columns wrap within212px, no horizontal overflow. Vertical scrolling checked separately in25.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/24-narrow-settled-table-right.png",
+      "sha256": "3e18f8f0f43f8f7abc23d2ec566b867732658b8e059f298a74025b06a43a519c",
+      "bytes": 16352
+    },
+    {
+      "path": "r6-browser/24-narrow-settled-table-right.txt",
+      "sha256": "7dcd98e3ea28b786d30e27fdcb76f4d6a4df1cfb1ddabf257b5aeadd1c8607da",
+      "bytes": 13623
+    },
+    {
+      "path": "r6-browser/24-scroll.json",
+      "sha256": "963a827fe9ea4175611680951f6780c4cd9f3c9805e1b14dd009396f576fb410",
+      "bytes": 449,
+      "metadata": {
+        "horizontal": {
+          "before": {
+            "clientWidth": 212,
+            "scrollLeft": 0,
+            "scrollWidth": 212
+          },
+          "after": {
+            "clientWidth": 212,
+            "scrollLeft": 0,
+            "scrollWidth": 212
+          }
+        },
+        "vertical": {
+          "before": {
+            "clientHeight": 367,
+            "scrollHeight": 785,
+            "scrollTop": 0
+          },
+          "after": {
+            "clientHeight": 367,
+            "scrollHeight": 785,
+            "scrollTop": 15.555556297302246
+          }
+        }
+      }
+    },
+    {
+      "path": "r6-browser/25-narrow-vertical-scroll.json",
+      "sha256": "0c7fe9df2c8d0c0927ab3380d5777316f8d44216d2c8d2837eb1999b43d29927",
+      "bytes": 2028,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "Columns wrap within212px table width; no horizontal overflow or horizontal movement. ArrowDown twice tests actual vertical contained scrolling.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 303,
+          "width": 320
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/25-narrow-vertical-scroll.png",
+      "sha256": "8cc1b1ad97cdb80901e9cb8cd2dab0166dae3a7a36fd273c012f6353ae479dfe",
+      "bytes": 16743
+    },
+    {
+      "path": "r6-browser/25-narrow-vertical-scroll.txt",
+      "sha256": "7dcd98e3ea28b786d30e27fdcb76f4d6a4df1cfb1ddabf257b5aeadd1c8607da",
+      "bytes": 13623
+    },
+    {
+      "path": "r6-browser/26-settled-apply-first-group.json",
+      "sha256": "af537c7c5740f989d56716fac377f8ee26fcc8ee4cd95dd318d9d7527068a329",
+      "bytes": 2037,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "After R gate completed, unchecked unused levels, saved, clicked main Apply once, opened Group and brought main summary into view. First visible state.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/26-settled-apply-first-group.png",
+      "sha256": "782fcccdd1013506c91ae6ce3c5943a1c7117e8a521871f95ed016683beda1c6",
+      "bytes": 109385
+    },
+    {
+      "path": "r6-browser/26-settled-apply-first-group.txt",
+      "sha256": "ba07be8c10dcdaf4c9fec185ad6f767595393c14cc63ff38bb79e62872e6baaa",
+      "bytes": 11822
+    },
+    {
+      "path": "r6-browser/27-apply-timing.json",
+      "sha256": "d3e1e631f7f8b1d35d30c3d504f0b3a44f281bd98060221003f0f2b8d96035f5",
+      "bytes": 306,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "groupFirstVisibleMsAfterSingleApply": 1018,
+        "metricTabToFirstVisibleMs": 650,
+        "loadingIndicator": "none needed in first visible settled states",
+        "causeOfEarlierDelay": "unverified; outputs were outside the visible narrow viewport",
+        "duplicateApply": false
+      }
+    },
+    {
+      "path": "r6-browser/27-settled-apply-metrics.json",
+      "sha256": "8aa3dec81a48aa618238733ffd992605ddb78ac36a988e7e19d4f8a7f01a0a61",
+      "bytes": 2006,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=review-s5-r6-categories",
+        "action": "After same main Apply, opened Metrics and brought summary into view; two groups, all four rows, observed-only settings.",
+        "viewport": {
+          "height": 768,
+          "scrollWidth": 1350,
+          "width": 1366
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:13:01.156Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:13:01.157Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/27-settled-apply-metrics.png",
+      "sha256": "080af1bdf075b0129fbd6d70fb36cddf0e375473dd4b5cf958718640678bea17",
+      "bytes": 81771
+    },
+    {
+      "path": "r6-browser/27-settled-apply-metrics.txt",
+      "sha256": "3acb7419d8f6a313ad9d13e1cd93b298e27659fb0c6f04c2280e3cf2bbb8b712",
+      "bytes": 6257
+    },
+    {
+      "path": "r6-browser/owner-entry.json",
+      "sha256": "9d0330434f90989f37ad88d8c789b68967b12fa7066fa5a518cd6324118281f0",
+      "bytes": 2114,
+      "metadata": {
+        "build": "m9-s5-r6-c64f4596b018",
+        "url": "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+        "action": "Fresh owner session loaded real IZTECH default, selected new factor example and opened saved Categories step. Two columns preselected, unused-level option off, two-group/four-row preview. No owner recipe edits or Apply.",
+        "viewport": {
+          "height": 800,
+          "scrollWidth": 1405,
+          "width": 1422
+        },
+        "logs": [
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This filename doesn't follow the convention, use bootstrap-datepicker.en-CA.js instead.",
+            "timestamp": "2026-11-30T09:20:39.786Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kh\" is deprecated and will be removed in 2.0. For Khmer support use \"km\" instead.",
+            "timestamp": "2026-11-30T09:20:39.786Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: The language code \"kr\" is deprecated and will be removed in 2.0. For korean support use \"ko\" instead.",
+            "timestamp": "2026-11-30T09:20:39.786Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs-latin\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian latin support use \"sr-latin\" instead.",
+            "timestamp": "2026-11-30T09:20:39.786Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          },
+          {
+            "level": "warn",
+            "message": "DEPRECATED: This language code \"rs\" is deprecated (invalid serbian language code) and will be removed in 2.0. For Serbian support use \"sr\" instead.",
+            "timestamp": "2026-11-30T09:20:39.786Z",
+            "url": "http://127.0.0.1:7514/bootstrap-datepicker-js-1.10.0/js/bootstrap-datepicker.min.js"
+          }
+        ]
+      }
+    },
+    {
+      "path": "r6-browser/owner-entry.png",
+      "sha256": "19fa4a1c26d410131ae0bbc850e0ed196820abed257a28269c107d16d2220279",
+      "bytes": 114604
+    },
+    {
+      "path": "r6-browser/owner-entry.txt",
+      "sha256": "1bbdfbf1eace0b8e43f4f27139893d5c3c273c5a0abde2b19030f41b8edf3a16",
+      "bytes": 20866
+    }
+  ],
+  "owner_entry_check": "passed; exact R6, factor fixture 2 groups/4 rows, no recipe edits or Apply"
+}

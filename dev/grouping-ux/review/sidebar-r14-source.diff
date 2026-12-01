@@ -1,0 +1,69 @@
+--- r13/dev/grouping-ux/README.md
++++ r14/dev/grouping-ux/README.md
+@@ -59,3 +59,15 @@
+ The current snapshot includes full group membership before display sampling.
+ The Show groups control has independent vertical spacing, and the strip uses
+ only Before and After rows from Comparison and day.
++
++## Preview and metadata refinement, 1 December 2026
++
++The latest review candidate keeps the preview shell stable during participant/day
++updates, places the membership strip before the Source/After cards, and removes
++the divider beneath the preview tabs. Variables now have source/prepared and
++recipe impact summaries, including added/removed names.
++
++The initial example is **IZTECH · stored participant metadata**, reusing the
++Milestone 7 public excerpt and its original values, identities and attribution.
++Add metadata suggests the raw field name and preserves custom/saved names.
++The exact candidate and independent review are recorded in `handoff.json`.
+--- r13/dev/milestone-9-integration-ux.md
++++ r14/dev/milestone-9-integration-ux.md
+@@ -173,3 +173,27 @@
+ group columns in Preview sample) and R18 (Only-step color wording) remain
+ nonblocking integration polish. This acceptance does not close Slice6 or
+ replace the owner's final check of the expanded journey.
++
++
++## Preview and metadata refinement R13, 2026-12-01
++
++The six owner comments on R9 are implemented in
++`m9-s6-feedback-r13-75585158e4f9`, frozen on port 7532. The preview pills have no
++bottom divider, and the Before/After strip precedes its Source/After cards.
++Participant/day changes retain the controls, whole-recipe totals and previous
++plot during the update. The latest selection wins even during another update.
++
++Source/prepared and per-step variable counts now complement row summaries. The
++whole-recipe impact includes added and removed variable names. Metadata output
++names start with the selected raw field name and preserve custom or saved names.
++The initial example is the existing Milestone 7 IZTECH metadata excerpt, with
++matched participant, device and location fields.
++
++Independent review accepted R13 for owner final check with no blocking findings.
++The report and source audit are in `grouping-ux/review/feedback-r13-report.md`
++and `feedback-r13-source-audit.json`; `grouping-ux/handoff.json` records the exact
++restart command and fresh owner entry. The review combines independent R/source
++checks with reviewer-directed operator-assisted browser evidence. R17, R19 and
++R20 are closed. R18 remains nonblocking integration wording work. The previous
++R9 owner session remains intact, and Slice 6 remains open pending owner approval,
++production integration and final gates.
+--- r13/inst/app/www/css/grouping.css
++++ r14/inst/app/www/css/grouping.css
+@@ -125,6 +125,7 @@
+ .llw-group-preview-controls details[open] > summary { margin-bottom: .5rem; }
+ 
+ /* Step-owned actions share the existing sortable handle and native inputs. */
++.llw-prepare-flow .llw-flow-sequence { container-type: inline-size; container-name: flow-recipe; }
+ .llw-prepare-flow .llw-prepare-recipe-choices .llw-flow-step-card { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .45rem; padding: .5rem .5rem .5rem .2rem; }
+ .llw-prepare-flow .llw-flow-step-card > label { min-width: 0; align-self: stretch; position: relative; padding: .25rem 0; }
+ .llw-prepare-flow .llw-flow-step-card > label > input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@@ -141,3 +142,10 @@
+ .llw-prepare-flow .llw-flow-step-tools .btn { display: grid; place-items: center; width: 1.75rem; min-width: 1.75rem; height: 1.75rem; min-height: 1.75rem; padding: 0; margin: 0; }
+ .llw-prepare-flow .llw-flow-step-tools .btn > i { margin: 0; }
+ .llw-prepare-flow .llw-flow-step-card:not(:has(input[type="radio"]:checked)) .llw-flow-step-tools :is(.llw-flow-step-edit, .llw-flow-step-up, .llw-flow-step-down, .llw-flow-step-remove) { display: none; }
++
++/* Wide recipe cards need less text height. Pair their actions so the strip
++   does not impose a mostly empty six-row card; narrow rails keep one column. */
++@container flow-recipe (min-width: 28rem) {
++  .llw-prepare-flow .llw-prepare-recipe-choices .llw-flow-step-card:has(input[type="radio"]:checked) { grid-template-columns: 4rem minmax(0, 1fr); }
++  .llw-prepare-flow .llw-flow-step-card:has(input[type="radio"]:checked) .llw-flow-step-tools { display: grid; grid-template-columns: repeat(2, 1.75rem); grid-auto-rows: 1.75rem; align-content: start; justify-content: center; justify-items: center; }
++}

@@ -1,0 +1,14 @@
+{
+  "build": "m9-s5-r3-3d0f94115853",
+  "source": "/private/tmp/llw-m9-s5-r3-271co7jj/source",
+  "index_sha256": "3d0f94115853c35f5f01fbdf6dbc10f52d43a49c7893721d67f3d8f8809f4cc9",
+  "expected_index_sha256": "3d0f94115853c35f5f01fbdf6dbc10f52d43a49c7893721d67f3d8f8809f4cc9",
+  "files_checked": 177,
+  "mismatches": [],
+  "changed_from_r2": [
+    "R/grouping-other.R",
+    "dev/grouping-other/README.md",
+    "dev/milestone-9-integration-ux.md",
+    "tests/testthat/test-grouping-other.R"
+  ]
+}

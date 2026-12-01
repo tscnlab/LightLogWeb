@@ -1,0 +1,296 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		1771 container
+			1772 heading Your groups at a glance, Value: 1
+				1773 text Your groups at a glance
+			1774 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			1775 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			1776 heading Default for plotting, Value: 2
+				1777 text Default for plotting
+			1778 container grouping-plot_controls
+				1779 Description: Display grouping rule, ID: grouping-g18_-plot_mode
+					1780 text Display grouping rule
+					1781 container
+						1782 radio button (settable, integer) Description: Participant only, Value: 1
+						1783 text Participant only
+					1784 container
+						1785 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						1786 text Follow main grouping
+					1787 container
+						1788 radio button (settable, integer) Description: Choose display keys, Value: 0
+						1789 text Choose display keys
+					1790 container
+						1791 radio button (settable, integer) Description: One pooled display group, Value: 0
+						1792 text One pooled display group
+			1793 button (disabled) Apply plot default, ID: grouping-g18_-apply_plot
+			1794 text Plot defaults do not change the main grouping or prepared observations.
+			1795 container grouping-overview
+				1796 text Main grouping · metrics
+				1797 text 6 groups
+				1798 text Source dataset → Recording
+				1799 text Source dataset: 2 + missing · Recording: 6
+				1800 text Observed combinations at each level: 3 → 6
+				1801 text Rows per group: 1–2; median 1.
+				1802 text Calendar timezone: Europe/Berlin
+				1803 text Source dataset. Uses row source identity. Missing provenance stays unknown; only a single-source record can supply an absent source column.
+				1804 text Recording. Source / participant / file group identifies a recording. file.name is used only when the file_group_id column is absent. Unknown components may pool distinct recordings.
+				1805 text Plot default
+				1806 text 1 group
+				1807 text Participant
+				1808 text Participant: 1
+				1809 text Observed combinations at each level: 1
+				1810 text Rows per group: 8–8; median 8.
+				1811 text Calendar timezone: Europe/Berlin
+				1812 text 8 rows retained
+				1813 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				1814 text Date range: 2026-01-05 to 2026-01-05
+				1815 text Coverage requires an intended recording window. Grouping alone does not define one.
+				1816 container First 6 observed groups
+					1817 table First 6 observed groups
+						1818 text First 6 observed groups
+						1819 row
+							1820 cell
+								1821 text Source dataset
+							1822 cell
+								1823 text Recording
+							1824 cell
+								1825 text Rows
+						1826 row
+							1827 cell
+								1828 text "source_A"
+							1829 cell
+								1830 text "source_A" / "A" / "one"
+							1831 cell
+								1832 text 1
+						1833 row
+							1834 cell
+								1835 text "source_A"
+							1836 cell
+								1837 text "source_A" / "A" / "two"
+							1838 cell
+								1839 text 2
+						1840 row
+							1841 cell
+								1842 text "source_A"
+							1843 cell
+								1844 text "source_A" / "A" / (unknown)
+							1845 cell
+								1846 text 1
+						1847 row
+							1848 cell
+								1849 text "source_B"
+							1850 cell
+								1851 text "source_B" / "A" / "one"
+							1852 cell
+								1853 text 1
+						1854 row
+							1855 cell
+								1856 text "source_B"
+							1857 cell
+								1858 text "source_B" / "A" / "two"
+							1859 cell
+								1860 text 1
+						1861 row
+							1862 cell
+								1863 text (missing)
+							1864 cell
+								1865 text (unknown) / "A" / "one"
+							1866 cell
+								1867 text 2
+				1868 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					1869 text Participant days and missing measurements
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			1766 container
+				1767 text Synthetic · reused recording identities
+				1768 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			1870 container source_context
+				1871 text Synthetic · reused recording identities
+				1872 text 8 applied rows
+				1873 text Europe/Berlin
+				1874 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1769 text A | source_A | one | fallback.csv
+	1770 text Synthetic · reused recording identities
+	1164 text indoors (unit not specified)
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Source dataset → Recording
+      - paragraph: "Source dataset: 2 + missing · Recording: 6"
+      - paragraph: "Observed combinations at each level: 3 → 6"
+      - paragraph: "Rows per group: 1–2; median 1."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: Source dataset. Uses row source identity. Missing provenance stays unknown; only a single-source record can supply an absent source column.
+      - paragraph: Recording. Source / participant / file group identifies a recording. file.name is used only when the file_group_id column is absent. Unknown components may pool distinct recordings.
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 8–8; median 8."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 8 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 observed groups":
+        - table "First 6 observed groups":
+          - caption: First 6 observed groups
+          - rowgroup:
+            - row "Source dataset Recording Rows":
+              - columnheader "Source dataset"
+              - columnheader "Recording"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"source_A\" \"source_A\" / \"A\" / \"one\" 1":
+              - cell "\"source_A\""
+              - cell "\"source_A\" / \"A\" / \"one\""
+              - cell "1"
+            - row "\"source_A\" \"source_A\" / \"A\" / \"two\" 2":
+              - cell "\"source_A\""
+              - cell "\"source_A\" / \"A\" / \"two\""
+              - cell "2"
+            - row "\"source_A\" \"source_A\" / \"A\" / (unknown) 1":
+              - cell "\"source_A\""
+              - cell "\"source_A\" / \"A\" / (unknown)"
+              - cell "1"
+            - row "\"source_B\" \"source_B\" / \"A\" / \"one\" 1":
+              - cell "\"source_B\""
+              - cell "\"source_B\" / \"A\" / \"one\""
+              - cell "1"
+            - row "\"source_B\" \"source_B\" / \"A\" / \"two\" 1":
+              - cell "\"source_B\""
+              - cell "\"source_B\" / \"A\" / \"two\""
+              - cell "1"
+            - row "(missing) (unknown) / \"A\" / \"one\" 2":
+              - cell "(missing)"
+              - cell "(unknown) / \"A\" / \"one\""
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · reused recording identities
+  - combobox "Offline example"
+  - strong: Synthetic · reused recording identities
+  - paragraph: 8 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | source_A | one | fallback.csv
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · reused recording identities
+- log
+- log:
+  - generic: indoors (unit not specified)
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

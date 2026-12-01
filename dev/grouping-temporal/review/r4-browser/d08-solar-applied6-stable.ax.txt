@@ -1,0 +1,87 @@
+Browser tab: 10, Title: "LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc", URL: "http://127.0.0.1:7506/?session=review-s4-r4-empty".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc, URL: 127.0.0.1:7506/?session=review-s4-r4-empty
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r4-3fdbff2a14cc
+		485 container
+			486 heading Your groups at a glance, Value: 1
+				487 text Your groups at a glance
+			488 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			489 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			490 heading Default for plotting, Value: 2
+				491 text Default for plotting
+			492 container grouping-plot_controls
+				493 Description: Display grouping rule, ID: grouping-g5_-plot_mode
+					494 text Display grouping rule
+					495 container
+						496 radio button (settable, integer) Description: Participant only, Value: 1
+						497 text Participant only
+					498 container
+						499 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						500 text Follow main grouping
+					501 container
+						502 radio button (settable, integer) Description: Choose display keys, Value: 0
+						503 text Choose display keys
+					504 container
+						505 radio button (settable, integer) Description: One pooled display group, Value: 0
+						506 text One pooled display group
+			507 button (disabled) Apply plot default, ID: grouping-g5_-apply_plot
+			508 text Plot defaults do not change the main grouping or prepared observations.
+			509 container grouping-overview
+				510 text Main grouping · metrics
+				511 text 0 groups
+				512 text Participant → Local date
+				513 text Participant: 0 · Local date: 0
+				514 text Observed combinations at each level: 0 → 0
+				515 text No observations remain. There are no observed groups.
+				516 text Calendar timezone: Europe/Istanbul
+				517 text Plot default
+				518 text 0 groups
+				519 text Participant
+				520 text Participant: 0
+				521 text Observed combinations at each level: 0
+				522 text No observations remain. There are no observed groups.
+				523 text Calendar timezone: Europe/Istanbul
+				524 text 0 rows retained
+				525 text 0 known participants, 0 distinct calendar dates and 0 participant-days.
+				526 text Coverage requires an intended recording window. Grouping alone does not define one.
+				527 container First 0 observed groups
+					528 table First 0 observed groups
+						529 text First 0 observed groups
+						530 row
+							531 cell
+								532 text Participant
+							533 cell
+								534 text Local date
+							535 cell
+								536 text Rows
+				537 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					538 text Participant days and missing measurements
+		59 container bslib-sidebar-9134
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				374 text Synthetic · consecutive solar periods
+				64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			178 container source_context
+				375 text Synthetic · consecutive solar periods
+				376 text 4,320 applied rows
+				377 text Europe/Berlin
+				378 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	484 text A | synthetic-recording
+	184 text Pacific/Honolulu
+	379 text Synthetic · consecutive solar periods
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

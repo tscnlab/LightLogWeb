@@ -1,0 +1,12 @@
+{
+  "beforeScroll": {
+    "scrollLeft": 0,
+    "scrollWidth": 260,
+    "width": 245
+  },
+  "afterScroll": {
+    "scrollLeft": 6.111111164093018,
+    "scrollWidth": 260,
+    "width": 245
+  }
+}

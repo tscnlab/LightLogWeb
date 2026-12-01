@@ -1,0 +1,9 @@
+{
+  "build": "m9-s6-combined-r7-7650abe0e367",
+  "source": "/private/tmp/llw-m9-s6-combined-r7-vbiif82a/source",
+  "index_sha256": "7650abe0e3675d2bc97f1bf02219f7e7e7ba4c2e72cc04269fe092610db6907c",
+  "expected_index_sha256": "7650abe0e3675d2bc97f1bf02219f7e7e7ba4c2e72cc04269fe092610db6907c",
+  "indexed_files": 189,
+  "mismatches": [],
+  "checked_at": "2026-12-01T12:16:07.798145+00:00"
+}

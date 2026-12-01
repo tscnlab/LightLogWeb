@@ -1,0 +1,20 @@
+Build: m9-s1-r6-c3e0bf0086c4
+Frozen source: /private/tmp/llw-m9-s1-r6-3p8qng5b/source
+Command (executed in frozen source):
+R_LIBS_USER=/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23 Rscript --vanilla dev/grouping-vision/check-prototype.R
+
+Recorded command output (emoji omitted):
+Attaching package: bslib
+The following object is masked from package:utils: page
+Test passed with 275 successes.
+Test passed with 26 successes.
+Test passed with 65 successes.
+Test passed with 37 successes.
+Focused R checks and app constructor passed. Browser review is separate.
+Exit code: 0
+Total: 403 assertions plus constructor smoke check.
+
+R 4.6.1; shiny 1.14.0; bslib 0.11.0; sortable 0.6.0;
+dplyr 1.2.1; LightLogR 0.10.3; testthat 3.3.2.
+No recorded data regenerated for this refinement.
+Input/provenance: dev/grouping-vision/data-provenance.md and session-info.txt.

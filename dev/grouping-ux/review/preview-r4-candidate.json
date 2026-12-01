@@ -1,0 +1,13 @@
+{
+  "root": "/private/tmp/llw-m9-s6-preview-r4-9ku8f9mn",
+  "source": "/private/tmp/llw-m9-s6-preview-r4-9ku8f9mn/source",
+  "build": "m9-s6-preview-r4-1d01b9c7dcf0",
+  "index_sha256": "1d01b9c7dcf014790b479b963ec4514325f41efdca3467240171864d1ca726c5",
+  "files": 185,
+  "port": 7521,
+  "changed_from_r3": [
+    "R/m_prepare.R",
+    "R/preparation-group-preview.R"
+  ],
+  "status": "frozen_pending_independent_review"
+}

@@ -1,0 +1,163 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Temporal grouping
+  - generic: Live recipe execution · Slice 4
+  - code: m9-s4-r5-62443de9ecef
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 7 groups
+      - paragraph: Participant → Consecutive solar period
+      - paragraph: "Participant: 1 · Consecutive solar period: 7"
+      - paragraph: "Observed combinations at each level: 1 → 7"
+      - paragraph: "Rows per group: 406–856; median 585."
+      - paragraph: "Calendar timezone: Pacific/Honolulu"
+      - paragraph: "Solar coordinates: 48.1 , 11.5 · depression 6 degrees below the horizon. One location applies to all rows."
+      - paragraph: Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+      - strong: Plot default
+      - strong: 1 group
+      - paragraph: Participant
+      - paragraph: "Participant: 1"
+      - paragraph: "Observed combinations at each level: 1"
+      - paragraph: "Rows per group: 4,320–4,320; median 4,320."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 4,320 rows retained
+      - paragraph: 1 known participants, 4 distinct calendar dates and 4 participant-days.
+      - paragraph: "Date range: 2026-01-04 to 2026-01-07"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 7 observed groups":
+        - table "First 7 observed groups":
+          - caption: First 7 observed groups
+          - rowgroup:
+            - row "Participant Consecutive solar period Rows":
+              - columnheader "Participant"
+              - columnheader "Consecutive solar period"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-04 06:10:09 -1000 · period 1 · Night 448":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-04 06:10:09 -1000 · period 1 · Night"
+              - cell "448"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-04 20:27:47 -1000 · period 2 · Day 584":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-04 20:27:47 -1000 · period 2 · Day"
+              - cell "584"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-05 06:11:11 -1000 · period 3 · Night 856":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-05 06:11:11 -1000 · period 3 · Night"
+              - cell "856"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-05 20:27:37 -1000 · period 4 · Day 585":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-05 20:27:37 -1000 · period 4 · Day"
+              - cell "585"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-06 06:12:14 -1000 · period 5 · Night 855":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-06 06:12:14 -1000 · period 5 · Night"
+              - cell "855"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-06 20:27:25 -1000 · period 6 · Day 586":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-06 20:27:25 -1000 · period 6 · Day"
+              - cell "586"
+            - row "A [\"A\",\"synthetic-recording\"] · 2026-01-07 06:13:19 -1000 · period 7 · Night 406":
+              - cell "A"
+              - cell "[\"A\",\"synthetic-recording\"] · 2026-01-07 06:13:19 -1000 · period 7 · Night"
+              - cell "406"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · consecutive solar periods
+  - combobox "Offline example"
+  - strong: Synthetic · consecutive solar periods
+  - paragraph: 4,320 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose one or more identities
+- log:
+  - generic: A | synthetic-recording
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Pacific/Honolulu
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · consecutive solar periods
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

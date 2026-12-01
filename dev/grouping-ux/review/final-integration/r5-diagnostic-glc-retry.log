@@ -1,0 +1,182 @@
+Source: /private/tmp/llw-m9-final-r5-9m8e6olf/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+mirai 2.7.2 
+promises 1.5.0 
+later 1.4.8 
+testthat 3.3.2 
+Isolated unmodified expression: /private/tmp/llw-m9-final-review/r5-diagnostic-isolated-glc-retry-test.R 
+r5-diagnostic-isolated-glc-retry-test: 
+WAIT function() {     identical(returned$inspection_status()$state, "complete") } elapsed 0.7075739 
+
+WAIT function() {     identical(returned$plan_status()$state, "complete") } elapsed 0.6830289 
+.
+WAIT returned$transfer_active elapsed 0.02563906 
+....
+WAIT function() {     identical(returned$transfer_status()$state, "complete") } elapsed 1.909708 
+..
+WAIT returned$transfer_active elapsed 0.02182388 
+....
+WAIT function() {     identical(returned$transfer_status()$state, "complete") } elapsed 2.775152 
+.....
+WAIT returned$apply_active elapsed 0.04662204 
+....
+WAIT function() {     identical(returned$apply_status()$state, "complete") } elapsed 6.02649 
+DIAGNOSTIC inspection_status 
+$task_type
+[1] "glc_discovery"
+
+$task_id
+[1] "task_id129746de2c716"
+
+$state
+[1] "complete"
+
+$message
+[1] "The task completed."
+
+$warnings
+character(0)
+
+$queued_at
+[1] "2026-12-01 17:34:26 CET"
+
+$started_at
+[1] "2026-12-01 17:34:26 CET"
+
+$completed_at
+[1] "2026-12-01 17:34:27 CET"
+
+attr(,"class")
+[1] "llw_task_status" "list"           
+DIAGNOSTIC plan_status 
+$task_type
+[1] "glc_discovery"
+
+$task_id
+[1] "task_id129742e70aa57"
+
+$state
+[1] "complete"
+
+$message
+[1] "The task completed."
+
+$warnings
+character(0)
+
+$queued_at
+[1] "2026-12-01 17:34:28 CET"
+
+$started_at
+[1] "2026-12-01 17:34:28 CET"
+
+$completed_at
+[1] "2026-12-01 17:34:29 CET"
+
+attr(,"class")
+[1] "llw_task_status" "list"           
+DIAGNOSTIC transfer_status 
+$task_type
+[1] "glc_read"
+
+$task_id
+[1] "task_id1297414e75dc9"
+
+$state
+[1] "complete"
+
+$message
+[1] "The task completed."
+
+$warnings
+character(0)
+
+$queued_at
+[1] "2026-12-01 17:34:34 CET"
+
+$started_at
+[1] "2026-12-01 17:34:34 CET"
+
+$completed_at
+[1] "2026-12-01 17:34:36 CET"
+
+attr(,"class")
+[1] "llw_task_status" "list"           
+DIAGNOSTIC apply_status 
+$task_type
+[1] "glc_read"
+
+$task_id
+[1] "task_id129741700c080"
+
+$state
+[1] "error"
+
+$message
+[1] "The full import handoff no longer matches its reviewed contract."
+
+$warnings
+character(0)
+
+$queued_at
+[1] "2026-12-01 17:34:37 CET"
+
+$started_at
+[1] "2026-12-01 17:34:37 CET"
+
+$error
+<llw_validation_error: The full import handoff no longer matches its reviewed contract.>
+
+$completed_at
+[1] "2026-12-01 17:34:39 CET"
+
+attr(,"class")
+[1] "llw_task_status" "list"           
+DIAGNOSTIC apply_pending 
+[1] FALSE
+DIAGNOSTIC apply_active 
+[1] FALSE
+ACTIVE WORKERS 0 
+1
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Error ('r5-diagnostic-isolated-glc-retry-test.R:116:17'): bounded preview 
+Error in `original_wait(session, predicate, timeout_seconds)`: Timed out while waiting for the module lifecycle state.
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...) at r5-diagnostic-isolated-glc-retry-test.R:45:5
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─global glc_preview_wait_for(...) at r5-diagnostic-isolated-glc-retry-test.R:116:17
+ 29. │ └─base::stop(result)
+ 30. └─shiny (local) `<fn>`(`<smplErrr>`)
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Error:
+! Test failures.
+Execution halted

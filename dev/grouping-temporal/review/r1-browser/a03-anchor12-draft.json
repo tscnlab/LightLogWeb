@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+  "action": "Native entry 12:00:00 followed by Tab; unsaved state before one Save",
+  "time": "2026-11-25T14:05:58.980Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

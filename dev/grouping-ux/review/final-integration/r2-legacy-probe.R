@@ -1,0 +1,21 @@
+root <- '/private/tmp/llw-m9-final-r2-rla1kcap/source'
+pkgload::load_all(root, export_all=TRUE, quiet=TRUE)
+source(file.path(root, 'tests/testthat/helper-milestone-8.R'))
+cat(R.version.string, '\n')
+for (p in c('shiny','dplyr','LightLogR','jsonlite')) cat(p,as.character(packageVersion(p)),'\n')
+original <- grouping_example_record()
+data <- dplyr::group_by(dataset_raw_data(original), Id)
+legacy <- new_dataset_record(data, 'Legacy participant grouping', original$source_manifest,
+  analysis_settings=list(primary_variable='MEDI'))
+legacy$revision <- 1L
+validate_dataset_record(legacy)
+stopifnot(identical(grouping_initialize_record(legacy),legacy))
+actual <- evaluate_preparation(dataset_raw_data(legacy),legacy$recipe,m8_context(legacy),details=TRUE)
+claimed <- grouping_evaluate(grouping_source(legacy), grouping_applied_spec(legacy))
+cat('legacy runtime groups:',dplyr::n_groups(actual$data),'\n')
+cat('legacy runtime columns:',paste(dplyr::group_vars(actual$data),collapse=','),'\n')
+cat('semantic definition:',is.null(actual$grouping),' (TRUE means absent)\n')
+cat('Group claimed groups:',claimed$groups,' keys:',paste(claimed$spec$keys,collapse=','),'\n')
+cat('Dashboard:',dashboard_grouping_summary(legacy)$detail,'\n')
+stopifnot(dplyr::n_groups(actual$data)==2L,is.null(actual$grouping),claimed$groups==8L)
+cat('CONFIRMED legacy applied semantic summary mismatch\n')

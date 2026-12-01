@@ -1,0 +1,95 @@
+Browser tab: 3, Title: "LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7", URL: "http://127.0.0.1:7513/?session=review-s5-r5-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r5-1664a89bbdd7, URL: 127.0.0.1:7513/?session=review-s5-r5-categories
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r5-1664a89bbdd7
+		327 container
+			328 heading Your groups at a glance, Value: 1
+				329 text Your groups at a glance
+			330 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			331 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			332 heading Default for plotting, Value: 2
+				333 text Default for plotting
+			334 container grouping-plot_controls
+				335 Description: Display grouping rule, ID: grouping-g3_-plot_mode
+					336 text Display grouping rule
+					337 container
+						338 radio button (settable, integer) Description: Participant only, Value: 1
+						339 text Participant only
+					340 container
+						341 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						342 text Follow main grouping
+					343 container
+						344 radio button (settable, integer) Description: Choose display keys, Value: 0
+						345 text Choose display keys
+					346 container
+						347 radio button (settable, integer) Description: One pooled display group, Value: 0
+						348 text One pooled display group
+			349 button (disabled) Apply plot default, ID: grouping-g3_-apply_plot
+			350 text Plot defaults do not change the main grouping or prepared observations.
+			351 container grouping-overview
+				352 text Main grouping · metrics
+				353 text 1 group
+				354 text Participant → Local date
+				355 text Participant: 1 · Local date: 1
+				356 text Observed combinations at each level: 1 → 1
+				357 text Rows per group: 13–13; median 13.
+				358 text Calendar timezone: Europe/Berlin
+				359 text Plot default
+				360 text 1 group
+				361 text Participant
+				362 text Participant: 1
+				363 text Observed combinations at each level: 1
+				364 text Rows per group: 13–13; median 13.
+				365 text Calendar timezone: Europe/Berlin
+				366 text 13 rows retained
+				367 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				368 text Date range: 2026-01-05 to 2026-01-05
+				369 text Coverage requires an intended recording window. Grouping alone does not define one.
+				370 container First 1 observed groups
+					371 table First 1 observed groups
+						372 text First 1 observed groups
+						373 row
+							374 cell
+								375 text Participant
+							376 cell
+								377 text Local date
+							378 cell
+								379 text Rows
+						380 row
+							381 cell
+								382 text A
+							383 cell
+								384 text 2026-01-05
+							385 cell
+								386 text 13
+				387 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					388 text Participant days and missing measurements
+		59 container bslib-sidebar-5886
+			60 text Session dataset
+			61 text Offline example
+			183 container
+				184 text Synthetic · categories and overlapping states
+				185 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			149 container source_context
+				322 text Synthetic · categories and overlapping states
+				323 text 13 applied rows
+				324 text Europe/Berlin
+				325 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	190 text A | recording1
+	191 text Synthetic · categories and overlapping states
+	326 text Id (unit not specified)
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

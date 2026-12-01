@@ -1,0 +1,12 @@
+{
+  "dialogs": [],
+  "focus": {
+    "id": "prepare-grouping_open_photoperiod",
+    "label": "Day/night (solar) settings",
+    "text": "\n              \n            "
+  },
+  "height": 800,
+  "scrollWidth": 1405,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 1422
+}

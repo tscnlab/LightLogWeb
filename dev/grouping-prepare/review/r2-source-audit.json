@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-24",
+  "build": "m9-s3-r2-8f2e41f80549",
+  "source": "/private/tmp/llw-m9-s3-r2-1jmqq_ul/source",
+  "index_sha256": "8f2e41f8054977c05d522cbccfb060def03ae1bb8340bd0ea179080bbd07c213",
+  "matches_supplied_digest": true,
+  "files_checked": 161,
+  "mismatches": [],
+  "changed_from_r1": [
+    "R/m_prepare.R"
+  ],
+  "design_fixes_retained": true,
+  "method": "Independent Python stdlib file-integrity comparison; no scientific calculations.",
+  "final_recheck": {
+    "time_utc": "2026-11-24T10:36:10.353132+00:00",
+    "index_sha256": "8f2e41f8054977c05d522cbccfb060def03ae1bb8340bd0ea179080bbd07c213",
+    "matches_supplied_digest": true,
+    "files_checked": 161,
+    "mismatches": []
+  }
+}

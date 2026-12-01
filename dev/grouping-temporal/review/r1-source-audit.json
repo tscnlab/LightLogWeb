@@ -1,0 +1,10 @@
+{
+  "date_utc": "2026-11-25T14:03:29.963080+00:00",
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "source": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/source",
+  "files_checked": 169,
+  "index_sha256": "5376f0eb4b2c9debc1da201ea1894db17eebed0e925e07b18bbc90c0b13bc58b",
+  "matches_release": true,
+  "mismatches": [],
+  "method": "Independent Python stdlib checksum audit, infrastructure only."
+}

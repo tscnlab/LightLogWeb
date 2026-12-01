@@ -1,0 +1,43 @@
+Browser tab: 7, Title: "LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c", URL: "http://127.0.0.1:7503/?session=review-s4-r1-batch-a".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1-batch-a
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selected, settable, boolean) Visualize, Value: 1
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r1-5376f0eb4b2c
+		556 container
+			557 heading Plot grouping context, Value: 1
+				558 text Plot grouping context
+			559 container plot_context
+				560 text Applied plot default
+				561 text 22 groups
+				562 text Participant → Recording day
+				563 text Participant: 3 · Recording day: 15
+				564 text Observed combinations at each level: 3 → 22
+				565 text Rows per group: 360–1,440; median 1,440.
+				566 text Calendar timezone: Europe/Istanbul
+				567 text Recording days start at 06:00:00 local time and use the start date.
+		59 container bslib-sidebar-3828
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			111 container source_context
+				552 text IZTECH · 3 participants
+				553 text 27,360 applied rows
+				554 text Europe/Istanbul
+				555 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	116 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 7 tab (selected, settable, boolean) Visualize, Value: 1

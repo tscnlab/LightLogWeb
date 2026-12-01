@@ -197,7 +197,7 @@ test_that("the full app keeps drafts across navigation and applies to the select
     )
     expect_identical(store$selected_dataset()$raw_payload, first$raw_payload)
     expect_null(store$selected_dataset()$draft)
-    expect_identical(store$datasets()[[second$id]], second)
+    expect_identical(store$datasets()[[second$id]], grouping_initialize_record(second))
     expect_equal(dashboard$status()$prepared_rows, expected_rows)
     expect_identical(dashboard$ready()$dataset_id, first$id)
     session$setInputs(`prepare-reset` = 1L)

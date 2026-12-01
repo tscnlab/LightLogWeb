@@ -1,0 +1,21 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | preparation-review-feedback                                    
+⠋ |          1 | preparation-review-feedback                                    
+⠏ |         10 | preparation-review-feedback                                    Loading required package: shiny
+
+⠴ |         16 | preparation-review-feedback                                    
+⠧ |         18 | preparation-review-feedback                                    
+⠏ |         20 | preparation-review-feedback                                    
+⠋ |         21 | preparation-review-feedback                                    
+⠹ |         23 | preparation-review-feedback                                    
+⠸ |         24 | preparation-review-feedback                                    
+⠧ |         28 | preparation-review-feedback                                    
+✔ |         28 | preparation-review-feedback [10.7s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 10.7 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 28 ]
+
+Way to go!

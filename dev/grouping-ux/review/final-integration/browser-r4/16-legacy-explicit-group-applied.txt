@@ -1,0 +1,176 @@
+Browser tab: 35, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7537/?session=independent-final-r4-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7537/?session=independent-final-r4-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selectable, settable, boolean) Prepare, Value: 0
+			9 tab (selected, settable, boolean) Group, Value: 1
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7537/?session=independent-final-r4-20261201#llw-main-content
+		16 text Main content
+		817 container
+			818 heading Your groups at a glance, Value: 1
+				819 text Your groups at a glance
+			820 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			821 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			822 heading Default for plotting, Value: 2
+				823 text Default for plotting
+			824 container grouping-plot_controls
+				825 Description: Display grouping rule, ID: grouping-g10_-plot_mode
+					826 text Display grouping rule
+					827 container
+						828 radio button (settable, integer) Description: Participant only, Value: 1
+						829 text Participant only
+					830 container
+						831 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						832 text Follow main grouping
+					833 container
+						834 radio button (settable, integer) Description: Choose display keys, Value: 0
+						835 text Choose display keys
+					836 container
+						837 radio button (settable, integer) Description: One pooled display group, Value: 0
+						838 text One pooled display group
+			839 button (disabled) Apply plot default, ID: grouping-g10_-apply_plot
+			840 text Plot defaults do not change the main grouping or prepared observations.
+			841 container grouping-overview
+				842 text Main grouping · metrics
+				843 text 1 group
+				844 text All observations pooled
+				845 text Rows per group: 96–96; median 96.
+				846 text Calendar timezone: Europe/Berlin
+				847 text Plot default
+				848 text 2 groups
+				849 text Participant
+				850 text Participant: 2
+				851 text Observed combinations at each level: 2
+				852 text Rows per group: 48–48; median 48.
+				853 text Calendar timezone: Europe/Berlin
+				854 text 96 rows retained
+				855 text 2 known participants, 1 distinct calendar dates and 2 participant-days.
+				856 text Date range: 2026-03-20 to 2026-03-20
+				857 text Coverage requires an intended recording window. Grouping alone does not define one.
+				858 container First 1 observed groups
+					859 table First 1 observed groups
+						860 text First 1 observed groups
+						861 row
+							862 cell
+								863 text Group
+							864 cell
+								865 text Rows
+						866 row
+							867 cell
+								868 text All observations
+							869 cell
+								870 text 96
+				871 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					872 text Participant days and missing measurements
+		135 container bslib-sidebar-9474
+			136 text Session datasets
+			137 heading Session datasets, Value: 2
+				138 text Session datasets
+			139 datasets-dataset_select
+				378 container
+					379 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 0
+					380 text IZTECH · stored participant metadata
+				381 container
+					382 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					383 text IZTECH · 3 participants
+				384 container
+					385 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					386 text Synthetic · variables and metadata
+				387 container
+					388 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					389 text Synthetic · several keys together
+				390 container
+					391 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					392 text Synthetic · repeated and overlapping groups
+				393 container
+					394 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					395 text Synthetic · many short groups
+				396 container
+					397 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					398 text Synthetic · 25-hour day
+				399 container
+					400 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					401 text Synthetic · shared solar settings
+				402 container
+					403 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					404 text Synthetic · numeric boundaries
+				405 container
+					406 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					407 text Synthetic · factor combinations
+				408 container
+					409 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					410 text Synthetic · filter to one source unit
+				411 container
+					412 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					413 text Empty source · configured keys
+				414 container
+					415 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 1
+					416 text Legacy recipe with source groups
+			179 heading Add datasets, Value: 3
+				180 text Add datasets
+			181 text Ready-to-use example
+			182 container
+				183 text LightLogR test data (small)
+				184 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			185 button flask icon Load selected example, ID: datasets-load_example
+				186 container flask icon
+					809 text 
+				188 text Load selected example
+			189 button file-import icon Start new import, ID: datasets-import_newdata
+				190 container file-import icon
+					810 text 
+				192 text Start new import
+			193 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			194 heading Dataset actions, Value: 3
+				195 text Dataset actions
+			196 button code-merge icon Append datasets, ID: datasets-append_datasets
+				197 container code-merge icon
+					811 text 
+				199 text Append datasets
+			200 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				201 container magnifying-glass icon
+					812 text 
+				203 text Explore metadata
+			204 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				205 container file-signature icon
+					813 text 
+				207 text Rename dataset
+			208 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				209 container copy icon
+					814 text 
+				211 text Duplicate dataset
+			212 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				213 container rotate-left icon
+					815 text 
+				215 text Reset pre-processed data
+			216 button trash icon Delete dataset, ID: datasets-delete_dataset
+				217 container trash icon
+					816 text 
+				219 text Delete dataset
+			220 container datasets-selected_summary
+				873 text Selected dataset
+				874 text 96 rows | 2 participant(s)
+				875 text Source: synthetic | Zone: Europe/Berlin
+				876 text Primary: MEDI · unit not specified
+				877 text Metadata: Not specified
+				878 text No recorded warnings
+			227 text  Session data are kept only for this browser session.
+		228 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		229 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	374 text MEDI · unit not specified
+	375 text A
+	613 text P1 | F1
+	614 text Offline production integration m9-final-r4-746050d1183a
+	615 text Example study · Participants · Participant Sex · [female, male]
+
+The focused UI element is 9 tab (selected, settable, boolean) Group, Value: 1

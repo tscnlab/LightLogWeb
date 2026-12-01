@@ -1,0 +1,157 @@
+{
+  "cards": [
+    {
+      "card": {
+        "height": 111.0763931274414,
+        "width": 206.89236450195312,
+        "x": 284.7395935058594,
+        "y": 249.8697967529297
+      },
+      "children": [
+        {
+          "display": "block",
+          "height": 23.99305725097656,
+          "label": "Drag step 1",
+          "width": 19.392362594604492,
+          "x": 293.1336975097656,
+          "y": 258.420166015625
+        },
+        {
+          "display": "none",
+          "height": 0,
+          "label": "Edit step 1",
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "display": "none",
+          "height": 0,
+          "label": "Move step 1 earlier",
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "display": "none",
+          "height": 0,
+          "label": "Move step 1 later",
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "display": "none",
+          "height": 0,
+          "label": "Remove step 1",
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Step 1 enabled",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 284.8090515136719
+        }
+      ],
+      "label": {
+        "height": 85.98090362548828,
+        "width": 156.38021850585938,
+        "x": 326.701416015625,
+        "y": 258.420166015625
+      },
+      "selected": false,
+      "text": "1. Group observations: set Participant → Categories · activity\nPreview",
+      "tools": {
+        "columns": "none",
+        "display": "flex",
+        "height": 93.97570037841795,
+        "width": 28.79340362548828,
+        "x": 290.7118225097656,
+        "y": 258.420166015625
+      }
+    },
+    {
+      "card": {
+        "height": 193.04689025878903,
+        "width": 206.89236450195312,
+        "x": 284.7395935058594,
+        "y": 369.7395935058594
+      },
+      "children": [
+        {
+          "display": "block",
+          "height": 23.99305725097656,
+          "label": "Drag step 2",
+          "width": 19.392362594604492,
+          "x": 293.1336975097656,
+          "y": 378.2899475097656
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Edit step 2",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 404.6788330078125
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Move step 2 earlier",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 435.0694580078125
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Move step 2 later",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 465.4600830078125
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Remove step 2",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 495.8507080078125
+        },
+        {
+          "display": "grid",
+          "height": 27.994792938232425,
+          "label": "Step 2 enabled",
+          "width": 27.994792938232425,
+          "x": 288.8368225097656,
+          "y": 526.2413330078125
+        }
+      ],
+      "label": {
+        "height": 167.95140075683594,
+        "width": 156.38021850585938,
+        "x": 326.701416015625,
+        "y": 378.2899475097656
+      },
+      "selected": true,
+      "text": "2. Group observations: add Local hour\nPreview\n0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total",
+      "tools": {
+        "columns": "none",
+        "display": "flex",
+        "height": 175.94618225097656,
+        "width": 28.79340362548828,
+        "x": 290.7118225097656,
+        "y": 378.2899475097656
+      }
+    }
+  ],
+  "viewport": {
+    "height": 800,
+    "scrollWidth": 1405,
+    "width": 1422
+  }
+}

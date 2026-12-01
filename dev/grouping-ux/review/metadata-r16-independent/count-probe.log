@@ -1,0 +1,21 @@
+Exact source: /private/tmp/llw-m9-s6-metadata-r16-qx0d8i_4/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+Loading required package: shiny
+PASS initial header agrees with original seven-column prepared payload 
+PASS previewing two added columns leaves the applied header at seven 
+PASS one Apply refreshes the header to nine 
+PASS committed payload contains both selected metadata columns 
+PASS Apply preserves every original timestamp and row 
+PASS source payload and source-column header remain unchanged 
+PASS previewing a removed metadata step leaves the applied header at nine 
+PASS one subsequent Apply decreases the prepared header to eight 
+PASS decreased header agrees with the committed column removal 
+PASS dataset return reconstructs the same eight-column header 
+PASS Undo of the last applied removal restores the nine-column header 
+PASS source stays unchanged after decrease, dataset return and Undo 
+Independent count checks passed: 12 
+Completed. No source or data files changed.

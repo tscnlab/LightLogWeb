@@ -1,0 +1,15 @@
+{
+  "build": "m9-s6-combined-r8-8a64df5ca248",
+  "source": "/private/tmp/llw-m9-s6-combined-r8-0_hj34p3/source",
+  "index_sha256": "8a64df5ca248cf9f6b5e399c96c6850d6e0fb4b60a3ba9ff20919658b9d360c0",
+  "expected_index_sha256": "8a64df5ca248cf9f6b5e399c96c6850d6e0fb4b60a3ba9ff20919658b9d360c0",
+  "indexed_files": 189,
+  "mismatches": [],
+  "changed_from_r7": [
+    "R/m_prepare.R",
+    "R/preparation-columns-ui.R",
+    "R/preparation-columns.R",
+    "tests/testthat/test-preparation-columns.R"
+  ],
+  "checked_at": "2026-12-01T12:38:02.708094+00:00"
+}

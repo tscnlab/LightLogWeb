@@ -1,0 +1,787 @@
+{
+  "method": "Infrastructure consistency inventory only, not scientific or UI adjudication.",
+  "records": [
+    {
+      "capture": "01-entry",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1405,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "metadata_sha256": "9d6fb9ffbaa65a4f3a56bb6908e84be60164facaa4fd0ac81e7ce17a773228c6"
+    },
+    {
+      "capture": "02-real-main",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "15dcfc8a700d80975e269851c397c94d17f7cee5045641797cd9362446952bab"
+    },
+    {
+      "capture": "03-key-drag",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "eee3f700c9665aa10a10e59da57740101b4c9b4212cd235cc1c07e471f164255"
+    },
+    {
+      "capture": "04-real-preview",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "dc3680d7b76e5db9084dce06cc5467d381ababcaef0791efb8fb99a0ad15d625"
+    },
+    {
+      "capture": "05-main-before-apply",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "9afcb0d58684cbcb70d30ab86c2863c1a8b660301cbf6faa6cac9eacec2d34df"
+    },
+    {
+      "capture": "06-metrics-before-apply",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "bd57510ccfcffcdaf3bf141414f5fe78c36e0c3537e93641eaa944a2e5eda9aa"
+    },
+    {
+      "capture": "07-preview-return",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "63c48ca978a79ce243b53deec478a629f5c5ec66c65dd5773f9fea143507f1b5"
+    },
+    {
+      "capture": "08-real-applied",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "2d2f25491534fdb8e05fa3b25cfa9fae8bb39796942083ea3ea296ca1499261d"
+    },
+    {
+      "capture": "09-optional-participant",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "b1b25006f6491c4a8fe1c722e26bc3d81071b149b604a906ef6bb10826ad6fe1"
+    },
+    {
+      "capture": "10-current-default",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "4e78913797205977d79fdb0f99380cf7a358c39027cb5c2a749ae054c3984d09"
+    },
+    {
+      "capture": "11-unsaved-keyboard-delete",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "1102c4ec062d94864ab6ce9a9c358c49c9861c6ebfec32b437257f69619a2897"
+    },
+    {
+      "capture": "12-real-plot-draft",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "bcc8b873c0d9e9dbe0425602d6bf6c969d04516d81bae7cc1357a8fe8ba95c62"
+    },
+    {
+      "capture": "13-hourly-report",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "6948eb349eaed93d06deb6fdd697f74b9cdbc0d50bc46e6ebd5d30bdee6a49c8"
+    },
+    {
+      "capture": "14-regroup-before-coverage",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "4f9b7c4db585580e2a4ce4969d058b43c089e7da28dbde5fd9cb952084e55cb8"
+    },
+    {
+      "capture": "15-keyboard-order-restored",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "b7682e65b51a1950e6a6c2585060592bc58675142f00e9a1d8c372ce96cea59c"
+    },
+    {
+      "capture": "16-hourly-applied-group",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "d57d464a46e3d233dc9dfa363487c8953ab1d300a28bbe4493f9e60b64ab3219"
+    },
+    {
+      "capture": "17-hourly-applied-metrics",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "ab231db48baf5a58be3aa905b90a89c3c3ebfb3bf54d9495b0f83c7b259c0a1a"
+    },
+    {
+      "capture": "18-operation-chooser",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "8f4c017760aae08fd70b327d7f3b11fb2de48a63afc6eb67e2618a5b1eb71d48"
+    },
+    {
+      "capture": "19-threshold-save-mismatch",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "260474285f20415f4074fd441b74dcae841c25a663a5ffac17042530bee0fb84"
+    },
+    {
+      "capture": "19b-native-threshold-ready",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "e818571b8ae4b2a88ea774d9054ebb174aa4913a5181bc2d43fac7261318f9bf"
+    },
+    {
+      "capture": "19c-native-save-empty",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "95dcb9a6cab74790c55bdd7a2f1a93283fa73ea60513a04eca124da455606205"
+    },
+    {
+      "capture": "20-empty-preview-applied-group",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "3751e422c7986a2f19e145b31ef2a78915100ea16c5af4ca369401de82ac0e58"
+    },
+    {
+      "capture": "21-empty-preview-applied-metrics",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "5d841529fe2383db382191adb417e9a0ba2871261e81f7434b1de0ee3fdf9d4b"
+    },
+    {
+      "capture": "22-empty-apply-blocked",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "30c080bf1b62994f275966b5a15109317e34b8fff90604a8d8dc7407eb930b70"
+    },
+    {
+      "capture": "23-empty-undo-recovered",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "9d18e091b2ba8272b70ca37c0f4bd69c7b6f970d133b37a96896a0e4886e7e92"
+    },
+    {
+      "capture": "24-real-form-return",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "2b9f94e8183a011783d40b56777a048bf853e49ba80762c8b2faed181b505daa"
+    },
+    {
+      "capture": "25-real-plot-return",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "5cb8ff12a94a1bcb03d941a04cfd462aa6d7f5dbb58f8afbd5fdcdda5071e0bf"
+    },
+    {
+      "capture": "26-real-visualize-return",
+      "url": "http://127.0.0.1:7500/?session=review-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1366,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "6311b04f1fe027c647c5169a1e26b6ff07776c31650d1d77bdd43728c567fe92"
+    },
+    {
+      "capture": "27-native-first-add-chooser",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "d7926b68d73b99764723c2487248de9830da0bfe27a7fa78a03553178c037640"
+    },
+    {
+      "capture": "28-native-first-add-form",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "22e1d292ca4f6487df92a5706958b67aa6af0fad6c259df46400562a22f10ad5"
+    },
+    {
+      "capture": "29-native-first-add-result",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "0c0fa876763517ed324d2b4422bee07bae731daa61324222ee1be93093f4271f"
+    },
+    {
+      "capture": "30-native-first-add-settled",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "cd14dbaa17606eca993862c7bf415a686883596a9a1f73b874e806436c57fc27"
+    },
+    {
+      "capture": "31-empty-source-group",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "dfcd82b6e82ae6a940ce91b03ac35bf3bd03070e8bedff8a40fb00a461976084"
+    },
+    {
+      "capture": "32-empty-source-prepare",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "24c5836f5a2a4f4e508a9c18da4fc0a1ebb93f0c2b7a817ccb20e9824669f0d0"
+    },
+    {
+      "capture": "33-empty-source-metrics",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "7d08f6957fae5f340b536a3f258618774aeef2764893fbe5dde949fe4047ef53"
+    },
+    {
+      "capture": "34-narrow-empty-group",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "10d7a14ae0709b49d0dd0ed6d7fd22bb1f3954dd262480a0b5422a614b8c8386"
+    },
+    {
+      "capture": "35-narrow-group-sidebar-closed",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "d622233a80bdcfa63dc1ecb69fa598bd99851d80071c2392a6d6f46648208bc8"
+    },
+    {
+      "capture": "36-narrow-plot-draft",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "07d3614b8f9fd7427074a4da4e40dedb90ece4ae5bf035a7b7eefe51b6ba6498"
+    },
+    {
+      "capture": "37-narrow-plot-applied",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "3a962dfd7ccdadc8f816e6ca5470426c307b3fadb81d522bb6d9ba298e377b32"
+    },
+    {
+      "capture": "38-narrow-prepare-empty",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "9ebdf6181a62e9487d9982c3f98af4109cc6bd6fe7b5f02f311498bc967a1275"
+    },
+    {
+      "capture": "39-created-variable-form",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "60a33d92acd2c834d7da4d077359f03bab77c9c0c02ebcc60d1761833e8bf6ec"
+    },
+    {
+      "capture": "40-created-variable-saved",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "7e47031ef061e87a37e7bafd3e6b8e25654008db7f0e6ebcd9eb039286d6586b"
+    },
+    {
+      "capture": "41-created-coverage-default",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1350,
+        "height": 768,
+        "width": 1366
+      },
+      "files_present": true,
+      "metadata_sha256": "7cc00e395b06831a6e701451fbd5ee31bf6cb461ed32dbb9b48512c889e1d4c3"
+    },
+    {
+      "capture": "42-narrow-coverage-focus",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "dfc5582c293fea63ae5d05847cc91cb3731a844cf8ace0b09277e43bbe6287e5"
+    },
+    {
+      "capture": "43-narrow-coverage-reverse-tab",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "63edcf08030da88231ab2bfd42721703978403a28a33cc1e8f047aa93b6017a5"
+    },
+    {
+      "capture": "44-invalid-epoch",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "f851c4cc0d68526a8ce46287652ceff6f09b6cdf6fe1f36a38a3ca8ba8492731"
+    },
+    {
+      "capture": "45-invalid-epoch-native",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "ea196dc42ccd6b7dc8d6c56f26de2cf7bb3361ab486e30de9eb2560f9e95e772"
+    },
+    {
+      "capture": "46-epoch-corrected",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "8019813fca8cbc95b43206ca8a859458155f6f5eae825e4182ec811e2fee2921"
+    },
+    {
+      "capture": "47-keyboard-coverage-save",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "eccc567530339ce0bb416447025656c26a129de54d1b9514a8da83f225748a1e"
+    },
+    {
+      "capture": "48-created-coverage-settled",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "9e1a732ae407e181d248561816463d77ee0ca244583a9d5ecdaac1cf140513cd"
+    },
+    {
+      "capture": "49-390-coverage-actions",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 373,
+        "height": 800,
+        "width": 390
+      },
+      "files_present": true,
+      "metadata_sha256": "ec2f4ae75e0aa849992ad4c31aeeeb8b7d389b061c2507b808d97c60b8cf04b0"
+    },
+    {
+      "capture": "50-390-group-keys",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 373,
+        "height": 800,
+        "width": 390
+      },
+      "files_present": true,
+      "metadata_sha256": "4159b113c23e82dfa5f6a0d7c08257e010ca0a4076fd58528ffbb113c0e81363"
+    },
+    {
+      "capture": "51-390-group-save-reachable",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 373,
+        "height": 800,
+        "width": 390
+      },
+      "files_present": true,
+      "metadata_sha256": "4e3e1877a25b5db3321a59e6e64e7593fd824e6048986178fd471c9f61a7604f"
+    },
+    {
+      "capture": "52-320-group-keys",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "78d69b0b640096e7bb4d81dd1de2d9c17562b9acff883ebb6c17e423a19b496c"
+    },
+    {
+      "capture": "53-320-group-save-reachable",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "7dbc07c0895f0737883bc4149ea7c6e7fe6b2dcf496c4ed81ce0dc2649e7d545"
+    },
+    {
+      "capture": "54-narrow-hourly-left",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "44cadca2fa6e71b45d9be7eadd5ba72fd4a8395b74cd0062eb6aedd3ed40d90b"
+    },
+    {
+      "capture": "55-narrow-hourly-hour-column",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "5d75bbb6c0ff86fa76f84aa94299b52da3f0e740912786bc1d93087f87c987bb"
+    },
+    {
+      "capture": "56-narrow-hourly-10-11",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "74aba70448149ad3927f5af3eae8af4eee850da7ea1795e97c8b8f6b977cbda6"
+    },
+    {
+      "capture": "57-narrow-hour-labels",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "ef0967cbac9c5b37351ab9a2e458b4d2da44978fb9909e17cbb97a9a55016c85"
+    },
+    {
+      "capture": "58-narrow-hour-results",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "142cd496875eb894195437061f38c50a17f61a74edee43165ef686ca3ed0c27d"
+    },
+    {
+      "capture": "59-wide-hourly-report",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1583,
+        "height": 1000,
+        "width": 1600
+      },
+      "files_present": true,
+      "metadata_sha256": "9dcaac2833fb79f3d260987b08ec0fb561de3fcb1ad627f8fd706ace923a8d62"
+    },
+    {
+      "capture": "60-wide-expanded-report",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1583,
+        "height": 1000,
+        "width": 1600
+      },
+      "files_present": true,
+      "metadata_sha256": "bc335dd377dd1aa1c4a82e84d9f1aebc6bccd9d61be89ce047ef80f79c8d89ee"
+    },
+    {
+      "capture": "61-320-populated-keys",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 303,
+        "height": 800,
+        "width": 320
+      },
+      "files_present": true,
+      "metadata_sha256": "a083fb4fabcfa57913c74653c6dd530676927ab09898f0aec380a3e73aaa2a48"
+    },
+    {
+      "capture": "62-viewport-reset",
+      "url": "http://127.0.0.1:7500/?session=review-native-first-add",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1405,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "metadata_sha256": "7985c942f59875c728210548c10a5d5e5fb41a199a237cc0f496405d116efea3"
+    },
+    {
+      "capture": "63-owner-entry",
+      "url": "http://127.0.0.1:7500/?session=owner-s3-r2",
+      "title": "LightLogWeb \u00b7 Ordered grouping m9-s3-r2-8f2e41f80549",
+      "viewport": {
+        "documentWidth": 1405,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "metadata_sha256": "5e137a71d11e165993f1dfbdd992858b78d8611c52db173c72bdcbf43fd523d6"
+    }
+  ],
+  "wrong_origin": [],
+  "wrong_identity": []
+}

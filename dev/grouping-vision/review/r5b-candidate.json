@@ -1,0 +1,15 @@
+{
+  "build": "m9-s1-r5b-cc29dd3115c6",
+  "frozen_source": "/private/tmp/llw-m9-s1-r5b-233gq8od/source",
+  "source_index_sha256": "cc29dd3115c61ed9379bad9a0229e9f9017f43efc464c0f79d0745a2b3df401d",
+  "url": "http://127.0.0.1:7489/",
+  "baseline": "dev a13bce7",
+  "review": "pending final correction re-review",
+  "R_library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "sortable": "0.6.0",
+  "production_changes": false,
+  "changes_since_r5": [
+    "vision-model.R: pooled plot explanation states main grouping unchanged",
+    "programmer-verification.md: current programmer evidence"
+  ]
+}

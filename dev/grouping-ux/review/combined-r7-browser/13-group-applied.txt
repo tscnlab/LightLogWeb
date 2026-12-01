@@ -1,0 +1,151 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-combined-r7-7650abe0e367
+  - text:                      +                                    =                                    +   ▸   
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only" [checked]
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys"
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 2 groups
+      - paragraph: Participant → Local date
+      - paragraph: "Participant: 2 · Local date: 1"
+      - paragraph: "Observed combinations at each level: 2 → 2"
+      - paragraph: "Rows per group: 48–48; median 48."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - strong: Plot default
+      - strong: 2 groups
+      - paragraph: Participant
+      - paragraph: "Participant: 2"
+      - paragraph: "Observed combinations at each level: 2"
+      - paragraph: "Rows per group: 48–48; median 48."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph:
+        - strong: 96 rows retained
+      - paragraph: 2 known participants, 1 distinct calendar dates and 2 participant-days.
+      - paragraph: "Date range: 2026-03-20 to 2026-03-20"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 2 observed groups":
+        - table "First 2 observed groups":
+          - caption: First 2 observed groups
+          - rowgroup:
+            - row "Participant Local date Rows":
+              - columnheader "Participant"
+              - columnheader "Local date"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "P1 2026-03-20 48":
+              - cell "P1"
+              - cell "2026-03-20"
+              - cell "48"
+            - row "P2 2026-03-20 48":
+              - cell "P2"
+              - cell "2026-03-20"
+              - cell "48"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · variables and metadata
+  - combobox "Offline example"
+  - strong: Synthetic · variables and metadata
+  - paragraph: 96 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Search field, source, table or example…
+- log:
+  - generic: P1 | F1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Effective (including edits)
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · variables and metadata
+- log
+- log
+- log
+- log:
+  - generic: Example study · Participants · Cohort · [Morning, Evening]
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

@@ -1,0 +1,16 @@
+{
+  "name": "03-layer-keeps-name",
+  "actions": "Custom sex_for_review preserved when switching the same field to Original source",
+  "tab": "30",
+  "url": "http://127.0.0.1:7534/?session=independent-metadata-r15",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r15-151e7deeffbf",
+  "time": "2026-12-01T15:21:03.987Z",
+  "state": {
+    "field": "metadata_daea4ab67a5c5aae11b060ebddef3d5ff2ddff49c39ac0b62a02c4581db4195e",
+    "height": 800,
+    "layer": "source",
+    "name": "sex_for_review",
+    "scrollY": 430,
+    "width": 1422
+  }
+}

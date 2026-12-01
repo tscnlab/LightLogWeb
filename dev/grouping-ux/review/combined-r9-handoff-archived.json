@@ -1,0 +1,102 @@
+{
+  "milestone": 9,
+  "slice": 6,
+  "checkpoint": "combined_grouping_journey_and_measurement_steps",
+  "date": "2026-12-01",
+  "status": "independently_reviewed_awaiting_owner_check",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s6-combined-r9-9e8udnnq",
+    "source": "/private/tmp/llw-m9-s6-combined-r9-9e8udnnq/source",
+    "build": "m9-s6-combined-r9-aefd7e1294a5",
+    "index_sha256": "aefd7e1294a59b7eebd0a3bc7c392dd34c4be7bb673dae4c80b2cdd4b2cf4c33",
+    "files": 189,
+    "port": 7527,
+    "status": "independently_accepted_for_owner_prototype_check"
+  },
+  "owner_url": "http://127.0.0.1:7527/?session=owner-s6-combined-r9-20261201",
+  "scope": [
+    "Before/After membership follows Comparison and day, with overlap and bounded dense display",
+    "Show groups spacing and context-bound exact group search",
+    "Bounded session comparison cache for participant/day switches",
+    "Choose variables with required-column protection and effective metadata",
+    "Add photoperiod using recording-qualified metadata or explicit locations",
+    "Add metadata using searchable M7 source/effective catalog and safe joins"
+  ],
+  "required_next_checkpoints": [
+    "Owner review of expanded Slice6 prototype",
+    "R17: hide execution group columns in Preview sample",
+    "R18: make Only-step color wording follow Show groups",
+    "Owner-accepted production integration and final Slice6 gates"
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s6-combined-r9-9e8udnnq/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-grouping-ux-app.R",
+      "7527",
+      "m9-s6-combined-r9-aefd7e1294a5"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 28011,
+    "runtime_status": "running",
+    "pid": 96361,
+    "server_log": "/private/tmp/llw-m9-s6-combined-r9-9e8udnnq/server.log"
+  },
+  "verification": {
+    "record": "dev/grouping-ux/review/combined-r9-programmer-verification.md",
+    "columns_assertions": 61,
+    "group_preview_assertions": 87,
+    "real_worker_tests": "passed after authorized local-socket rerun",
+    "expected_cancellation_warnings": 3,
+    "browser_console_errors": 0,
+    "full_project_check": "deferred until prototype direction accepted"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_owner_check_of_combined_prototype",
+    "report": "dev/grouping-ux/review/combined-r9-report.md",
+    "source_audit": "dev/grouping-ux/review/combined-r9-independent-source-audit.json",
+    "method": "Independent source/R review and reviewer-directed operator-assisted browser evidence",
+    "open_checkpoint_blockers": 0,
+    "nonblocking_followups": [
+      "M9-S6-UX-R17",
+      "M9-S6-UX-R18"
+    ]
+  },
+  "performance": {
+    "independent_worker_median_seconds": {
+      "fresh": 1.957,
+      "cached": 0.125
+    },
+    "cache_MiB": 21.57,
+    "live_date_switch_seconds_including_observation": 1.065,
+    "participant_live_latency": "not claimed; completion predicate inconclusive",
+    "record": "dev/grouping-ux/review/combined-r9-report.md"
+  },
+  "owner_entry": {
+    "tab": "21",
+    "url": "http://127.0.0.1:7527/?session=owner-s6-combined-r9-20261201",
+    "build": "m9-s6-combined-r9-aefd7e1294a5",
+    "fixture": "IZTECH \u00b7 3 participants",
+    "rows": 27360,
+    "groups": 22,
+    "unmodified": true,
+    "geometry": {
+      "height": 800,
+      "width": 1422
+    },
+    "evidence": "dev/grouping-ux/review/combined-r9-browser/10-owner-entry.json"
+  },
+  "preserved_owner_sessions": [
+    "http://127.0.0.1:7523/?session=owner-s6-sidebar-r6-20261201",
+    "http://127.0.0.1:7518/?session=programmer-s6-preview",
+    "http://127.0.0.1:7521/?session=independent-s6-preview-r4",
+    "http://127.0.0.1:7517/?session=owner-s6-editor-r2-20261130",
+    "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+    "http://127.0.0.1:7512/?session=owner-s5-r4-restart-20261130"
+  ],
+  "previous_handoff": "dev/grouping-ux/review/preview-r6-handoff-archived.json",
+  "owner_checks": "dev/grouping-ux/owner-checks.md",
+  "slice_closed": false
+}

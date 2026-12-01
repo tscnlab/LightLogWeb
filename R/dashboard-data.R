@@ -188,10 +188,21 @@ dashboard_recipe_summary <- function(record) {
 }
 
 dashboard_grouping_summary <- function(record) {
+  if (!is.null(record$analysis_settings$initial_grouping) ||
+      any(vapply(record$recipe$steps, function(step) isTRUE(step$enabled) &&
+        step$type == "grouping", logical(1)))) {
+    spec <- grouping_applied_spec(record)
+    return(list(state = if (length(spec$keys)) "active" else "empty",
+      label = if (length(spec$keys)) "Grouping active" else "One pooled group",
+      detail = grouping_path(spec)))
+  }
   grouping <- record$analysis_settings$active_grouping %||%
     record$analysis_settings$grouping %||%
     NULL
   empty <- is.null(grouping) || length(grouping) == 0L
+  if (is.null(grouping))
+    return(list(state = "legacy", label = "Legacy grouping",
+      detail = "Source grouping is retained. Apply a grouping step in Prepare to define metric groups."))
   if (empty) {
     return(list(
       state = "empty",

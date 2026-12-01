@@ -1,0 +1,17 @@
+{
+  "build": "m9-s1-r6-c3e0bf0086c4",
+  "frozen_source": "/private/tmp/llw-m9-s1-r6-3p8qng5b/source",
+  "source_index_sha256": "c3e0bf0086c4ad3b04815004c602faab2aedfa63fd159120b090956b7ec0c3bb",
+  "url": "http://127.0.0.1:7491/",
+  "baseline": "dev a13bce7",
+  "review": "pending independent focused review",
+  "R_library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "sortable": "0.6.0",
+  "production_changes": false,
+  "scope": [
+    "inline Add key",
+    "per-key trash buttons; selected-key row removed",
+    "custom display keys seed applied main on mode entry",
+    "remove Group revision label beside Prepare link"
+  ]
+}

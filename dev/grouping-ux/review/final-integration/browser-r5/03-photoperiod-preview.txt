@@ -1,0 +1,280 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group main_nav
+			5 tab (selectable, settable, boolean) Import, Value: 0
+			6 tab (selectable, settable, boolean) GLC Import, Value: 0
+			7 tab (selectable, settable, boolean) Dashboard, Value: 0
+			8 tab (selected, settable, boolean) Prepare, Value: 1
+			9 tab (selectable, settable, boolean) Group, Value: 0
+			10 tab (selectable, settable, boolean) Metadata, Value: 0
+			11 tab (selectable, settable, boolean) Append, Value: 0
+			12 text Interface color mode
+			13 button Switch from light to dark mode
+	14 container
+		15 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		16 text Main content
+		238 container Prepare the selected dataset
+			239 container Description: Prepare dataset, ID: prepare-flow_root
+				240 container
+					241 heading Prepare your data, Value: 2
+						242 text Prepare your data
+					292 text Build a recipe. Review its effect. Apply when ready.
+				244 container prepare-heading
+					293 text WORKING DATASET
+					294 text IZTECH · stored participant metadata
+					295 text 192 source rows · 7 variables 192 prepared rows · 7 variables
+				247 container Recipe workspace
+					248 heading list-check icon Your recipe, Value: 3
+						249 container list-check icon
+							936 text 
+						251 text Your recipe
+					574 container prepare-recipe_list
+						893 text 2 saved step(s) · 2 enabled
+						894 text Select a step to show its actions. Drag its category icon to reorder.
+					252 button Original data, show recipe help
+						253 container database icon
+							937 text 
+						255 text Original data
+						256 container circle-info icon
+							938 text 
+					939 Description: Select a step to edit, ID: prepare-selected_step
+						940 text Select a step to edit
+						941 container prepare-recipe_order
+							942 container Actions for step 1
+								943 checkbox Description: Step 1 enabled, Value: 1, ID: prepare-recipe_toggle_step_id1159f3ba9d6ce
+									944 container square-check icon
+										945 text 
+							946 container
+								947 radio button (settable, integer, opacity: 0) Description: 1. Choose variables: required variables only Preview, Value: 0
+								948 text 1. Choose variables: required variables only Preview
+							949 container Actions for step 2
+								950 button Description: Edit step 2, ID: prepare-recipe_edit_step_id1159f15480f19
+									951 container gear icon
+										952 text 
+								953 button Description: Move step 2 earlier, ID: prepare-recipe_up_step_id1159f15480f19
+									954 container arrow-up icon
+										955 text 
+								956 button (disabled) Description: Move step 2 later, ID: prepare-recipe_down_step_id1159f15480f19
+									957 container arrow-down icon
+										958 text 
+								959 button Description: Remove step 2, ID: prepare-recipe_remove_step_id1159f15480f19
+									960 container trash-can icon
+										961 text 
+								962 checkbox Description: Step 2 enabled, Value: 1, ID: prepare-recipe_toggle_step_id1159f15480f19
+									963 container square-check icon
+										964 text 
+							965 container
+								966 radio button (settable, integer, opacity: 0) Value: 1, Description: 2. Add photoperiod: metadata coordinates · 6 degrees Preview 5 → 9 variables · 4 added · 0 removed · 192 rows unchanged
+								967 text 2. Add photoperiod: metadata coordinates · 6 degrees Preview 5 → 9 variables · 4 added · 0 removed · 192 rows unchanged
+					258 button plus icon Add step, ID: prepare-flow_add
+						259 container plus icon
+							968 text +
+						261 text Add step
+					262 button chart-line icon Review result, ID: prepare-flow_result
+						263 container chart-line icon
+							969 text 
+						265 text Review result
+					266 button (collapsed) Recipe actions, Secondary Actions: Expand
+						267 text Recipe actions
+				970 text Preview is ready. Review the comparison before Apply.
+				803 container tab-7012-3
+					804 container
+						805 heading Add photoperiod, Value: 3, ID: prepare-flow_heading_edit
+							924 text Add photoperiod
+						925 text EDIT STEP 2
+						808 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							809 container arrows-rotate icon
+								971 text 
+							811 text Change operation
+						812 container tab-2458-3
+							813 text Where are the observations recorded?
+							814 container
+								815 text Use metadata coordinates
+								816 combo box (collapsed) Where are the observations recorded?, Secondary Actions: Expand
+							817 text Twilight boundary
+							818 container
+								819 text Civil · 6°
+								820 combo box (collapsed) Twilight boundary, Secondary Actions: Expand
+							821 text Column prefix (optional)
+							822 text field (settable) Column prefix (optional), ID: prepare-photo_add_prefix
+							972 text 6 of 6 source recording identities have a location. tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Source metadata
+							823 text Adds dawn, dusk, photoperiod length and day/night state. Coordinates are matched by source and recording identity. Missing or conflicting locations need an explicit fallback.
+							824 button (collapsed) How this step works, Secondary Actions: Expand
+								825 text How this step works
+						826 container clock icon
+							973 text 
+						828 text Time zone entering this step: Europe/Istanbul
+						929 text Saved in your recipe.
+					830 container
+						930 button pen icon Save changes and preview, ID: prepare-save_step
+							931 container pen icon
+								974 text 
+							933 text Save changes and preview
+						831 button plus icon Save as another step, ID: prepare-save_new
+							832 container plus icon
+								975 text +
+							935 text Save as another step
+						835 button (disabled) Discard changes, ID: prepare-new_step
+				836 container Recipe preview
+					837 container
+						838 heading chart-line icon Recipe preview, Value: 3
+							839 container chart-line icon
+								976 text 
+							841 text Recipe preview
+						842 text Save a step to refresh. Apply when ready.
+						843 button Apply, ID: prepare-apply
+					844 button expand icon Expand preview, ID: prepare-flow_expand
+						845 container expand icon
+							977 text 
+						847 text Expand preview
+					848 container
+						978 button (collapsed) ▸ Grouping after this recipe 6 groups, Secondary Actions: Expand
+							979 text ▸
+							980 text Grouping after this recipe
+							981 text 6 groups
+						982 container prepare-impact_summary
+							983 text Rows retained
+							984 text 192
+							985 text from 192 source rows
+							986 text Rows removed
+							987 text 0
+							988 text 0% of source rows
+							989 text Participants
+							990 text 5
+							991 text of 5 in source
+							992 container
+								993 text Variables: 7 → 9  · Whole recipe · 4 added · 2 removed
+							994 button (collapsed) Variable changes, Secondary Actions: Expand
+								995 text Variable changes
+						996 tab group
+							997 tab (selected, settable, boolean) Plot, Value: 1
+							998 tab (selectable, settable, boolean) Variable history, Value: 0
+							999 tab (selectable, settable, boolean) Measures, Value: 0
+							1000 tab (selectable, settable, boolean) Source sample, Value: 0
+							1001 tab (selectable, settable, boolean) Preview sample, Value: 0
+						1002 container tab-2443-1
+							1003 text Dashboard focus: MEDI
+							1004 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								1005 container sliders icon
+									1006 text 
+								1007 text  Comparison and day
+							1008 Description: Plot view, ID: prepare-plot_layout
+								1009 text Plot view
+								1010 container
+									1011 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									1012 text Overlay
+								1013 container
+									1014 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									1015 text Split view
+							1016 container
+								1017 checkbox (settable, integer) Description: Show groups, Value: 0, ID: prepare-show_groups
+								1018 text Show groups
+							1019 image Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 32 source rows removed; 0 retained MEDI values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. Dashboard focus: MEDI 
+						1020 button (collapsed) Preview details, Secondary Actions: Expand
+							1021 text Preview details
+					892 text Grey source · Teal preview · Symlog, threshold 1
+		133 container bslib-sidebar-3454
+			134 text Session datasets
+			135 heading Session datasets, Value: 2
+				136 text Session datasets
+			189 datasets-dataset_select
+				190 container
+					191 radio button (settable, integer) Description: IZTECH · stored participant metadata, Value: 1
+					192 text IZTECH · stored participant metadata
+				193 container
+					194 radio button (settable, integer) Description: IZTECH · 3 participants, Value: 0
+					195 text IZTECH · 3 participants
+				196 container
+					197 radio button (settable, integer) Description: Synthetic · variables and metadata, Value: 0
+					198 text Synthetic · variables and metadata
+				199 container
+					200 radio button (settable, integer) Description: Synthetic · several keys together, Value: 0
+					201 text Synthetic · several keys together
+				202 container
+					203 radio button (settable, integer) Description: Synthetic · repeated and overlapping groups, Value: 0
+					204 text Synthetic · repeated and overlapping groups
+				205 container
+					206 radio button (settable, integer) Description: Synthetic · many short groups, Value: 0
+					207 text Synthetic · many short groups
+				208 container
+					209 radio button (settable, integer) Description: Synthetic · 25-hour day, Value: 0
+					210 text Synthetic · 25-hour day
+				211 container
+					212 radio button (settable, integer) Description: Synthetic · shared solar settings, Value: 0
+					213 text Synthetic · shared solar settings
+				214 container
+					215 radio button (settable, integer) Description: Synthetic · numeric boundaries, Value: 0
+					216 text Synthetic · numeric boundaries
+				217 container
+					218 radio button (settable, integer) Description: Synthetic · factor combinations, Value: 0
+					219 text Synthetic · factor combinations
+				220 container
+					221 radio button (settable, integer) Description: Synthetic · filter to one source unit, Value: 0
+					222 text Synthetic · filter to one source unit
+				223 container
+					224 radio button (settable, integer) Description: Empty source · configured keys, Value: 0
+					225 text Empty source · configured keys
+				226 container
+					227 radio button (settable, integer) Description: Legacy recipe with source groups, Value: 0
+					228 text Legacy recipe with source groups
+			137 heading Add datasets, Value: 3
+				138 text Add datasets
+			139 text Ready-to-use example
+			140 container
+				141 text LightLogR test data (small)
+				142 combo box (collapsed) Ready-to-use example, Secondary Actions: Expand
+			143 button flask icon Load selected example, ID: datasets-load_example
+				144 container flask icon
+					1022 text 
+				146 text Load selected example
+			147 button file-import icon Start new import, ID: datasets-import_newdata
+				148 container file-import icon
+					1023 text 
+				150 text Start new import
+			151 text Examples are session copies. The import workflow remains available for new files whenever you need it.
+			152 heading Dataset actions, Value: 3
+				153 text Dataset actions
+			154 button code-merge icon Append datasets, ID: datasets-append_datasets
+				155 container code-merge icon
+					1024 text 
+				157 text Append datasets
+			158 button magnifying-glass icon Explore metadata, ID: datasets-explore_metadata
+				159 container magnifying-glass icon
+					1025 text 
+				161 text Explore metadata
+			162 button file-signature icon Rename dataset, ID: datasets-rename_dataset
+				163 container file-signature icon
+					1026 text 
+				165 text Rename dataset
+			166 button copy icon Duplicate dataset, ID: datasets-duplicate_dataset
+				167 container copy icon
+					1027 text 
+				169 text Duplicate dataset
+			170 button rotate-left icon Reset pre-processed data, ID: datasets-reset_dataset
+				171 container rotate-left icon
+					1028 text 
+				173 text Reset pre-processed data
+			174 button trash icon Delete dataset, ID: datasets-delete_dataset
+				175 container trash icon
+					1029 text 
+				177 text Delete dataset
+			229 container datasets-selected_summary
+				230 text Selected dataset
+				231 text 192 rows | 5 participant(s)
+				232 text Source: derived_glc_fixture | Zone: Europe/Istanbul
+				233 text Primary: Melanopic equivalent daylight illuminance [MEDI] · lx
+				234 text Metadata: Immutable source
+				235 text No recorded warnings
+			178 text  Session data are kept only for this browser session.
+		179 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		180 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	236 text MELIDOS_IZTECH_S005
+	431 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	573 text Drop everything unnecessary
+	237 text Offline production integration m9-final-r5-12de90fd6c4e
+	432 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Age · [27, 24]
+
+The focused UI element is 831 button plus icon Save as another step, ID: prepare-save_new

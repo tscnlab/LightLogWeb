@@ -1,0 +1,113 @@
+{
+  "milestone": 9,
+  "slice": 6,
+  "checkpoint": "compact_step_actions_with_preview_and_metadata_refinements",
+  "date": "2026-12-01",
+  "status": "independently_reviewed_awaiting_owner_check",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s6-sidebar-r14-v__30p6d",
+    "source": "/private/tmp/llw-m9-s6-sidebar-r14-v__30p6d/source",
+    "build": "m9-s6-sidebar-r14-92dbe40ac94d",
+    "index_sha256": "92dbe40ac94dd2dcd8c9a1b0041e93dbec2353c72c4a90b7c6651ea054251c3b",
+    "files": 190,
+    "port": 7533,
+    "status": "independently_accepted_for_owner_prototype_check"
+  },
+  "owner_url": "http://127.0.0.1:7533/?session=owner-s6-sidebar-r14-20261201",
+  "scope": [
+    "Use two-column selected-step actions when the recipe card is at least28rem wide; retain one-column narrow cards",
+    "Remove the divider beneath preview pills and place the membership strip before the Source/After cards",
+    "Keep controls and recipe totals visible while participant/day views update; preserve the latest selection",
+    "Show variable counts and added/removed names alongside row summaries",
+    "Default metadata names to the selected raw field while preserving custom and saved names",
+    "Preload the existing stored IZTECH participant metadata excerpt",
+    "Exclude generated execution columns from Preview sample while retaining original user columns"
+  ],
+  "required_next_checkpoints": [
+    "Owner review of the refined Slice 6 prototype",
+    "R18: make Only-step color wording follow Show groups",
+    "Owner-accepted production integration and final Slice 6 gates"
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s6-sidebar-r14-v__30p6d/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-grouping-ux-app.R",
+      "7533",
+      "m9-s6-sidebar-r14-92dbe40ac94d"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 25739,
+    "runtime_status": "running",
+    "pid": 18905,
+    "server_log": "/private/tmp/llw-m9-s6-sidebar-r14-v__30p6d/server.log"
+  },
+  "verification": {
+    "record": "dev/grouping-ux/review/sidebar-r14-programmer-verification.md",
+    "focused_and_module_assertions": 273,
+    "failures": 0,
+    "warnings": 0,
+    "skipped_tests": 1,
+    "skip_reason": "worker socket unavailable in the test sandbox",
+    "worker_supplement": "Independent real-worker queue/rejection probes and the live R13 browser journey passed",
+    "earlier_unchanged_columns_assertions": 61,
+    "earlier_unchanged_flow_assertions": 65,
+    "browser_console_errors": 0,
+    "full_project_check": "deferred until prototype direction accepted",
+    "prior_behavior_record": "dev/grouping-ux/review/feedback-r13-programmer-verification.md",
+    "current_delta": "CSS only; accepted R13 behavior checks carry forward; focused responsive, keyboard and drag browser checks passed"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_owner_check_of_compact_action_refinement",
+    "report": "dev/grouping-ux/review/sidebar-r14-report.md",
+    "source_audit": "dev/grouping-ux/review/sidebar-r14-source-audit.json",
+    "method": "Independent source/R review and reviewer-directed operator-assisted browser evidence",
+    "open_checkpoint_blockers": 0,
+    "closed_findings": [
+      "M9-S6-UX-R17",
+      "M9-S6-UX-R19",
+      "M9-S6-UX-R20"
+    ],
+    "nonblocking_followups": [
+      "M9-S6-UX-R18"
+    ],
+    "prior_feedback_report": "dev/grouping-ux/review/feedback-r13-report.md"
+  },
+  "performance": {
+    "current_claim": "View updates preserve the preview shell and latest selection; no new latency benchmark claimed",
+    "previous_benchmark_record": "dev/grouping-ux/review/combined-r9-report.md"
+  },
+  "owner_entry": {
+    "tab": "29",
+    "url": "http://127.0.0.1:7533/?session=owner-s6-sidebar-r14-20261201",
+    "build": "m9-s6-sidebar-r14-92dbe40ac94d",
+    "fixture": "IZTECH \u00b7 stored participant metadata",
+    "rows": 192,
+    "variables": 7,
+    "groups": 6,
+    "unmodified": true,
+    "geometry": {
+      "height": 800,
+      "scrollWidth": 1405,
+      "scrollY": 0,
+      "width": 1422
+    },
+    "evidence": "dev/grouping-ux/review/sidebar-r14-browser/11-owner-entry.json"
+  },
+  "preserved_owner_sessions": [
+    "http://127.0.0.1:7532/?session=owner-s6-feedback-r13-20261201",
+    "http://127.0.0.1:7527/?session=owner-s6-combined-r9-20261201",
+    "http://127.0.0.1:7523/?session=owner-s6-sidebar-r6-20261201",
+    "http://127.0.0.1:7518/?session=programmer-s6-preview",
+    "http://127.0.0.1:7521/?session=independent-s6-preview-r4",
+    "http://127.0.0.1:7517/?session=owner-s6-editor-r2-20261130",
+    "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+    "http://127.0.0.1:7512/?session=owner-s5-r4-restart-20261130"
+  ],
+  "previous_handoff": "dev/grouping-ux/review/feedback-r13-handoff-archived.json",
+  "owner_checks": "dev/grouping-ux/owner-checks.md",
+  "slice_closed": false,
+  "responsive_trigger": "28rem recipe-container width is a proxy for short wide cards, not a measured50% content-height ratio"
+}

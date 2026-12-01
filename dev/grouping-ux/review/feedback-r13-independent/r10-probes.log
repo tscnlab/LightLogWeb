@@ -1,0 +1,32 @@
+Runtime: R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+
+Visible whole-recipe columns:
+$retained
+[1] "Id"            "Datetime"      "MEDI"          "file_group_id"
+
+$removed
+[1] "temperature"          "state"                "date.for.photoperiod"
+
+$added
+[1] "dawn"              "dusk"              "photoperiod"       "photoperiod.state" "cohort"           
+
+  variables_before variables_after variables_added variables_removed before after
+1                7               4               0                 3     96    96
+2                4               8               4                 0     96    96
+3                8               9               1                 0     96    96
+
+No-op grouping retains explicit user prefix column: TRUE 
+
+Stored IZTECH rows: 192 finite MEDI: 32 metadata fields: 41 
+Loading required package: shiny
+
+Custom name equal to next field remains at first switch: TRUE 
+Updates after switching back with custom cohort: participant_sex 
+Custom name was overwritten: TRUE 
+Saved raw name overwritten after deliberate field change: TRUE 
+
+Completed independent read-only probes.

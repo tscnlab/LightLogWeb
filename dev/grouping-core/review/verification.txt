@@ -1,0 +1,58 @@
+R version 4.6.1 (2026-06-24) 
+dplyr 1.2.1 
+shiny 1.14.0 
+bslib 0.11.0 
+sortable 0.6.0 
+jsonlite 2.0.0 
+testthat 3.3.2 
+LightLogR 0.10.3 
+Input: sha256:939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8 
+IZTECH · 3 participants rows 27360 groups 19 participants 3 dates 13 participant-days 19 missing ID 0 missing time 0 
+  participant days
+1 IZTECH_S001    7
+2 IZTECH_S002    6
+3 IZTECH_S003    6
+         key groups
+1   day_type      2
+2 local_date     13
+IZTECH · 1 participant rows 10080 groups 7 participants 1 dates 7 participant-days 7 missing ID 0 missing time 0 
+  participant days
+1 IZTECH_S001    7
+         key groups
+1   day_type      2
+2 local_date      7
+Empty prepared dataset rows 0 groups 0 participants 0 dates 0 participant-days 0 missing ID 0 missing time 0 
+[1] participant days       
+<0 rows> (or 0-length row.names)
+         key groups
+1   day_type      0
+2 local_date      0
+Synthetic · missing keys and calendar boundaries rows 8 groups 5 participants 2 dates 3 participant-days 3 missing ID 2 missing time 1 
+  participant days
+1           A    2
+2           B    1
+         key groups
+1   day_type      3
+2 local_date      4
+Performance 27360 rows; source median/max seconds 0.101 0.102 ; all-five-key grouping median/max seconds 0.175 0.183 
+Performance 151200 rows; source median/max seconds 0.55 0.552 ; all-five-key grouping median/max seconds 0.882 0.911 
+grouping: ...........................................................................................Loading required package: shiny
+............
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Assertions grouping 103 
+session-model: .............................................................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+You rock!
+Assertions session-model 141 
+preparation-integration: ...............................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+🥇 Your tests deserve a gold medal 🥇
+Assertions preparation-integration 79 
+design-system: ..............................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+Assertions design-system 78 
+PASS: fixture counts, payload immutability, timing observations, focused tests and constructor.

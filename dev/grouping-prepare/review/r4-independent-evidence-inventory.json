@@ -1,0 +1,369 @@
+{
+  "time_utc": "2026-11-25T12:42:09.069386+00:00",
+  "method": "Infrastructure inventory only; not scientific calculation or UI adjudication. Root capture sets are canonical; quarantined misrouted captures are excluded.",
+  "records": [
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/01-start",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/02-auto-editor",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/03-manual-draft",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/04-invalid-zero",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/05-manual60-preview",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/06-applied-group",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/07-manual-roundtrip",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/08-duration-draft",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/09-duration-manual30",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/10-before-apply-metrics",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/11-before-apply-group",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/12-after-apply-metrics",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/13-after-apply-group",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/14-auto-duration-draft",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/15-auto-duration-preview",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/16-hour-report",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/17-undo-manual",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/18-narrow320-manual",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/19-narrow320-save",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r3-b7efe9cb25e9",
+      "expected_build": "m9-s3-r3-b7efe9cb25e9",
+      "capture": "/private/tmp/llw-m9-s3-r3-tjzrha1_/browser/20-narrow390-actions",
+      "url": "http://127.0.0.1:7501/?session=review-s3-r3-coverage",
+      "viewport": null,
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/01-catalogue",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/02-gaps-settings",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/03-gaps-preview",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/04-daily94-settings",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/05-revised-help",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/06-singleton-help",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/07-daily94-empty",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/08-daily94-report",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/09-undo-recovered",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/10-measured320-manual",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 900,
+        "width": 320
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/11-measured320-save",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "viewport": {
+        "devicePixelRatio": 0.8999999761581421,
+        "height": 900,
+        "width": 320
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/14-owner-editor",
+      "url": "http://127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    },
+    {
+      "build": "m9-s3-r4-93745a022d2d",
+      "expected_build": "m9-s3-r4-93745a022d2d",
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/15-owner-identity",
+      "url": "http://127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125",
+      "viewport": {
+        "devicePixelRatio": 1.7999999523162842,
+        "height": 800,
+        "width": 1422
+      },
+      "files_present": true,
+      "missing": []
+    }
+  ],
+  "wrong_build": [],
+  "incomplete": [],
+  "excluded": [
+    {
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/capture-mismatch/12-owner-entry",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "reason": "Stale review-tab binding. Not owner-entry evidence. Replaced by explicit-target captures 14/15."
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s3-r4-2_7503qx/browser/capture-mismatch/13-owner-editor",
+      "url": "http://127.0.0.1:7502/?session=review-s3-r4-gaps",
+      "reason": "Stale review-tab binding. Not owner-entry evidence. Replaced by explicit-target captures 14/15."
+    }
+  ]
+}

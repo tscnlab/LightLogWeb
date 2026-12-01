@@ -1,0 +1,158 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d", URL: "http://127.0.0.1:7502/?session=review-s3-r4-gaps".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s3-r4-93745a022d2d, URL: 127.0.0.1:7502/?session=review-s3-r4-gaps
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping in Prepare
+		12 text Live recipe execution · Slice 3
+		13 text m9-s3-r4-93745a022d2d
+		14 container
+			67 text Synthetic one-day example: 10:00 has 25% coverage; 11:00 has exactly 50%. The starting recipe groups by hour, requires 50% of the observed rows, then regroups by day. Its initial preview retains 1,380 rows. Edited recipes are assessed in the preview below.
+			15 container Description: Prepare dataset, ID: prepare-flow_root
+				16 container
+					17 heading Prepare your data, Value: 2
+						18 text Prepare your data
+					19 text Build a recipe. Review its effect. Apply when ready.
+				68 container prepare-heading
+					69 text WORKING DATASET
+					70 text Synthetic · hourly coverage recipe
+					71 text 1,440 source rows 1,440 currently prepared
+				20 container Recipe workspace
+					21 heading list-check icon Your recipe, Value: 3
+						22 container list-check icon
+							72 text 
+						24 text Your recipe
+					73 container prepare-recipe_list
+						74 text 3 saved step(s) · 3 enabled
+						75 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					25 button Original data, show recipe help
+						26 container database icon
+							76 text 
+						28 text Original data
+						29 container circle-info icon
+							77 text 
+					767 Description: Select a step to edit, ID: prepare-selected_step
+						768 text Select a step to edit
+						769 container prepare-recipe_order
+							770 container
+								771 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: add Local hour Preview Save and preview to calculate step impact.
+								772 container object-group icon
+									773 text 
+								774 text  1. Group observations: add Local hour Preview Save and preview to calculate step impact.
+							775 container
+								776 radio button (settable, integer) Description: chart-bar icon 2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview, Value: 0
+								777 container chart-bar icon
+									778 text 
+								779 text  2. Coverage: MEDI ≥ 50% available per whole group (observed data) Preview
+							780 container
+								781 radio button (settable, integer) Description: object-group icon 3. Group observations: remove Local hour Preview, Value: 0
+								782 container object-group icon
+									783 text 
+								784 text  3. Group observations: remove Local hour Preview
+					31 button plus icon Add step, ID: prepare-flow_add
+						32 container plus icon
+							96 text +
+						34 text Add step
+					97 text Selected step
+					98 button pen icon Edit, ID: prepare-edit
+						99 container pen icon
+							238 text 
+						101 text Edit
+					102 button arrow-up icon Earlier, ID: prepare-up
+						103 container arrow-up icon
+							104 text 
+						105 text Earlier
+					106 button arrow-down icon Later, ID: prepare-down
+						107 container arrow-down icon
+							108 text 
+						109 text Later
+					110 button Enable / disable, ID: prepare-toggle
+					111 button Remove, ID: prepare-remove
+					35 button chart-line icon Review result, ID: prepare-flow_result
+						36 container chart-line icon
+							112 text 
+						38 text Review result
+					39 button (collapsed) Recipe actions, Secondary Actions: Expand
+						40 text Recipe actions
+				785 text Form edits are not saved. Saving the step updates the preview automatically.
+				239 container tab-2704-3
+					240 container
+						241 heading Gaps, Value: 3, ID: prepare-flow_heading_edit
+							754 text Gaps
+						755 text DEFINE NEXT STEP
+						242 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							243 container arrows-rotate icon
+								804 text 
+							245 text Change operation
+						246 container tab-9424-4
+							247 heading Gap handling, Value: 4
+								248 text Gap handling
+							249 text Sampling interval
+							787 container
+								788 text Choose an interval
+								789 combo box (collapsed, opacity: 0) Sampling interval, Secondary Actions: Expand
+							790 text Interval (seconds)
+							791 stepper (settable, integer) Interval (seconds), Value: 60, ID: prepare-gap_seconds
+							253 text Expand within
+							805 container
+								806 text Complete local days
+								807 combo box (collapsed, opacity: 0) Expand within, Secondary Actions: Expand
+							257 text Add missing timestamps separately within current groups and participant/file recordings. Added rows have missing measurements and is.implicit = TRUE. Existing readings, including off-grid and duplicate timestamps, remain unchanged.
+							258 button (collapsed) Expansion and resource limits, Secondary Actions: Expand
+								259 text Expansion and resource limits
+						808 button (collapsed) Function documentation, Secondary Actions: Expand
+							809 text Function documentation
+						260 container clock icon
+							810 text 
+						766 text Time zone entering this step: UTC
+						793 text Unsaved changes. Save the step to update the preview.
+					262 container
+						263 button plus icon Add step and preview, ID: prepare-save_new
+							264 container plus icon
+								811 text +
+							795 text Add step and preview
+						267 button Discard changes, ID: prepare-new_step
+				268 container Recipe preview
+					269 container
+						270 heading chart-line icon Recipe preview, Value: 3
+							271 container chart-line icon
+								812 text 
+							273 text Recipe preview
+						274 text Save a step to refresh. Apply when ready.
+						275 button (disabled) Apply, ID: prepare-apply
+					276 button expand icon Expand preview, ID: prepare-flow_expand
+						277 container expand icon
+							813 text 
+						279 text Expand preview
+					280 container
+						798 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						799 button rotate-right icon Add step and preview, ID: prepare-preview
+							800 container rotate-right icon
+								814 text 
+							802 text Add step and preview
+					753 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-5712
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text Synthetic · hourly coverage recipe
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			232 container source_context
+				233 text Synthetic · hourly coverage recipe
+				234 text 1,440 applied rows
+				235 text UTC
+				236 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	237 text A | synthetic:A
+	803 text Choose an interval
+	815 text Complete local days
+
+The focused UI element is 807 combo box (collapsed, opacity: 0) Expand within, Secondary Actions: Expand

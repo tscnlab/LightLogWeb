@@ -1,0 +1,173 @@
+Browser tab: 9, Title: "LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8", URL: "http://127.0.0.1:7505/?session=review-s4-r3-final".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r3-23e0d54976a8, URL: 127.0.0.1:7505/?session=review-s4-r3-final
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r3-23e0d54976a8
+		996 container
+			1131 text Synthetic polar-summer example. Unavailable dawn/dusk boundaries produce dated Unknown solar period groups; all rows remain.
+			998 container Description: Prepare dataset, ID: prepare-flow_root
+				999 container
+					1000 heading Prepare your data, Value: 2
+						1001 text Prepare your data
+					1002 text Build a recipe. Review its effect. Apply when ready.
+				1003 container prepare-heading
+					1132 text WORKING DATASET
+					1133 text Synthetic · unavailable solar boundaries
+					1134 text 2,880 source rows 2,880 currently prepared
+				1007 container Recipe workspace
+					1008 heading list-check icon Your recipe, Value: 3
+						1009 container list-check icon
+							1135 text 
+						1011 text Your recipe
+					1012 container prepare-recipe_list
+						1136 text 1 saved step(s) · 1 enabled
+						1137 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					1015 button Original data, show recipe help
+						1016 container database icon
+							1138 text 
+						1018 text Original data
+						1019 container circle-info icon
+							1139 text 
+					1140 Description: Select a step to edit, ID: prepare-selected_step
+						1141 text Select a step to edit
+						1142 container
+							1143 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Consecutive solar period · solar depression 6° Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							1144 container object-group icon
+								1145 text 
+							1146 text  1. Group observations: set Participant → Consecutive solar period · solar depression 6° Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					1025 button plus icon Add step, ID: prepare-flow_add
+						1026 container plus icon
+							1147 text +
+						1028 text Add step
+					1029 text Selected step
+					1030 button pen icon Edit, ID: prepare-edit
+						1031 container pen icon
+							1148 text 
+						1033 text Edit
+					1034 button arrow-up icon Earlier, ID: prepare-up
+						1035 container arrow-up icon
+							1149 text 
+						1037 text Earlier
+					1038 button arrow-down icon Later, ID: prepare-down
+						1039 container arrow-down icon
+							1150 text 
+						1041 text Later
+					1042 button Enable / disable, ID: prepare-toggle
+					1043 button Remove, ID: prepare-remove
+					1044 button chart-line icon Review result, ID: prepare-flow_result
+						1045 container chart-line icon
+							1151 text 
+						1047 text Review result
+					1048 button (collapsed) Recipe actions, Secondary Actions: Expand
+						1049 text Recipe actions
+				1152 text Preview is ready. Review the comparison before Apply.
+				1051 container tab-6202-3
+					1052 container
+						1053 heading Participants, Value: 3, ID: prepare-flow_heading_edit
+							1153 text Participants
+						1154 text DEFINE NEXT STEP
+						1056 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							1057 container arrows-rotate icon
+								1155 text 
+							1059 text Change operation
+						1156 container tab-6010-1
+							1157 text Participants and sources to keep
+							1158 combo box (collapsed) Participants and sources to keep, Secondary Actions: Expand
+							1159 button Select all identities, ID: prepare-all_streams
+							1160 button (collapsed) How participants and sources are identified, Secondary Actions: Expand
+								1161 text How participants and sources are identified
+						1098 container clock icon
+							1162 text 
+						1163 text Time zone entering this step: Europe/Oslo
+						1164 text Ready to add a new step.
+					1102 container
+						1107 button plus icon Add step and preview, ID: prepare-save_new
+							1108 container plus icon
+								1165 text +
+							1166 text Add step and preview
+						1111 button (disabled) Discard changes, ID: prepare-new_step
+				1112 container Recipe preview
+					1113 container
+						1114 heading chart-line icon Recipe preview, Value: 3
+							1115 container chart-line icon
+								1167 text 
+							1117 text Recipe preview
+						1118 text Save a step to refresh. Apply when ready.
+						1119 button Apply, ID: prepare-apply
+					1120 button expand icon Expand preview, ID: prepare-flow_expand
+						1121 container expand icon
+							1168 text 
+						1123 text Expand preview
+					1124 container
+						1169 container prepare-grouping_preview
+							1170 text Grouping after this recipe
+							1171 text 2 groups
+							1172 text Participant → Consecutive solar period
+							1173 text Participant: 1 · Consecutive solar period: 2
+							1174 text Observed combinations at each level: 1 → 2
+							1175 text Rows per group: 1,440–1,440; median 1,440.
+							1176 text Calendar timezone: Europe/Oslo
+							1177 text Solar coordinates: 69.65 , 18.96 · depression 6 degrees below the horizon. One location applies to all rows.
+							1178 text Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.
+							1179 text 2880 rows have Unknown solar period because dawn/dusk boundaries are unavailable. They remain in explicit groups.
+						1180 container prepare-impact_summary
+							1181 text Rows retained
+							1182 text 4,320
+							1183 text from 4,320 source rows
+							1184 text Rows removed
+							1185 text 0
+							1186 text 0% of source rows
+							1187 text Participants
+							1188 text 1
+							1189 text of 1 in source
+						1190 tab group
+							1191 tab (selected, settable, boolean) Plot, Value: 1
+							1192 tab (selectable, settable, boolean) Variable history, Value: 0
+							1193 tab (selectable, settable, boolean) Measures, Value: 0
+							1194 tab (selectable, settable, boolean) Source sample, Value: 0
+							1195 tab (selectable, settable, boolean) Preview sample, Value: 0
+						1196 container tab-4234-1
+							1197 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								1198 container sliders icon
+									1199 text 
+								1200 text  Comparison and day
+							1201 Description: Plot view, ID: prepare-plot_layout
+								1202 text Plot view
+								1203 container
+									1204 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									1205 text Overlay
+								1206 container
+									1207 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									1208 text Split view
+						1209 button (collapsed) Preview details, Secondary Actions: Expand
+							1210 text Preview details
+					1130 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-2310
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				1211 text Synthetic · unavailable solar boundaries
+				64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			135 container source_context
+				1212 text Synthetic · unavailable solar boundaries
+				1213 text 2,880 applied rows
+				1214 text Europe/Oslo
+				1215 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	1216 text A | synthetic-recording
+	261 text Time interval
+	901 text Pacific/Honolulu
+	1217 text Synthetic · unavailable solar boundaries
+
+The focused UI element is 64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand

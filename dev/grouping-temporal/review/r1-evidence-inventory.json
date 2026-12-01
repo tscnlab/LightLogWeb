@@ -1,0 +1,276 @@
+{
+  "method": "File and metadata inventory only; no scientific calculation.",
+  "canonical": [
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a01-real-initial",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Reviewer Batch A, measured 1365\u00d7768 CSS: initial 06:00 recording-day preview; 22 groups, no Apply",
+        "time": "2026-11-25T14:05:28.265Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a02-applied-baseline",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Group baseline remains Participant + Local date, 19 groups; plot Participant, 3 groups",
+        "time": "2026-11-25T14:05:44.313Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a03-anchor12-draft",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Native entry 12:00:00 followed by Tab; unsaved state before one Save",
+        "time": "2026-11-25T14:05:58.980Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a04-anchor12-preview",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "One Save completed; settled 12:00 preview retains all 27,360 rows; main not applied",
+        "time": "2026-11-25T14:06:02.748Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a05-group-before-apply",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Before main Apply: Group retains Participant + Local date, 19 groups",
+        "time": "2026-11-25T14:06:11.948Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a06-metrics-before-apply",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Before main Apply: Metrics retains the applied local-date grouping",
+        "time": "2026-11-25T14:06:12.397Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a07-retained-editor12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Return to Prepare preserves the saved 12:00 setting and preview",
+        "time": "2026-11-25T14:06:12.842Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a08-group-applied12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "After one main Apply, visible Group contains 12:00 recording days; unscoped text wait matched a hidden retained panel as well, so state was checked directly",
+        "time": "2026-11-25T14:06:44.783Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a09-metrics-applied12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Metrics after main Apply uses 12:00 recording days",
+        "time": "2026-11-25T14:06:45.197Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a10-custom-seeded12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Choose display keys preselects Participant and Recording day and copies applied 12:00 settings",
+        "time": "2026-11-25T14:07:57.615Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a11-plot-applied12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "After one plot Apply, Visualize uses copied 12:00 recording days",
+        "time": "2026-11-25T14:07:58.279Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a12-json-custom12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Visible applied settings JSON after custom plot Apply",
+        "time": "2026-11-25T14:07:58.680Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a13-main06-preview",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Main saved back to 06:00; preview ready before Apply",
+        "time": "2026-11-25T14:08:03.730Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a14-main06-custom12",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Main grouping changed to 06:00 while the applied custom plot retains its copied 12:00 settings",
+        "time": "2026-11-25T14:10:33.548Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a15-custom-reselect",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Recording day unchecked and rechecked within Custom without Apply",
+        "time": "2026-11-25T14:10:34.364Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a16-follow-before-apply",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Follow main selected but Visualize retains the applied 12:00 custom rule before Apply",
+        "time": "2026-11-25T14:10:45.265Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a17-follow-after-apply",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "One plot Apply publishes Follow main at 06:00",
+        "time": "2026-11-25T14:10:46.278Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    },
+    {
+      "capture": "/private/tmp/llw-m9-s4-r1-o3gbtc3w/browser/a18-final-applied-json",
+      "metadata": {
+        "build": "m9-s4-r1-5376f0eb4b2c",
+        "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+        "action": "Applied JSON after main 06:00 and Follow main plot rule",
+        "time": "2026-11-25T14:10:46.679Z",
+        "viewport": {
+          "devicePixelRatio": 0.8999999761581421,
+          "height": 768,
+          "width": 1365
+        }
+      },
+      "complete": true
+    }
+  ],
+  "preliminary_numeric_captures": "01-04 are preserved but are not reviewer-directed Batch A evidence."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "action": "Tab from Latitude",
+    "id": "prepare-grouping_longitude",
+    "label": null,
+    "tag": "INPUT",
+    "text": ""
+  },
+  {
+    "action": "Tab from Longitude",
+    "id": "prepare-grouping_depression",
+    "label": null,
+    "tag": "INPUT",
+    "text": ""
+  },
+  {
+    "action": "Shift+Tab from depression",
+    "id": "prepare-grouping_longitude",
+    "label": null,
+    "tag": "INPUT",
+    "text": ""
+  },
+  {
+    "action": "Tab from changed depression",
+    "id": "",
+    "label": null,
+    "tag": "SUMMARY",
+    "text": "Time grouping boundaries"
+  },
+  {
+    "action": "Tab into opened boundary help",
+    "id": "",
+    "label": null,
+    "tag": "A",
+    "text": "LightLogR solar calculation"
+  },
+  {
+    "action": "Tab after reference link",
+    "id": "prepare-save_step",
+    "label": null,
+    "tag": "BUTTON",
+    "text": "Save changes and preview"
+  }
+]

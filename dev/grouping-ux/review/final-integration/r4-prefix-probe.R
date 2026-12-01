@@ -1,0 +1,7 @@
+pkgload::load_all('/private/tmp/llw-m9-final-r4-x_ridqrn/source',export_all=TRUE,quiet=TRUE)
+source('/private/tmp/llw-m9-final-r4-x_ridqrn/source/tests/testthat/helper-milestone-8.R')
+r<-grouping_initialize_record(grouping_example_record());ctx<-m8_context(r)
+prefix<-preparation_recipe_context(ctx,new_recipe())
+cat('Actual initial keys:',paste(ctx$initial_grouping$keys,collapse=','),'\n')
+cat('Exposed incoming definition absent:',is.null(prefix[['grouping']]),'\n')
+cat('Executor initial grouping:',paste(evaluate_preparation(dataset_raw_data(r),new_recipe(),ctx,details=TRUE)$grouping$keys,collapse=','),'\n')

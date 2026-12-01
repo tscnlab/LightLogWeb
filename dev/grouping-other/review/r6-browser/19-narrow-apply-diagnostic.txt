@@ -1,0 +1,264 @@
+Browser tab: 4, Title: "LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018", URL: "http://127.0.0.1:7514/?session=review-s5-r6-categories".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r6-c64f4596b018, URL: 127.0.0.1:7514/?session=review-s5-r6-categories
+	1 container
+		605 button (expanded) Toggle navigation, Secondary Actions: Collapse
+			606 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+		876 tab group workflow
+			877 tab (selectable, settable, boolean) Prepare, Value: 0
+			878 tab (selectable, settable, boolean) Group, Value: 0
+			879 tab (selectable, settable, boolean) Visualize, Value: 0
+			880 tab (selectable, settable, boolean) Metrics, Value: 0
+			881 tab (selected, settable, boolean) Development, Value: 1
+	10 container
+		607 text Development showcase · Other grouping keys
+		608 text Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+		609 text m9-s5-r6-c64f4596b018
+		882 container
+			883 heading Applied contract, Value: 1
+				884 text Applied contract
+			885 text {
+  "version": 1,
+  "main": {
+    "version": 4,
+    "keys": ["category"],
+    "timezone": "prepared",
+    "temporal": {},
+    "other": {
+      "category": {
+        "columns": ["activity", "location"],
+        "include_unused": true
+      }
+    }
+  },
+  "plot": {
+    "mode": "custom",
+    "spec": {
+      "version": 4,
+      "keys": ["category"],
+      "timezone": "prepared",
+      "temporal": {},
+      "other": {
+        "category": {
+          "columns": ["activity", "location"],
+          "include_unused": true
+        }
+      }
+    }
+  }
+}
+			886 text $applied_recipe
+$version
+[1] 1
+
+$steps
+$steps[[1]]
+$id
+[1] "step_id4b8720aabdf7"
+
+$type
+[1] "grouping"
+
+$parameters
+$parameters$mapping_version
+[1] 4
+
+$parameters$dataset_id
+[1] "dataset_m9factors"
+
+$parameters$raw_checksum
+[1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f"
+
+$parameters$arguments
+$parameters$arguments$action
+[1] "set"
+
+$parameters$arguments$keys
+[1] "category"
+
+$parameters$arguments$timezone
+[1] "prepared"
+
+$parameters$arguments$temporal
+named list()
+
+$parameters$arguments$other
+$parameters$arguments$other$category
+$parameters$arguments$other$category$columns
+[1] "activity" "location"
+
+$parameters$arguments$other$category$include_unused
+[1] TRUE
+
+
+
+
+
+$enabled
+[1] TRUE
+
+attr(,"class")
+[1] "llw_recipe_step" "list"           
+
+
+attr(,"class")
+[1] "llw_recipe" "list"      
+
+$saved_recipe
+$version
+[1] 1
+
+$steps
+$steps[[1]]
+$id
+[1] "step_id4b8720aabdf7"
+
+$type
+[1] "grouping"
+
+$parameters
+$parameters$mapping_version
+[1] 4
+
+$parameters$dataset_id
+[1] "dataset_m9factors"
+
+$parameters$raw_checksum
+[1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f"
+
+$parameters$arguments
+$parameters$arguments$action
+[1] "set"
+
+$parameters$arguments$keys
+[1] "category"
+
+$parameters$arguments$timezone
+[1] "prepared"
+
+$parameters$arguments$temporal
+named list()
+
+$parameters$arguments$other
+$parameters$arguments$other$category
+$parameters$arguments$other$category$columns
+[1] "activity" "location"
+
+$parameters$arguments$other$category$include_unused
+[1] TRUE
+
+
+
+
+
+$enabled
+[1] TRUE
+
+attr(,"class")
+[1] "llw_recipe_step" "list"           
+
+
+attr(,"class")
+[1] "llw_recipe" "list"      
+
+$task
+[1] "complete"
+
+$raw_checksum
+[1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f"
+
+$revision
+[1] 3
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	603 text A | recording1
+	428 text Synthetic · factor combinations
+	848 text Id (unit not specified)
+
+The focused UI element is 881 tab (selected, settable, boolean) Development, Value: 1
+
+DOM
+- navigation:
+  - button "Toggle navigation" [expanded]:
+    - generic: Toggle navigation
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development" [active] [selected]
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r6-c64f4596b018
+  - text:      +                                 =                      +     
+  - tabpanel:
+    - main:
+      - heading "Applied contract" [level=1]
+      - generic: "{ \"version\": 1, \"main\": { \"version\": 4, \"keys\": [\"category\"], \"timezone\": \"prepared\", \"temporal\": {}, \"other\": { \"category\": { \"columns\": [\"activity\", \"location\"], \"include_unused\": true } } }, \"plot\": { \"mode\": \"custom\", \"spec\": { \"version\": 4, \"keys\": [\"category\"], \"timezone\": \"prepared\", \"temporal\": {}, \"other\": { \"category\": { \"columns\": [\"activity\", \"location\"], \"include_unused\": true } } } } }"
+      - generic: $applied_recipe $version [1] 1 $steps $steps[[1]] $id [1] "step_id4b8720aabdf7" $type [1] "grouping" $parameters $parameters$mapping_version [1] 4 $parameters$dataset_id [1] "dataset_m9factors" $parameters$raw_checksum [1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f" $parameters$arguments $parameters$arguments$action [1] "set" $parameters$arguments$keys [1] "category" $parameters$arguments$timezone [1] "prepared" $parameters$arguments$temporal named list() $parameters$arguments$other $parameters$arguments$other$category $parameters$arguments$other$category$columns [1] "activity" "location" $parameters$arguments$other$category$include_unused [1] TRUE $enabled [1] TRUE attr(,"class") [1] "llw_recipe_step" "list" attr(,"class") [1] "llw_recipe" "list" $saved_recipe $version [1] 1 $steps $steps[[1]] $id [1] "step_id4b8720aabdf7" $type [1] "grouping" $parameters $parameters$mapping_version [1] 4 $parameters$dataset_id [1] "dataset_m9factors" $parameters$raw_checksum [1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f" $parameters$arguments $parameters$arguments$action [1] "set" $parameters$arguments$keys [1] "category" $parameters$arguments$timezone [1] "prepared" $parameters$arguments$temporal named list() $parameters$arguments$other $parameters$arguments$other$category $parameters$arguments$other$category$columns [1] "activity" "location" $parameters$arguments$other$category$include_unused [1] TRUE $enabled [1] TRUE attr(,"class") [1] "llw_recipe_step" "list" attr(,"class") [1] "llw_recipe" "list" $task [1] "complete" $raw_checksum [1] "sha256:e409f56a3f919220ebf7c0be6c4745136d9073b3eafd8080690eba18a38f441f" $revision [1] 3
+- button "Toggle sidebar":
+- log
+- generic: location
+- log:
+  - generic: A | recording1
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · factor combinations
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Id (unit not specified)
+- log
+- log
+- log
+- log

@@ -1,0 +1,201 @@
+Browser tab: 7, Title: "LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c", URL: "http://127.0.0.1:7503/?session=review-s4-r1-batch-a".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r1-5376f0eb4b2c, URL: 127.0.0.1:7503/?session=review-s4-r1-batch-a
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r1-5376f0eb4b2c
+		350 container
+			351 text Full offline IZTECH recordings. The starting recipe uses recording days beginning at 06:00. Only grouping changes; all original rows remain.
+			352 container Description: Prepare dataset, ID: prepare-flow_root
+				353 container
+					354 heading Prepare your data, Value: 2
+						355 text Prepare your data
+					356 text Build a recipe. Review its effect. Apply when ready.
+				357 container prepare-heading
+					358 text WORKING DATASET
+					359 text IZTECH · 3 participants
+					360 text 27,360 source rows 27,360 currently prepared
+				361 container Recipe workspace
+					362 heading list-check icon Your recipe, Value: 3
+						363 container list-check icon
+							364 text 
+						365 text Your recipe
+					366 container prepare-recipe_list
+						367 text 1 saved step(s) · 1 enabled
+						368 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					369 button Original data, show recipe help
+						370 container database icon
+							371 text 
+						372 text Original data
+						373 container circle-info icon
+							374 text 
+					375 Description: Select a step to edit, ID: prepare-selected_step
+						376 text Select a step to edit
+						377 container
+							378 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Recording day · start 12:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+							379 container object-group icon
+								380 text 
+							381 text  1. Group observations: set Participant → Recording day · start 12:00:00 Preview 0 removed · 0.0% of previous step · 0.0% of source · 0.0% removed in total
+					382 button plus icon Add step, ID: prepare-flow_add
+						383 container plus icon
+							384 text +
+						385 text Add step
+					386 text Selected step
+					387 button pen icon Edit, ID: prepare-edit
+						388 container pen icon
+							389 text 
+						390 text Edit
+					391 button arrow-up icon Earlier, ID: prepare-up
+						392 container arrow-up icon
+							393 text 
+						394 text Earlier
+					395 button arrow-down icon Later, ID: prepare-down
+						396 container arrow-down icon
+							397 text 
+						398 text Later
+					399 button Enable / disable, ID: prepare-toggle
+					400 button Remove, ID: prepare-remove
+					401 button chart-line icon Review result, ID: prepare-flow_result
+						402 container chart-line icon
+							403 text 
+						404 text Review result
+					405 button (collapsed) Recipe actions, Secondary Actions: Expand
+						406 text Recipe actions
+				407 text Preview is ready. Review the comparison before Apply.
+				408 container tab-3880-3
+					409 container
+						410 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							411 text Group observations
+						412 text EDIT STEP 1
+						413 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							414 container arrows-rotate icon
+								415 text 
+							416 text Change operation
+						417 container tab-1265-2
+							418 text Grouping entering this step: Participant → Local date
+							419 text Change grouping
+							420 container
+								421 text Set these keys
+								422 combo box (collapsed) Change grouping, Secondary Actions: Expand
+							423 container prepare-grouping_chain
+								424 text Drag the grip to reorder grouping keys.
+								425 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									426 container prepare-group_keys-recipe_order
+										427 text Participant
+										428 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											429 container trash-can icon
+												430 text 
+										431 text Recording day
+										432 button Description: Remove Recording day grouping key, ID: prepare-group_keys-remove_recording_day
+											433 container trash-can icon
+												434 text 
+							435 text Add a grouping key
+							436 container
+								437 text Local hour
+								438 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							439 button Add key, ID: prepare-grouping_add
+							440 text Calendar timezone
+							441 container
+								442 text Prepared timezone
+								443 combo box (collapsed) Calendar timezone, Secondary Actions: Expand
+							444 text One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+							445 text Recording day starts at
+							446 text field (settable) Recording day starts at, Value: 12:00:00, ID: prepare-grouping_day_start
+							447 text The day is labelled by its start date. For example, 02:00 belongs to the previous recording day when the start is 06:00.
+							448 button (collapsed) Time grouping boundaries, Secondary Actions: Expand
+								449 text Time grouping boundaries
+							450 text Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+						451 container clock icon
+							452 text 
+						453 text Time zone entering this step: Europe/Istanbul
+						454 text Saved in your recipe.
+					455 container
+						456 button pen icon Save changes and preview, ID: prepare-save_step
+							457 container pen icon
+								458 text 
+							459 text Save changes and preview
+						460 button plus icon Save as another step, ID: prepare-save_new
+							461 container plus icon
+								462 text +
+							463 text Save as another step
+						464 button (disabled) Discard changes, ID: prepare-new_step
+				465 container Recipe preview
+					466 container
+						467 heading chart-line icon Recipe preview, Value: 3
+							468 container chart-line icon
+								469 text 
+							470 text Recipe preview
+						471 text Save a step to refresh. Apply when ready.
+						472 button Apply, ID: prepare-apply
+					473 button expand icon Expand preview, ID: prepare-flow_expand
+						474 container expand icon
+							475 text 
+						476 text Expand preview
+					477 container
+						478 container prepare-grouping_preview
+							479 text Grouping after this recipe
+							480 text 22 groups
+							481 text Participant → Recording day
+							482 text Participant: 3 · Recording day: 15
+							483 text Observed combinations at each level: 3 → 22
+							484 text Rows per group: 720–1,440; median 1,440.
+							485 text Calendar timezone: Europe/Istanbul
+							486 text Recording days start at 12:00:00 local time and use the start date.
+						487 container prepare-impact_summary
+							488 text Rows retained
+							489 text 27,360
+							490 text from 27,360 source rows
+							491 text Rows removed
+							492 text 0
+							493 text 0% of source rows
+							494 text Participants
+							495 text 3
+							496 text of 3 in source
+						497 tab group
+							498 tab (selected, settable, boolean) Plot, Value: 1
+							499 tab (selectable, settable, boolean) Variable history, Value: 0
+							500 tab (selectable, settable, boolean) Measures, Value: 0
+							501 tab (selectable, settable, boolean) Source sample, Value: 0
+							502 tab (selectable, settable, boolean) Preview sample, Value: 0
+						503 container tab-9864-1
+							504 button (collapsed) sliders icon Comparison and day, Secondary Actions: Expand
+								505 container sliders icon
+									506 text 
+								507 text  Comparison and day
+							508 Description: Plot view, ID: prepare-plot_layout
+								509 text Plot view
+								510 container
+									511 radio button (settable, integer, opacity: 0) Description: Overlay, Value: 1
+									512 text Overlay
+								513 container
+									514 radio button (settable, integer, opacity: 0) Description: Split view, Value: 0
+									515 text Split view
+							516 image Source in grey and preview values in teal on one participant-day. Symlog, threshold 1 No day changes under this comparison; showing an observed source day. 0 of 1440 source rows removed; 0 retained EVENT values changed on this day (0.0% of rows affected). All source rows for this day are shown. Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps. Bottom marks: amber = source timestamps absent from the preview (implicit gaps); blue = preview readings that are NA (explicit gaps), including rows added by Gaps. Gap marks use every observation, even when lines are sampled. 
+						517 button (collapsed) Preview details, Secondary Actions: Expand
+							518 text Preview details
+					519 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-3828
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			111 container source_context
+				346 text IZTECH · 3 participants
+				347 text 27,360 applied rows
+				348 text Europe/Istanbul
+				349 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	116 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 5 tab (selected, settable, boolean) Prepare, Value: 1

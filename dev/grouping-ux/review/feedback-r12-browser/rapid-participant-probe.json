@@ -1,0 +1,277 @@
+[
+  {
+    "event": "before",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2024-12-24",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S001",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 737.7777709960938,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 223.59376525878903
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132639465
+    }
+  },
+  {
+    "event": "selected S002",
+    "state": {
+      "applyDisabled": true,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2024-12-24",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 926.6666870117188,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 151.2413330078125
+      },
+      "status": "Updating the selected view. The previous plot remains visible until it is ready.",
+      "tabs": true,
+      "time": 1796132639772
+    }
+  },
+  {
+    "event": "selected S003",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640512
+    }
+  },
+  {
+    "event": "settling 0",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640517
+    }
+  },
+  {
+    "event": "settling 1",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640521
+    }
+  },
+  {
+    "event": "settling 2",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640524
+    }
+  },
+  {
+    "event": "settling 3",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640528
+    }
+  },
+  {
+    "event": "settling 4",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640531
+    }
+  },
+  {
+    "event": "settling 5",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640536
+    }
+  },
+  {
+    "event": "settling 6",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640540
+    }
+  },
+  {
+    "event": "settling 7",
+    "state": {
+      "applyDisabled": false,
+      "controls": true,
+      "counts": {
+        "height": 0,
+        "top": 0
+      },
+      "day": "2025-01-07",
+      "impact": false,
+      "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+      "participant": "IZTECH_S002",
+      "pillsBorder": "0px",
+      "plot": true,
+      "scrollY": 838.3333740234375,
+      "settings": {
+        "height": 259.4618225097656,
+        "top": 123.03820037841795
+      },
+      "status": "",
+      "tabs": true,
+      "time": 1796132640544
+    }
+  }
+]

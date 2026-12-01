@@ -1,0 +1,24 @@
+{
+  "details": [
+    {
+      "open": false,
+      "text": "Grouping after this recipe\n22 groups"
+    }
+  ],
+  "errors": [],
+  "focus": {
+    "id": "prepare-grouping_settings_recording_day",
+    "label": null,
+    "tag": "DIV"
+  },
+  "scroll": [
+    0,
+    568.3333740234375
+  ],
+  "url": "http://127.0.0.1:7519/?session=independent-s6-preview-r1",
+  "viewport": [
+    1422,
+    800
+  ],
+  "width": 1422
+}

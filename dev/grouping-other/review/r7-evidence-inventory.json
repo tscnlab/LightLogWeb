@@ -1,0 +1,38 @@
+{
+  "build": "m9-s5-r7-8d19612af781",
+  "origin": "http://127.0.0.1:7515/",
+  "browser_method": "reviewer-directed, operator-assisted",
+  "browser_files": [
+    {
+      "path": "r7-browser/01-editor.txt",
+      "sha256": "39d29687e80017847da89b8b19590577bd3857f5227020cf3879389b8bbb2d57",
+      "bytes": 10536
+    },
+    {
+      "path": "r7-browser/02-key-choices.txt",
+      "sha256": "8a10bf402d3ba7fcbfddc80ad978f8da5f7dea0561836d8b09bc8dbed5f64d76",
+      "bytes": 11172
+    },
+    {
+      "path": "r7-browser/03-custom-copy.txt",
+      "sha256": "72c7e74d46ddab48fa8da10e18d0868e3312492aa17d209317ae7f4f24868875",
+      "bytes": 7353
+    },
+    {
+      "path": "r7-browser/04-applied-copy.txt",
+      "sha256": "82ee21445c77cd4018ed2954503905b16c3c88063eb79ec540fdf0320459a1e9",
+      "bytes": 2839
+    },
+    {
+      "path": "r7-browser/05-return.png",
+      "sha256": "d308d969d2ae8415c99d008dd7d6f81e5fe7d78bcd0e69854ede31fd0f9b6ad2",
+      "bytes": 163917
+    },
+    {
+      "path": "r7-browser/05-return.txt",
+      "sha256": "bc0401232226418b12965ca49cfee2c0a42661104d80f5535923fa717f52ca32",
+      "bytes": 7274
+    }
+  ],
+  "scope": "new-choice removal, Categories recording-identifier Save/Apply/copy/return; legacy compatibility independently checked in R/module tests; no new responsive claim"
+}

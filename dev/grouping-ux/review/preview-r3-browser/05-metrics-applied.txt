@@ -1,0 +1,91 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics" [active] [selected]
+    - tab "Development"
+- main:
+  - strong: Development showcase · Grouping journey · Slice 6
+  - generic: Grouping controls and preview prototype. Save updates the preview; Apply publishes the recipe.
+  - code: m9-s6-preview-r3-a3b76e17522f
+  - text:           +                              =                              +   ▾   
+  - tabpanel:
+    - main:
+      - heading "Metric grouping context" [level=1]
+      - paragraph: Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: IZTECH · 3 participants
+  - combobox "Offline example"
+  - strong: IZTECH · 3 participants
+  - paragraph: 27,360 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: IZTECH_S001 | IZTECH_S001_h
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

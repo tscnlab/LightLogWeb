@@ -1,0 +1,24 @@
+{
+  "details": [
+    {
+      "open": true,
+      "text": "Grouping after this recipe\n5 groups\nHow the keys divide the observations\n1\nParticipant\n3\nCategories\n5\nLocal hour\nObserved combinations after each key. Counts include the preceding keys.\n\nParticipant → Categories → Local hour\n\nParticipant: 1 · Categories: 2 + missing · Local hour: 2\n\nObserved combinations at each level: 1 → 3 → 5\n\nactivity: 2 observed values + missing\n\nRows per group: 2–5; median 2.\n\nCalendar timezone: Europe/Berlin\n\nCategories: activity; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+    }
+  ],
+  "errors": [],
+  "focus": {
+    "id": "",
+    "label": null,
+    "tag": "BODY"
+  },
+  "scroll": [
+    0,
+    680.5556030273438
+  ],
+  "url": "http://127.0.0.1:7519/?session=independent-s6-preview-r1",
+  "viewport": [
+    320,
+    900
+  ],
+  "width": 303
+}

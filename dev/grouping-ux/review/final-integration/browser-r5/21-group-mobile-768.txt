@@ -1,0 +1,116 @@
+Browser tab: 36, Title: "LightLogWeb - Make light exposure legible", URL: "http://127.0.0.1:7538/?session=independent-final-r5-20261201".
+0 AXWebArea LightLogWeb - Make light exposure legible, URL: 127.0.0.1:7538/?session=independent-final-r5-20261201
+	1 container
+		371 button Toggle navigation
+			372 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+	14 container
+		373 link Description: Skip to main content, Value: 127.0.0.1:7538/?session=independent-final-r5-20261201#llw-main-content
+		374 text Main content
+		375 container
+			376 heading Your groups at a glance, Value: 1
+				377 text Your groups at a glance
+			378 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			379 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			380 heading Default for plotting, Value: 2
+				381 text Default for plotting
+			382 container grouping-plot_controls
+				383 Description: Display grouping rule, ID: grouping-g5_-plot_mode
+					384 text Display grouping rule
+					385 container
+						386 radio button (settable, integer) Description: Participant only, Value: 1
+						387 text Participant only
+					388 container
+						389 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						390 text Follow main grouping
+					391 container
+						392 radio button (settable, integer) Description: Choose display keys, Value: 0
+						393 text Choose display keys
+					394 container
+						395 radio button (settable, integer) Description: One pooled display group, Value: 0
+						396 text One pooled display group
+			397 button (disabled) Apply plot default, ID: grouping-g5_-apply_plot
+			398 text Plot defaults do not change the main grouping or prepared observations.
+			399 container grouping-overview
+				400 text Main grouping · metrics
+				401 text 6 groups
+				402 text Participant → Local date
+				403 text Participant: 5 · Local date: 4
+				404 text Observed combinations at each level: 5 → 6
+				405 text Rows per group: 32–32; median 32.
+				406 text Calendar timezone: Europe/Istanbul
+				407 text Plot default
+				408 text 5 groups
+				409 text Participant
+				410 text Participant: 5
+				411 text Observed combinations at each level: 5
+				412 text Rows per group: 32–64; median 32.
+				413 text Calendar timezone: Europe/Istanbul
+				414 text 192 rows retained
+				415 text 5 known participants, 4 distinct calendar dates and 6 participant-days.
+				416 text Date range: 2024-12-23 to 2025-01-21
+				417 text Coverage requires an intended recording window. Grouping alone does not define one.
+				418 container First 6 observed groups
+					419 table First 6 observed groups
+						420 text First 6 observed groups
+						421 row
+							422 cell
+								423 text Participant
+							424 cell
+								425 text Local date
+							426 cell
+								427 text Rows
+						428 row
+							429 cell
+								430 text MELIDOS_IZTECH_S001
+							431 cell
+								432 text 2024-12-23
+							433 cell
+								434 text 32
+						435 row
+							436 cell
+								437 text MELIDOS_IZTECH_S002
+							438 cell
+								439 text 2025-01-06
+							440 cell
+								441 text 32
+						442 row
+							443 cell
+								444 text MELIDOS_IZTECH_S003
+							445 cell
+								446 text 2025-01-06
+							447 cell
+								448 text 32
+						449 row
+							450 cell
+								451 text MELIDOS_IZTECH_S004
+							452 cell
+								453 text 2025-01-20
+							454 cell
+								455 text 32
+						456 row
+							457 cell
+								458 text MELIDOS_IZTECH_S004
+							459 cell
+								460 text 2025-01-21
+							461 cell
+								462 text 32
+						463 row
+							464 cell
+								465 text MELIDOS_IZTECH_S005
+							466 cell
+								467 text 2025-01-20
+							468 cell
+								469 text 32
+				470 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					471 text Participant days and missing measurements
+		296 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	298 text MELIDOS_IZTECH_S005
+	299 text MELIDOS_IZTECH_S001 | MELIDOS_IZTECH_S001:18 | IZTECH_S001_light_glasses.csv
+	300 text Drop everything unnecessary
+	301 text Offline production integration m9-final-r5-12de90fd6c4e
+	302 text tscnlab/melidos-iztech-glc-dataset at abc456bdb418 · Participants · Participant Age · [27, 24]
+	370 text Only step 2
+
+The focused UI element is 296 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand

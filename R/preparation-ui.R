@@ -327,19 +327,30 @@ preparation_new_filters_ui <- function(ns) {
         class = "llw-prepare-hint",
         shiny::textOutput(ns("coverage_basis_help"))
       ),
+      shiny::tags$details(
+        shiny::tags$summary("Advanced: sampling interval"),
+        shiny::selectInput(ns("coverage_interval"), "Sampling interval",
+          c("Automatic (from timestamps)" = "automatic", "Set manually" = "manual"),
+          selected = "automatic", width = "100%"),
+        shiny::conditionalPanel("input.coverage_interval === 'manual'", ns = ns,
+          shiny::numericInput(ns("coverage_epoch"), "Interval (seconds)",
+            60, min = 0, width = "100%")),
+        shiny::tags$p(class = "llw-prepare-hint",
+          "Manual uses this duration for each row and for any temporary gap grid. Timestamps stay unchanged. Use Gaps earlier in the recipe to make missing timestamps explicit.")
+      ),
       preparation_help(
         "How coverage is assessed",
         shiny::tags$p(
-          "Uses LightLogR's remove_partial_data with the dataset's current groups. Daily options check each local day within each group. Whole-group options keep or remove the entire group. With no grouping, all rows form one group."
+          "Uses the dataset's current groups. Daily options check each local day within each group. Whole-group options keep or remove the entire group. With no grouping, all rows form one group. Automatic uses LightLogR's remove_partial_data."
         ),
         shiny::tags$p(
-          "Minimum available duration keeps groups or days with at least that much available data. Maximum missing duration keeps those with no more than that much missing data. Equality passes. Minimum available duration must be positive. Duration is calculated from the recording intervals, not a count of rows."
+          "Minimum available duration keeps groups or days with at least that much available data. Maximum missing duration keeps those with no more than that much missing data. Equality passes. Duration is the number of available or missing rows multiplied by the sampling interval. Duplicate and off-grid rows count separately."
         ),
         shiny::tags$p(
-          "Including gaps uses a temporary grid at the group's dominant interval and extends the first and last day to their local midnight boundaries. Missing timestamps and NA values count as missing. Only original observations are returned; no measurements are filled in."
+          "Including gaps uses a temporary grid at the group's automatic or manually chosen interval and extends the first and last day to their local midnight boundaries. This also expands an hourly group to full-day boundaries. Missing timestamps and NA values count as missing. Only original observations are returned. Groups with only one observation are removed."
         ),
         shiny::tags$p(
-          "Observed options assess the rows reaching this step, without adding unrecorded timestamps or extending to midnight. NA values count as missing. Put coverage before other filters to assess the original recording. Groups with only one observation are removed."
+          "Observed options assess the rows reaching this step, without adding unrecorded timestamps or extending to midnight. NA values count as missing. Groups with only one observation are removed in either interval mode. Gaps can preserve missing time while its added NA rows remain. Wholly removed dates or groups are not recovered by Coverage."
         )
       )
     )
@@ -351,11 +362,13 @@ preparation_measurements_ui <- function(ns) {
     preparation_choice_buttons(
       ns("value_type"),
       "Change measurement values",
-      c("Valid range", "Transform", "Variability"),
-      c("invalidate", "calibrate", "variability"),
-      c("ruler", "sliders", "wave-square"),
+      c("Valid range", "Transform", "Variability", "Choose variables", "Add photoperiod", "Add metadata"),
+      c("invalidate", "calibrate", "variability", preparation_column_types()),
+      c("ruler", "sliders", "wave-square", "table-columns", "sun", "tags"),
       "invalidate"
     ),
+    preparation_columns_ui(ns),
+    shiny::conditionalPanel("['invalidate','calibrate','variability'].includes(input.value_type)", ns = ns,
     shiny::tags$div(
       class = "llw-prepare-target",
       shiny::tags$div(
@@ -374,6 +387,7 @@ preparation_measurements_ui <- function(ns) {
         )
       ),
       shiny::uiOutput(ns("measurement_output_help"))
+    ),
     ),
     shiny::conditionalPanel(
       "input.value_type === 'variability'",
@@ -680,6 +694,12 @@ preparation_measurements_ui <- function(ns) {
     ),
     preparation_help(
       "How this step works",
+      shiny::conditionalPanel("input.value_type === 'select_variables'", ns = ns,
+        shiny::tags$p("Each row remains an observation. Keep or drop changes its available columns and their effective metadata. Grouping dependencies, datetime, focus and identity stay available. Reordering recalculates those requirements.")),
+      shiny::conditionalPanel("input.value_type === 'add_photoperiod'", ns = ns,
+        shiny::tags$p("Sunrise and sunset calculations use the timestamp calendar and the chosen twilight boundary. Metadata locations are resolved per source and recording. A fallback is used only where no unique valid metadata location is available. The four added columns retain this step's provenance.")),
+      shiny::conditionalPanel("input.value_type === 'add_metadata'", ns = ns,
+        shiny::tags$p("Search combines the metadata source, table, field and example values. Effective values include your metadata edits. The recipe saves the exact field and layer, and checks its source-qualified identity before attaching values. Missing matches remain NA without adding rows.")),
       shiny::conditionalPanel(
         "input.value_type === 'invalidate'",
         ns = ns,
@@ -846,6 +866,9 @@ prepare_ui <- function(id) {
                 preparation_new_filters_ui(ns)
               ),
               bslib::nav_panel(
+                "Grouping", value = "grouping", preparation_grouping_ui(ns)
+              ),
+              bslib::nav_panel(
                 "Measurement values",
                 value = "values",
                 preparation_measurements_ui(ns)
@@ -888,8 +911,9 @@ prepare_ui <- function(id) {
               shiny::actionButton(ns("cancel"), "Cancel preview")
             ),
             shiny::uiOutput(ns("preview_notice")),
+            shiny::uiOutput(ns("grouping_preview")),
             shiny::conditionalPanel(
-              "output.preview_ready === 'yes'",
+              "output.preview_visible === 'yes'",
               ns = ns,
               shiny::uiOutput(ns("impact_summary")),
               bslib::navset_pill(
@@ -917,6 +941,7 @@ prepare_ui <- function(id) {
                     )
                   ),
                   shiny::uiOutput(ns("transformation_note")),
+                  shiny::uiOutput(ns("view_status")),
                   shiny::tags$div(
                     class = "llw-prepare-operation llw-prepare-plot-layout",
                     shiny::radioButtons(
@@ -927,6 +952,8 @@ prepare_ui <- function(id) {
                       inline = TRUE
                     )
                   ),
+                  shiny::div(class = "llw-group-display-toggle",
+                    shiny::checkboxInput(ns("show_groups"), "Show groups", FALSE)),
                   shiny::conditionalPanel(
                     "input.plot_layout !== 'split'",
                     ns = ns,
@@ -938,6 +965,7 @@ prepare_ui <- function(id) {
                     shiny::plotOutput(ns("plot_source"), height = "310px"),
                     shiny::plotOutput(ns("plot_preview"), height = "310px")
                   ),
+                  preparation_group_controls_ui(ns),
                   shiny::tags$div(
                     class = "llw-prepare-day-actions",
                     shiny::checkboxInput(
@@ -1000,7 +1028,7 @@ prepare_ui <- function(id) {
               )
             ),
             shiny::conditionalPanel(
-              "output.preview_ready !== 'yes'",
+              "output.preview_visible !== 'yes'",
               ns = ns,
               shiny::actionButton(
                 ns("preview"),
@@ -1163,6 +1191,8 @@ preparation_existing_filters_ui <- function(ns) {
 preparation_step_icon <- function(type) {
   switch(
     type,
+    select_variables = "table-columns", add_photoperiod = "sun", add_metadata = "tags",
+    grouping = "object-group",
     participants = "users",
     dates = , datetimes = , clock = "calendar",
     duration = "hourglass-half",
@@ -1190,7 +1220,7 @@ preparation_recipe_source_ui <- function() {
       "Original data",
       shiny::icon("circle-info", class = "llw-flow-source-info")
     ),
-    "Your original data stay available throughout. Choose Add step below to begin or extend your recipe.",
+    "Your original data stay available throughout. Saved steps run in the order shown.",
     title = "Your recipe starts here",
     options = list(trigger = "hover click")
   )
@@ -1200,8 +1230,8 @@ preparation_recipe_order_help <- function(ns, flow = FALSE) {
   shiny::tags$p(
     id = ns("recipe_order_help"),
     class = "llw-prepare-hint",
-    if (flow) "Select a step to edit.",
-    "Drag the grip to reorder, or use Earlier / Later."
+    if (flow) "Select a step to show its actions. Drag its category icon to reorder." else
+      "Drag the grip to reorder, or use Earlier / Later."
   )
 }
 
@@ -1211,12 +1241,14 @@ preparation_recipe_choices_ui <- function(
   ids,
   selected,
   disabled = FALSE,
-  flow = FALSE
+  flow = FALSE,
+  read_only = FALSE,
+  steps = NULL
 ) {
   if (!length(ids)) return(NULL)
   choices <- shiny::radioButtons(
     ns("selected_step"),
-    "Select a step to edit",
+    if (read_only) "Saved recipe steps" else "Select a step to edit",
     choiceNames = labels,
     choiceValues = ids,
     selected = selected,
@@ -1230,12 +1262,17 @@ preparation_recipe_choices_ui <- function(
   query$find(".radio")$each(function(tag, i) {
     tag$attribs[["data-rank-id"]] <- ids[[i]]
   })
-  query$find(".radio > label")$prepend(shiny::tags$span(
-    class = "llw-prepare-drag-handle",
-    title = "Drag to reorder",
-    `aria-hidden` = "true",
-    shiny::icon("grip-vertical")
-  ))
+  if (flow && !read_only && !is.null(steps)) {
+    query$find(".radio")$each(function(tag, i) {
+      tag$attribs$class <- paste(tag$attribs$class, "llw-flow-step-card")
+      tag$children <- c(list(preparation_step_tools_ui(ns, steps[[i]], i, length(steps), disabled)), tag$children)
+    })
+  } else query$find(".radio > label")$prepend(shiny::tags$span(
+      class = "llw-prepare-drag-handle",
+      title = if (read_only) NULL else "Drag to reorder",
+      `aria-hidden` = "true",
+      shiny::icon("grip-vertical")
+    ))
   shiny::tagList(
     if (!flow) preparation_recipe_order_help(ns),
     query$allTags(),
@@ -1251,6 +1288,26 @@ preparation_recipe_choices_ui <- function(
       )
     )
   )
+}
+
+preparation_step_action_id <- function(id, action) paste0("recipe_", action, "_", id)
+
+preparation_step_tools_ui <- function(ns, step, position, total, disabled = FALSE) {
+  name <- paste("step", position)
+  button <- function(action, icon, label, unavailable = disabled, ...) shiny::actionButton(
+    ns(preparation_step_action_id(step$id, action)), NULL, shiny::icon(icon),
+    class = paste("llw-flow-step-tool", paste0("llw-flow-step-", action)),
+    title = label, `aria-label` = label, disabled = if (unavailable) TRUE else NULL, ...)
+  shiny::div(class = "llw-flow-step-tools", role = "group", `aria-label` = paste("Actions for", name),
+    shiny::span(class = "llw-prepare-drag-handle llw-flow-step-category", title = paste("Drag", name),
+      `aria-hidden` = "true", shiny::icon(preparation_step_icon(step$type))),
+    button("edit", "gear", paste("Edit", name)),
+    button("up", "arrow-up", paste("Move", name, "earlier"), disabled || position == 1L),
+    button("down", "arrow-down", paste("Move", name, "later"), disabled || position == total),
+    button("remove", "trash-can", paste("Remove", name)),
+    button("toggle", if (step$enabled) "square-check" else "square",
+      paste("Step", position, "enabled"), role = "checkbox",
+      `aria-checked` = if (step$enabled) "true" else "false"))
 }
 
 preparation_recipe_ui <- function(ns) {

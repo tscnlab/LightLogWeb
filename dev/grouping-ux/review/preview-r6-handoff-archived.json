@@ -1,0 +1,95 @@
+{
+  "milestone": 9,
+  "slice": 6,
+  "checkpoint": "provisional_recipe_sidebar_direction",
+  "date": "2026-12-01",
+  "status": "independently_reviewed_awaiting_owner_design_direction",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b",
+    "source": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b/source",
+    "build": "m9-s6-preview-r6-138b5120235c",
+    "index_sha256": "138b5120235c8d7716940c2e9832483bb0e5ac32351fabef530b7993c1a00f4f",
+    "files": 185,
+    "port": 7523,
+    "changed_from_r5": [
+      "R/preparation-ui.R",
+      "dev/grouping-ux/README.md"
+    ],
+    "status": "independently_accepted_for_provisional_sidebar_direction"
+  },
+  "owner_url": "http://127.0.0.1:7523/?session=owner-s6-sidebar-r6-20261201",
+  "scope": [
+    "Selected recipe step shows gear, arrows, trash and enabled checkbox",
+    "Unselected steps show category icon and enabled checkbox",
+    "Category icon is the sole recipe drag handle; grouping-key grips remain",
+    "Visible selection and keyboard access retained"
+  ],
+  "required_next_checkpoints": [
+    "Owner sidebar and broader grouping-journey design direction",
+    "R07 direct group-search confirmation beyond the first 50 choices",
+    "Remaining grouping-preview cases, responsive and keyboard review",
+    "Settled Group and Metrics publication evidence",
+    "Owner-accepted production integration and final Slice 6 gates"
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-grouping-ux-app.R",
+      "7523",
+      "m9-s6-preview-r6-138b5120235c"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 73654,
+    "runtime_status": "running",
+    "pid": 83197,
+    "server_log": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b/server.log"
+  },
+  "verification": {
+    "record": "dev/grouping-ux/review/preview-r6-programmer-verification.md",
+    "source_index_files": 185,
+    "constructor": "passed on frozen R6",
+    "carried_preview_assertions": 68,
+    "carried_flow_assertions": 65,
+    "carried_module_assertions": 266,
+    "expected_cancellation_warnings": 3,
+    "focused_browser_console_errors": 0,
+    "full_project_check": "deferred until prototype direction accepted"
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_provisional_recipe_sidebar_direction",
+    "report": "dev/grouping-ux/review/preview-r6-report.md",
+    "source_audit": "dev/grouping-ux/review/preview-r6-independent-source-audit.json",
+    "method": "Independent source/R review and reviewer-directed operator-assisted browser evidence",
+    "focused_browser_viewport": [
+      1200,
+      1223
+    ],
+    "open_sidebar_checkpoint_blockers": 0,
+    "broader_preview_status": "pending; see report"
+  },
+  "owner_entry": {
+    "tab": "15",
+    "evidence": "dev/grouping-ux/review/preview-r6-browser/07-owner-entry.json",
+    "fixture": "Synthetic \u00b7 repeated and overlapping groups",
+    "initial_steps": [
+      "Set Participant + Categories: activity",
+      "Add Local hour"
+    ],
+    "initial_preview": "5 groups; 16 rows",
+    "initial_selected_step": 1,
+    "unmodified": true
+  },
+  "preserved_owner_sessions": [
+    "http://127.0.0.1:7518/?session=programmer-s6-preview",
+    "http://127.0.0.1:7521/?session=independent-s6-preview-r4",
+    "http://127.0.0.1:7517/?session=owner-s6-editor-r2-20261130",
+    "http://127.0.0.1:7514/?session=owner-s5-r6-categories-20261130",
+    "http://127.0.0.1:7512/?session=owner-s5-r4-restart-20261130"
+  ],
+  "previous_editor_handoff": "dev/grouping-ux/review/editor-r2-handoff-archived.json",
+  "owner_checks": "dev/grouping-ux/owner-checks.md",
+  "slice_closed": false
+}

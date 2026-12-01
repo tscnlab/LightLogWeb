@@ -1,0 +1,53 @@
+Frozen source: /private/tmp/llw-m9-s4-r2-ywi_xv2e/source 
+ R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+pkgload 1.5.3 
+Inputs: synthetic instants and declared coordinate pairs in this script; no imported research observations.
+PASS R01 next-midnight rejection 
+[1] "The grouping boundary 00:00:00 is ambiguous or does not exist on 2018-11-04 in America/Sao_Paulo. Choose an unambiguous clock or another calendar timezone."
+PASS legacy Local hour preserved on same data 
+PASS outside segment validates its next start boundary 
+[1] "The grouping boundary 02:30:00 is ambiguous or does not exist on 2026-03-29 in Europe/Berlin. Choose an unambiguous clock or another calendar timezone."
+PASS recording day rejects same missing next boundary 
+[1] "The grouping boundary 02:30:00 is ambiguous or does not exist on 2026-03-29 in Europe/Berlin. Choose an unambiguous clock or another calendar timezone."
+PASS solar physical interval membership Europe/Berlin 
+PASS rows immutable Europe/Berlin 
+PASS solar physical interval membership Pacific/Honolulu 
+PASS rows immutable Pacific/Honolulu 
+PASS solar physical interval membership Pacific/Kiritimati 
+PASS rows immutable Pacific/Kiritimati 
+PASS solar physical interval membership America/New_York 
+PASS rows immutable America/New_York 
+R02 selected Unknown span: 2026-04-29 to 2026-08-14 
+PASS R02 unobserved Unknown span restarts numbering 
+[1] "[\"A\",\"recording1\"] · 2026-04-28 01:17:42 +0200 · period 1 · Day"
+[2] "[\"A\",\"recording1\"] · 2026-08-15 01:26:38 +0200 · period 1 · Day"
+PASS R02 Unknown keys dated and recording-qualified with no ordinal 
+[1] "[\"A\",\"one\"] · 2026-04-29 · Unknown solar period" "[\"A\",\"one\"] · 2026-04-30 · Unknown solar period"
+[3] "[\"A\",\"two\"] · 2026-04-29 · Unknown solar period" "[\"A\",\"two\"] · 2026-04-30 · Unknown solar period"
+PASS applied custom settings survive main update 
+PASS Follow main resolves current settings 
+PASS R05 custom reselect retains original copied interval 
+[1] 30
+
+Independent probe summary
+                                                            check passed
+1                                     R01 next-midnight rejection   TRUE
+2                        legacy Local hour preserved on same data   TRUE
+3               outside segment validates its next start boundary   TRUE
+4                recording day rejects same missing next boundary   TRUE
+5                solar physical interval membership Europe/Berlin   TRUE
+6                                    rows immutable Europe/Berlin   TRUE
+7             solar physical interval membership Pacific/Honolulu   TRUE
+8                                 rows immutable Pacific/Honolulu   TRUE
+9           solar physical interval membership Pacific/Kiritimati   TRUE
+10                              rows immutable Pacific/Kiritimati   TRUE
+11            solar physical interval membership America/New_York   TRUE
+12                                rows immutable America/New_York   TRUE
+13                 R02 unobserved Unknown span restarts numbering   TRUE
+14 R02 Unknown keys dated and recording-qualified with no ordinal   TRUE
+15                    applied custom settings survive main update   TRUE
+16                          Follow main resolves current settings   TRUE
+17           R05 custom reselect retains original copied interval   TRUE

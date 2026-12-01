@@ -1,0 +1,17 @@
+{
+  "root": "/private/tmp/llw-m9-s5-r6-3iqball1",
+  "build": "m9-s5-r6-c64f4596b018",
+  "index_sha256": "c64f4596b018f75ff82f7adc80728f4a1f29f65cf835e389199e77ec855d7fa0",
+  "expected_index_sha256": "c64f4596b018f75ff82f7adc80728f4a1f29f65cf835e389199e77ec855d7fa0",
+  "files": 178,
+  "mismatches": [],
+  "changed_from_r5": [
+    "R/grouping-other.R",
+    "R/grouping.R",
+    "tests/testthat/test-grouping-categories.R"
+  ],
+  "final_handoff_recheck": {
+    "files": 178,
+    "mismatches": []
+  }
+}

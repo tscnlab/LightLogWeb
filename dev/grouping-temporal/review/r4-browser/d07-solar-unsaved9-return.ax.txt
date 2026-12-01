@@ -1,0 +1,175 @@
+Browser tab: 10, Title: "LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc", URL: "http://127.0.0.1:7506/?session=review-s4-r4-empty".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc, URL: 127.0.0.1:7506/?session=review-s4-r4-empty
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selected, settable, boolean) Prepare, Value: 1
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r4-3fdbff2a14cc
+		258 container
+			358 text Synthetic Munich-area coordinates (48.1, 11.5), civil dawn/dusk. Each physical day/night period stays separate; nights span midnight. Solar grouping uses prepared timestamps.
+			260 container Description: Prepare dataset, ID: prepare-flow_root
+				261 container
+					262 heading Prepare your data, Value: 2
+						263 text Prepare your data
+					264 text Build a recipe. Review its effect. Apply when ready.
+				265 container prepare-heading
+					380 text WORKING DATASET
+					381 text Synthetic · consecutive solar periods
+					382 text 4,320 source rows 4,320 currently prepared
+				269 container Recipe workspace
+					270 heading list-check icon Your recipe, Value: 3
+						271 container list-check icon
+							383 text 
+						273 text Your recipe
+					274 container prepare-recipe_list
+						361 text 1 saved step(s) · 1 enabled
+						362 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					277 button Original data, show recipe help
+						278 container database icon
+							384 text 
+						280 text Original data
+						281 container circle-info icon
+							385 text 
+					386 Description: Select a step to edit, ID: prepare-selected_step
+						387 text Select a step to edit
+						388 container
+							389 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied Save and preview to calculate step impact.
+							390 container object-group icon
+								391 text 
+							392 text  1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied Save and preview to calculate step impact.
+					290 button plus icon Add step, ID: prepare-flow_add
+						291 container plus icon
+							393 text +
+						293 text Add step
+					394 text Selected step
+					395 button pen icon Edit, ID: prepare-edit
+						396 container pen icon
+							397 text 
+						398 text Edit
+					399 button arrow-up icon Earlier, ID: prepare-up
+						400 container arrow-up icon
+							401 text 
+						402 text Earlier
+					403 button arrow-down icon Later, ID: prepare-down
+						404 container arrow-down icon
+							405 text 
+						406 text Later
+					407 button Enable / disable, ID: prepare-toggle
+					408 button Remove, ID: prepare-remove
+					294 button chart-line icon Review result, ID: prepare-flow_result
+						295 container chart-line icon
+							409 text 
+						297 text Review result
+					298 button (collapsed) Recipe actions, Secondary Actions: Expand
+						299 text Recipe actions
+				410 text Form edits are not saved. Saving the step updates the preview automatically.
+				411 container tab-4226-3
+					412 container
+						413 heading Group observations, Value: 3, ID: prepare-flow_heading_edit
+							414 text Group observations
+						415 text EDIT STEP 1
+						416 button arrows-rotate icon Change operation, ID: prepare-flow_change
+							417 container arrows-rotate icon
+								418 text 
+							419 text Change operation
+						420 container tab-9662-2
+							421 text Grouping entering this step: Participant → Local date
+							422 text Change grouping
+							423 container
+								424 text Set these keys
+								425 combo box (collapsed) Change grouping, Secondary Actions: Expand
+							426 container prepare-grouping_chain
+								427 text Drag the grip to reorder grouping keys.
+								428 container Description: Grouping keys, ID: prepare-group_keys-selected_step
+									429 container prepare-group_keys-recipe_order
+										430 text Participant
+										431 button Description: Remove Participant grouping key, ID: prepare-group_keys-remove_participant
+											432 container trash-can icon
+												433 text 
+										434 text Consecutive solar period
+										435 button Description: Remove Consecutive solar period grouping key, ID: prepare-group_keys-remove_photoperiod_counter
+											436 container trash-can icon
+												437 text 
+							438 text Add a grouping key
+							439 container
+								440 text Local hour
+								441 combo box (collapsed) Add a grouping key, Secondary Actions: Expand
+							442 button Add key, ID: prepare-grouping_add
+							443 text Calendar timezone
+							444 container
+								445 text Pacific/Honolulu
+								446 combo box (collapsed, opacity: 0) Calendar timezone, Secondary Actions: Expand
+							447 text One calendar applies to all rows, including combined sources. This changes grouping labels, not stored timestamps.
+							448 heading Solar location, Value: 4
+								449 text Solar location
+							450 text One coordinate pair applies to all observations. A dataset-level pair can prefill these fields; review it before saving.
+							451 text Latitude
+							452 stepper (settable, float) Latitude, Value: 48.099998474121094, Details: 48,1, ID: prepare-grouping_latitude
+							453 text Longitude
+							454 stepper (settable, float) Longitude, Value: 11.5, Details: 11,5, ID: prepare-grouping_longitude
+							455 text Solar depression (degrees below horizon)
+							456 stepper (settable, integer) Solar depression (degrees below horizon), Value: 9, ID: prepare-grouping_depression
+							457 text 6° uses civil dawn/dusk; 0° uses sunrise/sunset. Day includes dawn and excludes dusk. Dates without usable boundaries remain Unknown solar period.
+							458 text Each participant/recording has its own consecutive periods, even without a Participant key. Nights stay together across midnight. Unobserved known periods leave gaps in numbering; Unknown periods split the sequence.
+							459 button (collapsed) Time grouping boundaries, Secondary Actions: Expand
+								460 text Time grouping boundaries
+							461 text Every key is optional. Empty Set pools all retained rows. Key order changes nesting; recipe order changes when grouping takes effect. Regrouping never restores removed rows or averages measurements.
+						462 container clock icon
+							463 text 
+						464 text Time zone entering this step: Europe/Berlin
+						465 text Unsaved changes. Save the step to update the preview.
+					466 container
+						467 button pen icon Save changes and preview, ID: prepare-save_step
+							468 container pen icon
+								469 text 
+							470 text Save changes and preview
+						471 button plus icon Save as another step, ID: prepare-save_new
+							472 container plus icon
+								473 text +
+							474 text Save as another step
+						475 button Discard changes, ID: prepare-new_step
+				306 container Recipe preview
+					307 container
+						308 heading chart-line icon Recipe preview, Value: 3
+							309 container chart-line icon
+								476 text 
+							311 text Recipe preview
+						312 text Save a step to refresh. Apply when ready.
+						313 button (disabled) Applied, ID: prepare-apply
+					477 button expand icon Expand preview, ID: prepare-flow_expand
+						478 container expand icon
+							479 text 
+						480 text Expand preview
+					314 container
+						481 text Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready.
+						370 button rotate-right icon Save step and preview, ID: prepare-preview
+							371 container rotate-right icon
+								482 text 
+							483 text Save step and preview
+					357 text Grey source · Teal preview · Symlog, threshold 1
+		59 container bslib-sidebar-9134
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				374 text Synthetic · consecutive solar periods
+				64 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			178 container source_context
+				375 text Synthetic · consecutive solar periods
+				376 text 4,320 applied rows
+				377 text Europe/Berlin
+				378 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	484 text A | synthetic-recording
+	184 text Pacific/Honolulu
+	379 text Synthetic · consecutive solar periods
+
+The focused UI element is 413 heading Group observations, Value: 3, ID: prepare-flow_heading_edit

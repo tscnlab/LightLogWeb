@@ -1,0 +1,18 @@
+{
+  "tab": "19",
+  "url": "http://127.0.0.1:7526/?session=independent-directed-r8",
+  "build": "m9-s6-combined-r8-8a64df5ca248",
+  "geometry": {
+    "height": 800,
+    "width": 1422
+  },
+  "method": "Reviewer-directed root CUA; native inputs only",
+  "captures": [
+    "01:empty initial field",
+    "02:typed participant_sex, only Sex result",
+    "03:selected Sex, visible clear ×",
+    "04:clicked clear, typed cohort, only Cohort result",
+    "05:single Save, ready",
+    "06:single Apply, reopened saved step, Cohort/Effective/cohort retained"
+  ]
+}

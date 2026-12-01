@@ -1,0 +1,24 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+shiny 1.14.0 
+bslib 0.11.0 
+sortable 0.6.0 
+testthat 3.3.2 
+jsonlite 2.0.0 
+INPUT SHA256 sha256:939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8 
+grouping-other: .....................................................................Loading required package: shiny
+...........
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+RESULT assertions 80 failed 0 errors 0 skipped 0 
+FIXTURE IZTECH · 3 participants source rows 27360 preview rows 27360 groups 12 
+FIXTURE Synthetic · numeric boundaries source rows 13 preview rows 13 groups 8 
+FIXTURE Synthetic · categories and overlapping states source rows 13 preview rows 13 groups 6 
+FIXTURE Synthetic · reused recording identities source rows 8 preview rows 8 groups 6 
+FIXTURE Synthetic · derived variable dependency source rows 4 preview rows 4 groups 2 
+FIXTURE Synthetic · conflicting unit metadata source rows 4 preview rows 4 groups 1 
+FIXTURE Synthetic · filter to one source unit source rows 4 preview rows 2 groups 2 
+FIXTURE Empty source · configured keys source rows 0 preview rows 0 groups 0 
+PASS 8 fixtures and app constructor

@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "url": "http://127.0.0.1:7503/?session=review-s4-r1",
+  "action": "Edit existing recording-day step; 06:00 restored and only relevant temporal controls shown",
+  "time": "2026-11-25T14:04:05.964Z",
+  "viewport": {
+    "devicePixelRatio": 1.7999999523162842,
+    "height": 800,
+    "width": 1422
+  }
+}

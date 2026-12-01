@@ -1,0 +1,14 @@
+{
+  "build": "m9-s4-r3-23e0d54976a8",
+  "source": "/private/tmp/llw-m9-s4-r3-c00rbfly/source",
+  "date_utc": "2026-11-25T14:24:53.001875+00:00",
+  "files_checked": 169,
+  "index_sha256": "23e0d54976a8d91e62bffc2a50ed5606afeb38400d5143d502b5bd135ba32c50",
+  "matches_release": true,
+  "mismatches": [],
+  "changed_from_r2": [
+    "R/preparation-preview.R",
+    "tests/testthat/test-grouping-temporal.R"
+  ],
+  "method": "Independent Python stdlib checksum audit only, no scientific calculation."
+}

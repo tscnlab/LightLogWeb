@@ -1,0 +1,16 @@
+{
+  "name": "02-before-apply",
+  "actions": "Two metadata steps saved. Preview is 7 to 9, committed prepared header remains 7, source remains 7.",
+  "tab": "31",
+  "url": "http://127.0.0.1:7535/?session=independent-metadata-r16",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r16-71e54fb051a2",
+  "time": "2026-12-01T15:28:49.226Z",
+  "state": {
+    "field": "metadata_db431cc9d32ee0ae259705ec6baf31ad317496b612669e85ad29249ce6908dde",
+    "height": 1200,
+    "layer": "effective",
+    "name": "participant_sex",
+    "scrollY": 502.77777099609375,
+    "width": 1334
+  }
+}

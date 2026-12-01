@@ -1,0 +1,14 @@
+{
+  "dialogs": [
+    "prepare-grouping_settings_calendar"
+  ],
+  "focus": {
+    "id": "prepare-grouping_settings_calendar",
+    "label": null,
+    "text": "\n                                                \n                              "
+  },
+  "height": 800,
+  "scrollWidth": 1422,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 1422
+}

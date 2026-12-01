@@ -1,0 +1,275 @@
+Browser tab: 16, Title: "LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2", URL: "http://127.0.0.1:7510/?session=review-s5-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s5-r2-02668ab5b9c2, URL: 127.0.0.1:7510/?session=review-s5-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selectable, settable, boolean) Group, Value: 0
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selected, settable, boolean) Metrics, Value: 1
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Other grouping keys
+		12 text Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+		13 text m9-s5-r2-02668ab5b9c2
+		155 container
+			156 heading Metric grouping context, Value: 1
+				157 text Metric grouping context
+			158 text Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+			159 container metric_context
+				160 text Applied metric grouping
+				161 text 9 groups
+				162 text Participant → Numeric bins
+				163 text Participant: 3 · Numeric bins: 3
+				164 text Observed combinations at each level: 3 → 9
+				165 text Rows per group: 1,172–6,369; median 2,921.
+				166 text Calendar timezone: Europe/Istanbul
+				167 text Numeric bins: MEDI (unit not specified); cuts: 10, 100. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately.
+				168 text 27,360 rows retained
+				169 text 3 known participants, 13 distinct calendar dates and 19 participant-days.
+				170 text Date range: 2024-12-24 to 2025-01-12
+				171 text Coverage requires an intended recording window. Grouping alone does not define one.
+				172 container First 9 observed groups
+					173 table First 9 observed groups
+						174 text First 9 observed groups
+						175 row
+							176 cell
+								177 text Participant
+							178 cell
+								179 text Numeric bins
+							180 cell
+								181 text Rows
+						182 row
+							183 cell
+								184 text IZTECH_S001
+							185 cell
+								186 text (-Inf, 10)
+							187 cell
+								188 text 6369
+						189 row
+							190 cell
+								191 text IZTECH_S001
+							192 cell
+								193 text [10, 100)
+							194 cell
+								195 text 2539
+						196 row
+							197 cell
+								198 text IZTECH_S001
+							199 cell
+								200 text [100, Inf)
+							201 cell
+								202 text 1172
+						203 row
+							204 cell
+								205 text IZTECH_S002
+							206 cell
+								207 text (-Inf, 10)
+							208 cell
+								209 text 4400
+						210 row
+							211 cell
+								212 text IZTECH_S002
+							213 cell
+								214 text [10, 100)
+							215 cell
+								216 text 2921
+						217 row
+							218 cell
+								219 text IZTECH_S002
+							220 cell
+								221 text [100, Inf)
+							222 cell
+								223 text 1319
+						224 row
+							225 cell
+								226 text IZTECH_S003
+							227 cell
+								228 text (-Inf, 10)
+							229 cell
+								230 text 3615
+						231 row
+							232 cell
+								233 text IZTECH_S003
+							234 cell
+								235 text [10, 100)
+							236 cell
+								237 text 3665
+						238 row
+							239 cell
+								240 text IZTECH_S003
+							241 cell
+								242 text [100, Inf)
+							243 cell
+								244 text 1360
+				245 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					246 text Participant days and missing measurements
+		59 container bslib-sidebar-2495
+			60 text Session dataset
+			61 text Offline example
+			62 container
+				63 text IZTECH · 3 participants
+				64 combo box (collapsed) Offline example, Secondary Actions: Expand
+			149 container source_context
+				247 text IZTECH · 3 participants
+				248 text 27,360 applied rows
+				249 text Europe/Istanbul
+				250 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	154 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 8 tab (selected, settable, boolean) Metrics, Value: 1
+
+DOM
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group"
+    - tab "Visualize"
+    - tab "Metrics" [active] [selected]
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source and recording identities, categories and attached states. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r2-02668ab5b9c2
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Metric grouping context" [level=1]
+      - paragraph: Metrics inherit the applied final grouping. Exposure metric calculation follows in its own milestone.
+      - strong: Applied metric grouping
+      - strong: 9 groups
+      - paragraph: Participant → Numeric bins
+      - paragraph: "Participant: 3 · Numeric bins: 3"
+      - paragraph: "Observed combinations at each level: 3 → 9"
+      - paragraph: "Rows per group: 1,172–6,369; median 2,921."
+      - paragraph: "Calendar timezone: Europe/Istanbul"
+      - paragraph: "Numeric bins: MEDI (unit not specified); cuts: 10, 100. Cut points are in the selected variable's prepared units. Lower bounds are included; upper bounds are excluded. Both outer bins, missing values and positive/negative infinity are retained separately."
+      - paragraph:
+        - strong: 27,360 rows retained
+      - paragraph: 3 known participants, 13 distinct calendar dates and 19 participant-days.
+      - paragraph: "Date range: 2024-12-24 to 2025-01-12"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 9 observed groups":
+        - table "First 9 observed groups":
+          - caption: First 9 observed groups
+          - rowgroup:
+            - row "Participant Numeric bins Rows":
+              - columnheader "Participant"
+              - columnheader "Numeric bins"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "IZTECH_S001 (-Inf, 10) 6369":
+              - cell "IZTECH_S001"
+              - cell "(-Inf, 10)"
+              - cell "6369"
+            - row "IZTECH_S001 [10, 100) 2539":
+              - cell "IZTECH_S001"
+              - cell "[10, 100)"
+              - cell "2539"
+            - row "IZTECH_S001 [100, Inf) 1172":
+              - cell "IZTECH_S001"
+              - cell "[100, Inf)"
+              - cell "1172"
+            - row "IZTECH_S002 (-Inf, 10) 4400":
+              - cell "IZTECH_S002"
+              - cell "(-Inf, 10)"
+              - cell "4400"
+            - row "IZTECH_S002 [10, 100) 2921":
+              - cell "IZTECH_S002"
+              - cell "[10, 100)"
+              - cell "2921"
+            - row "IZTECH_S002 [100, Inf) 1319":
+              - cell "IZTECH_S002"
+              - cell "[100, Inf)"
+              - cell "1319"
+            - row "IZTECH_S003 (-Inf, 10) 3615":
+              - cell "IZTECH_S003"
+              - cell "(-Inf, 10)"
+              - cell "3615"
+            - row "IZTECH_S003 [10, 100) 3665":
+              - cell "IZTECH_S003"
+              - cell "[10, 100)"
+              - cell "3665"
+            - row "IZTECH_S003 [100, Inf) 1360":
+              - cell "IZTECH_S003"
+              - cell "[100, Inf)"
+              - cell "1360"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: IZTECH · 3 participants
+  - combobox "Offline example"
+  - strong: IZTECH · 3 participants
+  - paragraph: 27,360 applied rows
+  - paragraph: Europe/Istanbul
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: IZTECH_S001 | IZTECH_S001_h
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

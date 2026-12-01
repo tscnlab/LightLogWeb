@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r2-82724f84bfdc",
+  "url": "http://127.0.0.1:7504/?session=review-s4-r2-batch-b",
+  "action": "Deliberate Custom re-entry copies current main06 and shows unapplied plot changes",
+  "time": "2026-11-25T14:20:33.850Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

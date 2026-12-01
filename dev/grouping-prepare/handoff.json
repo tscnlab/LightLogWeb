@@ -1,0 +1,128 @@
+{
+  "milestone": 9,
+  "slice": 3,
+  "date": "2026-11-25",
+  "status": "owner_accepted_closed",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s3-r4-2_7503qx",
+    "source": "/private/tmp/llw-m9-s3-r4-2_7503qx/source",
+    "build": "m9-s3-r4-93745a022d2d",
+    "index_sha256": "93745a022d2dba58752dbc1041ab06acdd208c5c7d28deed37238e2641363e5e",
+    "files": 162,
+    "port": 7502
+  },
+  "owner_url": "http://127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125",
+  "owner_acceptance": {
+    "status": "approved",
+    "date": "2026-11-25",
+    "instruction": "approve this slice. continue with the next slice"
+  },
+  "changes": [
+    "Retire Group coverage and its fixed original-window engine.",
+    "Add an advanced manual sampling interval to existing Coverage, keeping Automatic as default.",
+    "Keep Gaps explicit for missing timestamps in the hourly-to-daily recipe.",
+    "Queue measurement operations after Milestone 9 formal completion."
+  ],
+  "programmer_checks": {
+    "computational_revision": "m9-s3-r3-b7efe9cb25e9",
+    "R_assertions": 2743,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_worker_cancellation_warnings": 3,
+    "log": "dev/grouping-prepare/review/r3-verification.log",
+    "r4_changes_from_r3": [
+      "R/preparation-ui.R: singleton help wording",
+      "dev/milestone-9-prepare-grouping.md: inherited Automatic duplicate-only exception"
+    ],
+    "r4_targeted_assertions": 54,
+    "r4_failed": 0,
+    "r4_errors": 0,
+    "r4_skipped": 0,
+    "r4_constructor": "passed",
+    "r4_log": "dev/grouping-prepare/review/r4-verification.log",
+    "r4_full_suite": "not_repeated_for_text_only_revision; computational, reactive, fixture and test files unchanged",
+    "full_R_CMD_check": "not_run",
+    "workspace_runtime_matches_frozen_files": 162,
+    "record": "dev/grouping-prepare/review/r4-programmer-verification.md"
+  },
+  "independent_review": {
+    "method": "reviewer-directed, operator-assisted browser review plus independent source inspection and R counterexamples",
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_owner_final_check",
+    "source_audit": "dev/grouping-prepare/review/r4-independent-source-audit.json",
+    "report": "dev/grouping-prepare/review/r4-report.md",
+    "probes": "dev/grouping-prepare/review/r3-independent-probes.R",
+    "probe_output": "dev/grouping-prepare/review/r3-independent-probes-output.txt",
+    "new_blocking_findings": 0,
+    "findings": {
+      "M9-S3-R04": "closed visibly: banner identifies the starting recipe",
+      "M9-S3-R05": "closed by independent R probes: manual singleton and duplicate-only groups unevaluable",
+      "M9-S3-R06": "closed by source/text review and opened visible help"
+    },
+    "evidence_inventories": [
+      "dev/grouping-prepare/review/r3-evidence-inventory.json",
+      "dev/grouping-prepare/review/r4-evidence-inventory.json"
+    ],
+    "owner_entry_and_status_documents": "passed",
+    "owner_entry_addendum": "dev/grouping-prepare/review/r4-owner-entry-status-addendum.md",
+    "reviewed_capture_sets": 33,
+    "excluded_misrouted_capture_sets": 2
+  },
+  "known_limits": [
+    "Production-shell integration remains Slice 6; other advanced temporal keys remain Slice 4.",
+    "Visualize and Metrics display applied grouping context; later analysis engines are not implemented here.",
+    "Coverage assesses rows and the selected basis at its recipe position. Gaps must make removed timestamps explicit; wholly removed dates or groups are not silently restored.",
+    "Automatic preserves public LightLogR semantics, including an inherited grid-generation error for duplicate-only timestamp groups in including-gaps modes. Manual removes those groups as unevaluable.",
+    "Prepare blocks applying a zero-row preview. Existing recipe recovery remains available.",
+    "Key reordering uses pointer grips; per-key deletion and recipe reordering have keyboard controls."
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s3-r4-2_7503qx/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-prepare-grouping-app.R",
+      "7502",
+      "m9-s3-r4-93745a022d2d"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 11493
+  },
+  "next_gate": "Slice 3 closed. Owner authorized Slice 4 temporal grouping on 2026-11-25. Measurement operations remain queued until Milestone 9 formal completion.",
+  "protected_prior_showcases": [
+    {
+      "build": "m9-s3-r2-8f2e41f80549",
+      "url": "http://127.0.0.1:7500/?session=owner-s3-r2-restart-20261125",
+      "historical_handoff": "dev/grouping-prepare/review/r2-handoff.json"
+    },
+    {
+      "build": "m9-s2-r5-09964fa354db",
+      "url": "http://127.0.0.1:7497/?session=owner-corrected-s2-r5"
+    },
+    {
+      "build": "m9-s2-r4-c5337ffac95b",
+      "url": "http://127.0.0.1:7496/?session=owner-closed-s2-r4"
+    }
+  ],
+  "owner_entry": {
+    "capture": "dev/grouping-prepare/review/r4-browser/15-owner-identity.jpg",
+    "metadata": "dev/grouping-prepare/review/r4-browser/15-owner-identity.json",
+    "editor_capture": "dev/grouping-prepare/review/r4-browser/14-owner-editor.jpg",
+    "initial_preview_rows": 1380,
+    "initial_applied_rows": 1440,
+    "saved_enabled_steps": 3,
+    "interval": "Automatic",
+    "settings_changed_for_handoff": false,
+    "independent_identity_check": "passed"
+  },
+  "historical_restart": {
+    "date": "2026-11-25",
+    "build": "m9-s3-r2-8f2e41f80549",
+    "independent_review": "accepted",
+    "source_files_matched": 161,
+    "review": "dev/grouping-prepare/review/restart-20261125.md",
+    "entry_evidence": "/private/tmp/llw-m9-s3-restart-20261125",
+    "code_changes": false
+  }
+}

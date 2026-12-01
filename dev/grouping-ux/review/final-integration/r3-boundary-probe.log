@@ -1,0 +1,27 @@
+Source: /private/tmp/llw-m9-final-r3-6b3cmnqr/source 
+ R version 4.6.1 (2026-06-24) 
+shiny 1.15.0 
+dplyr 1.2.1 
+LightLogR 0.10.3 
+jsonlite 2.0.0 
+PASS fresh defaults 
+PASS fresh default leaves payloads 
+PASS explicit pooling preserved 
+PASS pooled one group 
+PASS applied legacy has explicit readiness 
+PASS legacy executor unchanged 
+PASS plot does not commit recipe/revision/history 
+PASS plot leaves payloads 
+PASS plot keeps saved recipe draft 
+PASS plot leaves metric reference 
+PASS older Prepare candidate retains newer applied plot 
+PASS prepared main is committed 
+PASS Prepare Undo retains current plot 
+PASS Undo retains source 
+PASS stale prepared binding rejected 
+PASS settings JSON round trip 
+PASS legacy saved draft is not silently initialized 
+ADJACENT dashboard saved-draft state: empty  detail: Pre-processed rows are currently ungrouped. 
+ADJACENT unit-context binding differs: TRUE 
+ADJACENT old-context store Apply rejected: FALSE 
+Passed: 17 

@@ -1,0 +1,22 @@
+{
+  "applyDisabled": false,
+  "controls": true,
+  "counts": {
+    "height": 69.18402862548828,
+    "top": -88.24652862548828
+  },
+  "day": "2025-01-07",
+  "impactText": "Rows retained\n27,360\nfrom 27,360 source rows\nRows removed\n0\n0% of source rows\nParticipants\n3\nof 3 in source\n\nVariables: 37 → 37 · Whole recipe · 0 added · 0 removed",
+  "metrics": true,
+  "participant": "IZTECH_S003",
+  "pillsBorder": "0px",
+  "plot": true,
+  "scrollY": 838.3333740234375,
+  "settings": {
+    "height": 259.4618225097656,
+    "top": 123.03820037841795
+  },
+  "status": "",
+  "tabs": true,
+  "time": 1796132983854
+}

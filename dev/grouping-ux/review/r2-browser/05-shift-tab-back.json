@@ -1,0 +1,14 @@
+{
+  "dialogs": [
+    "prepare-grouping_settings_recording_day"
+  ],
+  "focus": {
+    "id": "",
+    "label": null,
+    "text": "Back to step"
+  },
+  "height": 768,
+  "scrollWidth": 1365,
+  "url": "http://127.0.0.1:7517/?session=review-s6-editor-r2",
+  "width": 1365
+}

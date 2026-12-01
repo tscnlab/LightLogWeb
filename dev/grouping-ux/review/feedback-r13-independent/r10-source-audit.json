@@ -1,0 +1,22 @@
+{
+  "build": "m9-s6-feedback-r10-9b9789db06dd",
+  "index_sha256": "9b9789db06dd83bbe6a12bdddddb4b03d83f7ca413242868788f0e55f5de96f9",
+  "files": 190,
+  "mismatches": [],
+  "changed_from_r9": [
+    "R/m_preparation_grouping.R",
+    "R/m_prepare.R",
+    "R/preparation-columns-ui.R",
+    "R/preparation-flow.R",
+    "R/preparation-group-preview.R",
+    "R/preparation-summary.R",
+    "R/preparation-ui.R",
+    "R/preparation.R",
+    "dev/grouping-ux/fixtures.R",
+    "dev/milestone-9-integration-ux.md",
+    "inst/app/scss/lightlogweb.scss",
+    "inst/app/www/css/grouping.css",
+    "tests/testthat/test-preparation-review-feedback.R"
+  ],
+  "removed_from_r9": []
+}

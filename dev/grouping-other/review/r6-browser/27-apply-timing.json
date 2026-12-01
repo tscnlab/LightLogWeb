@@ -1,0 +1,8 @@
+{
+  "build": "m9-s5-r6-c64f4596b018",
+  "groupFirstVisibleMsAfterSingleApply": 1018,
+  "metricTabToFirstVisibleMs": 650,
+  "loadingIndicator": "none needed in first visible settled states",
+  "causeOfEarlierDelay": "unverified; outputs were outside the visible narrow viewport",
+  "duplicateApply": false
+}

@@ -1,0 +1,9 @@
+{
+  "discardDisabled": true,
+  "dpr": 1.7999999523162842,
+  "grouping": "Drag the grip to reorder grouping keys.\n\nParticipant\nOne group per participant\nRecording day\nDay starts at 06:00",
+  "height": 1600,
+  "preview": "Grouping after this recipe\n22 groups\n\nParticipant → Recording day\n\nParticipant: 3 · Recording day: 15\n\nObserved combinations at each level: 3 → 22\n\nRows per group: 360–1,440; median 1,440.\n\nCalendar timezone: Europe/Istanbul\n\nRecording days start at 06:00:00 local time and use the start date.",
+  "url": "http://127.0.0.1:7517/?session=owner-s6-editor-r2-20261130",
+  "width": 2844
+}

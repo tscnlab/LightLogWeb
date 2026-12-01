@@ -1,0 +1,219 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9", URL: "http://127.0.0.1:7517/?session=review-s6-editor-r2".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s6-editor-r2-84638317f5f9, URL: 127.0.0.1:7517/?session=review-s6-editor-r2
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Grouping editor · Slice 6
+		12 text Editor and help prototype. Group distinction in the preview follows after this design review.
+		13 text m9-s6-editor-r2-84638317f5f9
+		318 container
+			319 heading Your groups at a glance, Value: 1
+				320 text Your groups at a glance
+			321 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			322 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			323 heading Default for plotting, Value: 2
+				324 text Default for plotting
+			325 container grouping-plot_controls
+				326 Description: Display grouping rule, ID: grouping-g2_-plot_mode
+					327 text Display grouping rule
+					328 container
+						329 radio button (settable, integer) Description: Participant only, Value: 1
+						330 text Participant only
+					331 container
+						332 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						333 text Follow main grouping
+					334 container
+						335 radio button (settable, integer) Description: Choose display keys, Value: 0
+						336 text Choose display keys
+					337 container
+						338 radio button (settable, integer) Description: One pooled display group, Value: 0
+						339 text One pooled display group
+			340 button (disabled) Apply plot default, ID: grouping-g2_-apply_plot
+			341 text Plot defaults do not change the main grouping or prepared observations.
+			342 container grouping-overview
+				343 text Main grouping · metrics
+				344 text 19 groups
+				345 text Participant → Local date
+				346 text Participant: 3 · Local date: 13
+				347 text Observed combinations at each level: 3 → 19
+				348 text Rows per group: 1,440–1,440; median 1,440.
+				349 text Calendar timezone: Europe/Istanbul
+				350 text Plot default
+				351 text 3 groups
+				352 text Participant
+				353 text Participant: 3
+				354 text Observed combinations at each level: 3
+				355 text Rows per group: 8,640–10,080; median 8,640.
+				356 text Calendar timezone: Europe/Istanbul
+				357 text 27,360 rows retained
+				358 text 3 known participants, 13 distinct calendar dates and 19 participant-days.
+				359 text Date range: 2024-12-24 to 2025-01-12
+				360 text Coverage requires an intended recording window. Grouping alone does not define one.
+				361 container First 19 observed groups
+					362 table First 19 observed groups
+						363 text First 19 observed groups
+						364 row
+							365 cell
+								366 text Participant
+							367 cell
+								368 text Local date
+							369 cell
+								370 text Rows
+						371 row
+							372 cell
+								373 text IZTECH_S001
+							374 cell
+								375 text 2024-12-24
+							376 cell
+								377 text 1440
+						378 row
+							379 cell
+								380 text IZTECH_S001
+							381 cell
+								382 text 2024-12-25
+							383 cell
+								384 text 1440
+						385 row
+							386 cell
+								387 text IZTECH_S001
+							388 cell
+								389 text 2024-12-26
+							390 cell
+								391 text 1440
+						392 row
+							393 cell
+								394 text IZTECH_S001
+							395 cell
+								396 text 2024-12-27
+							397 cell
+								398 text 1440
+						399 row
+							400 cell
+								401 text IZTECH_S001
+							402 cell
+								403 text 2024-12-28
+							404 cell
+								405 text 1440
+						406 row
+							407 cell
+								408 text IZTECH_S001
+							409 cell
+								410 text 2024-12-29
+							411 cell
+								412 text 1440
+						413 row
+							414 cell
+								415 text IZTECH_S001
+							416 cell
+								417 text 2024-12-30
+							418 cell
+								419 text 1440
+						420 row
+							421 cell
+								422 text IZTECH_S002
+							423 cell
+								424 text 2025-01-07
+							425 cell
+								426 text 1440
+						427 row
+							428 cell
+								429 text IZTECH_S002
+							430 cell
+								431 text 2025-01-08
+							432 cell
+								433 text 1440
+						434 row
+							435 cell
+								436 text IZTECH_S002
+							437 cell
+								438 text 2025-01-09
+							439 cell
+								440 text 1440
+						441 row
+							442 cell
+								443 text IZTECH_S002
+							444 cell
+								445 text 2025-01-10
+							446 cell
+								447 text 1440
+						448 row
+							449 cell
+								450 text IZTECH_S002
+							451 cell
+								452 text 2025-01-11
+							453 cell
+								454 text 1440
+						455 row
+							456 cell
+								457 text IZTECH_S002
+							458 cell
+								459 text 2025-01-12
+							460 cell
+								461 text 1440
+						462 row
+							463 cell
+								464 text IZTECH_S003
+							465 cell
+								466 text 2025-01-07
+							467 cell
+								468 text 1440
+						469 row
+							470 cell
+								471 text IZTECH_S003
+							472 cell
+								473 text 2025-01-08
+							474 cell
+								475 text 1440
+						476 row
+							477 cell
+								478 text IZTECH_S003
+							479 cell
+								480 text 2025-01-09
+							481 cell
+								482 text 1440
+						483 row
+							484 cell
+								485 text IZTECH_S003
+							486 cell
+								487 text 2025-01-10
+							488 cell
+								489 text 1440
+						490 row
+							491 cell
+								492 text IZTECH_S003
+							493 cell
+								494 text 2025-01-11
+							495 cell
+								496 text 1440
+						497 row
+							498 cell
+								499 text IZTECH_S003
+							500 cell
+								501 text 2025-01-12
+							502 cell
+								503 text 1440
+				504 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					505 text Participant days and missing measurements
+		200 container bslib-sidebar-4349
+			201 text Session dataset
+			202 text Offline example
+			203 container
+				204 text IZTECH · 3 participants
+				205 combo box (collapsed) Offline example, Secondary Actions: Expand
+			206 container source_context
+				314 text IZTECH · 3 participants
+				315 text 27,360 applied rows
+				316 text Europe/Istanbul
+				317 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		211 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		212 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	213 text IZTECH_S001 | IZTECH_S001_h
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

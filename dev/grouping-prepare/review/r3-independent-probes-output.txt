@@ -1,0 +1,47 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+lubridate 1.9.5 
+pkgload 1.5.3 
+Input: synthetic data constructed in this file; no imported research data.
+PASS: singleton/duplicate-only removal 1 full_day percentage 
+PASS: singleton/duplicate-only removal 1 full_day available_duration 
+PASS: singleton/duplicate-only removal 1 full_day missing_duration 
+PASS: singleton/duplicate-only removal 1 observed_span percentage 
+PASS: singleton/duplicate-only removal 1 observed_span available_duration 
+PASS: singleton/duplicate-only removal 1 observed_span missing_duration 
+PASS: singleton/duplicate-only removal 1 full_group percentage 
+PASS: singleton/duplicate-only removal 1 full_group available_duration 
+PASS: singleton/duplicate-only removal 1 full_group missing_duration 
+PASS: singleton/duplicate-only removal 1 observed_group percentage 
+PASS: singleton/duplicate-only removal 1 observed_group available_duration 
+PASS: singleton/duplicate-only removal 1 observed_group missing_duration 
+PASS: singleton/duplicate-only removal 2 full_day percentage 
+PASS: singleton/duplicate-only removal 2 full_day available_duration 
+PASS: singleton/duplicate-only removal 2 full_day missing_duration 
+PASS: singleton/duplicate-only removal 2 observed_span percentage 
+PASS: singleton/duplicate-only removal 2 observed_span available_duration 
+PASS: singleton/duplicate-only removal 2 observed_span missing_duration 
+PASS: singleton/duplicate-only removal 2 full_group percentage 
+PASS: singleton/duplicate-only removal 2 full_group available_duration 
+PASS: singleton/duplicate-only removal 2 full_group missing_duration 
+PASS: singleton/duplicate-only removal 2 observed_group percentage 
+PASS: singleton/duplicate-only removal 2 observed_group available_duration 
+PASS: singleton/duplicate-only removal 2 observed_group missing_duration 
+PASS: public Automatic retention parity version 1 
+PASS: public Automatic retention parity version 2 
+PASS: public Automatic retention parity version 3 
+PASS: 30-minute threshold: Automatic 1380, manual30s 1320, manual60s 1380 
+PASS: timestamps preserved exactly 
+No groups are left after removing insufficient groups
+PASS: explicit gaps:1440 rows,93.75%,94% removes day 
+PASS: tiny manual interval rejected before allocation 
+PASS: retired operation rejects explicit conversion 
+PASS: stored legacy step gets explicit retirement message 
+PASS: manual v4 serialized settings round trip 
+PASS: old fixed-window engine absent 
+Automatic duplicate-only full-day diagnostic: ℹ In argument: `Datetime = c(...)`.
+ℹ In group 1: `.date = 2026-01-05`.
+Caused by error in `seq.int()`:
+! invalid '(to - from)/by' 
+All bounded independent probes passed.

@@ -1,0 +1,548 @@
+--- r9/R/m_preparation_grouping.R
++++ r10/R/m_preparation_grouping.R
+@@ -69,6 +69,7 @@
+       grouping_details_ui(group$main_result())))
+     output$settings <- shiny::renderText(group$settings_json())
+     output$runtime <- shiny::renderPrint(list(
++      example_source = selected()$source_manifest$details$source,
+       applied_recipe = selected()$recipe,
+       saved_recipe = prepared$recipe(), task = prepared$status()$state,
+       raw_checksum = selected()$raw_checksum, revision = selected()$revision))
+--- r9/R/m_prepare.R
++++ r10/R/m_prepare.R
+@@ -110,7 +110,7 @@
+     photo_add_method = "metadata", photo_add_latitude = NA_real_, photo_add_longitude = NA_real_,
+     photo_add_solar = 6, photo_add_prefix = "",
+     metadata_field = "",
+-    metadata_layer = "effective", metadata_output = "metadata_value",
++    metadata_layer = "effective", metadata_output = "",
+     step_type = "participants",
+     grouping_action = "set",
+     grouping_keys = group_spec$keys,
+@@ -698,6 +698,7 @@
+     context <- shiny::reactiveVal(NULL)
+     recipe <- shiny::reactiveVal(new_recipe())
+     preview <- shiny::reactiveVal(NULL)
++    impact_snapshot <- shiny::reactiveVal(NULL)
+     view_cache <- NULL
+     editing_id <- shiny::reactiveVal(NULL)
+     form_base <- shiny::reactiveVal(NULL)
+@@ -732,6 +733,7 @@
+     variable_form_name <- NULL
+     invalidation_form_name <- NULL
+     invalidation_control_name <- NULL
++    metadata_name_default <- ""
+     recipe_history <- shiny::reactiveVal(list())
+     recipe_render <- shiny::reactiveVal(0L)
+     auto_preview <- shiny::reactiveVal(FALSE)
+@@ -805,7 +807,7 @@
+       photo_add_longitude = as.numeric(input$photo_add_longitude %||% NA_real_),
+       photo_add_solar = as.numeric(input$photo_add_solar %||% 6), photo_add_prefix = input$photo_add_prefix %||% "",
+       metadata_field = input$metadata_field %||% "", metadata_layer = input$metadata_layer %||% "effective",
+-      metadata_output = input$metadata_output %||% "metadata_value",
++      metadata_output = input$metadata_output %||% "",
+       step_type = form_type(),
+       grouping_action = input$grouping_action %||% "set",
+       grouping_keys = group_keys(),
+@@ -1013,6 +1015,18 @@
+           sum(field$ambiguous), "ambiguous matches.")),
+         shiny::tags$p(paste("Examples:", paste(utils::head(unique(as.character(value[!is.na(value)])), 4L), collapse = ", "))))
+     })
++    shiny::observeEvent(input$metadata_field, {
++      # Loading an existing step is a separate form transaction. Its saved name
++      # must survive the programmatic field selection and its browser ack.
++      if (!is.null(loading_form())) return()
++      current <- editor_context(); shiny::req(current)
++      field <- current$metadata_columns$fields[[input$metadata_field %||% ""]]
++      suggested <- field$field %||% ""
++      entered <- shiny::isolate(input$metadata_output) %||% ""
++      if (!nzchar(entered) || identical(entered, metadata_name_default))
++        shiny::updateTextInput(session, "metadata_output", value = suggested)
++      metadata_name_default <<- suggested
++    }, ignoreInit = TRUE)
+     output$photo_add_plan <- shiny::renderUI({
+       current <- editor_context(); shiny::req(current)
+       args <- list(method = input$photo_add_method %||% "metadata", latitude = input$photo_add_latitude %||% NA_real_,
+@@ -1250,6 +1264,7 @@
+       loading_origins <<- if (is.null(loading_form())) list(form()) else
+         c(loading_origins, list(loading_form(), form()))
+       loading_form(values)
++      metadata_name_default <<- context()$metadata_columns$fields[[values$metadata_field %||% ""]]$field %||% ""
+       editing_id(id)
+       group_keys(values$grouping_keys)
+       form_base(values)
+@@ -1767,6 +1782,7 @@
+           form_base(baseline)
+         }
+         preview(value)
++        impact_snapshot(value$comparison[setdiff(names(value$comparison), "view")])
+         grouping_summary_snapshot(value$comparison[c("grouping_summary", "coverage_notes")])
+         signature <- value$comparison$view$groups$signature
+         if (!identical(signature, last_group_signature) &&
+@@ -1842,6 +1858,11 @@
+         c("queued", "running", "finalizing") ||
+         identical(task$extended_task$status(), "running")
+     )
++    view_updating <- shiny::reactive({
++      actions <- c(if (!is.null(pending())) pending()$action,
++        if (busy()) running_request$action)
++      length(actions) > 0L && all(actions == "view")
++    })
+ 
+     enqueue <- function(action, replace = FALSE, view = NULL, defer = FALSE) {
+       record <- dataset()
+@@ -2090,7 +2111,11 @@
+                   if (context()$rows) 100 * count$changed / context()$rows else
+                     0
+                 )
+-            } else if (
++            } else if (!is.null(count) && nrow(count) &&
++              steps[[i]]$type %in% preparation_column_types())
++              paste0(count$variables_before, " \u2192 ", count$variables_after,
++                " variables · ", count$variables_added, " added · ", count$variables_removed,
++                " removed · ", format(count$after, big.mark = ","), " rows unchanged") else if (
+               !is.null(count) && nrow(count) && steps[[i]]$type == "aggregate"
+             )
+               paste(
+@@ -2356,13 +2381,13 @@
+         if (
+           !preparation_preview_matches(preview(), dataset(), recipe()) ||
+             dirty() ||
+-            busy()
++            ((busy() || !is.null(pending())) && !view_updating())
+         )
+           return()
+         previous <- preview()$comparison$view
+         previous_step <- preparation_view_step(previous)
+         if (
+-          identical(
++          !view_updating() && identical(
+             selected,
+             list(
+               id = as.character(previous$id),
+@@ -2941,7 +2966,7 @@
+             class = "llw-prepare-dataset-counts",
+             shiny::tags$span(
+               format(context()$rows, big.mark = ",", scientific = FALSE),
+-              "source rows"
++              "source rows ·", length(context()$columns), "variables"
+             ),
+             shiny::tags$span(
+               format(
+@@ -2949,7 +2974,7 @@
+                 big.mark = ",",
+                 scientific = FALSE
+               ),
+-              "currently prepared"
++              "prepared rows ·", context()$prepared_columns, "variables"
+             )
+           )
+       )
+@@ -3008,6 +3033,9 @@
+         ui_state$has_steps <- if (has_steps) "yes" else "no"
+         ui_state$work_active <- if (active) "yes" else "no"
+         ui_state$preview_ready <- if (current) "yes" else "no"
++        ui_state$preview_visible <- if (!loading && !dirty() &&
++          preparation_preview_matches(value, record, saved) &&
++          (!active || view_updating())) "yes" else "no"
+         update_button(
+           "save_step",
+           label = if (flow) "Save changes and preview" else
+@@ -3053,13 +3081,14 @@
+       "form_status",
+       "has_steps",
+       "work_active",
+-      "preview_ready"
++      "preview_ready",
++      "preview_visible"
+     ))
+       local({
+         name <- output_name
+         output[[name]] <- shiny::renderText(ui_state[[name]])
+       })
+-    for (name in c("has_steps", "work_active", "preview_ready"))
++    for (name in c("has_steps", "work_active", "preview_ready", "preview_visible"))
+       shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
+     output$resource_notice <- shiny::renderUI({
+       shiny::req(dataset())
+@@ -3282,8 +3311,7 @@
+         ) else NULL
+     })
+     output$impact_summary <- shiny::renderUI({
+-      shiny::req(preview())
+-      comparison <- preview()$comparison
++      comparison <- impact_snapshot(); shiny::req(comparison)
+       number <- function(value)
+         format(value, big.mark = ",", scientific = FALSE)
+       metric <- function(label, value, detail)
+@@ -3293,7 +3321,7 @@
+           shiny::tags$strong(number(value)),
+           shiny::tags$small(detail)
+         )
+-      shiny::tags$div(
++      shiny::tagList(shiny::tags$div(
+         class = "llw-prepare-impact-metrics",
+         metric(
+           if (isTRUE(comparison$aggregated)) "Rows after aggregation" else if (
+@@ -3343,7 +3371,12 @@
+             comparison$after$participants,
+             paste("of", comparison$before$participants, "in source")
+           )
+-      )
++      ), preparation_column_summary_ui(comparison$column_changes))
++    })
++    output$view_status <- shiny::renderUI({
++      if (!view_updating()) return(NULL)
++      shiny::tags$p(class = "llw-prepare-hint", role = "status",
++        "Updating the selected view. The previous plot remains visible until it is ready.")
+     })
+     output$preview_details <- shiny::renderUI({
+       shiny::req(preview())
+@@ -3682,8 +3715,7 @@
+         shiny::tags$strong(label),
+         shiny::tags$span(paste(nrow(value$details), "on this day ·", value$total, "in this stage")),
+         shiny::tags$small(value$path))
+-      shiny::tagList(shiny::tags$strong("Groups on this participant-day"),
+-        shiny::div(class = "llw-group-comparison",
++      shiny::tagList(shiny::div(class = "llw-group-comparison",
+           stage(view$before_label, stages$before, "llw-group-before"),
+           stage(view$after_label, stages$after, "llw-group-after")),
+         if (stages$after$empty > 0L) shiny::tags$p(paste(stages$after$empty,
+--- r9/R/preparation-columns-ui.R
++++ r10/R/preparation-columns-ui.R
+@@ -22,7 +22,7 @@
+       shiny::selectizeInput(ns("metadata_field"), "Find a metadata field", character(),
+         options = list(placeholder = "Search field, source, table or example…", plugins = list("clear_button"))),
+       shiny::selectInput(ns("metadata_layer"), "Metadata values", c("Effective (including edits)" = "effective", "Original source" = "source")),
+-      shiny::textInput(ns("metadata_output"), "New variable name", "metadata_value"),
++      shiny::textInput(ns("metadata_output"), "New variable name", ""),
+       shiny::uiOutput(ns("metadata_plan")),
+       shiny::tags$p(class = "llw-prepare-hint", "Adds one value per observation using its recorded identity. Unmatched observations keep NA; duplicate metadata matches must be resolved first."))
+   )
+--- r9/R/preparation-flow.R
++++ r10/R/preparation-flow.R
+@@ -144,7 +144,7 @@
+   day_actions <- preview$find(".llw-prepare-day-actions")$selectedTags()
+   preview$find(".llw-prepare-plot-controls")$remove()
+   preview$find(".llw-prepare-day-actions")$remove()
+-  preview$find(".llw-prepare-plot-layout")$before(
++  preview$find(paste0("#", ns("view_status")))$before(
+     shiny::tags$details(
+       class = "llw-flow-preview-controls",
+       shiny::tags$summary(shiny::icon("sliders"), "Comparison and day"),
+--- r9/R/preparation-group-preview.R
++++ r10/R/preparation-group-preview.R
+@@ -193,8 +193,9 @@
+ preparation_group_controls_ui <- function(ns) shiny::tagList(
+   shiny::conditionalPanel("input.show_groups", ns = ns,
+     shiny::div(class = "llw-group-preview-controls",
++      shiny::tags$strong("Groups on this participant-day"),
++      shiny::plotOutput(ns("group_strip"), height = "175px"),
+       shiny::uiOutput(ns("group_comparison")),
+-      shiny::plotOutput(ns("group_strip"), height = "175px"),
+       shiny::textOutput(ns("group_strip_note")),
+       shiny::tags$details(shiny::tags$summary("Inspect a group"),
+         shiny::selectizeInput(ns("group_before_focus"), "Identify a before group on this day",
+--- r9/R/preparation-summary.R
++++ r10/R/preparation-summary.R
+@@ -16,6 +16,25 @@
+ }
+ 
+ preparation_memory_estimate <- function(raw_bytes) 64 * 1024^2 + 16 * raw_bytes
++
++preparation_column_changes <- function(before, after) {
++  list(retained = intersect(before, after), removed = setdiff(before, after),
++    added = setdiff(after, before))
++}
++
++preparation_column_summary_ui <- function(changes) {
++  before <- length(changes$retained) + length(changes$removed)
++  after <- length(changes$retained) + length(changes$added)
++  shiny::tags$div(class = "llw-prepare-variable-summary",
++    shiny::tags$p(shiny::tags$strong(paste("Variables:", before, "\u2192", after)),
++      paste0(" · Whole recipe · ", length(changes$added), " added · ",
++        length(changes$removed), " removed")),
++    if (length(changes$added) || length(changes$removed))
++      shiny::tags$details(shiny::tags$summary("Variable changes"),
++        if (length(changes$added)) shiny::tags$p(shiny::tags$strong("Added: "), paste(changes$added, collapse = ", ")),
++        if (length(changes$removed)) shiny::tags$p(shiny::tags$strong("Removed: "), paste(changes$removed, collapse = ", ")),
++        shiny::tags$p(length(changes$retained), "original variables retained. Effective metadata follows these changes.")))
++}
+ 
+ preparation_check_budget <- function(record, budget, raw = NULL) {
+   if (
+@@ -194,7 +213,7 @@
+     context$identity_columns,
+     names(data)
+   ))
+-  fields <- utils::head(intersect(fields, names(data)), 8L)
++  fields <- utils::head(intersect(fields, intersect(names(data), context$sample_columns %||% names(data))), 8L)
+   shown <- utils::head(data[fields], n)
+   for (name in names(shown)) {
+     if (inherits(shown[[name]], "POSIXct"))
+--- r9/R/preparation-ui.R
++++ r10/R/preparation-ui.R
+@@ -913,7 +913,7 @@
+             shiny::uiOutput(ns("preview_notice")),
+             shiny::uiOutput(ns("grouping_preview")),
+             shiny::conditionalPanel(
+-              "output.preview_ready === 'yes'",
++              "output.preview_visible === 'yes'",
+               ns = ns,
+               shiny::uiOutput(ns("impact_summary")),
+               bslib::navset_pill(
+@@ -941,6 +941,7 @@
+                     )
+                   ),
+                   shiny::uiOutput(ns("transformation_note")),
++                  shiny::uiOutput(ns("view_status")),
+                   shiny::tags$div(
+                     class = "llw-prepare-operation llw-prepare-plot-layout",
+                     shiny::radioButtons(
+@@ -1027,7 +1028,7 @@
+               )
+             ),
+             shiny::conditionalPanel(
+-              "output.preview_ready !== 'yes'",
++              "output.preview_visible !== 'yes'",
+               ns = ns,
+               shiny::actionButton(
+                 ns("preview"),
+--- r9/R/preparation.R
++++ r10/R/preparation.R
+@@ -694,6 +694,7 @@
+   for (i in seq_along(recipe$steps)) {
+     step <- recipe$steps[[i]]
+     before <- nrow(data)
++    columns_before <- setdiff(names(data), c(marker, unname(group_columns)))
+     before_index <- if (details) data[[marker]] else integer()
+     args <- step$parameters$arguments
+     before_times <- data$Datetime
+@@ -725,7 +726,7 @@
+           stage_context <- context
+           stage_context$grouping <- group_spec
+           keep <- preparation_selected_columns(stage_context, args)
+-          removed_columns <- setdiff(names(stage_context$variables), keep)
++          removed_columns <- setdiff(stage_context$columns, keep)
+           column_notes[[length(column_notes) + 1L]] <- list(step = i,
+             text = paste("Removed", length(removed_columns), "variables:",
+               paste(removed_columns, collapse = ", "), ". Required variables retained."))
+@@ -897,9 +898,8 @@
+         end = if (nrow(data)) max(data$Datetime) else as.POSIXct(NA)
+       )
+       time_notes[[i]] <- time_note %||% list()
+-      variables_after[[i]] <- preparation_variable_context(
+-        data[setdiff(names(data), c(marker, unname(group_columns)))]
+-      )
++      visible_columns <- setdiff(names(data), c(marker, unname(group_columns)))
++      variables_after[[i]] <- preparation_variable_context(data[visible_columns])
+       stage_units <- grouping_stage_units(data, context$grouping_units)
+       for (name in intersect(names(variables_after[[i]]), names(stage_units)))
+         variables_after[[i]][[name]]$grouping_unit <- stage_units[[name]][c("unit", "conflict")]
+@@ -912,6 +912,10 @@
+         max(0L, before - nrow(data))
+       step_counts[[i]] <- data.frame(
+         id = step$id,
++        variables_before = length(columns_before),
++        variables_after = length(visible_columns),
++        variables_added = length(setdiff(visible_columns, columns_before)),
++        variables_removed = length(setdiff(columns_before, visible_columns)),
+         before = before,
+         after = nrow(data),
+         removed = removed,
+@@ -985,6 +989,7 @@
+       data <- raw_data
+     return(list(
+       data = data,
++      columns = setdiff(names(data), unname(group_columns)),
+       removed_at = removed_at,
+       source_rows = source_rows,
+       source_membership = source_membership,
+@@ -1172,7 +1177,10 @@
+       view_cache = preparation_bounded_view_cache(cache_key, cache, budget)))
+   }
+   if (action == "inspect") {
+-    context$prepared_rows <- nrow(unserialize(record$prepared_payload))
++    prepared <- unserialize(record$prepared_payload)
++    context$prepared_rows <- nrow(prepared)
++    context$prepared_columns <- length(setdiff(names(prepared),
++      setdiff(dplyr::group_vars(prepared), names(raw))))
+     inspected_recipe <- payload$recipe %||% preparation_saved_recipe(record)
+     catalogs <- if (length(inspected_recipe$steps)) {
+       evaluated <- evaluate_preparation(
+@@ -1210,6 +1218,8 @@
+     candidate <- apply_dataset_draft(draft)
+     comparison_context <- preparation_focus_context(context, recipe)
+     comparison_context$added_columns <- intersect(preparation_output_names(recipe), names(after))
++    columns_after <- evaluated$columns
++    comparison_context$sample_columns <- union(names(raw), columns_after)
+     comparison <- preparation_comparison(raw, after, comparison_context, recipe)
+     comparison$value_impact <- preparation_value_impact(
+       raw,
+@@ -1239,8 +1249,7 @@
+     comparison$time_after <- evaluated$time_after
+     comparison$time_notes <- evaluated$time_notes
+     comparison$column_notes <- evaluated$column_notes
+-    comparison$column_changes <- list(retained = intersect(names(raw), names(after)),
+-      removed = setdiff(names(raw), names(after)), added = setdiff(names(after), c(names(raw), dplyr::group_vars(after))))
++    comparison$column_changes <- preparation_column_changes(names(raw), columns_after)
+     comparison$grouping <- evaluated$grouping
+     comparison$grouping_summary <- if (!is.null(evaluated$grouping)) {
+       summary <- grouping_evaluate(grouping_source(candidate), evaluated$grouping)
+--- r9/dev/grouping-ux/fixtures.R
++++ r10/dev/grouping-ux/fixtures.R
+@@ -38,5 +38,9 @@
+   dense <- m9_temporal_stage(dense, c("participant", "interval"), list(interval = list(minutes = 1)),
+     note = "4,320 observations and 720 minute groups. The measurement line is sampled; group density uses every timestamp. Search a group number to highlight its full membership without a long legend.")
+   source("dev/grouping-ux/column-fixtures.R", local = TRUE)
+-  list(real, m9_column_fixture(), combined, repeating, dense, temporal[[2L]], solar, other[[2L]], other[[4L]], other[[8L]], other[[9L]])
++  metadata <- metadata_explorer_fixture_records("tests/testthat/fixtures/milestone-7", include_absent = FALSE)[[2L]]
++  metadata$display_name <- "IZTECH · stored participant metadata"
++  metadata <- m9_other_stage(metadata, new_grouping_spec(),
++    "Stored Milestone 7 IZTECH example: 192 observations with participant age/sex, device details and location coordinates. This is a short excerpt of the public dataset, using its original values and coding. Add metadata under Work on measurement values; search participant_sex or participant_age. The original source and attribution are retained in Development.")
++  list(metadata, real, m9_column_fixture(), combined, repeating, dense, temporal[[2L]], solar, other[[2L]], other[[4L]], other[[8L]], other[[9L]])
+ }
+--- r9/dev/milestone-9-integration-ux.md
++++ r10/dev/milestone-9-integration-ux.md
+@@ -156,3 +156,20 @@
+ broader grouping-preview acceptance, settled publication checks and production
+ integration remain pending. The exact candidate and independent disposition are
+ recorded in `grouping-ux/handoff.json`.
++
++
++## Expanded checkpoint R9, 2026-12-01
++
++The owner brought Choose variables, Add photoperiod and Add metadata into the
++current Slice6 checkpoint. These operations are now available in the existing
++Prepare workflow. The comparison strip uses Before/After rows, and participant
++and date views reuse a bounded saved comparison. Independent review accepted
++`m9-s6-combined-r9-aefd7e1294a5` for the owner check with no blocking findings.
++The exact source, restart command and fresh URL are in `grouping-ux/handoff.json`.
++
++The review used independent R/source checks and reviewer-directed browser
++evidence collected by the programmer because the reviewer lacked browser
++access. The report is `grouping-ux/review/combined-r9-report.md`. R17 (internal
++group columns in Preview sample) and R18 (Only-step color wording) remain
++nonblocking integration polish. This acceptance does not close Slice6 or
++replace the owner's final check of the expanded journey.
+--- r9/inst/app/scss/lightlogweb.scss
++++ r10/inst/app/scss/lightlogweb.scss
+@@ -6596,7 +6596,7 @@
+ .llw-flow-preview-controls .llw-prepare-day-actions { margin-top: 0.5rem; }
+ .llw-prepare-flow .llw-prepare-summary { border: 1px solid var(--llw-border); border-radius: 0.7rem; background: var(--llw-bg-surface); padding: 0.8rem 0.4rem; }
+ .llw-prepare-flow .llw-prepare-impact-card .shiny-plot-output { background: var(--llw-bg-surface); border-radius: 0.7rem; }
+-.llw-prepare-flow .llw-prepare-impact-card .nav-pills { padding-block: 0.25rem; margin-bottom: 0; border-bottom: 1px solid var(--llw-border); }
++.llw-prepare-flow .llw-prepare-impact-card .nav-pills { padding-block: 0.25rem; margin-bottom: 0.5rem; border-bottom: 0; }
+ .llw-prepare-flow .llw-prepare-impact-card .nav-pills .nav-link { font-size: 0.88rem; padding: 0.5rem 0.65rem; }
+ .llw-flow-operation-group { margin: 0 0 1.4rem; }
+ .llw-flow-operation-group h4 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+--- r9/inst/app/www/css/grouping.css
++++ r10/inst/app/www/css/grouping.css
+@@ -118,6 +118,9 @@
+ .llw-group-comparison span, .llw-group-comparison small { font-size: .75rem; }
+ .llw-group-preview-controls > .shiny-text-output { font-size: .74rem; color: var(--bs-secondary-color); margin-bottom: .6rem; }
+ .llw-group-preview-controls details { margin-top: .5rem; }
++.llw-prepare-variable-summary { margin: .8rem 0 1rem; font-size: .82rem; }
++.llw-prepare-variable-summary p { margin: .3rem 0; overflow-wrap: anywhere; }
++.llw-prepare-variable-summary summary { cursor: pointer; }
+ .llw-group-preview-controls details > summary { cursor: pointer; padding: .25rem 0; }
+ .llw-group-preview-controls details[open] > summary { margin-bottom: .5rem; }
+ 
+--- r9/tests/testthat/test-preparation-review-feedback.R
++++ r10/tests/testthat/test-preparation-review-feedback.R
+@@ -0,0 +1,95 @@
++test_that("variable impact counts real columns at every step and for the whole recipe", {
++  source(testthat::test_path("..", "..", "dev", "grouping-ux", "column-fixtures.R"), local = TRUE)
++  r <- m9_column_fixture(); raw <- unserialize(r$raw_payload); ctx <- m8_context(r)
++  field <- Filter(function(x) x$field == "cohort", ctx$metadata_columns$fields)[[1L]]
++  steps <- list(
++    new_preparation_step("select_variables", list(mode = "necessary", columns = character()), ctx),
++    new_preparation_step("add_photoperiod", list(method = "metadata", latitude = NA_real_, longitude = NA_real_, solar_depression = 6, prefix = ""), ctx),
++    new_preparation_step("add_metadata", list(field = field$id, layer = "effective", output = "cohort"), ctx))
++  p <- m8_preview(r, new_recipe(steps)); c <- p$comparison
++  expect_equal(c$before$rows, c$after$rows)
++  expect_equal(c$steps$variables_before, c(ncol(raw), 4, 8))
++  expect_equal(c$steps$variables_after, c(4, 8, 9))
++  expect_equal(c$steps$variables_added, c(0, 4, 1))
++  expect_equal(c$steps$variables_removed, c(ncol(raw) - 4, 0, 0))
++  expect_setequal(c$column_changes$retained, c("Id", "Datetime", "MEDI", "file_group_id"))
++  expect_setequal(c$column_changes$added, c("dawn", "dusk", "photoperiod", "photoperiod.state", "cohort"))
++  expect_false(any(startsWith(names(c$after_sample), ".llw_group_")))
++  expect_match(as.character(preparation_column_summary_ui(c$column_changes)), "Whole recipe")
++})
++
++test_that("stored TUM metadata maps exact participant fields to all recordings", {
++  r <- metadata_explorer_fixture_records(testthat::test_path("fixtures", "milestone-7"), FALSE)[[1L]]
++  raw <- unserialize(r$raw_payload); ctx <- m8_context(r)
++  field <- Filter(function(x) x$field == "participant_sex", ctx$metadata_columns$fields)[[1L]]
++  expect_equal(nrow(raw), 160L)
++  expect_equal(length(field$value), 5L)
++  expect_false(anyNA(field$value))
++  step <- new_preparation_step("add_metadata", list(field = field$id, layer = "effective", output = field$field), ctx)
++  out <- evaluate_preparation(raw, new_recipe(list(step)), ctx)
++  expect_equal(nrow(out), nrow(raw))
++  expect_equal(out$participant_sex, field$value[match(raw$Id, ctx$metadata_columns$identities$Id)])
++  expect_identical(out$Datetime, raw$Datetime)
++})
++
++test_that("metadata names follow automatic fields and retain custom and restored names", {
++  source(testthat::test_path("..", "..", "dev", "grouping-ux", "column-fixtures.R"), local = TRUE)
++  record <- shiny::reactiveVal(m9_column_fixture())
++  runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0), start_workers = FALSE)
++  on.exit(runtime$cleanup(), add = TRUE)
++  mock <- shiny::MockShinySession$new()
++  mock$userData$name_updates <- character()
++  mock$sendInputMessage <- function(inputId, message) {
++    if (endsWith(inputId, "metadata_output") && !is.null(message$value))
++      mock$userData$name_updates <- c(mock$userData$name_updates, message$value)
++  }
++  shiny::testServer(prepare_server,
++    args = list(dataset = shiny::reactive(record()), runtime = runtime, on_commit = m8_commit(record)),
++    session = mock, {
++      result <- session$getReturned()
++      m8_wait(session, function() !is.null(result$context()))
++      m8_set_form(session, result$context())
++      fields <- result$context()$metadata_columns$fields
++      a <- Filter(function(x) x$field == "participant_sex", fields)[[1L]]
++      b <- Filter(function(x) x$field == "cohort", fields)[[1L]]
++      session$setInputs(preparation_category = "values", value_type = "add_metadata", metadata_field = a$id)
++      expect_identical(tail(mock$userData$name_updates, 1L), a$field)
++      session$setInputs(metadata_output = a$field, metadata_field = b$id)
++      expect_identical(tail(mock$userData$name_updates, 1L), b$field)
++      session$setInputs(metadata_output = "my_cohort")
++      count <- length(mock$userData$name_updates)
++      session$setInputs(metadata_field = a$id, metadata_layer = "source")
++      expect_length(mock$userData$name_updates, count)
++      values <- form(); values$metadata_field <- b$id; values$metadata_output <- "saved_name"
++      set_form(values)
++      do.call(session$setInputs, values)
++      expect_identical(form()$metadata_output, "saved_name")
++      expect_identical(tail(mock$userData$name_updates, 1L), "saved_name")
++    })
++})
++
++test_that("view-only work preserves the shell and summary but cannot enable Apply", {
++  record <- shiny::reactiveVal(m8_record())
++  runtime <- new_session_runtime(resolve_runtime_profile("local", workers = 0), start_workers = FALSE)
++  on.exit(runtime$cleanup(), add = TRUE)
++  shiny::testServer(prepare_server,
++    args = list(dataset = shiny::reactive(record()), runtime = runtime, on_commit = m8_commit(record)), {
++      result <- session$getReturned()
++      m8_wait(session, function() !is.null(result$context()))
++      m8_set_form(session, result$context())
++      session$setInputs(preview = 1L)
++      m8_wait(session, function() !is.null(result$preview()) && !result$active())
++      summary <- impact_snapshot()
++      pending(list(action = "view", defer = TRUE, generation = -1L))
++      session$flushReact()
++      expect_identical(output$preview_visible, "yes")
++      expect_identical(output$preview_ready, "no")
++      expect_identical(impact_snapshot(), summary)
++      pending(NULL); session$flushReact()
++      expect_identical(output$preview_ready, "yes")
++      pending(list(action = "preview", defer = TRUE, generation = -1L))
++      session$flushReact()
++      expect_identical(output$preview_visible, "no")
++      pending(NULL)
++    })
++})

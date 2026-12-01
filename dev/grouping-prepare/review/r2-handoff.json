@@ -1,0 +1,94 @@
+{
+  "milestone": 9,
+  "slice": 3,
+  "date": "2026-11-24",
+  "status": "implemented_independently_reviewed_owner_acceptance_pending",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s3-r2-1jmqq_ul",
+    "source": "/private/tmp/llw-m9-s3-r2-1jmqq_ul/source",
+    "build": "m9-s3-r2-8f2e41f80549",
+    "index_sha256": "8f2e41f8054977c05d522cbccfb060def03ae1bb8340bd0ea179080bbd07c213",
+    "files": 161,
+    "port": 7500
+  },
+  "owner_url": "http://127.0.0.1:7500/?session=owner-s3-r2-restart-20261125",
+  "owner_acceptance": "pending",
+  "programmer_checks": {
+    "R_assertions": 2685,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_worker_cancellation_warnings": 3,
+    "log": "dev/grouping-prepare/review/r2-verification.log",
+    "full_R_CMD_check": "not_run",
+    "workspace_runtime_matches_frozen_files": 161
+  },
+  "independent_review": {
+    "method": "reviewer-directed, operator-assisted browser review plus independent source inspection and R counterexamples",
+    "reviewer": "/root/m9_vision_review",
+    "status": "accepted_for_owner_final_check",
+    "source_audit": "dev/grouping-prepare/review/r2-source-audit.json",
+    "design_report": "dev/grouping-prepare/review/design-report.md",
+    "design_findings": {
+      "M9-S3-R01": "resolved",
+      "M9-S3-R02": "resolved",
+      "M9-S3-R03": "resolved"
+    },
+    "report": "dev/grouping-prepare/review/r2-report.md",
+    "new_blocking_findings": 0,
+    "nonblocking_findings": {
+      "M9-S3-R04": "Static synthetic banner describes the starting recipe; actual edited preview is correct."
+    },
+    "evidence_inventory": "dev/grouping-prepare/review/r2-evidence-inventory.json",
+    "owner_entry_and_status_documents": "passed",
+    "complete_capture_sets": 65
+  },
+  "known_limits": [
+    "Production-shell integration remains Slice6; other advanced temporal keys remain Slice4.",
+    "Visualize and Metrics display applied grouping context; the later analysis engines are not implemented here.",
+    "Coverage uses whole original participant-calendar dates and a declared forward sample interval clipped at each hour.",
+    "Unknown identities or timestamps, fractional-hour clock-change dates and coverage after aggregation or timestamp reinterpretation are rejected.",
+    "Prepare blocks applying a zero-row preview. Empty source fixtures still have an explicit empty context.",
+    "Key reordering uses pointer grips; per-key deletion and recipe reordering have keyboard controls."
+  ],
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s3-r2-1jmqq_ul/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-prepare-grouping-app.R",
+      "7500",
+      "m9-s3-r2-8f2e41f80549"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 51722
+  },
+  "next_gate": "Owner acceptance of Slice3. Do not start Slice4 or production integration without authorization.",
+  "protected_prior_showcases": [
+    {
+      "build": "m9-s2-r5-09964fa354db",
+      "url": "http://127.0.0.1:7497/?session=owner-corrected-s2-r5"
+    },
+    {
+      "build": "m9-s2-r4-c5337ffac95b",
+      "url": "http://127.0.0.1:7496/?session=owner-closed-s2-r4"
+    }
+  ],
+  "owner_entry": {
+    "capture": "dev/grouping-prepare/review/r2-owner-entry.jpg",
+    "metadata": "dev/grouping-prepare/review/r2-owner-entry.json",
+    "initial_preview_rows": 1380,
+    "initial_applied_rows": 1440,
+    "saved_enabled_steps": 3,
+    "independent_identity_check": "passed"
+  },
+  "last_restart": {
+    "date": "2026-11-25",
+    "build": "m9-s3-r2-8f2e41f80549",
+    "independent_review": "accepted",
+    "source_files_matched": 161,
+    "review": "dev/grouping-prepare/review/restart-20261125.md",
+    "entry_evidence": "/private/tmp/llw-m9-s3-restart-20261125",
+    "code_changes": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "build": "m9-s1-r5-102d234249af",
+  "frozen_source": "/private/tmp/llw-m9-s1-r5-mesoeuby/source",
+  "source_index_sha256": "102d234249af85127ed2000d2ced5e7f4011c5d56ccfe7656685b5cfa559008d",
+  "url": "http://127.0.0.1:7488/",
+  "baseline": "dev a13bce7",
+  "review": "pending",
+  "R_library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "sortable": "0.6.0",
+  "production_changes": false
+}

@@ -1,0 +1,94 @@
+Browser tab: 8, Title: "LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc", URL: "http://127.0.0.1:7504/?session=review-s4-r2-batch-b".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r2-82724f84bfdc, URL: 127.0.0.1:7504/?session=review-s4-r2-batch-b
+	1 container
+		2 container LightLogWeb
+			3 text LightLogWeb
+		4 tab group workflow
+			5 tab (selectable, settable, boolean) Prepare, Value: 0
+			6 tab (selected, settable, boolean) Group, Value: 1
+			7 tab (selectable, settable, boolean) Visualize, Value: 0
+			8 tab (selectable, settable, boolean) Metrics, Value: 0
+			9 tab (selectable, settable, boolean) Development, Value: 0
+	10 container
+		11 text Development showcase · Temporal grouping
+		12 text Live recipe execution · Slice 4
+		13 text m9-s4-r2-82724f84bfdc
+		336 container
+			337 heading Your groups at a glance, Value: 1
+				338 text Your groups at a glance
+			339 text Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+			340 button Edit grouping step in Prepare, ID: grouping-go_prepare
+			341 heading Default for plotting, Value: 2
+				342 text Default for plotting
+			343 container grouping-plot_controls
+				344 Description: Display grouping rule, ID: grouping-g3_-plot_mode
+					345 text Display grouping rule
+					346 container
+						347 radio button (settable, integer) Description: Participant only, Value: 1
+						348 text Participant only
+					349 container
+						350 radio button (settable, integer) Description: Follow main grouping, Value: 0
+						351 text Follow main grouping
+					352 container
+						353 radio button (settable, integer) Description: Choose display keys, Value: 0
+						354 text Choose display keys
+					355 container
+						356 radio button (settable, integer) Description: One pooled display group, Value: 0
+						357 text One pooled display group
+			358 button (disabled) Apply plot default, ID: grouping-g3_-apply_plot
+			359 text Plot defaults do not change the main grouping or prepared observations.
+			360 container grouping-overview
+				361 text Main grouping · metrics
+				362 text 1 group
+				363 text Participant → Local date
+				364 text Participant: 1 · Local date: 1
+				365 text Observed combinations at each level: 1 → 1
+				366 text Rows per group: 1,500–1,500; median 1,500.
+				367 text Calendar timezone: Europe/Berlin
+				368 text Plot default
+				369 text 1 group
+				370 text Participant
+				371 text Participant: 1
+				372 text Observed combinations at each level: 1
+				373 text Rows per group: 1,500–1,500; median 1,500.
+				374 text Calendar timezone: Europe/Berlin
+				375 text 1,500 rows retained
+				376 text 1 known participants, 1 distinct calendar dates and 1 participant-days.
+				377 text Date range: 2026-10-25 to 2026-10-25
+				378 text Coverage requires an intended recording window. Grouping alone does not define one.
+				379 container First 1 observed groups
+					380 table First 1 observed groups
+						381 text First 1 observed groups
+						382 row
+							383 cell
+								384 text Participant
+							385 cell
+								386 text Local date
+							387 cell
+								388 text Rows
+						389 row
+							390 cell
+								391 text A
+							392 cell
+								393 text 2026-10-25
+							394 cell
+								395 text 1500
+				396 button (collapsed) Participant days and missing measurements, Secondary Actions: Expand
+					397 text Participant days and missing measurements
+		59 container bslib-sidebar-1532
+			60 text Session dataset
+			61 text Offline example
+			192 container
+				193 text Synthetic · 25-hour day
+				194 combo box (collapsed, opacity: 0) Offline example, Secondary Actions: Expand
+			159 container source_context
+				332 text Synthetic · 25-hour day
+				333 text 1,500 applied rows
+				334 text Europe/Berlin
+				335 text Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+		65 button (expanded) Description: Toggle sidebar, Secondary Actions: Collapse
+		66 splitter Description: Resize sidebar, Help: Drag to resize sidebar, Value: 50
+	199 text A | synthetic-recording
+	200 text Synthetic · 25-hour day
+
+The focused UI element is 6 tab (selected, settable, boolean) Group, Value: 1

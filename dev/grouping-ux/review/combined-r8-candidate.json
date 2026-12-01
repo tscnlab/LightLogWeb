@@ -1,0 +1,9 @@
+{
+  "root": "/private/tmp/llw-m9-s6-combined-r8-0_hj34p3",
+  "source": "/private/tmp/llw-m9-s6-combined-r8-0_hj34p3/source",
+  "build": "m9-s6-combined-r8-8a64df5ca248",
+  "index_sha256": "8a64df5ca248cf9f6b5e399c96c6850d6e0fb4b60a3ba9ff20919658b9d360c0",
+  "files": 189,
+  "port": 7526,
+  "status": "independent_review_in_progress"
+}

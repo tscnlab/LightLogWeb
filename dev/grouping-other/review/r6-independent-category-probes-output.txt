@@ -1,0 +1,65 @@
+R version 4.6.1 (2026-06-24) 
+LightLogR 0.10.3 
+dplyr 1.2.1 
+jsonlite 2.0.0 
+lubridate 1.9.5 
+All inputs are declared synthetic.
+
+CASE: nonfactor joint contexts and other dates remain observed only 
+   participant local_date                                         category
+1            P 2026-01-01  "a"="x"; "b"="u"; "flag"="TRUE"; "where"="home"
+2            P 2026-01-01  "a"="x"; "b"="v"; "flag"="TRUE"; "where"="home"
+3            P 2026-01-01  "a"="y"; "b"="u"; "flag"="TRUE"; "where"="home"
+4            P 2026-01-01  "a"="y"; "b"="v"; "flag"="TRUE"; "where"="home"
+5            P 2026-01-01  "a"="z"; "b"="u"; "flag"="TRUE"; "where"="home"
+6            P 2026-01-01  "a"="z"; "b"="v"; "flag"="TRUE"; "where"="home"
+7            Q 2026-01-02 "a"="x"; "b"="u"; "flag"="FALSE"; "where"="work"
+8            Q 2026-01-02 "a"="x"; "b"="v"; "flag"="FALSE"; "where"="work"
+9            Q 2026-01-02 "a"="y"; "b"="u"; "flag"="FALSE"; "where"="work"
+10           Q 2026-01-02 "a"="y"; "b"="v"; "flag"="FALSE"; "where"="work"
+11           Q 2026-01-02 "a"="z"; "b"="u"; "flag"="FALSE"; "where"="work"
+12           Q 2026-01-02 "a"="z"; "b"="v"; "flag"="FALSE"; "where"="work"
+   total observed    empty     rows 
+      12        2       10        4 
+PASS
+
+CASE: ordinary missing factor values do not gain unobserved combinations with other factors 
+                category rows
+1       "a"="x"; "b"="u"    1
+2       "a"="x"; "b"="v"    0
+3       "a"="y"; "b"="u"    0
+4       "a"="y"; "b"="v"    0
+5 "a"=(missing); "b"="u"    1
+PASS
+
+CASE: stored NA factor level does expand while original row count is fixed 
+                category rows
+1       "a"="x"; "b"="u"    2
+2       "a"="x"; "b"="v"    0
+3       "a"="y"; "b"="u"    0
+4       "a"="y"; "b"="v"    0
+5 "a"=(missing); "b"="u"    0
+6 "a"=(missing); "b"="v"    0
+PASS
+
+CASE: missing-only ordinary factor retains its observed group 
+                      category rows
+1 "a"=(missing); "flag"="TRUE"    2
+PASS
+
+CASE: legacy reverse relative removals and mixed v3/v4 operations preserve intended membership 
+PASS
+
+CASE: plot policy and legacy copy migrate their own settings and serialize 
+PASS
+
+CASE: preallocation cap rejects large factor product and recovers in observed-only mode 
+Possible factor combinations exceed the 50,000-group expansion limit. Reduce the selected columns or levels, filter the data, or turn this option off. 
+PASS
+
+CASE: empty-group metadata survives Coverage without adding missing samples 
+    rows observed    empty 
+       4        2        4 
+PASS
+
+FAILED CASES: 0 

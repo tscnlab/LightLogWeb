@@ -1,0 +1,14 @@
+{
+  "name": "02-keyboard",
+  "actions": "Gear activated; Tab skips disabled arrows to Remove, then Tab reaches enabled checkbox",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:09:14.282Z",
+  "geometry": {
+    "height": 1200,
+    "scrollWidth": 869,
+    "scrollY": 555.5555419921875,
+    "width": 885
+  }
+}

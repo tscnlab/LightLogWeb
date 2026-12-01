@@ -1,0 +1,10 @@
+{
+  "build": "m9-s5-r5-1664a89bbdd7",
+  "url": "http://127.0.0.1:7513/?session=review-s5-r5-categories",
+  "action": "First getByRole(button, Preview details) failed: DOM exposes this summary as generic, despite AX button role. No repeated click; subsequent DOM inspected. This was a locator mismatch, not a product failure.",
+  "viewport": {
+    "height": 768,
+    "scrollWidth": 1350,
+    "width": 1366
+  }
+}

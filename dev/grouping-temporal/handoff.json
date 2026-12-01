@@ -1,0 +1,130 @@
+{
+  "milestone": 9,
+  "slice": 4,
+  "date": "2026-11-25",
+  "status": "owner_accepted_closed",
+  "candidate": {
+    "root": "/private/tmp/llw-m9-s4-r5-ve80w3dh",
+    "source": "/private/tmp/llw-m9-s4-r5-ve80w3dh/source",
+    "build": "m9-s4-r5-62443de9ecef",
+    "index_sha256": "62443de9ecefa4ffcf71d90f79c8a741fb7f83814ea961d2884792c4000d337d",
+    "files": 169,
+    "port": 7507,
+    "changed_from_r4": [
+      "R/m_prepare.R",
+      "R/preparation-flow.R",
+      "R/preparation-ui.R",
+      "tests/testthat/test-prepare-module.R"
+    ]
+  },
+  "owner_url": "http://127.0.0.1:7507/?session=owner-s4-r5-temporal-20261126",
+  "owner_acceptance": {
+    "status": "accepted",
+    "date": "2026-11-26",
+    "scope": "Temporal grouping functionality; visual presentation remains provisional with required Slice 6 follow-ups.",
+    "record": "dev/grouping-temporal/owner-acceptance.md",
+    "scope_review": "dev/grouping-temporal/review/slice-4-closure-scope-review.md"
+  },
+  "features": [
+    "Elapsed-minute intervals with DST-aware midnight anchoring",
+    "Recording days with a chosen local start clock",
+    "Recurring clock windows with retained Inside and Outside groups",
+    "Solar Day/Night and recording-qualified consecutive physical periods",
+    "Shared calendar timezone and explicit solar coordinates with uniform metadata prefill",
+    "Copied custom plot settings retained until deliberate mode re-entry; single plot Apply"
+  ],
+  "programmer_checks": {
+    "full_related_gate_build": "m9-s4-r2-82724f84bfdc",
+    "assertions": 2863,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "fixtures": 9,
+    "constructor": "passed",
+    "expected_worker_cancellation_warnings": 3,
+    "r3_changed_files": [
+      "R/preparation-preview.R",
+      "tests/testthat/test-grouping-temporal.R"
+    ],
+    "r3_focused_assertions": 543,
+    "r3_focused_failed": 0,
+    "r3_focused_errors": 0,
+    "r3_focused_skipped": 0,
+    "workspace_runtime_matches_frozen_files": 169,
+    "full_R_CMD_check": "not_run",
+    "record": "dev/grouping-temporal/review/programmer-verification.md",
+    "r4_focused_assertions": 512,
+    "r4_focused_failed": 0,
+    "r4_focused_errors": 0,
+    "r4_focused_skipped": 0,
+    "r5_focused_assertions": 331,
+    "r5_focused_failed": 0,
+    "r5_focused_errors": 0,
+    "r5_focused_skipped": 0
+  },
+  "independent_review": {
+    "reviewer": "/root/m9_vision_review",
+    "method": "reviewer-directed, operator-assisted browser review plus independent source audit and R counterexamples",
+    "status": "accepted_for_owner_final_check",
+    "report": "dev/grouping-temporal/review/r5-report.md",
+    "open_in_scope_findings": 0,
+    "closed_findings": [
+      "M9-S4-R01",
+      "M9-S4-R02",
+      "M9-S4-R03",
+      "M9-S4-R04",
+      "M9-S4-R05",
+      "M9-S4-R06",
+      "M9-S4-R07"
+    ],
+    "owner_entry_check": "passed",
+    "owner_entry_addendum": "dev/grouping-temporal/review/r5-owner-entry-status-addendum.md"
+  },
+  "launch": {
+    "working_directory": "/private/tmp/llw-m9-s4-r5-ve80w3dh/source",
+    "argv": [
+      "Rscript",
+      "--vanilla",
+      "dev/milestone-9-temporal-grouping-app.R",
+      "7507",
+      "m9-s4-r5-62443de9ecef"
+    ],
+    "R_LIBS_USER": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+    "running_exec_session": 5226,
+    "runtime_status": "running",
+    "stopped_on": "2026-11-25",
+    "browser_tab_status": "open",
+    "restarted_on": "2026-11-26",
+    "server_log": "/private/tmp/llw-m9-s4-r5-ve80w3dh/server-20261126.log"
+  },
+  "known_limits": [
+    "One shared calendar and one explicit coordinate pair apply to all rows.",
+    "Unavailable solar periods stay Unknown; missing recording identities prevent consecutive-period evaluation.",
+    "Visualize and Metrics currently show applied grouping context.",
+    "Key reordering uses existing pointer grips; other controls and recipe reordering support keyboard use.",
+    "Prepare blocks applying empty previews."
+  ],
+  "next_gate": "Slice 5 other grouping keys is next planned, not started. Required editor/help/grouping-preview improvements and production integration are Slice 6 acceptance criteria. Post-M9 measurement operations remain queued.",
+  "protected_prior_showcase": {
+    "build": "m9-s3-r4-93745a022d2d",
+    "owner_url": "http://127.0.0.1:7502/?session=owner-s3-r4-coverage-20261125",
+    "status": "owner_accepted_closed"
+  },
+  "owner_entry": "dev/grouping-temporal/review/r5-browser/owner-entry.json",
+  "restart_check": {
+    "date": "2026-11-26",
+    "status": "passed",
+    "evidence": "/private/tmp/llw-m9-s4-r5-ve80w3dh/restart-20261126",
+    "report": "dev/grouping-temporal/review/restart-20261126-review.md"
+  },
+  "deferred_owner_requirements": {
+    "target_slice": 6,
+    "record": "dev/milestone-9-integration-ux.md",
+    "required_for_acceptance": true,
+    "items": [
+      "Key-local settings gear with visible parameter summary and clear shared-option scope",
+      "Key-local information with plain explanation and pictogram",
+      "Show groups preview automatically enabled by grouping changes with bounded legends and exact group details"
+    ]
+  }
+}

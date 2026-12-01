@@ -1,0 +1,13 @@
+{
+  "root": "/private/tmp/llw-m9-final-r7-b8suufxy",
+  "source": "/private/tmp/llw-m9-final-r7-b8suufxy/source",
+  "index_sha256": "7ebb4ad619f9b7ca890274a9631ef67b1a5b357920d747a3e3115311606ffebb",
+  "build": "m9-final-r7-7ebb4ad619f9",
+  "files": 182,
+  "runtime_identical_to": "m9-final-r5-12de90fd6c4e",
+  "test_only_delta": [
+    "tests/testthat/test-dashboard-data.R: legacy readiness expectation",
+    "tests/testthat/test-glc-preview.R: canonical full-import fixture contract and expected fingerprint"
+  ],
+  "runtime_status": "closed"
+}

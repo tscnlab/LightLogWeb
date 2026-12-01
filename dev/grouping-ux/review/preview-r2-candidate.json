@@ -1,0 +1,14 @@
+{
+  "root": "/private/tmp/llw-m9-s6-preview-r2-kdy_jvqd",
+  "source": "/private/tmp/llw-m9-s6-preview-r2-kdy_jvqd/source",
+  "build": "m9-s6-preview-r2-eb858be01835",
+  "index_sha256": "eb858be01835e90334d225fb9629a4c7756d3b9c37809e75ad09afea7ceed34e",
+  "files": 185,
+  "port": 7520,
+  "changed_from_r1": [
+    "R/preparation-group-preview.R",
+    "tests/testthat/test-preparation-group-preview.R"
+  ],
+  "status": "rejected_before_launch",
+  "reason": "No numeric measurement case also required an existing plot-domain extraction guard"
+}

@@ -1,0 +1,15 @@
+{
+  "build": "m9-final-r5-12de90fd6c4e",
+  "source": "/private/tmp/llw-m9-final-r5-9m8e6olf/source",
+  "index_sha256": "12de90fd6c4e43b039926d25260da4891c36da3a78b4b34ab716e63fc75fdc3a",
+  "indexed_files": 182,
+  "mismatches": [],
+  "changed_from_r4": [
+    "R/dashboard-data.R",
+    "R/grouping-state.R",
+    "R/preparation-group-preview.R",
+    "R/preparation-lineage.R",
+    "tests/testthat/test-dashboard-data.R",
+    "tests/testthat/test-grouping-integration.R"
+  ]
+}

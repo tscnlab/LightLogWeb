@@ -1,0 +1,14 @@
+{
+  "name": "05-selected-only",
+  "actions": "Two steps; unselected card retains category and enabled, selected card shows two-column actions",
+  "tab": "28",
+  "url": "http://127.0.0.1:7533/?session=independent-sidebar-r14",
+  "title": "LightLogWeb · Ordered grouping m9-s6-sidebar-r14-92dbe40ac94d",
+  "time": "2026-12-01T14:10:16.530Z",
+  "geometry": {
+    "height": 1200,
+    "scrollWidth": 869,
+    "scrollY": 286.1111145019531,
+    "width": 885
+  }
+}

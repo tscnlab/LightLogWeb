@@ -161,7 +161,9 @@ preparation_day_view <- function(
     Value = value[index],
     Preview_value = preview_value[index],
     Kept = kept[index],
-    Recording = groups
+    Recording = groups,
+    Source_row = index,
+    Preview_row = if (is.null(prepared)) index else match(index, source_rows)
   )
   plot$Source_segment <- integer(nrow(plot))
   plot$Preview_segment <- integer(nrow(plot))
@@ -328,6 +330,7 @@ preparation_preview_plot <- function(
   settings = preparation_axis_settings()
 ) {
   data <- view$plot
+  data$Preview_colour <- if (isTRUE(view$show_groups)) data$Group_colour else rep("#087D99", nrow(data))
   context$timezone <- view$timezone %||% context$timezone
   if (settings$scale == "log") {
     data$Value[data$Value <= 0 & !is.na(data$Value)] <- NA_real_
@@ -351,6 +354,25 @@ preparation_preview_plot <- function(
   manual <- settings$y_limits
   source_data <- if ("Source" %in% names(data))
     data[data$Source, , drop = FALSE] else data
+  # A preview can contain valid observations on a date whose midnight is
+  # skipped or repeated. In that case let the chart use the observed range;
+  # the stricter analytical grouping-boundary policy remains separate.
+  wall_limits <- as.POSIXct(paste(c(view$day, as.character(as.Date(view$day) + 1)),
+    "00:00:00"), format = "%Y-%m-%d %H:%M:%S", tz = "UTC")
+  time_limits <- lubridate::force_tz(wall_limits, context$timezone, roll_dst = "NA")
+  time_breaks <- ggplot2::waiver()
+  if (anyNA(time_limits)) {
+    time_limits <- NULL
+    instants <- as.numeric(data$Datetime)
+    instants <- instants[is.finite(instants)]
+    # ggplot's automatic civil-date breaks also try to construct midnight.
+    # Use elapsed-hour ticks for this exceptional display range instead.
+    ticks <- if (length(instants)) {
+      hours <- c(floor(min(instants) / 3600), ceiling(max(instants) / 3600))
+      seq(hours[[1L]], hours[[2L]], by = max(1, ceiling(diff(hours) / 6))) * 3600
+    } else numeric()
+    time_breaks <- as.POSIXct(ticks, origin = "1970-01-01", tz = context$timezone)
+  }
   .data <- NULL
   plot <- ggplot2::ggplot(
     data,
@@ -375,29 +397,23 @@ preparation_preview_plot <- function(
       data = data[data$Kept, , drop = FALSE],
       ggplot2::aes(
         y = .data$Preview_value,
-        group = interaction(.data$Recording, .data$Preview_segment)
+        group = interaction(.data$Recording, .data$Preview_segment),
+        colour = I(.data$Preview_colour)
       ),
-      colour = "#087D99",
       linewidth = 0.8,
       na.rm = TRUE
     ) +
     ggplot2::geom_point(
       data = data[data$Kept, , drop = FALSE],
-      ggplot2::aes(y = .data$Preview_value),
-      colour = "#087D99",
+      ggplot2::aes(y = .data$Preview_value, colour = I(.data$Preview_colour)),
       size = 0.6,
       na.rm = TRUE
     ) +
     ggplot2::scale_x_datetime(
       date_labels = "%H:%M",
       timezone = context$timezone,
-      limits = as.POSIXct(
-        paste(
-          c(view$day, as.character(as.Date(view$day) + 1)),
-          "00:00:00"
-        ),
-        tz = context$timezone
-      )
+      breaks = time_breaks,
+      limits = time_limits
     ) +
     ggplot2::labs(
       x = paste(view$id, view$day, context$timezone, sep = "\n"),
@@ -485,19 +501,21 @@ preparation_plot_label <- function(label, width = 42L) {
 
 preparation_split_view <- function(view, stage) {
   if (stage == "source") {
-    view$plot <- view$split_source %||% view$plot
+    if (!isTRUE(view$show_groups)) view$plot <- view$split_source %||% view$plot
     if ("Source" %in% names(view$plot))
       view$plot <- view$plot[view$plot$Source, , drop = FALSE]
     view$plot$Kept <- rep(FALSE, nrow(view$plot))
     view$plot$Preview_value <- rep(NA_real_, nrow(view$plot))
-    view$timezone <- view$source_timezone %||% view$timezone
-    view$gaps <- view$source_gaps
+    if (!isTRUE(view$show_groups)) view$timezone <- view$source_timezone %||% view$timezone
+    view$gaps <- if (isTRUE(view$show_groups)) view$group_source_gaps else view$source_gaps
     view$panel_title <- view$before_label %||% "Source"
+    view$variable_label <- view$source_variable_label %||% view$variable_label
   } else {
     view$plot <- view$plot[view$plot$Kept, , drop = FALSE]
     view$plot$Value <- rep(NA_real_, nrow(view$plot))
     view$plot$Source <- rep(FALSE, nrow(view$plot))
     view$panel_title <- view$after_label %||% "Preview"
+    view$variable_label <- view$preview_variable_label %||% view$variable_label
   }
   view$empty_note <- if (!nrow(view$plot))
     paste(

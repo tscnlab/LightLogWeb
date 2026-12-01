@@ -1,0 +1,13 @@
+{
+  "root": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b",
+  "source": "/private/tmp/llw-m9-s6-preview-r6-vbnc9d2b/source",
+  "build": "m9-s6-preview-r6-138b5120235c",
+  "index_sha256": "138b5120235c8d7716940c2e9832483bb0e5ac32351fabef530b7993c1a00f4f",
+  "files": 185,
+  "port": 7523,
+  "changed_from_r5": [
+    "R/preparation-ui.R",
+    "dev/grouping-ux/README.md"
+  ],
+  "status": "independently_accepted_for_provisional_sidebar_direction"
+}

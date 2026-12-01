@@ -1,0 +1,265 @@
+Loading required package: shiny
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+Test passed with 7 successes 🥇.
+Test passed with 14 successes 🌈.
+Test passed with 16 successes 🎊.
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+Test passed with 8 successes 🥇.
+Test passed with 15 successes 🎊.
+Test passed with 11 successes 🎊.
+Test passed with 26 successes 🌈.
+Test passed with 11 successes 🥇.
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+i Do you need to adjust the group aesthetic?
+Test passed with 19 successes 🌈.
+Test passed with 14 successes 😀.
+Test passed with 23 successes 😸.
+── Warning: real Prepare workers cancel drain retry and reject changed-input completions ──
+ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...)
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─global m8_wait(session, function() !is.null(result$preview()))
+ 29. │ └─later::run_now(0.01)
+ 30. │   └─later:::execCallbacks(timeoutSecs, all, loop$id)
+ 31. └─promises (local) `<fn>`()
+ 32.   └─base::lapply(...)
+ 33.     └─promises (local) FUN(X[[i]], ...)
+ 34.       └─promises (local) f(private$value)
+ 35.         ├─promises:::resolve(onRejected(reason))
+ 36.         │ ├─promises:::tryCatch(...)
+ 37.         │ │ ├─base::tryCatch(...)
+ 38.         │ │ │ └─base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 39.         │ │ │   └─base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 40.         │ │ │     └─base (local) doTryCatch(return(expr), name, parentenv, handler)
+ 41.         │ │ └─base::withCallingHandlers(...)
+ 42.         │ └─private$doResolve(value)
+ 43.         │   └─base::withVisible(value)
+ 44.         └─promises (local) onRejected(reason)
+ 45.           └─promises (local) `<fn>`(... = ...)
+ 46.             ├─promises:::reenter_promise_domain(domain, callback(...), replace = TRUE)
+ 47.             │ └─base::force(expr)
+ 48.             └─shiny (local) callback(...)
+ 49.               └─.getReactiveEnvironment()$runWith(...)
+ 50.                 └─shiny (local) contextFunc()
+ 51.                   └─shiny (local) func(...)
+ 52.                     └─shiny (local) onRejected(...)
+ 53.                       ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 54.                       └─shiny (local) onRejected(...)
+ 55.                         └─shiny (local) onRejected(...)
+ 56.                           └─.getReactiveEnvironment()$runWith(...)
+ 57.                             └─shiny (local) contextFunc()
+ 58.                               └─shiny (local) func(...)
+ 59.                                 └─shiny (local) onRejected(...)
+ 60.                                   ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 61.                                   └─shiny (local) onRejected(...)
+ 62.                                     └─shiny (local) onRejected(...)
+ 63.                                       └─.getReactiveEnvironment()$runWith(...)
+ 64.                                         └─shiny (local) contextFunc()
+ 65.                                           └─shiny (local) func(...)
+ 66.                                             └─shiny (local) onRejected(...)
+ 67.                                               ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 68.                                               └─shiny (local) onRejected(...)
+ 69.                                                 └─private$on_error(error, call = call)
+ 70.                                                   └─cli::cli_warn(...)
+── Warning: real Prepare workers cancel drain retry and reject changed-input completions ──
+ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...)
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─testthat::expect_match(output$action_status$html, "draining")
+ 29. │ └─testthat::quasi_label(enquo(object), label)
+ 30. │   └─rlang::eval_bare(expr, quo_get_env(quo))
+ 31. ├─output$action_status
+ 32. ├─shiny:::`$.shinyoutput`(output, action_status)
+ 33. │ └─.subset2(x, "impl")$getOutput(name)
+ 34. │   └─shiny:::extract(private$outs[[name]]$promise)
+ 35. │     └─shiny:::wait_for_it()
+ 36. │       └─later::run_now(0.1)
+ 37. │         └─later:::execCallbacks(timeoutSecs, all, loop$id)
+ 38. └─promises (local) `<fn>`()
+ 39.   └─base::lapply(...)
+ 40.     └─promises (local) FUN(X[[i]], ...)
+ 41.       └─promises (local) f(private$value)
+ 42.         ├─promises:::resolve(onRejected(reason))
+ 43.         │ ├─promises:::tryCatch(...)
+ 44.         │ │ ├─base::tryCatch(...)
+ 45.         │ │ │ └─base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 46.         │ │ │   └─base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 47.         │ │ │     └─base (local) doTryCatch(return(expr), name, parentenv, handler)
+ 48.         │ │ └─base::withCallingHandlers(...)
+ 49.         │ └─private$doResolve(value)
+ 50.         │   └─base::withVisible(value)
+ 51.         └─promises (local) onRejected(reason)
+ 52.           └─promises (local) `<fn>`(... = ...)
+ 53.             ├─promises:::reenter_promise_domain(domain, callback(...), replace = TRUE)
+ 54.             │ └─base::force(expr)
+ 55.             └─shiny (local) callback(...)
+ 56.               └─.getReactiveEnvironment()$runWith(...)
+ 57.                 └─shiny (local) contextFunc()
+ 58.                   └─shiny (local) func(...)
+ 59.                     └─shiny (local) onRejected(...)
+ 60.                       ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 61.                       └─shiny (local) onRejected(...)
+ 62.                         └─shiny (local) onRejected(...)
+ 63.                           └─.getReactiveEnvironment()$runWith(...)
+ 64.                             └─shiny (local) contextFunc()
+ 65.                               └─shiny (local) func(...)
+ 66.                                 └─shiny (local) onRejected(...)
+ 67.                                   ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 68.                                   └─shiny (local) onRejected(...)
+ 69.                                     └─shiny (local) onRejected(...)
+ 70.                                       └─.getReactiveEnvironment()$runWith(...)
+ 71.                                         └─shiny (local) contextFunc()
+ 72.                                           └─shiny (local) func(...)
+ 73.                                             └─shiny (local) onRejected(...)
+ 74.                                               ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 75.                                               └─shiny (local) onRejected(...)
+ 76.                                                 └─private$on_error(error, call = call)
+ 77.                                                   └─cli::cli_warn(...)
+── Warning: real Prepare workers cancel drain retry and reject changed-input completions ──
+ERROR: An error occurred when invoking the ExtendedTask.
+Caused by error in `onFulfilled()`:
+! 20 | Operation canceled
+Backtrace:
+     ▆
+  1. ├─shiny::testServer(...)
+  2. │ ├─shiny:::withMockContext(...)
+  3. │ │ ├─shiny::isolate(...)
+  4. │ │ │ ├─shiny::..stacktraceoff..(...)
+  5. │ │ │ └─ctx$run(...)
+  6. │ │ │   ├─promises::with_promise_domain(...)
+  7. │ │ │   │ └─domain$wrapSync(expr)
+  8. │ │ │   ├─shiny::withReactiveDomain(...)
+  9. │ │ │   │ └─promises::with_promise_domain(...)
+ 10. │ │ │   │   └─domain$wrapSync(expr)
+ 11. │ │ │   │     └─base::force(expr)
+ 12. │ │ │   ├─shiny:::with_otel_span_context(...)
+ 13. │ │ │   │ └─base::force(expr)
+ 14. │ │ │   ├─shiny::captureStackTraces(...)
+ 15. │ │ │   │ └─promises::with_promise_domain(...)
+ 16. │ │ │   │   └─domain$wrapSync(expr)
+ 17. │ │ │   │     └─base::withCallingHandlers(expr, error = doCaptureStack)
+ 18. │ │ │   └─env$runWith(self, func)
+ 19. │ │ │     └─shiny (local) contextFunc()
+ 20. │ │ │       └─shiny::..stacktraceon..(expr)
+ 21. │ │ ├─shiny::withReactiveDomain(...)
+ 22. │ │ │ └─promises::with_promise_domain(...)
+ 23. │ │ │   └─domain$wrapSync(expr)
+ 24. │ │ │     └─base::force(expr)
+ 25. │ │ └─withr::with_options(...)
+ 26. │ │   └─base::force(code)
+ 27. │ └─rlang::eval_tidy(quosure, mask, rlang::caller_env())
+ 28. ├─global m8_wait(...)
+ 29. │ └─session$flushReact()
+ 30. │   └─private$flush()
+ 31. │     └─later::run_now()
+ 32. │       └─later:::execCallbacks(timeoutSecs, all, loop$id)
+ 33. └─promises (local) `<fn>`()
+ 34.   └─base::lapply(...)
+ 35.     └─promises (local) FUN(X[[i]], ...)
+ 36.       └─promises (local) f(private$value)
+ 37.         ├─promises:::resolve(onRejected(reason))
+ 38.         │ ├─promises:::tryCatch(...)
+ 39.         │ │ ├─base::tryCatch(...)
+ 40.         │ │ │ └─base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 41.         │ │ │   └─base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 42.         │ │ │     └─base (local) doTryCatch(return(expr), name, parentenv, handler)
+ 43.         │ │ └─base::withCallingHandlers(...)
+ 44.         │ └─private$doResolve(value)
+ 45.         │   └─base::withVisible(value)
+ 46.         └─promises (local) onRejected(reason)
+ 47.           └─promises (local) `<fn>`(... = ...)
+ 48.             ├─promises:::reenter_promise_domain(domain, callback(...), replace = TRUE)
+ 49.             │ └─base::force(expr)
+ 50.             └─shiny (local) callback(...)
+ 51.               └─.getReactiveEnvironment()$runWith(...)
+ 52.                 └─shiny (local) contextFunc()
+ 53.                   └─shiny (local) func(...)
+ 54.                     └─shiny (local) onRejected(...)
+ 55.                       ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 56.                       └─shiny (local) onRejected(...)
+ 57.                         └─shiny (local) onRejected(...)
+ 58.                           └─shiny (local) onRejected(...)
+ 59.                             └─.getReactiveEnvironment()$runWith(...)
+ 60.                               └─shiny (local) contextFunc()
+ 61.                                 └─shiny (local) func(...)
+ 62.                                   └─shiny (local) onRejected(...)
+ 63.                                     ├─base::withCallingHandlers(onRejected(...), error = doCaptureStack)
+ 64.                                     └─shiny (local) onRejected(...)
+ 65.                                       └─private$on_error(error, call = call)
+ 66.                                         └─cli::cli_warn(...)
+Test passed with 21 successes 😸.
+Test passed with 4 successes 🎉.

@@ -1,0 +1,1 @@
+These two captures used the prior review-tab closure while attempting to capture the fresh owner tab. They show the review draft, not the owner entry. Superseded by14-owner-editor and15-owner-identity. No owner settings were modified.

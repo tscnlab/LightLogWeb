@@ -4426,7 +4426,8 @@ test_that("bounded preview workers release for immediate repeated retries", {
       )
       payload <- new_glc_transfer_task_payload(source_spec, review)
       preview_box$value <- glc_preview_test_preview_worker()(payload, list())
-      apply_payload <- new_glc_full_import_task_payload(source_spec, review)
+      full_review <- glc_full_import_contract_review(review)
+      apply_payload <- new_glc_full_import_task_payload(source_spec, full_review)
       apply_box$value <- glc_preview_test_full_import_worker()(
         apply_payload,
         list()
@@ -4507,7 +4508,7 @@ test_that("bounded preview workers release for immediate repeated retries", {
         )
         expect_identical(
           returned$full_import()$transfer_review_fingerprint,
-          review$fingerprint
+          full_review$fingerprint
         )
         expect_false(returned$full_import()$assurance$preview_result_used)
       }

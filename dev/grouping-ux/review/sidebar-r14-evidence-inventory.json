@@ -1,0 +1,217 @@
+{
+  "build": "m9-s6-sidebar-r14-92dbe40ac94d",
+  "date": "2026-12-01",
+  "method": "Independent reviewer-directed, operator-assisted browser evidence; independent source audit and final status coherence check",
+  "files": [
+    {
+      "path": "sidebar-r14-browser/01-wide-geometry.json",
+      "bytes": 2301,
+      "sha256": "176fe286b316fafcae5adbff235737009602552e08b3a29912ba657b6276c8a1"
+    },
+    {
+      "path": "sidebar-r14-browser/01-wide-short.jpg",
+      "bytes": 105513,
+      "sha256": "89f64a70bbeea4f55a7b701d43d30eca35c0bce46f8a4bce27a216f90b4ca210"
+    },
+    {
+      "path": "sidebar-r14-browser/01-wide-short.json",
+      "bytes": 412,
+      "sha256": "ed123f94276c4c70e65550bbc92e5c20950c9c98c2d03e86dd660cd4f1b6e11f"
+    },
+    {
+      "path": "sidebar-r14-browser/01-wide-short.txt",
+      "bytes": 7798,
+      "sha256": "f11f265c30a4d87936da5f5f8540381b3180d2faf175d4ecaf3661d8e62cdac0"
+    },
+    {
+      "path": "sidebar-r14-browser/02-keyboard.jpg",
+      "bytes": 70275,
+      "sha256": "2e660c29413e637950f6c44fb06c788efad3611e59f4f07eac8fcb0f8fb7c68a"
+    },
+    {
+      "path": "sidebar-r14-browser/02-keyboard.json",
+      "bytes": 443,
+      "sha256": "21c44e519268f0b51d2099a6459da63539e66dd34f9bcd342dcfc9bf76ead3c8"
+    },
+    {
+      "path": "sidebar-r14-browser/02-keyboard.txt",
+      "bytes": 10505,
+      "sha256": "ff974b9f28642c2bd12d853750fd1e3b3eeb5b9b68c2fa17fa34839020e9bf61"
+    },
+    {
+      "path": "sidebar-r14-browser/03-disabled.jpg",
+      "bytes": 105661,
+      "sha256": "9b0c52c4e1e321502c97882a06738d375d2066acda227af5a0eea4fddbad5731"
+    },
+    {
+      "path": "sidebar-r14-browser/03-disabled.json",
+      "bytes": 449,
+      "sha256": "a4b6cc71469b78ea87454cea69648f28479630e1394446a9d95885228d17213b"
+    },
+    {
+      "path": "sidebar-r14-browser/03-disabled.txt",
+      "bytes": 10506,
+      "sha256": "68ad455d10cde850fdc45f153370366dcc508d1be8b575e3e57616be2f6994fa"
+    },
+    {
+      "path": "sidebar-r14-browser/04-wide-geometry.json",
+      "bytes": 2327,
+      "sha256": "17179c6e31a9a921609b6a1cbbd56ee1c3e594630dd821d1d81e2a8fa0b44d30"
+    },
+    {
+      "path": "sidebar-r14-browser/04-wide-long.jpg",
+      "bytes": 101381,
+      "sha256": "1096334bd377d3ce89493183745aded8ce2cda8d39bbbe94a982adb3d6d89c84"
+    },
+    {
+      "path": "sidebar-r14-browser/04-wide-long.json",
+      "bytes": 451,
+      "sha256": "8fc19130e983908345019e2950d24671690f77f628592ba99de05ebddc44076d"
+    },
+    {
+      "path": "sidebar-r14-browser/04-wide-long.txt",
+      "bytes": 10975,
+      "sha256": "46f16683e6b7b001937842835048750a8f5cd0edd16cfabf007641973b6b1f98"
+    },
+    {
+      "path": "sidebar-r14-browser/05-geometry.json",
+      "bytes": 4085,
+      "sha256": "c5a12ca6da8c6240a737bc115d8b9125593c79ea20c20a31a748456738e120bd"
+    },
+    {
+      "path": "sidebar-r14-browser/05-selected-only.jpg",
+      "bytes": 92332,
+      "sha256": "614551e0768dfc993ec5ebfb6f2a91ac0ed501742da1464c434da8afad789d39"
+    },
+    {
+      "path": "sidebar-r14-browser/05-selected-only.json",
+      "bytes": 457,
+      "sha256": "39d0c0b7e3ff0563313cb43fd58c42eda7b79e1b6beba14ea475c7d6da0ef404"
+    },
+    {
+      "path": "sidebar-r14-browser/05-selected-only.txt",
+      "bytes": 9024,
+      "sha256": "59857554ce1fd68b5441c424206fc28431c72851ca23e3512cd1dcac60d10e19"
+    },
+    {
+      "path": "sidebar-r14-browser/06-dragged.jpg",
+      "bytes": 92880,
+      "sha256": "f2068d4bd74f42e70b3bab0351226a41398ac47f2b05332ec286afa3a3533def"
+    },
+    {
+      "path": "sidebar-r14-browser/06-dragged.json",
+      "bytes": 464,
+      "sha256": "f0b85d97249cba919e720ed155dc2d712279a356242de11efb807b9ea6b4db3a"
+    },
+    {
+      "path": "sidebar-r14-browser/06-dragged.txt",
+      "bytes": 8988,
+      "sha256": "0a574b4612ef09a00d358f0970a2582c934e838998d19e29a9ab230c8f4bbfa4"
+    },
+    {
+      "path": "sidebar-r14-browser/07-arrow-restored.jpg",
+      "bytes": 100410,
+      "sha256": "811194ec47e49013b0711a3d743669108b944f0da7daefd1412e22c3b50c92f6"
+    },
+    {
+      "path": "sidebar-r14-browser/07-arrow-restored.json",
+      "bytes": 471,
+      "sha256": "4a5963e65cbb4fd2bbaed1cb95468d6ea070845e27e4afbcf2b7c7cc7237b1c6"
+    },
+    {
+      "path": "sidebar-r14-browser/07-arrow-restored.txt",
+      "bytes": 9015,
+      "sha256": "7eba2798488060568f07ed1d90fe1b879de9594f8d4d7159f1c60b8d74cb9063"
+    },
+    {
+      "path": "sidebar-r14-browser/08-keyboard-order.json",
+      "bytes": 199,
+      "sha256": "038c31a2b1ad5bb6cb7ecb52f4753199092f04960e636dcef712a1e6ac96291d"
+    },
+    {
+      "path": "sidebar-r14-browser/09-narrow-geometry.json",
+      "bytes": 4084,
+      "sha256": "ef7caa66fdf7a2ca280b6fc871bc99a54674013d34001fe687b2bc9a152c54a0"
+    },
+    {
+      "path": "sidebar-r14-browser/09-narrow.jpg",
+      "bytes": 30148,
+      "sha256": "e9d1a4f7fcca17bf6b0589ee5c263e295a90e7d1e0fcbf897cf19852374e2be5"
+    },
+    {
+      "path": "sidebar-r14-browser/09-narrow.json",
+      "bytes": 432,
+      "sha256": "95c47d21fa241dd27593e8e3212c4a18c861d60dbb62425c474ffcad8f19c797"
+    },
+    {
+      "path": "sidebar-r14-browser/09-narrow.txt",
+      "bytes": 8488,
+      "sha256": "3babc04b4ba9832127f281656b257328602cd671a606360949ae3895c82f60af"
+    },
+    {
+      "path": "sidebar-r14-browser/10-desktop-geometry.json",
+      "bytes": 4080,
+      "sha256": "da46951d5e33e41c6318a0dff9ed4d81d9079991f4a3d6757ac6d1164a61eead"
+    },
+    {
+      "path": "sidebar-r14-browser/10-desktop-rail.jpg",
+      "bytes": 96525,
+      "sha256": "715fc7170fb0728c267d9aca49e5b4d531a5a1cfc0f52a9e6c7962f7079c213f"
+    },
+    {
+      "path": "sidebar-r14-browser/10-desktop-rail.json",
+      "bytes": 446,
+      "sha256": "20a12c3e0dc01442915518e70963505031617ad6da035c28486de6c3ba4b81ed"
+    },
+    {
+      "path": "sidebar-r14-browser/10-desktop-rail.txt",
+      "bytes": 9087,
+      "sha256": "bf708601c5674fb02638fde2b1e830906bf555c717716c982c0f3ad6831abfe4"
+    },
+    {
+      "path": "sidebar-r14-browser/11-owner-entry.jpg",
+      "bytes": 112973,
+      "sha256": "fa04146d6d036590aa41a142bb4fa6f1295ffc07ee28e27034a1a6582455f86c"
+    },
+    {
+      "path": "sidebar-r14-browser/11-owner-entry.json",
+      "bytes": 449,
+      "sha256": "b42b539aa46455100eb52512db6318b0eeb4ab8be0007ea60e98c31e147ab0ff"
+    },
+    {
+      "path": "sidebar-r14-browser/11-owner-entry.txt",
+      "bytes": 7990,
+      "sha256": "36153f4f766a52184ec1a4a35a1b765d2e0e33c680ebea2d7095ee22937b47bb"
+    },
+    {
+      "path": "sidebar-r14-browser/console.json",
+      "bytes": 1609,
+      "sha256": "78e17a6b9f3c5ef9790b7470448745dc3ee5fe8f9d643f5a5923de90bfce3c8e"
+    },
+    {
+      "path": "sidebar-r14-report.md",
+      "bytes": 4038,
+      "sha256": "6780ce984fa41c454dbf8d2d8f5d34a0f56d56e4b9b405ee79715933f332a9f8"
+    },
+    {
+      "path": "sidebar-r14-source-audit.json",
+      "bytes": 335,
+      "sha256": "4f84f818e0ba60118ccb87d18a5221376bd82c8cc17e8f61cbf4ea7fb7032789"
+    },
+    {
+      "path": "sidebar-r14-source.diff",
+      "bytes": 4564,
+      "sha256": "e5ceb216e0ae5fbf71df1ae3292d42ae06d96621233481790a8d27866859c663"
+    },
+    {
+      "path": "sidebar-r14-owner-entry-addendum.md",
+      "bytes": 1587,
+      "sha256": "1879e6fde1e426d2fb8db33d1c17f0f158bfee238a95102a0fc56b9fef2de558"
+    },
+    {
+      "path": "sidebar-r14-programmer-verification.md",
+      "bytes": 2527,
+      "sha256": "87e5bf6428ba923295325999dfdef0cb6fd8d0933ea74b1b5619c9fc5a7a55e4"
+    }
+  ]
+}

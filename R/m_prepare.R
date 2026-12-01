@@ -103,8 +103,29 @@ preparation_form_defaults <- function(context) {
       as.Date(end, tz = context$timezone)
   )
     end <- next_end
+  group_spec <- grouping_migrate_spec(context[["grouping"]] %||% new_grouping_spec())
+  group_defaults <- preparation_grouping_form_defaults(group_spec, context$grouping_coordinates)
   list(
+    columns_mode = "drop", columns_selected = character(),
+    photo_add_method = "metadata", photo_add_latitude = NA_real_, photo_add_longitude = NA_real_,
+    photo_add_solar = 6, photo_add_prefix = "",
+    metadata_field = "",
+    metadata_layer = "effective", metadata_output = "",
     step_type = "participants",
+    grouping_action = "set",
+    grouping_keys = group_spec$keys,
+    grouping_timezone = group_spec$timezone,
+    grouping_interval = group_defaults$grouping_interval,
+    grouping_day_start = group_defaults$grouping_day_start,
+    grouping_window_start = group_defaults$grouping_window_start,
+    grouping_window_end = group_defaults$grouping_window_end,
+    grouping_latitude = group_defaults$grouping_latitude,
+    grouping_longitude = group_defaults$grouping_longitude,
+    grouping_depression = group_defaults$grouping_depression,
+    grouping_bin_variable = group_defaults$grouping_bin_variable,
+    grouping_bin_cuts = group_defaults$grouping_bin_cuts,
+    grouping_category_columns = group_defaults$grouping_category_columns,
+    grouping_category_unused = group_defaults$grouping_category_unused,
     time_timezone = context$timezone,
     time_method = "with",
     time_ambiguous = "error",
@@ -165,6 +186,8 @@ preparation_form_defaults <- function(context) {
     coverage_mode = "percentage",
     coverage_duration = 16,
     coverage_unit = "hours",
+    coverage_interval = "automatic",
+    coverage_epoch = 60,
     measurement_variable = measurement,
     measurement_output = measurement,
     invalidation_source = measurement,
@@ -444,6 +467,11 @@ preparation_transform_parameter <- function(form) {
 preparation_form_arguments <- function(form, context) {
   args <- switch(
     form$step_type,
+    select_variables = list(mode = form$columns_mode, columns = form$columns_selected),
+    add_photoperiod = list(method = form$photo_add_method, latitude = form$photo_add_latitude,
+      longitude = form$photo_add_longitude, solar_depression = form$photo_add_solar, prefix = form$photo_add_prefix),
+    add_metadata = list(field = form$metadata_field, layer = form$metadata_layer, output = form$metadata_output),
+    grouping = preparation_grouping_form_arguments(form),
     timezone = list(
       timezone = form$time_timezone,
       method = form$time_method,
@@ -520,7 +548,8 @@ preparation_form_arguments <- function(form, context) {
       solar_depression = form$photo_solar,
       missing = form$photo_missing
     ),
-    coverage = if (form$coverage_mode != "percentage")
+    coverage = {
+      coverage <- if (form$coverage_mode != "percentage")
       list(
         variable = form$coverage_variable,
         threshold = form$coverage_duration,
@@ -532,7 +561,11 @@ preparation_form_arguments <- function(form, context) {
         variable = form$coverage_variable,
         minimum = form$coverage_minimum,
         basis = form$coverage_basis
-      ),
+      )
+      if (identical(form$coverage_interval, "manual"))
+        coverage$epoch_seconds <- form$coverage_epoch
+      coverage
+    },
     participants = {
       positions <- match(form$participants, unname(context$choices))
       if (anyNA(positions))
@@ -665,6 +698,8 @@ prepare_server <- function(
     context <- shiny::reactiveVal(NULL)
     recipe <- shiny::reactiveVal(new_recipe())
     preview <- shiny::reactiveVal(NULL)
+    impact_snapshot <- shiny::reactiveVal(NULL)
+    view_cache <- NULL
     editing_id <- shiny::reactiveVal(NULL)
     form_base <- shiny::reactiveVal(NULL)
     loading_form <- shiny::reactiveVal(NULL)
@@ -698,12 +733,25 @@ prepare_server <- function(
     variable_form_name <- NULL
     invalidation_form_name <- NULL
     invalidation_control_name <- NULL
+    metadata_name_field <- ""
+    open_grouping_request <- shiny::reactiveVal(NULL)
     recipe_history <- shiny::reactiveVal(list())
     recipe_render <- shiny::reactiveVal(0L)
     auto_preview <- shiny::reactiveVal(FALSE)
     view_loading <- shiny::reactiveVal(NULL)
+    view_loading_origin <- NULL
     automatic_day <- shiny::reactiveVal(TRUE)
     last_view <- shiny::reactiveVal(NULL)
+    group_display <- shiny::reactiveVal(FALSE)
+    grouping_work <- shiny::reactiveVal(FALSE)
+    grouping_summary_snapshot <- shiny::reactiveVal(NULL)
+    last_group_signature <- NULL
+    last_group_form <- NULL
+    set_group_display <- function(value) {
+      group_display(value)
+      shiny::updateCheckboxInput(session, "show_groups", value = value)
+    }
+    shiny::observeEvent(input$show_groups, group_display(isTRUE(input$show_groups)), ignoreInit = TRUE)
     variable_catalog <- shiny::reactiveVal(NULL)
     chain_changes <- shiny::reactiveVal(character())
     variable_control_name <- NULL
@@ -732,12 +780,14 @@ prepare_server <- function(
       if (is.null(plot_settings)) NULL else plot_settings()
     ))
     output$plot_axis_label <- shiny::renderText(paste(
-      "Grey source \u00b7 Teal preview \u00b7",
+      if (group_display()) "Grey source \u00b7 Colored preview groups \u00b7" else "Grey source \u00b7 Teal preview \u00b7",
       preparation_axis_label(axis_settings())
     ))
 
+    group_keys <- shiny::reactiveVal(new_grouping_spec()$keys)
     form_type <- shiny::reactive(
-      if (identical(input$preparation_category, "values")) {
+      if (identical(input$preparation_category, "grouping"))
+        "grouping" else if (identical(input$preparation_category, "values")) {
         if (
           identical(input$value_type, "calibrate") &&
             !identical(
@@ -753,7 +803,28 @@ prepare_server <- function(
         input$time_mode %||% "dates" else input$step_type %||% "participants"
     )
     form <- shiny::reactive(list(
+      columns_mode = input$columns_mode %||% "drop", columns_selected = input$columns_selected %||% character(),
+      photo_add_method = input$photo_add_method %||% "metadata",
+      photo_add_latitude = as.numeric(input$photo_add_latitude %||% NA_real_),
+      photo_add_longitude = as.numeric(input$photo_add_longitude %||% NA_real_),
+      photo_add_solar = as.numeric(input$photo_add_solar %||% 6), photo_add_prefix = input$photo_add_prefix %||% "",
+      metadata_field = input$metadata_field %||% "", metadata_layer = input$metadata_layer %||% "effective",
+      metadata_output = input$metadata_output %||% "",
       step_type = form_type(),
+      grouping_action = input$grouping_action %||% "set",
+      grouping_keys = group_keys(),
+      grouping_timezone = input$grouping_timezone %||% "prepared",
+      grouping_interval = as.numeric(input$grouping_interval %||% 60),
+      grouping_day_start = input$grouping_day_start %||% "06:00:00",
+      grouping_window_start = input$grouping_window_start %||% "22:00:00",
+      grouping_window_end = input$grouping_window_end %||% "06:00:00",
+      grouping_latitude = as.numeric(input$grouping_latitude %||% NA_real_),
+      grouping_longitude = as.numeric(input$grouping_longitude %||% NA_real_),
+      grouping_depression = as.numeric(input$grouping_depression %||% 6),
+      grouping_bin_variable = input$grouping_bin_variable %||% "",
+      grouping_bin_cuts = input$grouping_bin_cuts %||% "10, 100, 250",
+      grouping_category_columns = input$grouping_category_columns %||% character(),
+      grouping_category_unused = isTRUE(input$grouping_category_unused),
       time_timezone = input$time_timezone %||% "UTC",
       time_method = input$time_method %||% "with",
       time_ambiguous = input$time_ambiguous %||% "error",
@@ -804,6 +875,8 @@ prepare_server <- function(
       coverage_mode = input$coverage_mode %||% "percentage",
       coverage_duration = as.numeric(input$coverage_duration %||% 16),
       coverage_unit = input$coverage_unit %||% "hours",
+      coverage_interval = input$coverage_interval %||% "automatic",
+      coverage_epoch = as.numeric(input$coverage_epoch %||% 60),
       measurement_variable = input$measurement_variable %||% "",
       measurement_output = input$measurement_output %||% "",
       invalidation_source = input$invalidation_source %||% "",
@@ -907,6 +980,65 @@ prepare_server <- function(
         variable_catalog()
       ))
     }
+    shiny::observe({
+      current <- editor_display_context()
+      shiny::req(current)
+      expected <- loading_form() %||% shiny::isolate(form())
+      optional <- setdiff(current$columns, names(preparation_required_variables(current)))
+      update_choices("columns_selected", choices = preparation_variable_choices(optional,
+        expected$columns_selected, current$variable_labels), selected = expected$columns_selected)
+      update_choices("metadata_field", choices = preparation_metadata_choices(current$metadata_columns),
+        selected = expected$metadata_field, fun = preparation_update_metadata_choices)
+      photo_choices <- c(if (current$has_photoperiod) c("Use existing photoperiod.state" = "existing"),
+        "Derive from coordinates" = "coordinates")
+      update_choices("photo_method", choices = photo_choices, selected = expected$photo_method,
+        fun = shiny::updateSelectInput)
+    })
+    output$columns_required <- shiny::renderUI({
+      current <- editor_context(); shiny::req(current)
+      required <- preparation_required_variables(current)
+      args <- list(mode = input$columns_mode %||% "drop", columns = input$columns_selected %||% character())
+      keep <- tryCatch(preparation_selected_columns(current, args), error = function(e) names(current$variables))
+      shiny::tagList(shiny::tags$p(paste(length(keep), "of", length(current$columns), "variables will remain.")),
+        shiny::tags$details(open = TRUE, shiny::tags$summary("Required at this step"),
+          shiny::tags$ul(lapply(names(required), function(x) shiny::tags$li(
+            shiny::icon("lock"), shiny::tags$strong(x), paste("\u00b7", required[[x]]))))))
+    })
+    output$metadata_plan <- shiny::renderUI({
+      current <- editor_context(); shiny::req(current)
+      field <- current$metadata_columns$fields[[input$metadata_field %||% ""]]
+      if (is.null(field)) return(shiny::tags$p("Choose an available field."))
+      value <- if (identical(input$metadata_layer, "source")) field$source_value else field$value
+      shiny::div(class = "llw-prepare-notice",
+        shiny::tags$strong(paste(field$source, field$table, field$label, sep = " \u00b7 ")),
+        shiny::tags$p(paste("Source scope:", paste(jsonlite::fromJSON(field$scope), collapse = " / "))),
+        shiny::tags$p(paste("Join identity:", field$join)),
+        shiny::tags$p(paste(sum(!is.na(value)), "of", length(value), "source recording identities have a value.",
+          sum(field$ambiguous), "ambiguous matches.")),
+        shiny::tags$p(paste("Examples:", paste(utils::head(unique(as.character(value[!is.na(value)])), 4L), collapse = ", "))))
+    })
+    shiny::observeEvent(input$metadata_field, {
+      # Loading an existing step is a separate form transaction. Its saved name
+      # must survive the programmatic field selection and its browser ack.
+      if (!is.null(loading_form())) return()
+      current <- editor_context(); shiny::req(current)
+      field_id <- input$metadata_field %||% ""
+      field <- current$metadata_columns$fields[[field_id]]
+      # Clearing the searchable selector is an intermediate action. Keep the
+      # name for the same field, but choosing a different field starts its name
+      # afresh, including after saving another metadata step.
+      if (is.null(field) || identical(field_id, metadata_name_field)) return()
+      metadata_name_field <<- field_id
+      shiny::updateTextInput(session, "metadata_output", value = field$field %||% "")
+    }, ignoreInit = TRUE)
+    output$photo_add_plan <- shiny::renderUI({
+      current <- editor_context(); shiny::req(current)
+      args <- list(method = input$photo_add_method %||% "metadata", latitude = input$photo_add_latitude %||% NA_real_,
+        longitude = input$photo_add_longitude %||% NA_real_)
+      positions <- preparation_coordinate_values(current$metadata_columns$identities, current$metadata_columns, args)
+      shiny::tags$p(class = "llw-prepare-notice", paste(sum(is.finite(positions$latitude)), "of", nrow(positions),
+        "source recording identities have a location.", paste(unique(positions$source), collapse = "; ")))
+    })
     output$chain_changes <- shiny::renderUI({
       changes <- chain_changes()
       if (!length(changes)) return(NULL)
@@ -945,6 +1077,98 @@ prepare_server <- function(
           fun = shiny::updateSelectInput
         )
       }
+    })
+    shiny::observe({
+      current <- editor_display_context()
+      shiny::req(current)
+      expected <- loading_form() %||% shiny::isolate(form())
+      fields <- c(grouping_bin_variable = "numeric", grouping_category_columns = "categorical")
+      for (name in names(fields)) {
+        candidates <- names(current$variables)[vapply(current$variables, function(x)
+          isTRUE(x[[fields[[name]]]]) || (name == "grouping_category_columns" && isTRUE(x$binary)), logical(1))]
+        selected <- expected[[name]]
+        labels <- current$variable_labels
+        if (name == "grouping_bin_variable") for (variable in candidates) {
+          units <- current$variables[[variable]]$grouping_unit %||% current$grouping_units[[variable]]
+          labels[[variable]] <- paste0(variable, " (", units$unit %||% "unit not specified", ")")
+        }
+        choices <- preparation_variable_choices(candidates, selected, labels)
+        if (name == "grouping_bin_variable") choices <- c("Choose a variable" = "", choices)
+        update_choices(name, choices = choices, selected = selected, fun = shiny::updateSelectInput)
+      }
+    })
+    output$grouping_bin_unit <- shiny::renderText({
+      name <- input$grouping_bin_variable %||% ""
+      if (!nzchar(name)) return("Choose the variable whose values will be binned.")
+      info <- editor_context()$variables[[name]]$grouping_unit %||% editor_context()$grouping_units[[name]]
+      if (isTRUE(info$conflict)) return("Units conflict or are incomplete across retained sources. Resolve units before binning.")
+      paste("Prepared unit:", info$unit %||% "not specified")
+    })
+    output$grouping_active_keys <- shiny::renderText(paste0("|", paste(group_keys(), collapse = "|"), "|"))
+    shiny::outputOptions(output, "grouping_active_keys", suspendWhenHidden = FALSE)
+    output$grouping_chain <- shiny::renderUI({
+      counts <- stats::setNames(rep(NA_integer_, length(grouping_keys())), names(grouping_keys()))
+      grouping_chain_ui(shiny::NS(session$ns("group_keys")), group_keys(), counts, settings_ns = session$ns)
+    })
+    shiny::outputOptions(output, "grouping_chain", suspendWhenHidden = FALSE)
+    for (key in names(grouping_keys())) local({
+      current_key <- key
+      name <- paste0("grouping_summary_", current_key)
+      output[[name]] <- shiny::renderUI(grouping_editor_summary_ui(
+        grouping_editor_summary(current_key, form(), editor_display_context())))
+      shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
+    })
+    output$grouping_intent <- shiny::renderUI({
+      action <- input$grouping_action %||% "set"
+      shiny::div(class = "llw-group-edit-intro",
+        shiny::tags$strong(switch(action, add = "Also keep observations separate by",
+          remove = "Stop separating observations by", "Keep observations separate by")),
+        shiny::tags$p(if (action == "remove") "Choose the keys to remove from the entering grouping." else
+          "Adjust a key with its gear. Use the info button to see how it groups your data."))
+    })
+    output$grouping_calendar_summary <- shiny::renderText({
+      zone <- input$grouping_timezone %||% "prepared"
+      if (zone == "prepared") paste("Prepared timezone \u00b7", editor_display_context()$timezone %||% "from data") else zone
+    })
+    output$grouping_solar_scope <- shiny::renderUI({
+      keys <- intersect(group_keys(), c("photoperiod", "photoperiod_counter"))
+      shiny::tags$p(class = "llw-group-scope", paste("Used by:",
+        paste(unname(grouping_keys()[keys]), collapse = " + ")))
+    })
+    shiny::outputOptions(output, "grouping_solar_scope", suspendWhenHidden = FALSE)
+    shiny::observeEvent(input$grouping_add, {
+      key <- input$grouping_new_key
+      if (key %in% names(grouping_key_choices())) group_keys(union(group_keys(), key))
+    })
+    for (key in names(grouping_keys())) local({
+      current_key <- key
+      shiny::observeEvent(input[[paste0("group_keys-remove_", current_key)]], {
+        group_keys(setdiff(group_keys(), current_key))
+      }, ignoreInit = TRUE)
+    })
+    shiny::observeEvent(input[["group_keys-step_order"]], {
+      keys <- input[["group_keys-step_order"]]
+      if (is.character(keys) && !anyDuplicated(keys) && setequal(keys, group_keys())) group_keys(keys)
+    }, ignoreInit = TRUE)
+    output$grouping_entering <- shiny::renderText({
+      spec <- editor_context()[["grouping"]]
+      if (is.null(spec)) "Source grouping is retained until a Group observations step is saved." else
+        grouping_path(spec)
+    })
+    output$grouping_preview <- shiny::renderUI({
+      snapshot <- grouping_summary_snapshot()
+      shiny::req(snapshot)
+      comparison <- snapshot
+      summary <- if (!is.null(comparison$grouping_summary))
+        preparation_group_summary_ui(comparison$grouping_summary, grouping_work())
+      shiny::tagList(grouping_dependency(), summary,
+        if (dirty()) shiny::tags$p(class = "llw-prepare-hint", "Grouping summary shows the saved preview. Save this step to update it."),
+        lapply(comparison$coverage_notes, function(note) shiny::tags$details(
+          open = TRUE, class = "llw-group-coverage-report",
+          shiny::tags$summary(paste("Step", note$step, "\u00b7 Coverage:", note$passed, "of", note$groups, "groups pass")),
+          shiny::tags$p(note$basis),
+          shiny::tags$p(paste("Measurement:", note$variable, "\u00b7 Sampling interval:", note$interval)),
+          grouping_table_ui(utils::head(note$coverage, 100L), "Coverage at this recipe step (first 100 groups)"))))
     })
     reserved_names <- shiny::reactive({
       steps <- Filter(
@@ -1013,6 +1237,7 @@ prepare_server <- function(
         "photo_solar",
         "coverage_minimum",
         "coverage_duration",
+        "coverage_epoch",
         "measurement_lower",
         "measurement_upper",
         "variability_length",
@@ -1043,11 +1268,13 @@ prepare_server <- function(
       loading_origins <<- if (is.null(loading_form())) list(form()) else
         c(loading_origins, list(loading_form(), form()))
       loading_form(values)
+      metadata_name_field <<- values$metadata_field %||% ""
       editing_id(id)
+      group_keys(values$grouping_keys)
       form_base(values)
       measurement <- values$step_type %in%
-        c("invalidate", "calibrate", "transform", "variability")
-      category <- if (measurement) "values" else if (
+        c("invalidate", "calibrate", "transform", "variability", preparation_column_types())
+      category <- if (values$step_type %in% c("grouping")) "grouping" else if (measurement) "values" else if (
         values$step_type %in% preparation_time_types()
       )
         "sampling" else "filter"
@@ -1076,7 +1303,7 @@ prepare_server <- function(
         "step_type",
         selected = if (values$step_type %in% c("dates", "datetimes", "clock"))
           "time" else if (
-          measurement || values$step_type %in% preparation_time_types()
+          measurement || values$step_type %in% c(preparation_time_types(), "grouping")
         )
           "participants" else values$step_type
       )
@@ -1086,7 +1313,8 @@ prepare_server <- function(
         selected = if (values$step_type %in% c("dates", "datetimes", "clock"))
           values$step_type else "dates"
       )
-      extra_selects <- c(
+      update_control(shiny::updateRadioButtons, "grouping_action", selected = values$grouping_action)
+      extra_selects <- c("columns_mode", "columns_selected", "photo_add_method", "photo_add_solar", "metadata_field", "metadata_layer", "grouping_timezone", "grouping_bin_variable", "grouping_category_columns",
         "time_timezone",
         "time_method",
         "time_ambiguous",
@@ -1109,6 +1337,7 @@ prepare_server <- function(
         "coverage_basis",
         "coverage_mode",
         "coverage_unit",
+        "coverage_interval",
         "measurement_variable",
         "measurement_operation",
         "zero_operation",
@@ -1126,7 +1355,8 @@ prepare_server <- function(
         "transform_base",
         "transform_invalid"
       )
-      extra_numbers <- c(
+      extra_numbers <- c("photo_add_latitude", "photo_add_longitude",
+        "grouping_interval", "grouping_latitude", "grouping_longitude", "grouping_depression",
         "gap_seconds",
         "aggregate_max_missing",
         "variable_lower",
@@ -1135,6 +1365,7 @@ prepare_server <- function(
         "photo_longitude",
         "coverage_minimum",
         "coverage_duration",
+        "coverage_epoch",
         "measurement_lower",
         "measurement_upper",
         "variability_length",
@@ -1154,8 +1385,11 @@ prepare_server <- function(
           name,
           selected = as.character(values[[name]])
         )
+      for (name in c("photo_add_prefix", "metadata_output", "grouping_day_start", "grouping_window_start", "grouping_window_end", "grouping_bin_cuts"))
+        update_control(shiny::updateTextInput, name, value = values[[name]])
       for (name in extra_numbers)
         update_control(shiny::updateNumericInput, name, value = values[[name]])
+      update_control(shiny::updateCheckboxInput, "grouping_category_unused", value = values$grouping_category_unused)
       update_choices(
         "invalidation_values",
         choices = union(
@@ -1238,6 +1472,7 @@ prepare_server <- function(
           "duration_scope",
           extra_selects,
           extra_numbers,
+          "grouping_category_unused",
           "variable_values",
           "invalidation_values"
         )
@@ -1360,7 +1595,9 @@ prepare_server <- function(
         identity = if (context()$file_identity_complete)
           "Count from each participant's own start or end within each source file. Files from different source datasets stay separate." else
           "Count separately using the participant, source and file information available here. Missing file information can combine several recordings into one.",
-        group = if (length(context()$group_columns))
+        group = if (!is.null(editor_context()[["grouping"]]))
+          paste("Current grouping:", grouping_path(editor_context()[["grouping"]]),
+            ". Count from each group's own first or last observation reaching this step.") else if (length(context()$group_columns))
           paste0(
             "Current groups: ",
             paste(context()$group_columns, collapse = " + "),
@@ -1373,7 +1610,8 @@ prepare_server <- function(
       shiny::req(context())
       groups <- context()$group_columns
       paste(
-        if (length(groups))
+        if (!is.null(editor_context()[["grouping"]]))
+          paste("Current grouping:", grouping_path(editor_context()[["grouping"]]), ".") else if (length(groups))
           paste0("Current groups: ", paste(groups, collapse = " + "), ".") else
           "No grouping is set; all rows form one group.",
         if (
@@ -1387,6 +1625,7 @@ prepare_server <- function(
     invalidate_preview <- function(cancel_pending = TRUE) {
       generation(generation() + 1L)
       preview(NULL)
+      view_cache <<- NULL
       # A deferred request is a snapshot of the old form/recipe. Do not try to
       # launch it after a later edit has invalidated its generation.
       if (
@@ -1407,6 +1646,22 @@ prepare_server <- function(
       },
       ignoreInit = TRUE
     )
+    shiny::observe({
+      if (!identical(form_type(), "grouping")) {
+        grouping_work(FALSE)
+        last_group_form <<- NULL
+        return()
+      }
+      if (!is.null(loading_form())) return()
+      current <- form()
+      fields <- current[startsWith(names(current), "grouping_")]
+      changed <- !identical(fields, last_group_form)
+      last_group_form <<- fields
+      if (dirty() && changed) {
+        grouping_work(TRUE)
+        set_group_display(TRUE)
+      }
+    })
     safely <- function(code, editor = FALSE) {
       if (editor) editor_error(NULL)
       tryCatch(force(code), error = function(cnd) {
@@ -1430,23 +1685,22 @@ prepare_server <- function(
         step = input$plot_step %||% "all"
       )
       # Unchanged browser values do not send another input event.
+      view_loading_origin <<- selected
       view_loading(if (identical(selected, expected)) NULL else expected)
       steps <- recipe()$steps
       choices <- preparation_comparison_choices(recipe())
-      shiny::updateSelectInput(
-        session,
+      update_choices(
         "plot_step",
         choices = choices,
-        selected = expected$step
+        selected = expected$step,
+        fun = shiny::updateSelectInput
       )
-      shiny::updateSelectizeInput(
-        session,
+      update_choices(
         "plot_id",
         choices = unique(view$days$Id),
         selected = expected$id
       )
-      shiny::updateSelectizeInput(
-        session,
+      update_choices(
         "plot_day",
         choices = view$days$Day[view$days$Id == expected$id],
         selected = expected$day
@@ -1454,6 +1708,8 @@ prepare_server <- function(
     }
     handle_result <- function(value, spec) {
       if (inherits(value$error, "llw_error")) stop(value$error)
+      if (value$action %in% c("preview", "view")) view_cache <<- value$view_cache
+      value$view_cache <- NULL
       if (value$action == "inspect") {
         context(value$context)
         variable_catalog(value$catalogs)
@@ -1495,6 +1751,8 @@ prepare_server <- function(
           recipe_history(saved$history)
           automatic_day(saved$automatic_day)
           last_view(saved$view)
+          set_group_display(isTRUE(saved$show_groups))
+          last_group_signature <<- saved$group_signature
           shiny::updateCheckboxInput(
             session,
             "automatic_day",
@@ -1527,6 +1785,14 @@ prepare_server <- function(
           form_base(baseline)
         }
         preview(value)
+        impact_snapshot(value$comparison[setdiff(names(value$comparison), "view")])
+        grouping_summary_snapshot(value$comparison[c("grouping_summary", "coverage_notes")])
+        signature <- value$comparison$view$groups$signature
+        if (!identical(signature, last_group_signature) &&
+            (!is.null(last_group_signature) || any(vapply(recipe()$steps,
+              function(step) step$enabled && step$type == "grouping", logical(1)))))
+          set_group_display(TRUE)
+        last_group_signature <<- signature
         publish_view(value$comparison$view)
         notice(
           if (value$comparison$before$rows == 0L)
@@ -1542,9 +1808,6 @@ prepare_server <- function(
         current$comparison$view <- value$view
         preview(current)
         publish_view(value$view)
-        notice(
-          "Day view updated. Recipe counts still describe all observations."
-        )
       } else {
         on_commit(value$candidate, value$binding)
         notice(
@@ -1595,6 +1858,11 @@ prepare_server <- function(
         c("queued", "running", "finalizing") ||
         identical(task$extended_task$status(), "running")
     )
+    view_updating <- shiny::reactive({
+      actions <- c(if (!is.null(pending())) pending()$action,
+        if (busy()) running_request$action)
+      length(actions) > 0L && all(actions == "view")
+    })
 
     enqueue <- function(action, replace = FALSE, view = NULL, defer = FALSE) {
       record <- dataset()
@@ -1652,9 +1920,10 @@ prepare_server <- function(
         generation = generation(),
         view = view,
         defer = defer,
-        focus_variable = requested_focus()
+        focus_variable = requested_focus(),
+        view_cache = if (action == "view") view_cache else NULL
       ))
-      notice(
+      if (action != "view") notice(
         if (task$state() == "cancelled" && busy())
           "Retry queued. Waiting for the cancelled worker to release." else
           paste("Queued:", action, "from immutable source data.")
@@ -1715,9 +1984,11 @@ prepare_server <- function(
             is_active() &&
               !is.null(record) &&
               is.null(context()) &&
-              !busy() &&
               is.null(pending())
           )
+            # Queue the refreshed context while a cancelled worker drains.
+            # Waiting for !busy here loses this event when activation/focus
+            # changes faster than that worker finishes.
             safely(enqueue("inspect", replace = TRUE))
           return()
         }
@@ -1731,7 +2002,9 @@ prepare_server <- function(
             dirty = dirty(),
             history = recipe_history(),
             automatic_day = automatic_day(),
-            view = last_view()
+            view = last_view(),
+            show_groups = group_display(),
+            group_signature = last_group_signature
           )
           # This cache has no datasets or preview results. Saved recipes also live
           # in records, so evicting an old form never loses its saved steps.
@@ -1758,6 +2031,12 @@ prepare_server <- function(
         auto_preview(FALSE)
         view_loading(NULL)
         last_view(NULL)
+        grouping_summary_snapshot(NULL)
+        view_cache <<- NULL
+        grouping_work(FALSE)
+        last_group_signature <<- NULL
+        last_group_form <<- NULL
+        set_group_display(FALSE)
         automatic_day(TRUE)
         shiny::updateCheckboxInput(session, "automatic_day", value = TRUE)
         recipe(
@@ -1800,7 +2079,7 @@ prepare_server <- function(
           class = "llw-prepare-recipe-label",
           shiny::tags$span(
             class = "llw-prepare-recipe-title",
-            shiny::icon(
+            if (!flow || is.null(context()) || context()$rows == 0L) shiny::icon(
               preparation_step_icon(steps[[i]]$type),
               class = "llw-prepare-recipe-icon"
             ),
@@ -1832,7 +2111,11 @@ prepare_server <- function(
                   if (context()$rows) 100 * count$changed / context()$rows else
                     0
                 )
-            } else if (
+            } else if (!is.null(count) && nrow(count) &&
+              steps[[i]]$type %in% preparation_column_types())
+              paste0(count$variables_before, " \u2192 ", count$variables_after,
+                " variables \u00b7 ", count$variables_added, " added \u00b7 ", count$variables_removed,
+                " removed \u00b7 ", format(count$after, big.mark = ","), " rows unchanged") else if (
               !is.null(count) && nrow(count) && steps[[i]]$type == "aggregate"
             )
               paste(
@@ -1892,8 +2175,10 @@ prepare_server <- function(
         labels,
         ids,
         selected,
-        disabled = dirty(),
-        flow = flow
+        disabled = dirty() || is.null(context()) || context()$rows == 0L,
+        flow = flow,
+        read_only = is.null(context()) || context()$rows == 0L,
+        steps = steps
       )
     })
 
@@ -2090,19 +2375,29 @@ prepare_server <- function(
         )
         expected <- view_loading()
         if (!is.null(expected)) {
-          if (identical(selected, expected)) view_loading(NULL)
-          return()
+          if (identical(selected, expected)) {
+            view_loading(NULL)
+            return()
+          }
+          # A browser acknowledgement may arrive one control at a time. Only
+          # old/expected values belong to that transaction. A different choice
+          # is a new user request and must replace the in-flight view.
+          acknowledging <- all(vapply(names(expected), function(name)
+            identical(selected[[name]], expected[[name]]) ||
+              identical(selected[[name]], view_loading_origin[[name]]), logical(1)))
+          if (acknowledging) return()
+          view_loading(NULL)
         }
         if (
           !preparation_preview_matches(preview(), dataset(), recipe()) ||
             dirty() ||
-            busy()
+            ((busy() || !is.null(pending())) && !view_updating())
         )
           return()
         previous <- preview()$comparison$view
         previous_step <- preparation_view_step(previous)
         if (
-          identical(
+          !view_updating() && identical(
             selected,
             list(
               id = as.character(previous$id),
@@ -2188,7 +2483,24 @@ prepare_server <- function(
       )
       values <- preparation_form_defaults(entering)
       values$step_type <- step$type
-      if (step$type == "timezone") {
+      if (step$type == "select_variables") {
+        values$columns_mode <- args$mode; values$columns_selected <- args$columns
+      } else if (step$type == "add_metadata") {
+        values$metadata_field <- args$field; values$metadata_layer <- args$layer; values$metadata_output <- args$output
+      } else if (step$type == "add_photoperiod") {
+        values$photo_add_method <- args$method; values$photo_add_latitude <- args$latitude
+        values$photo_add_longitude <- args$longitude; values$photo_add_solar <- args$solar_depression
+        values$photo_add_prefix <- args$prefix
+      } else if (step$type == "grouping") {
+        values$grouping_action <- args$action
+        spec <- if (args$action == "remove") entering[["grouping"]] %||% new_grouping_spec() else new_grouping_spec(args$keys, args$timezone %||% (entering[["grouping"]] %||% new_grouping_spec())$timezone,
+          temporal = args$temporal %||% entering[["grouping"]]$temporal,
+          other = args$other %||% entering[["grouping"]]$other)
+        spec <- grouping_migrate_spec(spec)
+        values$grouping_keys <- if (args$action == "remove") unique(ifelse(args$keys == "attached_state", "category", args$keys)) else spec$keys
+        temporal_values <- preparation_grouping_form_defaults(spec, entering$grouping_coordinates)
+        values[names(temporal_values)] <- temporal_values
+      } else if (step$type == "timezone") {
         values$time_timezone <- args$timezone
         values$time_method <- args$method
         values$time_ambiguous <- args$ambiguous
@@ -2292,6 +2604,8 @@ prepare_server <- function(
       } else if (step$type == "coverage") {
         values$coverage_variable <- args$variable
         values$coverage_basis <- args$basis
+        values$coverage_interval <- if (is.null(args$epoch_seconds)) "automatic" else "manual"
+        values$coverage_epoch <- args$epoch_seconds %||% 60
         if (is.null(args$mode)) values$coverage_minimum <- args$minimum else {
           values$coverage_mode <- args$mode
           values$coverage_duration <- args$threshold
@@ -2351,13 +2665,16 @@ prepare_server <- function(
             editing_id() %||% new_stable_id("step")
           previous <- Filter(function(s) identical(s$id, id), recipe()$steps)
           enabled <- if (length(previous)) previous[[1L]]$enabled else TRUE
-          step <- new_preparation_step(
+          editing_previous <- Filter(function(s) identical(s$id, editing_id()), recipe()$steps)
+          keep_legacy <- length(editing_previous) && preparation_keep_legacy_group_step(editing_previous[[1L]], form(), form_base())
+          step <- if (keep_legacy) editing_previous[[1L]] else new_preparation_step(
             form()$step_type,
             preparation_form_arguments(form(), editor_context()),
             context(),
             enabled,
             id
           )
+          step$id <- id
           next_recipe <- edit_preparation_recipe(recipe(), "save", step)
           next_recipe <- preparation_retarget_following(
             recipe(),
@@ -2379,6 +2696,7 @@ prepare_server <- function(
           recipe_history(utils::tail(c(recipe_history(), list(recipe())), 30L))
           recipe(next_recipe)
           editing_id(id)
+          if (step$type == "grouping") grouping_work(TRUE)
           position <- match(
             id,
             vapply(next_recipe$steps, `[[`, character(1), "id")
@@ -2481,60 +2799,87 @@ prepare_server <- function(
       },
       ignoreInit = TRUE
     )
-    for (action in c("up", "down", "toggle", "remove"))
-      local({
-        operation <- action
-        shiny::observeEvent(
-          input[[operation]],
-          safely({
-            if (dirty())
-              abort_llw(
-                "Save the form or discard its edits before changing the ordered recipe.",
-                "preparation"
-              )
-            next_recipe <- edit_preparation_recipe(
-              recipe(),
-              operation,
-              id = input$selected_step
-            )
-            if (operation %in% c("up", "down"))
-              next_recipe <- preparation_reconnect_order(
-                recipe(),
-                next_recipe,
-                context()
-              )
-            next_recipe <- preparation_reconnect_sources(
-              recipe(),
-              next_recipe,
-              context()
-            )
-            validate_preparation_recipe(next_recipe, context())
-            invalidate_preview(cancel_pending = FALSE)
-            chain_changes(preparation_chain_changes(recipe(), next_recipe))
-            recipe_history(utils::tail(
-              c(recipe_history(), list(recipe())),
-              30L
-            ))
-            reload_editor <- preparation_editor_needs_reload(
-              recipe(),
-              next_recipe,
-              editing_id()
-            )
-            recipe(next_recipe)
-            if (
-              is.null(editing_id()) ||
-                (operation == "remove" &&
-                  identical(editing_id(), input$selected_step))
-            )
-              set_form(new_form_defaults()) else if (reload_editor)
-              edit_step(editing_id())
-            notice(
-              "Recipe updated. Updating the preview from the original source."
-            )
-            auto_preview(TRUE)
-          })
+    change_recipe_step <- function(operation, step_id) safely({
+      if (dirty())
+        abort_llw(
+          "Save the form or discard its edits before changing the ordered recipe.",
+          "preparation"
         )
+      next_recipe <- edit_preparation_recipe(
+        recipe(),
+        operation,
+        id = step_id
+      )
+      if (operation %in% c("up", "down"))
+        next_recipe <- preparation_reconnect_order(
+          recipe(),
+          next_recipe,
+          context()
+        )
+      next_recipe <- preparation_reconnect_sources(
+        recipe(),
+        next_recipe,
+        context()
+      )
+      validate_preparation_recipe(next_recipe, context())
+      invalidate_preview(cancel_pending = FALSE)
+      chain_changes(preparation_chain_changes(recipe(), next_recipe))
+      recipe_history(utils::tail(
+        c(recipe_history(), list(recipe())),
+        30L
+      ))
+      reload_editor <- preparation_editor_needs_reload(
+        recipe(),
+        next_recipe,
+        editing_id()
+      )
+      recipe(next_recipe)
+      if (
+        is.null(editing_id()) ||
+          (operation == "remove" &&
+            identical(editing_id(), step_id))
+      )
+        set_form(new_form_defaults()) else if (reload_editor)
+        edit_step(editing_id())
+      notice(
+        "Recipe updated. Updating the preview from the original source."
+      )
+      auto_preview(TRUE)
+
+    })
+    for (action in c("up", "down", "toggle", "remove")) local({
+      operation <- action
+      shiny::observeEvent(input[[operation]], change_recipe_step(operation, input$selected_step))
+    })
+    # Each step owns its controls. Register once per stable ID and destroy
+    # observers when it leaves the recipe, including removal and dataset switches.
+    step_observers <- list()
+    shiny::observeEvent(recipe(), {
+      if (!flow) return()
+      ids <- vapply(recipe()$steps, `[[`, "", "id")
+      for (id in setdiff(names(step_observers), ids)) {
+        lapply(step_observers[[id]], function(observer) observer$destroy())
+        step_observers[[id]] <<- NULL
+      }
+      for (id in setdiff(ids, names(step_observers))) local({
+        step_id <- id
+        step_observers[[step_id]] <<- lapply(c("edit", "up", "down", "toggle", "remove"), function(action) {
+          operation <- action
+          input_id <- preparation_step_action_id(step_id, operation)
+          shiny::observeEvent(input[[input_id]], {
+            if (operation == "edit") safely({
+              if (dirty()) abort_llw("Save the form or discard its edits before editing another step.", "preparation")
+              shiny::updateRadioButtons(session, "selected_step", selected = step_id)
+              selection_after_edit <<- step_id
+              edit_step(step_id)
+              recipe_render(recipe_render() + 1L)
+              notice("Editing this step. Save it to update the recipe.")
+              flow_navigation$edit()
+            }) else change_recipe_step(operation, step_id)
+          }, ignoreInit = TRUE)
+        })
       })
+    }, ignoreNULL = FALSE)
     shiny::observeEvent(input$preview, {
       if (dirty()) save_filter(as_new = is.null(editing_id())) else
         safely(enqueue("preview"))
@@ -2598,6 +2943,8 @@ prepare_server <- function(
         record_key <<- current_key(committed)
         updated_context <- context()
         updated_context$prepared_rows <- value$comparison$after$rows
+        updated_context$prepared_columns <- length(value$comparison$column_changes$retained) +
+          length(value$comparison$column_changes$added)
         context(updated_context)
         value$binding <- preparation_binding(committed, recipe())
         preview(value)
@@ -2631,7 +2978,7 @@ prepare_server <- function(
             class = "llw-prepare-dataset-counts",
             shiny::tags$span(
               format(context()$rows, big.mark = ",", scientific = FALSE),
-              "source rows"
+              "source rows \u00b7", length(context()$columns), "variables"
             ),
             shiny::tags$span(
               format(
@@ -2639,7 +2986,7 @@ prepare_server <- function(
                 big.mark = ",",
                 scientific = FALSE
               ),
-              "currently prepared"
+              "prepared rows \u00b7", context()$prepared_columns, "variables"
             )
           )
       )
@@ -2696,8 +3043,11 @@ prepare_server <- function(
             "Browsing another operation. Adjust current step replaces the selected step; Save as new step adds it." else
           "Saved in your recipe."
         ui_state$has_steps <- if (has_steps) "yes" else "no"
-        ui_state$work_active <- if (active) "yes" else "no"
+        ui_state$work_active <- if (active && !view_updating()) "yes" else "no"
         ui_state$preview_ready <- if (current) "yes" else "no"
+        ui_state$preview_visible <- if (!loading && !dirty() &&
+          preparation_preview_matches(value, record, saved) &&
+          (!active || view_updating())) "yes" else "no"
         update_button(
           "save_step",
           label = if (flow) "Save changes and preview" else
@@ -2725,7 +3075,7 @@ prepare_server <- function(
             value$comparison$after$rows == 0L ||
             identical(saved, record$recipe),
           label = if (has_steps && identical(saved, record$recipe))
-            "Applied" else if (active) "Updating preview\u2026" else "Apply"
+            "Applied" else if (active && !view_updating()) "Updating preview\u2026" else "Apply"
         )
         update_button("undo_edit", disabled = !length(recipe_history()))
         update_button(
@@ -2743,13 +3093,14 @@ prepare_server <- function(
       "form_status",
       "has_steps",
       "work_active",
-      "preview_ready"
+      "preview_ready",
+      "preview_visible"
     ))
       local({
         name <- output_name
         output[[name]] <- shiny::renderText(ui_state[[name]])
       })
-    for (name in c("has_steps", "work_active", "preview_ready"))
+    for (name in c("has_steps", "work_active", "preview_ready", "preview_visible"))
       shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
     output$resource_notice <- shiny::renderUI({
       shiny::req(dataset())
@@ -2777,7 +3128,7 @@ prepare_server <- function(
     shiny::outputOptions(output, "form_loading", suspendWhenHidden = FALSE)
     status_message <- shiny::reactive({
       status <- task$status()
-      text <- if (isTRUE(ui_state$pending)) notice() else if (busy()) {
+      text <- if (view_updating()) notice() else if (isTRUE(ui_state$pending)) notice() else if (busy()) {
         if (status$state == "cancelled")
           "Cancelled worker is draining. You may queue one retry." else
           paste(
@@ -2786,7 +3137,7 @@ prepare_server <- function(
             "- you may cancel or switch datasets."
           )
       } else notice()
-      active <- isTRUE(ui_state$active)
+      active <- isTRUE(ui_state$active) && !view_updating()
       severity <- if (active) "info" else notice_level()
       recovery <- if (
         severity == "error" && status$state == "error" && !dirty()
@@ -2903,7 +3254,11 @@ prepare_server <- function(
               paste0(" \u00b7 ", length(removed), " removal(s) pending")
           )
         ),
-        if (flow && length(steps)) preparation_recipe_order_help(session$ns, flow = TRUE)
+        if (flow && length(steps))
+          if (!is.null(context()) && context()$rows > 0L)
+            preparation_recipe_order_help(session$ns, flow = TRUE) else
+            shiny::tags$p(class = "llw-prepare-hint",
+              "Saved recipe. Choose a dataset containing observations to edit steps.")
       )
     })
     output$pending_removals <- shiny::renderUI({
@@ -2962,12 +3317,13 @@ prepare_server <- function(
       if (comparison$after$rows == 0L)
         shiny::tags$p(
           class = "llw-prepare-hint",
-          "No rows remain. Edit, disable or remove a recipe step before Apply."
+          if (comparison$before$rows == 0L)
+            "This source has no observations. Choose a dataset containing observations." else
+            "No rows remain. Edit, disable or remove a recipe step before Apply."
         ) else NULL
     })
     output$impact_summary <- shiny::renderUI({
-      shiny::req(preview())
-      comparison <- preview()$comparison
+      comparison <- impact_snapshot(); shiny::req(comparison)
       number <- function(value)
         format(value, big.mark = ",", scientific = FALSE)
       metric <- function(label, value, detail)
@@ -2977,7 +3333,7 @@ prepare_server <- function(
           shiny::tags$strong(number(value)),
           shiny::tags$small(detail)
         )
-      shiny::tags$div(
+      shiny::tagList(shiny::tags$div(
         class = "llw-prepare-impact-metrics",
         metric(
           if (isTRUE(comparison$aggregated)) "Rows after aggregation" else if (
@@ -3027,7 +3383,12 @@ prepare_server <- function(
             comparison$after$participants,
             paste("of", comparison$before$participants, "in source")
           )
-      )
+      ), preparation_column_summary_ui(comparison$column_changes))
+    })
+    output$view_status <- shiny::renderUI({
+      if (!view_updating()) return(NULL)
+      shiny::tags$p(class = "llw-prepare-hint", role = "status",
+        "Updating the selected view. The previous plot remains visible until it is ready.")
     })
     output$preview_details <- shiny::renderUI({
       shiny::req(preview())
@@ -3049,6 +3410,11 @@ prepare_server <- function(
             round(value$estimated_working_bytes / 1024^2, 1),
             "MiB."
           )),
+        if (length(value$comparison$column_notes)) shiny::tags$p(paste(
+          "Variables:", length(value$comparison$column_changes$retained), "retained,",
+          length(value$comparison$column_changes$removed), "removed,",
+          length(value$comparison$column_changes$added), "added. Effective variable metadata follows these changes; source metadata stays available.")),
+        lapply(value$comparison$column_notes, function(note) shiny::tags$p(paste("Step", note$step, "\u00b7", note$text))),
         lapply(seq_along(value$comparison$time_notes), function(i) {
           note <- value$comparison$time_notes[[i]]
           if (is.null(note$total)) return(NULL)
@@ -3284,11 +3650,11 @@ prepare_server <- function(
     )
     output$plot_caption <- shiny::renderText({
       shiny::req(preview())
-      preview()$comparison$view$caption
+      group_view()$caption
     })
     output$transformation_note <- shiny::renderUI({
       shiny::req(preview())
-      note <- preview()$comparison$view$transformation_note
+      note <- group_view()$transformation_note
       if (!is.null(note)) shiny::tags$p(class = "llw-prepare-hint", note)
     })
     output$participant_impact <- shiny::renderUI({
@@ -3308,10 +3674,94 @@ prepare_server <- function(
         )
       )
     })
+    group_selection_scope <- shiny::reactive({
+      shiny::req(preview())
+      groups <- preview()$comparison$view$groups
+      list(dataset()$id, dataset()$raw_checksum,
+        groups$signature,
+        lapply(groups[c("before", "after")], function(stage) stage$details[c("Group", "Label")]))
+    })
+    selected_after_group <- shiny::reactiveVal(NULL)
+    selected_before_group <- shiny::reactiveVal(NULL)
+    shiny::observeEvent(input$group_focus, {
+      selected_after_group(list(value = input$group_focus, scope = group_selection_scope()))
+    }, ignoreInit = TRUE)
+    shiny::observeEvent(input$group_before_focus, {
+      selected_before_group(list(value = input$group_before_focus, scope = group_selection_scope()))
+    }, ignoreInit = TRUE)
+    after_group_focus <- shiny::reactive({
+      selected <- selected_after_group()
+      if (identical(selected$scope, group_selection_scope())) selected$value else ""
+    })
+    before_group_focus <- shiny::reactive({
+      selected <- selected_before_group()
+      if (identical(selected$scope, group_selection_scope())) selected$value else ""
+    })
+    group_view <- shiny::reactive({
+      shiny::req(preview())
+      preparation_group_plot_view(preview()$comparison$view,
+        group_display(), after_group_focus())
+    })
+    shiny::observeEvent(list(group_selection_scope(), preview()$comparison$view$groups$after$details), {
+      details <- preview()$comparison$view$groups$after$details
+      shiny::req(details)
+      choices <- c("All groups" = "", if (nrow(details)) stats::setNames(as.character(details$Group),
+        paste0("G", details$Group, " \u00b7 ", details$Label)))
+      selected <- shiny::isolate(after_group_focus())
+      if (!selected %in% choices) selected <- ""
+      shiny::updateSelectizeInput(session, "group_focus", choices = choices, selected = selected, server = TRUE)
+    })
+    shiny::observeEvent(list(group_selection_scope(), preview()$comparison$view$groups$before$details), {
+      details <- preview()$comparison$view$groups$before$details
+      shiny::req(details)
+      choices <- c("Choose a before group" = "", if (nrow(details)) stats::setNames(as.character(details$Group),
+        paste0("B", details$Group, " \u00b7 ", details$Label)))
+      selected <- shiny::isolate(before_group_focus())
+      if (!selected %in% choices) selected <- ""
+      shiny::updateSelectizeInput(session, "group_before_focus", choices = choices, selected = selected, server = TRUE)
+    })
+    output$group_comparison <- shiny::renderUI({
+      view <- group_view()
+      stages <- view$groups
+      stage <- function(label, value, class) shiny::div(class = class,
+        shiny::tags$strong(label),
+        shiny::tags$span(paste(nrow(value$details), "on this day \u00b7", value$total, "in this stage")),
+        shiny::tags$small(value$path))
+      shiny::tagList(shiny::div(class = "llw-group-comparison",
+          stage(view$before_label, stages$before, "llw-group-before"),
+          stage(view$after_label, stages$after, "llw-group-after")),
+        if (stages$after$empty > 0L) shiny::tags$p(paste(stages$after$empty,
+          "empty groups have no observations to draw.")))
+    })
+    group_strip <- shiny::reactive(preparation_group_strip(group_view(), after_group_focus()))
+    output$group_strip <- shiny::renderPlot({
+      strip <- group_strip()
+      shiny::validate(shiny::need(!is.null(strip$plot), strip$note))
+      strip$plot
+    }, alt = shiny::reactive(paste("Group membership before and after the chosen comparison.",
+      group_strip()$note)))
+    output$group_strip_note <- shiny::renderText(group_strip()$note)
+    output$group_focus_detail <- shiny::renderUI({
+      details <- group_view()$groups$after$details
+      focus <- after_group_focus()
+      if (focus %in% c("all", "")) return(shiny::tags$p(class = "llw-prepare-hint",
+        "Search by group number or a key value. Clear the selection to show all groups. Highlighting includes every occurrence on this day."))
+      row <- details[as.character(details$Group) == focus, , drop = FALSE]
+      if (!nrow(row)) return(NULL)
+      shiny::tags$p(class = "llw-prepare-hint", paste0("G", row$Group, " \u00b7 ", row$Label,
+        ". ", row$Day_rows, " observations on this day; ", row$All_rows, " in the full stage."))
+    })
+    output$group_before_detail <- shiny::renderUI({
+      details <- group_view()$groups$before$details
+      row <- details[as.character(details$Group) == before_group_focus(), , drop = FALSE]
+      if (!nrow(row)) return(NULL)
+      shiny::tags$p(class = "llw-prepare-hint", paste0("B", row$Group, " \u00b7 ", row$Label,
+        ". ", row$Day_rows, " observations on this day; ", row$All_rows, " in the full stage."))
+    })
     output$plot <- shiny::renderPlot(
       {
         shiny::req(preview())
-        view <- preview()$comparison$view
+        view <- group_view()
         data <- view$plot
         shiny::validate(shiny::need(
           nrow(data) && any(is.finite(data$Value)),
@@ -3324,9 +3774,10 @@ prepare_server <- function(
       },
       alt = shiny::reactive({
         paste(
-          "Source in grey and preview values in teal on one participant-day.",
+          if (group_display()) "Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities." else
+            "Source in grey and preview values in teal on one participant-day.",
           preparation_axis_label(axis_settings()),
-          preview()$comparison$view$caption
+          group_view()$caption
         )
       })
     )
@@ -3337,7 +3788,7 @@ prepare_server <- function(
           {
             shiny::req(preview())
             view <- preparation_split_view(
-              preview()$comparison$view,
+              group_view(),
               which_stage
             )
             preparation_preview_plot(view, context(), axis_settings()) +
@@ -3356,7 +3807,8 @@ prepare_server <- function(
           },
           alt = shiny::reactive(paste(
             which_stage,
-            "values on the selected date in this stage's own time zone."
+            if (group_display()) "values on the selected date in the common preview time zone, aligned with the membership strips." else
+              "values on the selected date in this stage's own time zone."
           ))
         )
       })
@@ -3373,6 +3825,36 @@ prepare_server <- function(
         new_form_defaults,
         set_form
       )
+    shiny::observe({
+      requested <- open_grouping_request()
+      shiny::req(requested)
+      if (!identical(dataset()$id, requested)) {
+        open_grouping_request(NULL)
+        return()
+      }
+      shiny::req(is_active(), context(), identical(context()$dataset_id, requested),
+        !busy(), is.null(loading_form()))
+      open_grouping_request(NULL)
+      if (context()$rows == 0L) return()
+      if (dirty()) {
+        notice("Your current step has unsaved changes. Save or discard them before editing grouping.")
+        if (flow) flow_navigation$edit()
+        return()
+      }
+      steps <- Filter(function(step) step$type == "grouping" && step$enabled, recipe()$steps)
+      if (length(steps)) {
+        id <- utils::tail(steps, 1L)[[1L]]$id
+        shiny::updateRadioButtons(session, "selected_step", selected = id)
+        selection_after_edit <<- id
+        edit_step(id)
+        recipe_render(recipe_render() + 1L)
+      } else {
+        values <- new_form_defaults()
+        values$step_type <- "grouping"
+        set_form(values)
+      }
+      if (flow) flow_navigation$edit()
+    })
     list(
       recipe = shiny::reactive(recipe()),
       preview = shiny::reactive(preview()),
@@ -3382,7 +3864,12 @@ prepare_server <- function(
       pending = shiny::reactive(!is.null(pending())),
       status = task$status,
       notice = shiny::reactive(notice()),
-      automatic_day = shiny::reactive(automatic_day())
+      automatic_day = shiny::reactive(automatic_day()),
+      open_grouping = function() {
+        shiny::req(dataset())
+        open_grouping_request(dataset()$id)
+        invisible(NULL)
+      }
     )
   })
 }

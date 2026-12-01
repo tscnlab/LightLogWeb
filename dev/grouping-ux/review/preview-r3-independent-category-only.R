@@ -1,0 +1,20 @@
+pkgload::load_all('/private/tmp/llw-m9-s6-preview-r3-3o8ng9m8/source',quiet=TRUE)
+cat(R.version.string,'\n')
+raw <- data.frame(Id='A',Datetime=as.POSIXct('2026-01-05',tz='UTC')+0:2*60,
+  file_group_id='one',State=c('asleep','awake','asleep'))
+r <- new_dataset_record(raw,'Categories without numeric measurement',new_source_manifest('synthetic',source_timezone='UTC'),
+  analysis_settings=list(initial_grouping=new_grouping_spec()))
+ctx <- preparation_context(r,raw)
+cat('Focus variable:',ctx$variable,'\n')
+str(ctx$grouping_units)
+step <- new_preparation_step('grouping',list(action='set',keys='category',timezone='prepared',temporal=list(),
+  other=list(category=list(columns='State',include_unused=FALSE))),ctx)
+evaluated <- evaluate_preparation(raw,new_recipe(list(step)),ctx,details=TRUE)
+groups <- grouping_evaluate(preparation_grouping_source(evaluated$data,ctx),evaluated$grouping)
+cat('Valid evaluated recipe groups/rows:',groups$groups,groups$rows,'\n')
+v <- preparation_recipe_view(raw,new_recipe(list(step)),ctx)
+cat('After groups:',v$groups$after$total,'; rows:',nrow(v$groups$after$points),'\n')
+stopifnot(is.null(ctx$variable),v$groups$after$total==2L,nrow(v$groups$after$points)==3L)
+invisible(ggplot2::ggplotGrob(preparation_group_strip(v)$plot))
+cat('PASS: categorical-only recipe has exact groups/rows and renders membership strip without numeric focus.\n')
+for (p in c('shiny','ggplot2','dplyr','lubridate','LightLogR','jsonlite')) cat(p,as.character(packageVersion(p)),'\n')

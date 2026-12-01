@@ -1,6 +1,10 @@
 # The recipe workspace shares the classic form controls and their server bindings.
 preparation_flow_catalog <- function() {
   list(
+    grouping = list(title = "Choose the groups for the next steps",
+      note = "Group observations here, apply filters, then regroup when needed.",
+      operations = list(
+        grouping = c("Group observations", "Set, add or remove grouping keys", "object-group"))),
     filter = list(
       title = "Keep the observations you need",
       note = "Remove rows by participant, time or a condition.",
@@ -31,8 +35,11 @@ preparation_flow_catalog <- function() {
     ),
     values = list(
       title = "Work on measurement values",
-      note = "Keep the rows. Update a variable or write to a new one.",
+      note = "Choose, change or add variables while keeping the observations.",
       operations = list(
+        select_variables = c("Choose variables", "Keep or drop optional variables", "table-columns"),
+        add_photoperiod = c("Add photoperiod", "Add dawn, dusk and day/night", "sun"),
+        add_metadata = c("Add metadata", "Attach a field by recording identity", "tags"),
         invalidate = c("Valid range", "Mask values using a condition", "ruler"),
         calibrate = c(
           "Transform",
@@ -137,7 +144,7 @@ prepare_flow_ui <- function(id) {
   day_actions <- preview$find(".llw-prepare-day-actions")$selectedTags()
   preview$find(".llw-prepare-plot-controls")$remove()
   preview$find(".llw-prepare-day-actions")$remove()
-  preview$find(".llw-prepare-plot-layout")$before(
+  preview$find(paste0("#", ns("view_status")))$before(
     shiny::tags$details(
       class = "llw-flow-preview-controls",
       shiny::tags$summary(shiny::icon("sliders"), "Comparison and day"),
@@ -186,7 +193,14 @@ prepare_flow_ui <- function(id) {
     shiny::tags$header(
       class = "llw-flow-intro",
       shiny::tags$h2("Prepare your data"),
-      shiny::tags$p("Build a recipe. Review its effect. Apply when ready.")
+      shiny::conditionalPanel(
+        "output.flow_has_observations === 'yes'", ns = ns,
+        shiny::tags$p("Build a recipe. Review its effect. Apply when ready.")
+      ),
+      shiny::conditionalPanel(
+        "output.flow_has_observations !== 'yes'", ns = ns,
+        shiny::tags$p("Choose a dataset containing observations to prepare data.")
+      )
     ),
     by_id("heading"),
     shiny::tags$div(
@@ -215,15 +229,6 @@ prepare_flow_ui <- function(id) {
           shiny::actionButton(
             ns("flow_add"), "Add step", shiny::icon("plus"),
             class = "btn-primary llw-flow-add-step"
-          )
-        ),
-        shiny::conditionalPanel(
-          "output.has_steps === 'yes'",
-          ns = ns,
-          shiny::tags$div(
-            class = "llw-flow-selected-actions",
-            shiny::tags$strong("Selected step"),
-            take(".llw-prepare-recipe-actions")
           )
         ),
         by_id("pending_removals"),
@@ -274,15 +279,20 @@ prepare_flow_ui <- function(id) {
               shiny::tags$div(
                 class = "llw-flow-stage-heading",
                 shiny::tags$div(
-                  shiny::tags$span(class = "llw-flow-eyebrow", "Review & apply"),
+                  shiny::tags$span(class = "llw-flow-eyebrow", "Recipe result"),
                   shiny::tags$h3(
                     id = ns("flow_heading_result"),
                     class = "llw-flow-destination",
                     tabindex = "-1",
                     "See the effect of your recipe"
                   ),
-                  shiny::tags$p(
-                    "Inspect the saved recipe, then apply it to your prepared dataset."
+                  shiny::conditionalPanel(
+                    "output.flow_has_observations === 'yes'", ns = ns,
+                    shiny::tags$p("Inspect the saved recipe, then apply it to your prepared dataset.")
+                  ),
+                  shiny::conditionalPanel(
+                    "output.flow_has_observations !== 'yes'", ns = ns,
+                    shiny::tags$p("This source is empty. Your saved recipe remains available for review.")
                   )
                 ),
                 shiny::conditionalPanel(
@@ -316,7 +326,8 @@ prepare_flow_ui <- function(id) {
             bslib::nav_panel(
               "Configure",
               value = "edit",
-              shiny::tags$div(
+              shiny::conditionalPanel(
+                "output.flow_has_observations === 'yes'", ns = ns,
                 class = "llw-prepare-workflow llw-flow-editor",
                 editor$allTags(),
                 shiny::tags$div(
@@ -342,7 +353,14 @@ prepare_flow_ui <- function(id) {
                 class = "llw-flow-panel-heading llw-flow-result-heading",
                 shiny::tags$div(
                   shiny::tags$h3(shiny::icon("chart-line"), "Recipe preview"),
-                  shiny::tags$p("Save a step to refresh. Apply when ready.")
+                  shiny::conditionalPanel(
+                    "output.flow_has_observations === 'yes'", ns = ns,
+                    shiny::tags$p("Save a step to refresh. Apply when ready.")
+                  ),
+                  shiny::conditionalPanel(
+                    "output.flow_has_observations !== 'yes'", ns = ns,
+                    shiny::tags$p("There are no observations to prepare or apply.")
+                  )
                 ),
                 by_id("apply")
               ),
@@ -376,7 +394,9 @@ preparation_flow_navigation <- function(
   set_form
 ) {
   view <- shiny::reactiveVal("result")
+  has_observations <- shiny::reactive(!is.null(context()) && context()$rows > 0L)
   go <- function(to) {
+    if (to != "result" && !has_observations()) to <- "result"
     view(to)
     bslib::nav_select("flow_view", selected = to, session = session)
     session$onFlushed(
@@ -391,6 +411,11 @@ preparation_flow_navigation <- function(
       once = TRUE
     )
   }
+  # Empty sources have no editable operation. Keep their saved recipe and
+  # zero-row result visible, without showing another dataset's retained form.
+  shiny::observeEvent(context(), {
+    if (!has_observations()) go("result")
+  })
   start <- function() {
     shiny::req(context(), is.null(loading_form()))
     set_form(new_form_defaults())
@@ -437,11 +462,12 @@ preparation_flow_navigation <- function(
           )
           control <- switch(
             group,
+            grouping = NULL,
             filter = "step_type",
             values = "value_type",
             sampling = "sampling_type"
           )
-          shiny::updateRadioButtons(
+          if (!is.null(control)) shiny::updateRadioButtons(
             session,
             control,
             selected = if (key == "dates") "time" else key
@@ -464,20 +490,21 @@ preparation_flow_navigation <- function(
   output$flow_editing <- shiny::renderText(
     if (is.null(editing_id())) "no" else "yes"
   )
-  for (name in c("flow_dirty", "flow_editing"))
+  output$flow_has_observations <- shiny::renderText(if (has_observations()) "yes" else "no")
+  for (name in c("flow_dirty", "flow_editing", "flow_has_observations"))
     shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
   shiny::observe({
     shiny::updateActionButton(
       session,
       "flow_add",
-      disabled = is.null(context()) || !is.null(loading_form())
+      disabled = !has_observations() || !is.null(loading_form())
     )
     shiny::updateActionButton(
       session,
       "save_new",
       label = if (is.null(editing_id())) "Add step and preview" else
         "Save as another step",
-      disabled = is.null(context()) || !is.null(loading_form())
+      disabled = !has_observations() || !is.null(loading_form())
     )
     shiny::updateActionButton(
       session,

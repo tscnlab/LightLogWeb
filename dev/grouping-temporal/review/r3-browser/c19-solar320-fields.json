@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r3-23e0d54976a8",
+  "url": "http://127.0.0.1:7505/?session=review-s4-r3-final",
+  "action": "At320 CSS pixels, solar location inputs remain accessible in the stacked editor",
+  "time": "2026-11-25T14:27:45.288Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 800,
+    "width": 320
+  }
+}

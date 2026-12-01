@@ -1,0 +1,19 @@
+{
+  "build": "m9-s5-r4-e2a7d9cf8822",
+  "source": "/private/tmp/llw-m9-s5-r4-ph173q2b/source",
+  "index_sha256": "e2a7d9cf88223892762b5252f8fed0d27b9b3b5ef749e647f7c7c8d2afabf659",
+  "expected_index_sha256": "e2a7d9cf88223892762b5252f8fed0d27b9b3b5ef749e647f7c7c8d2afabf659",
+  "files_checked": 177,
+  "mismatches": [],
+  "changed_from_r3": [
+    "R/grouping-other.R",
+    "dev/grouping-other/README.md",
+    "tests/testthat/test-grouping-other.R"
+  ],
+  "changed_from_browser_reviewed_r2": [
+    "R/grouping-other.R",
+    "dev/grouping-other/README.md",
+    "dev/milestone-9-integration-ux.md",
+    "tests/testthat/test-grouping-other.R"
+  ]
+}

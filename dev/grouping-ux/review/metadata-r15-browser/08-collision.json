@@ -1,0 +1,16 @@
+{
+  "name": "08-collision",
+  "actions": "Explicitly entering existing country for Age gives local collision error without saving",
+  "tab": "30",
+  "url": "http://127.0.0.1:7534/?session=independent-metadata-r15",
+  "title": "LightLogWeb · Ordered grouping m9-s6-metadata-r15-151e7deeffbf",
+  "time": "2026-12-01T15:22:34.765Z",
+  "state": {
+    "field": "metadata_74e42223c854f195ea2836d7bc329e213f26767a750d65d7224448f212683482",
+    "height": 800,
+    "layer": "source",
+    "name": "country",
+    "scrollY": 881.6666870117188,
+    "width": 1422
+  }
+}

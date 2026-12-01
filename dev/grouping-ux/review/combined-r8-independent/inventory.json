@@ -1,0 +1,10 @@
+[
+  {
+    "file": "factor-overlay-output.txt",
+    "sha256": "91d752b4e95e6318980d6d7eaa4f1b56086d5b9f6b16b5629296d01c60a39360"
+  },
+  {
+    "file": "factor-overlay.R",
+    "sha256": "d93561602f2b569a21242c6f205fe660b99803c039661854a72b089a353cb889"
+  }
+]

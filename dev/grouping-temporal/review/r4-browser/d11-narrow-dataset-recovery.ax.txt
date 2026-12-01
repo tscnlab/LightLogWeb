@@ -1,0 +1,102 @@
+Browser tab: 10, Title: "LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc", URL: "http://127.0.0.1:7506/?session=review-s4-r4-empty".
+0 AXWebArea LightLogWeb · Ordered grouping m9-s4-r4-3fdbff2a14cc, URL: 127.0.0.1:7506/?session=review-s4-r4-empty
+	1 container
+		485 button Toggle navigation
+			486 text Toggle navigation
+		2 container LightLogWeb
+			3 text LightLogWeb
+	10 container
+		773 text Development showcase · Temporal grouping
+		774 text Live recipe execution · Slice 4
+		775 text m9-s4-r4-3fdbff2a14cc
+		776 container
+			777 text Synthetic Munich-area coordinates (48.1, 11.5), civil dawn/dusk. Each physical day/night period stays separate; nights span midnight. Solar grouping uses prepared timestamps.
+			778 container Description: Prepare dataset, ID: prepare-flow_root
+				779 container
+					780 heading Prepare your data, Value: 2
+						781 text Prepare your data
+					782 text Build a recipe. Review its effect. Apply when ready.
+				783 container prepare-heading
+					784 text WORKING DATASET
+					785 text Synthetic · consecutive solar periods
+					786 text 4,320 source rows 4,320 currently prepared
+				787 container Recipe workspace
+					788 heading list-check icon Your recipe, Value: 3
+						789 container list-check icon
+							862 text 
+						791 text Your recipe
+					792 container prepare-recipe_list
+						793 text 1 saved step(s) · 1 enabled
+						794 text Select a step to edit. Drag the grip to reorder, or use Earlier / Later.
+					795 button Original data, show recipe help
+						796 container database icon
+							863 text 
+						798 text Original data
+						799 container circle-info icon
+							864 text 
+					801 Description: Select a step to edit, ID: prepare-selected_step
+						802 text Select a step to edit
+						803 container
+							804 radio button (settable, integer) Value: 1, Description: object-group icon 1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied Save and preview to calculate step impact.
+							805 container object-group icon
+								865 text 
+							807 text  1. Group observations: set Participant → Consecutive solar period · solar depression 6° Applied Save and preview to calculate step impact.
+					808 button plus icon Add step, ID: prepare-flow_add
+						809 container plus icon
+							866 text +
+						811 text Add step
+					812 text Selected step
+					813 button pen icon Edit, ID: prepare-edit
+						814 container pen icon
+							867 text 
+						816 text Edit
+					817 button arrow-up icon Earlier, ID: prepare-up
+						818 container arrow-up icon
+							868 text 
+						820 text Earlier
+					821 button arrow-down icon Later, ID: prepare-down
+						822 container arrow-down icon
+							869 text 
+						824 text Later
+					825 button Enable / disable, ID: prepare-toggle
+					826 button Remove, ID: prepare-remove
+					827 button chart-line icon Review result, ID: prepare-flow_result
+						828 container chart-line icon
+							870 text 
+						830 text Review result
+					831 button (collapsed) Recipe actions, Secondary Actions: Expand
+						832 text Recipe actions
+				833 container
+					834 container hourglass-half icon
+						871 text 
+					836 text Updating preview… Preparation running - you may cancel or switch datasets.
+				837 container tab-4226-1
+					838 text REVIEW & APPLY
+					839 heading See the effect of your recipe, Value: 3, ID: prepare-flow_heading_result
+						840 text See the effect of your recipe
+					841 text Inspect the saved recipe, then apply it to your prepared dataset.
+					842 button pen icon Back to settings, ID: prepare-flow_back
+						843 container pen icon
+							872 text 
+						845 text Back to settings
+				846 container Recipe preview
+					847 container
+						848 heading chart-line icon Recipe preview, Value: 3
+							849 container chart-line icon
+								873 text 
+							851 text Recipe preview
+						852 text Save a step to refresh. Apply when ready.
+						853 button (disabled) Applied, ID: prepare-apply
+					854 container
+						855 button Cancel preview, ID: prepare-cancel
+						856 button (disabled) rotate-right icon Updating preview…, ID: prepare-preview
+							857 container rotate-right icon
+								874 text 
+							859 text Updating preview…
+					860 text Grey source · Teal preview · Symlog, threshold 1
+		65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand
+	861 text A | synthetic-recording
+	184 text Pacific/Honolulu
+	772 text Synthetic · consecutive solar periods
+
+The focused UI element is 65 button (collapsed) Description: Toggle sidebar, Secondary Actions: Expand

@@ -1,0 +1,11 @@
+{
+  "build": "m9-s4-r1-5376f0eb4b2c",
+  "url": "http://127.0.0.1:7503/?session=review-s4-r1-batch-a",
+  "action": "Reviewer Batch A, measured 1365×768 CSS: initial 06:00 recording-day preview; 22 groups, no Apply",
+  "time": "2026-11-25T14:05:28.265Z",
+  "viewport": {
+    "devicePixelRatio": 0.8999999761581421,
+    "height": 768,
+    "width": 1365
+  }
+}

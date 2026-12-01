@@ -59,7 +59,7 @@ test_that("complete selection recipes equal a short independent public R pipelin
     serialize(recipe, NULL),
     serialize(unserialize(serialize(recipe, NULL)), NULL)
   )
-  expect_equal(nrow(preparation_call_map()), 16L)
+  expect_equal(nrow(preparation_call_map()), 20L)
 })
 
 test_that("clock selections preserve grouped input and match independent filters", {

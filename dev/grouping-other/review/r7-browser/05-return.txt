@@ -1,0 +1,184 @@
+- navigation:
+  - generic "LightLogWeb":
+    - generic: LightLogWeb
+  - tablist:
+    - tab "Prepare"
+    - tab "Group" [active] [selected]
+    - tab "Visualize"
+    - tab "Metrics"
+    - tab "Development"
+- main:
+  - strong: Development showcase · Other grouping keys
+  - generic: Numeric bins, source identity, and categorical combinations. Editor presentation is refined in Slice 6.
+  - code: m9-s5-r7-8d19612af781
+  - text:      +                                 =                        +     
+  - tabpanel:
+    - main:
+      - heading "Your groups at a glance" [level=1]
+      - paragraph: Metrics use the applied grouping from Prepare. Plot defaults arrange those observations for display.
+      - button "Edit grouping step in Prepare"
+      - heading "Default for plotting" [level=2]
+      - radiogroup "Display grouping rule":
+        - generic: Display grouping rule
+        - radio "Participant only"
+        - generic: Participant only
+        - radio "Follow main grouping"
+        - generic: Follow main grouping
+        - radio "Choose display keys" [checked]
+        - generic: Choose display keys
+        - radio "One pooled display group"
+        - generic: One pooled display group
+      - group "Display keys":
+        - generic: Display keys
+        - checkbox "Participant"
+        - generic: Participant
+        - checkbox "Local date"
+        - generic: Local date
+        - checkbox "Weekday/weekend"
+        - generic: Weekday/weekend
+        - checkbox "Day of week"
+        - generic: Day of week
+        - checkbox "Calendar week"
+        - generic: Calendar week
+        - checkbox "Local hour"
+        - generic: Local hour
+        - checkbox "Source dataset" [checked]
+        - generic: Source dataset
+        - checkbox "Categories" [checked]
+        - generic: Categories
+      - paragraph: Key settings are copied from the applied main grouping. Configure new keys in Prepare. Follow main grouping tracks later changes.
+      - button "Apply plot default" [disabled]
+      - paragraph: Plot defaults do not change the main grouping or prepared observations.
+      - strong: Main grouping · metrics
+      - strong: 6 groups
+      - paragraph: Source dataset → Categories
+      - paragraph: "Source dataset: 2 + missing · Categories: 3"
+      - paragraph: "Observed combinations at each level: 3 → 6"
+      - paragraph: "file_group_id: 2 observed values + missing · Id: 1 observed values"
+      - paragraph: "Rows per group: 1–2; median 1."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: Source dataset. Uses row source identity. Missing provenance stays unknown; only a single-source record can supply an absent source column.
+      - paragraph: "Categories: file_group_id, Id; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+      - strong: Plot default
+      - strong: 6 groups
+      - paragraph: Source dataset → Categories
+      - paragraph: "Source dataset: 2 + missing · Categories: 3"
+      - paragraph: "Observed combinations at each level: 3 → 6"
+      - paragraph: "file_group_id: 2 observed values + missing · Id: 1 observed values"
+      - paragraph: "Rows per group: 1–2; median 1."
+      - paragraph: "Calendar timezone: Europe/Berlin"
+      - paragraph: Source dataset. Uses row source identity. Missing provenance stays unknown; only a single-source record can supply an absent source column.
+      - paragraph: "Categories: file_group_id, Id; observed combinations only. Each combination of selected columns is a group. TRUE, FALSE, numeric 0/1 and missing values are retained. Keep unused factor levels adds zero-row factor combinations within observed values of other columns and keys. It creates no observations; with no rows, there are no groups. Character and logical values stay observed-only."
+      - paragraph:
+        - strong: 8 rows retained
+      - paragraph: 1 known participants, 1 distinct calendar dates and 1 participant-days.
+      - paragraph: "Date range: 2026-01-05 to 2026-01-05"
+      - generic: Coverage requires an intended recording window. Grouping alone does not define one.
+      - region "First 6 observed groups":
+        - table "First 6 observed groups":
+          - caption: First 6 observed groups
+          - rowgroup:
+            - row "Source dataset Categories Rows":
+              - columnheader "Source dataset"
+              - columnheader "Categories"
+              - columnheader "Rows"
+          - rowgroup:
+            - row "\"source_A\" \"file_group_id\"=\"one\"; \"Id\"=\"A\" 1":
+              - cell "\"source_A\""
+              - cell "\"file_group_id\"=\"one\"; \"Id\"=\"A\""
+              - cell "1"
+            - row "\"source_A\" \"file_group_id\"=\"two\"; \"Id\"=\"A\" 2":
+              - cell "\"source_A\""
+              - cell "\"file_group_id\"=\"two\"; \"Id\"=\"A\""
+              - cell "2"
+            - row "\"source_A\" \"file_group_id\"=(missing); \"Id\"=\"A\" 1":
+              - cell "\"source_A\""
+              - cell "\"file_group_id\"=(missing); \"Id\"=\"A\""
+              - cell "1"
+            - row "\"source_B\" \"file_group_id\"=\"one\"; \"Id\"=\"A\" 1":
+              - cell "\"source_B\""
+              - cell "\"file_group_id\"=\"one\"; \"Id\"=\"A\""
+              - cell "1"
+            - row "\"source_B\" \"file_group_id\"=\"two\"; \"Id\"=\"A\" 1":
+              - cell "\"source_B\""
+              - cell "\"file_group_id\"=\"two\"; \"Id\"=\"A\""
+              - cell "1"
+            - row "(missing) \"file_group_id\"=\"one\"; \"Id\"=\"A\" 2":
+              - cell "(missing)"
+              - cell "\"file_group_id\"=\"one\"; \"Id\"=\"A\""
+              - cell "2"
+      - generic "Participant days and missing measurements"
+- complementary:
+  - generic: Session dataset
+  - generic: Offline example
+  - generic: Synthetic · recording identifier columns
+  - combobox "Offline example"
+  - strong: Synthetic · recording identifier columns
+  - paragraph: 8 applied rows
+  - paragraph: Europe/Berlin
+  - paragraph: Offline example. Apply updates Group and Metrics; plot preferences have their own Apply button.
+- button "Toggle sidebar" [expanded]:
+- separator "Resize sidebar":
+  - generic: Use arrow keys to resize the sidebar, Shift for larger steps, Home/End for min/max width.
+- log
+- generic: Choose a variable
+- log:
+  - generic: A | source_A | one | fallback.csv
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Local hour
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log:
+  - generic: Synthetic · recording identifier columns
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log
+- log

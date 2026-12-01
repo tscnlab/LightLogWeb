@@ -175,11 +175,19 @@ old dependency choices are not inherited by default.
 - Every feature milestone ends with automated tests, a build-ignored internal
   module showcase, browser inspection, and owner acceptance before the next
   milestone starts.
-- Owner direction, 2026-11-11: the independent review chat must review every
-  revision before it is handed to the owner, including layout and rapid
-  refinement iterations. Programmer checks alone do not satisfy this gate.
-  Resolve blocking review findings and obtain acceptance of the exact candidate
-  before owner handoff; keep the review proportional to the changed surface.
+- Owner direction, reaffirmed 2026-11-23: every owner handover must first pass a
+  review loop with a separate, independent review task. This includes initial
+  showcases, small revisions, layout changes and rapid refinement iterations.
+  The implementing task's own tests or review do not satisfy this gate.
+- The loop is: prepare an identified candidate; have the independent task review
+  it and report findings; address those findings; return the revised candidate
+  to that task for re-review. Repeat until blocking findings are closed and the
+  independent task accepts the exact candidate intended for the owner.
+- Keep review proportional to the changed surface, but do not omit it. Record
+  the reviewer task, candidate identity, verdict and any remaining nonblocking
+  findings with the handover. A change after acceptance requires a proportional
+  re-review before handover. Independent acceptance does not replace the owner's
+  acceptance or authorize the next slice.
 
 ### 2.7 Vision-first delivery from Milestone 9
 
@@ -2025,21 +2033,318 @@ matches a fresh fifteen-minute calculation from raw data.
 
 ### Milestone 9 — Explicit grouping system
 
-1. Keep separate metric and visualization grouping specifications, linked by
-   default through a visible control.
-2. Support participant, date, weekday/weekend, photoperiod, photoperiod
-   counter, cross-midnight clock windows, numeric bins, categorical conditions,
-   and attached states.
+Closed, 2026-12-01: the owner accepted Slice 6 and authorized milestone closeout,
+runtime cleanup, commit and push. The final production candidate is
+`m9-final-r7-7ebb4ad619f9`, with source index
+`7ebb4ad619f9b7ca890274a9631ef67b1a5b357920d747a3e3115311606ffebb`.
+Group is connected to the session store and Prepare; Dashboard uses the same
+applied grouping. All 15 milestone servers are stopped. Final verification and
+the independent report are in `dev/grouping-ux/review/final-integration/`.
+The full R5 suite's two failures were corrected and rerun on R7; the subsequent
+package check verified packaging with tests run separately. Its precise scope,
+warnings and optional-fixture skips are recorded in the verification report.
+Earlier checkpoint status and showcase URLs below are historical.
+
+The owner accepted Slice 1 and closed the vision slice on 2026-11-23, using
+`m9-s1-r6-c3e0bf0086c4`. The workflow direction is accepted; the visual
+implementation is explicitly provisional and will be refined in the
+implementation slices. The offline development
+shell, vision brief and six-slice map are in `dev/milestone-9-vision.md` and
+`dev/grouping-vision/README.md`. Earlier operator-assisted review accepted r3
+for owner direction; `dev/grouping-vision/review/r3-report.md` describes that
+superseded candidate only. The revised vision puts main-group editing in Prepare,
+with Group as an overview and plot-default control. It demonstrates finite
+real-data previews and an isolated synthetic recipe, not production integration.
+The owner authorized Slice 2, the core grouping contract, on 2026-11-23 and
+accepted its closure on 2026-11-24 with two final corrections. Slice 2 is now
+closed at corrected build `m9-s2-r5-09964fa354db`: plot choices update a preview
+and are committed with one Apply button, without Restore or Undo. Prepare's
+Apply header retains clear space below it. The earlier R4 immediate-apply
+interpretation is superseded. Scope and contract are in
+`dev/milestone-9-core-grouping.md`, with the independent final review in
+`dev/grouping-core/review/r5-report.md` and runnable identity in
+`dev/grouping-core/handoff.json`. The bounded review found no new acceptance
+defect. All 132 focused R5 assertions pass; 298 related assertions passed on R4.
+This adds computed grouping and an isolated final-step adapter. The owner
+explicitly authorized Slice 3 after this correction on 2026-11-24.
+
+The owner approved Slice 3 on 2026-11-25 at `m9-s3-r4-93745a022d2d`
+and authorized Slice 4, temporal grouping. Slice 3 is closed; its reviewed
+showcase remains preserved. It implements grouping in the existing Prepare
+editor and executor. On 2026-11-25 the owner requested one Coverage operation:
+retire Group coverage and extend existing Coverage with an advanced manual
+sampling interval, keeping Automatic as the default. Automatic versions 1–3
+retain their public LightLogR behavior; manual settings use version 4. Both
+modes remove singleton groups. The prior fixed-original-window coverage engine
+and its restrictions are superseded; its frozen R2 build and review remain
+historical evidence, not the current contract.
+
+Group observations still sets, adds or removes keys at its recipe position.
+The synthetic hour → 50% Coverage (Whole observed group, Automatic) → day recipe
+retains 1,380 of 1,440 rows. Moving regrouping before Coverage retains 1,440.
+A subsequent 94% daily check requires an explicit Gaps step after regrouping
+(60 seconds, complete-day bounds) to assess 1,350 available minutes out of 1,440
+(93.75%). Coverage assesses the rows and basis at its recipe position; it does
+not silently restore removed dates or original denominators. Prepare retains
+its block on applying an empty preview and existing recipe recovery.
+
+The runnable composition and current contract are in
+`dev/milestone-9-prepare-grouping.md` and `dev/grouping-prepare/README.md`.
+The current frozen identity, R results, independent review and owner status
+are in `dev/grouping-prepare/handoff.json`. The prior R2 build passed 2,685 R
+assertions and independent browser review; those results apply to R2 only.
+The revised computational build R3 passed 2,743 related assertions. R4 changes
+only singleton help and its contract clarification, and passed 54 focused
+Prepare-flow assertions plus its constructor check. Independent review accepted
+`m9-s3-r4-93745a022d2d` for the owner's final Slice 3 check, with no blocking
+findings. The current report is `dev/grouping-prepare/review/r4-report.md`.
+Automatic retains an inherited LightLogR error for duplicate-only timestamp
+groups in including-gaps modes; Manual removes those groups as unevaluable.
+Production integration remains Slice 6.
+Visualize and Metrics expose applied grouping context in this showcase.
+
+The owner accepted Slice 4's temporal grouping functionality on 2026-11-26 at
+`m9-s4-r5-62443de9ecef`, after independent review with no open in-scope acceptance
+findings. Slice 4 is closed with explicit UI follow-ups for Slice 6. The retained composition
+adds elapsed-minute intervals, recording-day starts, recurring clock windows,
+solar Day/Night and recording-qualified consecutive solar periods. It uses one
+shared calendar and one explicit coordinate pair, with uniform metadata prefill
+when available. Unavailable solar boundaries remain Unknown. Custom plot keys
+copy applied main settings and retain that copy through deselection and dataset
+return; plot changes keep their separate Apply button.
+
+Independent review drove fixes for window-boundary validation, physical solar
+membership across calendar dates, copied plot-setting retention, comparison
+charts at unavailable civil midnight, and empty-source editor/guidance recovery.
+The full related R2 gate passed 2,863 assertions plus all nine fixtures and the
+constructor. Successive bounded R3/R4/R5 gates passed 543, 512 and 331 assertions
+respectively, with zero failures, errors or skips. The counts overlap; the full
+gate was not repeated after the bounded chart/flow changes. All 169 indexed
+workspace files match the frozen R5 build. The contract, owner checks, exact
+launch identity and review records are in `dev/milestone-9-temporal-grouping.md`
+and `dev/grouping-temporal/`. The owner's acceptance and presentation feedback
+are recorded in `dev/grouping-temporal/owner-acceptance.md`. Other grouping keys
+remained Slice 5, and production integration remained Slice 6 at that checkpoint.
+The requested measurement operations were initially queued after Milestone 9;
+the owner brought them into the expanded Slice 6 prototype on 2026-12-01.
+
+The owner found option ownership unclear and requested a gear beside each
+grouping key's trash button, key-specific information with a simple pictogram,
+and a Show groups preview option enabled by grouping changes. These are required
+Slice 6 acceptance criteria, not optional polish or work deferred to the later
+visualization milestone. Keep important settings summarized on their key row;
+identify shared calendar/solar settings explicitly; preserve Prepare's draft,
+Save, preview and Apply boundaries. The grouping preview must make membership
+changes visible even when values do not change, with bounded legends, exact
+group details and a useful view for many or interleaved groups. Slice 5 should
+use a common option/help descriptor and avoid additional disconnected panels.
+The detailed scope and review gates are in `dev/milestone-9-integration-ux.md`.
+This feedback did not itself start Slice 5 or Slice 6. On 2026-11-26 the owner
+subsequently authorized Slice 5. Its runnable composition is independently
+reviewed and accepted by the owner at `m9-s5-r6-c64f4596b018`, conditional on removing the separate Recording option. It adds numeric
+bins, source and recording identities, and categorical combinations across
+multiple columns, including state flags. All original rows remain unless another recipe operation filters
+them. Selectors and unit validation use the recipe position; plot copies retain
+complete settings and their separate Apply boundary.
+
+The earlier related gate passed 2,952 assertions. Frozen R2 passed 908 focused
+assertions, and the earlier bounded R4 gate passed 80 assertions plus all eight
+fixtures and the app constructor, with no failures, errors or skips. These
+overlapping gates were not combined into a unique total. Independent review
+closed provenance, exact cut precision, recipe-position unit context and state
+handling findings. Reviewer-directed browser checks cover validation/recovery,
+Apply boundaries, plot copies, dataset return, keyboard and narrow layouts.
+One nonblocking unit-label consistency issue in the comparison plot remains a
+required Slice 6 integration task, recorded as M9-S5-R05.
+
+The owner's 2026-11-30 feedback combined Category and Attached states into one
+multi-column Categories selector. Keep unused factor levels is optional and
+off by default. It adds zero-row combinations of stored factor levels within
+observed values of other keys and selected nonfactor columns. Ordinary missing
+factor values stay in observed combinations; explicit stored NA levels can
+expand. Empty inputs have zero groups. A 50,000-group preallocation limit gives
+a named error rather than truncating or inventing data.
+
+The exact R6 gate passed 1,282 assertions and all nine fixtures, with no failures,
+errors or skips and three expected cancellation-test warnings. Independent
+review closed R06–R08, including a two-factor ordinary-missing counterexample
+found on R5. Legacy relative recipes and unchanged editor saves preserve their
+meaning. Custom plot copies retain their own columns and unused-level policy.
+Reviewer-directed browser checks covered Save/Apply, copied settings, dataset
+return, validation, keyboard and measured 1366/1024/320 CSS widths. A temporary
+downstream-render delay was preserved in evidence; one settled Apply repeat
+showed consistent Group and Metrics results. Final review and the fresh owner
+entry are recorded in `dev/grouping-other/review/r6-report.md`.
+
+The contract, source identity, restart command, owner checks and review evidence
+are in `dev/milestone-9-other-grouping.md` and `dev/grouping-other/`. The accepted
+Slice 4 showcase is preserved. Slice 5 closed on 2026-11-30 with frozen cleanup
+`m9-s5-r7-8d19612af781`. New recording groups use Categories with identifier
+columns; saved Recording definitions preserve their qualified identity semantics.
+The cleanup passed 87 focused assertions, the eight-row/six-group fixture and
+six independent compatibility cases. Operator-assisted browser review verified
+fresh choices, unchanged Save/Apply, plot copies and dataset return. The R6
+owner session remains preserved. See `dev/grouping-other/owner-acceptance.md`.
+
+Slice 6 began with an editor/help prototype checkpoint. The owner
+emphasized an intuitive, connected and visually pleasing user journey. Settings
+must be owned by their key, summaries must explain current choices, and shared
+calendar/solar controls must identify their scope. Independent review and owner
+direction precede the grouping-preview implementation and production integration,
+as specified in `dev/milestone-9-integration-ux.md`.
+
+The historical first checkpoint was `m9-s6-editor-r2-84638317f5f9`
+on port 7517, independently accepted for owner design direction. Each key has
+its own information/pictogram and, where needed, a settings gear beside delete.
+The shared calendar and solar editor name their scope. Important settings and
+closed-dialog validation remain on the key row; Prepare retains its existing
+Save/preview/Apply lifecycle. Review caught and closed lost precision in row
+summaries for clock seconds and adjacent numeric cuts. The exact R2 gate passes
+15 summary assertions and five fixture previews; the unchanged R1 Prepare-module
+266, flow65 and other-grouping87 assertion gates carry forward. Independent
+review includes source/R probes, reviewer-directed browser journeys, actual
+320/1024/1365/2200 CSS widths, keyboard focus and the untouched owner entry.
+All183 indexed workspace files match R2. Evidence, restart identity and scope
+are recorded in `dev/grouping-ux/handoff.json` and `dev/grouping-ux/review/r2-report.md`.
+The owner supplied the next design direction on 2026-12-01. The development
+composition now includes Remove / Set / Add segments, a folded grouping summary,
+group-visible preview curves and membership strips, bounded group lookup and
+stage-aware units. Recipe cards use a selected-only action strip. Every card
+retains its enabled checkbox and draggable category icon; the separate recipe
+grip is removed. The provisional `m9-s6-preview-r6-138b5120235c` checkpoint on
+port 7523 covered that sidebar direction and is now superseded by the combined
+`m9-s6-combined-r9-aefd7e1294a5` prototype on port 7527. R9 adds Choose variables,
+Add photoperiod and Add metadata, the two-row comparison strip, context-bound
+group lookup, and a bounded comparison cache for participant/day changes.
+Independent review accepted R9 for the owner's final check with no blocking
+findings. Exact source, launch details and evidence are recorded in
+`dev/grouping-ux/handoff.json` and `dev/grouping-ux/review/combined-r9-report.md`.
+R9 is retained as a historical checkpoint and its owner session remains untouched.
+The feedback checkpoint is `m9-s6-feedback-r13-75585158e4f9` on port 7532.
+It removes the preview-tab divider, places the membership strip above its summary
+cards, and retains controls and totals during participant/day updates. Variable
+counts and added/removed names appear alongside row summaries. Metadata output
+names follow the selected field while preserving custom and saved names. The
+initial example reuses the stored Milestone 7 IZTECH participant metadata excerpt.
+Independent review accepted R13 with no blocking findings. R17 (execution columns
+in Preview sample), R19 (metadata name ownership) and R20 (rapid participant
+selection) are closed. The exact R13 module/feedback gate passes 273 assertions,
+with one worker-socket test skipped and the asynchronous path covered by independent
+real-worker probes and the live browser journey. The final review and owner entry
+are recorded in `dev/grouping-ux/review/feedback-r13-report.md` and the current
+handoff. R18 (Only-step color wording) remains nonblocking integration polish.
+The compact-action checkpoint is `m9-s6-sidebar-r14-92dbe40ac94d` on port 7533.
+It adds a CSS-only compact action layout: selected cards at least 28rem wide use
+three paired rows, while narrow cards keep one column. Width is the responsive
+proxy for avoiding a strip that dominates a short card. Independent review passed
+wide/narrow cards, keyboard controls, enabled state, icon dragging and arrow
+recovery with no new blockers. See `dev/grouping-ux/review/sidebar-r14-report.md`.
+R13 remains available and its owner session is preserved.
+The latest candidate is `m9-s6-metadata-r16-71e54fb051a2` on port 7535.
+Selecting a different metadata field now replaces the output name with that
+field's raw name, including after saving another metadata step. Reopening a saved
+step, changing its metadata layer or clearing and reselecting the same field
+preserves its custom name. This owner correction supersedes the earlier R19
+across-field name-preservation requirement. The Apply check also found R21:
+the dataset header retained its old prepared-variable count. Apply now refreshes
+that count from the committed comparison; preview edits leave it unchanged.
+The focused feedback gate passes 40 assertions. Independent review and exact
+launch details are recorded in `dev/grouping-ux/review/metadata-r16-report.md`
+and `dev/grouping-ux/handoff.json`. R14's owner session remains untouched.
+The owner accepted this Slice 6 revision on 2026-12-01 and requested milestone
+closeout. The final gate connects Group to the production session store and
+navigation, verifies the full package, and independently reviews that integration.
+See `dev/grouping-ux/owner-acceptance.md` for the acceptance boundary.
+
+
+Independent operator-assisted review accepted `m9-s1-r6-c3e0bf0086c4` for owner
+direction after the next four browser comments. The actual Milestone 8 sortable
+helper and form controls are reused. Add key now sits beside its selector, and
+each grouping key has a trash button. The selected-key action row is removed;
+main reordering uses grips only. Custom display keys start from applied main
+grouping and retain edits across tab and dataset returns. The Group Prepare link
+has no adjacent technical revision label. `dev/grouping-vision/review/r6-report.md`
+records the final focused review. R05 is superseded; narrow Apply-label wrapping
+remains nonblocking. The exact frozen build passes 403 focused assertions and a
+constructor smoke check. These checks do not establish a production recipe or
+metric engine. Carry the R07 narrow Apply-label wrapping note and the documented
+main-list keyboard-reordering limitation into implementation review. Historical
+review reports and the frozen accepted source remain unchanged.
+
+1. Keep one main grouping in the preparation recipe, inherited by metrics.
+   Default to participant + local date for the main grouping and participant
+   for plots. Plot defaults and targeted overrides are display rules; they do
+   not alter preparation or metric groups. Group summarizes the applied units
+   and links to the grouping step in Prepare. Plot preferences use a single Apply button, without Restore or Undo.
+2. Support participant, calendar and recording-day keys, weekday/weekend,
+   photoperiod and its counter, cross-midnight clock windows, numeric bins,
+   and multi-column Categories. Categories include state flags and recording
+   identifiers; combinations form groups. Unused factor levels are optional.
+   Separate Recording and Attached states remain legacy replay support only.
 3. Generate photoperiod after aggregation and require timezone plus
    coordinates. Default solar depression is 6 degrees and configurable.
-4. Preview group count, rows, observed duration, range/median size, coverage,
-   regularity, and example labels using durations and related checks.
-5. Warn below six hours without blocking solely on that general threshold.
-6. Offer an explicit ungrouped setting per metric instance.
+4. Preview group count decomposed into distinct key values, cumulative observed
+   combinations, rows, range/median size, empty groups and example labels. Show
+   exact before/after membership for the selected comparison and participant-day.
+   Retain local date within weekday/weekend when later summaries need daily units.
+5. Coverage requires an intended window. Grouping alone does not establish one,
+   and first/last timestamps or row counts do not establish observed duration.
+   The original blanket six-hour warning is superseded by this accepted contract;
+   metric-specific admissibility belongs with the later metric engines. Coverage
+   and explicit Gaps retain the Slice 3 denominator and singleton behavior.
+6. Provide an inherited-versus-ungrouped resolver for each metric instance, with
+   distinct content-bound references. The actual metric-instance UI and computation
+   belong to the later metric workbench milestones.
 7. Derive grouping columns from prepared data without mutating raw data.
+8. Make set/add/remove grouping explicit ordered preparation steps. Group-aware
+   filtering uses the groups, retained rows and selected coverage basis at its
+   position. Regrouping never restores excluded observations. Use explicit Gaps
+   where missing intervals need to stay represented through later steps.
+9. Distinguish key nesting order from recipe execution order. Reuse Milestone 8
+   drag-and-drop. Main keys use per-key trash buttons and inline Add key;
+   recipe cards retain Earlier/Later controls. Participant is optional, with
+   participant + local date as the initial default. Grouping steps use the
+   existing Prepare Save, preview, Apply and recipe Undo lifecycle.
+
+Planned slices: (1) vision/showcase; (2) core grouping contract; (3) ordered
+grouping within Prepare, including the hourly coverage example; (4) temporal
+grouping; (5) other grouping keys; (6) production integration and acceptance.
 
 Acceptance gate: previews remain correct across midnight, DST, missing solar
 metadata, mixed source timezones, empty groups, and single-observation groups.
+
+### Measurement operations added to the Slice 6 review
+
+Owner-requested on 2026-11-25 and brought forward explicitly on 2026-12-01.
+Implement and independently review alongside the current Slice 6 revision. These belong under
+“Work on measurement values” and use the existing ordered Prepare lifecycle.
+
+1. **Keep or drop variables.** Offer a variable selector plus Keep selection /
+   Drop selection, and a shortcut to drop everything unnecessary. Show required
+   variables with the reason they are protected: current grouping dependencies,
+   datetime and focus variable, plus any required identity/provenance fields.
+   Resolve requirements at the operation's recipe position. Reordering, disabling
+   or changing earlier steps must preserve required components and validate later
+   consumers; never silently break a downstream dependency. Reflect the retained
+   variables in their effective metadata while preserving immutable source data
+   and source metadata. Preview both variable and metadata changes.
+2. **Add photoperiod.** Wrap LightLogR::add_photoperiod(), preferring usable
+   coordinates from the effective metadata at the relevant participant/recording
+   scope. Show coordinate source and allow explicit fallback where missing or
+   ambiguous. Reuse timezone, solar-depression and generated-column conventions;
+   validate name collisions and dependencies when steps move. Coordinate lookup
+   and applicability will be reviewed in that implementation slice.
+3. **Add metadata as variables.** Wrap glcdp::add_metadata() using the
+   Milestone 7 indexed search, hierarchy and scope-aware field selection from
+   R/m_metadata_explorer.R, R/metadata-model.R and R/metadata-overlay.R.
+   Search field labels/names/values; show source, scope, join keys, example values
+   and match completeness before selection. Distinguish source metadata from
+   effective overlay values and preview joins, missing matches, collisions and
+   output names. Validate join cardinality to prevent accidental row duplication.
+
+Each extension needs a runnable focused slice and an independent review before
+owner handover. This expanded Slice 6 checkpoint also includes the two-row grouping
+strip, Show groups spacing, and measured participant/day performance correction.
 
 ### Milestone 10 — Visualization workbench
 
