@@ -7,3 +7,5 @@
 .DS_Store
 .quarto
 testdevices
+/Rplots.pdf
+/man/man.Rproj
