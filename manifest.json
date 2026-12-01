@@ -6288,7 +6288,7 @@
       "checksum": "4a3720ccae0892ddd2e430654577139c"
     },
     "R/LightLogWeb-app.R": {
-      "checksum": "a00e089e9b20f464d7d88f245f1c144c"
+      "checksum": "9cb229fd2387bd0067cd7beaad742735"
     },
     "R/LightLogWeb-package.R": {
       "checksum": "0bc9a1573a5671e182f7708e61df8695"
@@ -6306,7 +6306,7 @@
       "checksum": "7e98256a383f65a3a5de08fea6cb2941"
     },
     "R/dashboard-data.R": {
-      "checksum": "e68af0a4601ca23405096fa478266a7b"
+      "checksum": "c0f808360fb821a924b5e04cf3674328"
     },
     "R/dataset-record-builders.R": {
       "checksum": "300435880442d89b9dc5bb6a46b22872"
@@ -6363,7 +6363,7 @@
       "checksum": "55b352a247039ff05793bf739f5423ae"
     },
     "R/m_prepare.R": {
-      "checksum": "32167cc0920698cd021247c56f7c70ff"
+      "checksum": "498dc3cadcef05aa44243602878cf864"
     },
     "R/metadata-model.R": {
       "checksum": "13e4d78e15becf97cf739ae56a326d8a"
@@ -6372,22 +6372,22 @@
       "checksum": "6e3d7a34b5409bfdc7e39ab3c068f6da"
     },
     "R/preparation-filters.R": {
-      "checksum": "c230c667f6934c94d127dc367a0b9cc4"
+      "checksum": "a6f8b71447ab2c9c1eeb0f12270ca682"
     },
     "R/preparation-preview.R": {
-      "checksum": "70d40136b72b184d48eda3ee71a47867"
+      "checksum": "46887fa727a64def9a918ccda7642a45"
     },
     "R/preparation-summary.R": {
-      "checksum": "940f57a57e2ca3eac93abab5e3a9f491"
+      "checksum": "6c693c226bce3071b4fed22b5a8414d6"
     },
     "R/preparation-ui.R": {
-      "checksum": "1cbd6a4c5290a1c00f67e831a1eb001b"
+      "checksum": "3308f3e2861762cebf1e4998286c868c"
     },
     "R/preparation-values.R": {
-      "checksum": "353e858738e1d74c73a5eec29a5d9bf6"
+      "checksum": "4e8bd0037601beff2ea73fdca907ca17"
     },
     "R/preparation.R": {
-      "checksum": "813c8da636cb3253329ebb98144cac32"
+      "checksum": "822656702ad7b4279423e4425779c847"
     },
     "R/raw-import-preflight.R": {
       "checksum": "3c6369e9c5aa4cbaeaa571149a9e32c0"
@@ -6399,7 +6399,7 @@
       "checksum": "072690d59136dea774e79a899b781fb4"
     },
     "R/session-model.R": {
-      "checksum": "3a4997d5b7d08e8fde4922ebbf8b9be9"
+      "checksum": "e5b868c9ab0d481a2dcb2d2f337535c5"
     },
     "R/set_Id_preview.R": {
       "checksum": "517319a1072a7ee24382bc845cdde579"
@@ -7302,7 +7302,7 @@
       "checksum": "d4615ae7d3924bd5cc48dc2f3f3f66d0"
     },
     "inst/app/scss/lightlogweb.scss": {
-      "checksum": "05ce9b3add7a04240773a4ae62e3922a"
+      "checksum": "0cf4ee22ae92fce031a44842318b49c3"
     },
     "inst/app/www/brand/apple-touch-icon.png": {
       "checksum": "4f38b00ff91d95b2bef3f64e5360c9b9"
@@ -7422,7 +7422,7 @@
       "checksum": "5c5b2b47f5267f269c9fac20e70ab65f"
     },
     "project-plan.md": {
-      "checksum": "8da707fa2da53f6e6f5ec9bc8a4eb31c"
+      "checksum": "e95dc532af3966872812e4083cc04a05"
     },
     "renv.lock": {
       "checksum": "707ad2ceab51ee7ea1ba96094bc55e93"
@@ -7539,7 +7539,7 @@
       "checksum": "7ad1b3d365572801d7c3aa60cb55f722"
     },
     "tests/testthat/test-app-smoke.R": {
-      "checksum": "698bb496120e82bb5c092083a3fcbdc7"
+      "checksum": "087a36b0e45cd8194f5ec4a8b2cc0715"
     },
     "tests/testthat/test-append-merge.R": {
       "checksum": "50f421cb771463ff58ea1bac05c3398e"
@@ -7548,7 +7548,7 @@
       "checksum": "273af3e0a51df89e51e63a739888bdf9"
     },
     "tests/testthat/test-dashboard-data.R": {
-      "checksum": "47f9075d5952b2e374925acf2f05417e"
+      "checksum": "c94f05613709768f32b16b954d2d72d7"
     },
     "tests/testthat/test-dashboard-navigation.R": {
       "checksum": "07a9579eba23c6914fa8c29481fcffa0"
@@ -7563,7 +7563,7 @@
       "checksum": "bd2686b6e5435f74fb481c73bab71565"
     },
     "tests/testthat/test-glc-preview.R": {
-      "checksum": "fbe75ea161124e4e6f9e03cae2148e1d"
+      "checksum": "2313e3833dab09c4cbe950b996a8818e"
     },
     "tests/testthat/test-glc-source.R": {
       "checksum": "dce76f86d392ffbd871bb6eef25924a7"
@@ -7596,7 +7596,7 @@
       "checksum": "0b57572244e560e221a00b952b7fbd8a"
     },
     "R/preparation-lineage.R": {
-      "checksum": "1f9a3bd8d0fdae8061960053eca37253"
+      "checksum": "c85f3810788da99a2345a698cab0e107"
     },
     "R/preparation-variability.R": {
       "checksum": "1834624d872a12928a5033ad85341a29"
@@ -7608,7 +7608,7 @@
       "checksum": "a46bbbd8291c588a788d6f11e12f6149"
     },
     "R/preparation-time-preview.R": {
-      "checksum": "9327647581055479c06b049621f80340"
+      "checksum": "46759af8e9584d2be5d378c37f53304d"
     },
     "R/preparation-aggregation.R": {
       "checksum": "eec06dc5fd431f50db20efa9e21fe1c9"
@@ -7617,7 +7617,7 @@
       "checksum": "c1354e9358f4e53e9fdfd65094534b95"
     },
     "tests/testthat/test-preparation.R": {
-      "checksum": "310a3015d9640f081fd9773beb59b855"
+      "checksum": "f2a9c2403516aa7c9981ab7aec091d9f"
     },
     "dev/milestone-8-prepare-app.R": {
       "checksum": "42c5465fd7cab7eecedb2311da775461"
@@ -7626,16 +7626,16 @@
       "checksum": "39ec4829c20da6aebc447ef80987da48"
     },
     "tests/testthat/test-preparation-integration.R": {
-      "checksum": "0ec5d0d30716789a684832677f3d63ef"
+      "checksum": "99e94d27d6edb83eb60d2c327483774b"
     },
     "dev/milestone-8-integration-app.R": {
       "checksum": "da072791b4a556c0175685950522f609"
     },
     "R/preparation-integration.R": {
-      "checksum": "13b38567e26968c8e9346fe7e2ab6b4b"
+      "checksum": "4510ef8bb92293d2ab4d9f91e4922e2e"
     },
     "R/preparation-flow.R": {
-      "checksum": "b69480281dcd3945fcf2ba8b2ae05702"
+      "checksum": "f940a98dfe9331824b739022b10443ce"
     },
     "dev/prepare-flow-app.R": {
       "checksum": "819325ecfe38080770067f55d59d70ab"
@@ -7650,10 +7650,55 @@
       "checksum": "48bc847986eff04a3a9757c03a2dfcbf"
     },
     "tests/testthat/test-prepare-flow.R": {
-      "checksum": "0e8864d1a70cbbcf1062e3abeb98cab0"
+      "checksum": "98fa9e58f0974b26419ebcd67dde23a6"
     },
     "tests/testthat/test-prepare-module.R": {
-      "checksum": "c30d1741f3c36efe0dee76101d653395"
+      "checksum": "26aa82be9d870d88a2d996d5deb3364c"
+    },
+    "R/grouping-editor-ui.R": {
+      "checksum": "7e4b3fec695af92dae4ea33e39ac312c"
+    },
+    "R/grouping-other.R": {
+      "checksum": "8e98f05979f8f59da8534b6b51d27520"
+    },
+    "R/grouping-state.R": {
+      "checksum": "f38b1f8db34419627ec070b42417e4bd"
+    },
+    "R/grouping-temporal.R": {
+      "checksum": "37b553557272dd781f61787ac04b7b33"
+    },
+    "R/grouping-ui.R": {
+      "checksum": "18e9f07169a764ea25863faaeaf717c5"
+    },
+    "R/grouping.R": {
+      "checksum": "1df71247fdd19bf40f658186fa9964cd"
+    },
+    "R/m_grouping.R": {
+      "checksum": "637d2d08c0c28a1632c1b58c23f59ee4"
+    },
+    "R/m_preparation_grouping.R": {
+      "checksum": "aa66f825803bd725ccb7d51383a40b3e"
+    },
+    "R/preparation-columns-ui.R": {
+      "checksum": "6f5876f28a5f4c22ad84809061e37488"
+    },
+    "R/preparation-columns.R": {
+      "checksum": "324ad209e8c1d1a6536264c1f8d593d4"
+    },
+    "R/preparation-group-preview.R": {
+      "checksum": "9dc62589bfd4f5ad70c7562d5133f71f"
+    },
+    "R/preparation-grouping-ui.R": {
+      "checksum": "29f5ecf0de270b06844f20b07e229c81"
+    },
+    "R/preparation-grouping.R": {
+      "checksum": "17df960674e67a22e44cff7dd94fadb8"
+    },
+    "inst/app/www/css/grouping.css": {
+      "checksum": "dbec00befd7cd9d0dec2912007e624de"
+    },
+    "inst/app/www/js/metadata-navigation.js": {
+      "checksum": "7fd6722d1a718860cb2be8ee793fb9ee"
     }
   },
   "users": null
