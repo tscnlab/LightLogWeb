@@ -1,4 +1,4 @@
-datasetSidebarUI <- function(id, example_choices = dataset_example_choices()) {
+datasetSidebarUI <- function(id, example_choices = dataset_example_choices(), open = "desktop") {
   ns <- NS(id)
   if (!is.character(example_choices) || is.null(names(example_choices))) {
     abort_llw(
@@ -8,6 +8,7 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices()) {
   }
 
   sidebar(
+    id = ns("library"),
     title = "Session datasets",
     class = "llw-dataset-sidebar",
     h2(class = "h5", "Session datasets"),
@@ -122,7 +123,7 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices()) {
       icon("shield-halved", `aria-hidden` = "true"),
       " Session data are kept only for this browser session."
     ),
-    open = "desktop",
+    open = open,
     width = 300
   )
 }
@@ -460,8 +461,7 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       )
     })
 
-    observe({
-      candidate_id <- input$dataset_select
+    request_select <- function(candidate_id) {
       req(
         length(candidate_id) == 1L,
         !is.na(candidate_id),
@@ -474,8 +474,8 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       }
       if (identical(candidate_id, selected_dataset_id())) return()
       emit("select", dataset_id = candidate_id)
-    }) |>
-      bindEvent(input$dataset_select, ignoreInit = FALSE)
+    }
+    observeEvent(input$dataset_select, request_select(input$dataset_select), ignoreInit = FALSE)
 
     observe({
       emit("open_import")
@@ -654,6 +654,7 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
 
     list(
       event = reactive(event_value()),
+      request_select = request_select,
       resync_selection = sync_dataset_selection
     )
   })

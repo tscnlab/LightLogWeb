@@ -6276,7 +6276,7 @@
       "checksum": "57f9047cb06fdbef821b61f49e21406e"
     },
     "DESCRIPTION": {
-      "checksum": "f8c9854eb28f9f1f8c0e72d67477dd78"
+      "checksum": "ca88ae7f2567e1fe9e856b4001e996ec"
     },
     "LICENSE": {
       "checksum": "322a2e326823cf579ab6b36e62c62c01"
@@ -6288,7 +6288,7 @@
       "checksum": "4a3720ccae0892ddd2e430654577139c"
     },
     "R/LightLogWeb-app.R": {
-      "checksum": "9cb229fd2387bd0067cd7beaad742735"
+      "checksum": "7c2c69dd7a53f2ec918d52ba04e6241a"
     },
     "R/LightLogWeb-package.R": {
       "checksum": "0bc9a1573a5671e182f7708e61df8695"
@@ -6342,7 +6342,7 @@
       "checksum": "b5912078082c2f232da2bb7b44d138c3"
     },
     "R/m_dataset_manager.R": {
-      "checksum": "9cdb548516138ac2c101bfa2e3abeda7"
+      "checksum": "e6a35f08792673805b285bcb69208f7c"
     },
     "R/m_glc_preview.R": {
       "checksum": "e52c3c920736f60fb06c46223ab30707"
@@ -7422,7 +7422,7 @@
       "checksum": "5c5b2b47f5267f269c9fac20e70ab65f"
     },
     "project-plan.md": {
-      "checksum": "e95dc532af3966872812e4083cc04a05"
+      "checksum": "5ad43ee384489d8a917a4a303624b35a"
     },
     "renv.lock": {
       "checksum": "707ad2ceab51ee7ea1ba96094bc55e93"
@@ -7699,6 +7699,24 @@
     },
     "inst/app/www/js/metadata-navigation.js": {
       "checksum": "7fd6722d1a718860cb2be8ee793fb9ee"
+    },
+    "R/m_visualize.R": {
+      "checksum": "e80b08a8e20828a4ac2621a7214e3184"
+    },
+    "R/visualization-data.R": {
+      "checksum": "fd9ac078e178a862796372b7e49a3ca2"
+    },
+    "R/visualization-navigation.R": {
+      "checksum": "a10edde203767c1623f014b2d15a9108"
+    },
+    "R/visualization-patterns.R": {
+      "checksum": "090ac0de9915ba62c4279efb22bbd751"
+    },
+    "R/visualization-plots.R": {
+      "checksum": "0c39f40c460dcb864e9647c0c0a7c1a1"
+    },
+    "inst/app/www/css/visualize.css": {
+      "checksum": "f6bcddffe7a89f0f5caa16afdb2d32b6"
     }
   },
   "users": null

@@ -1,0 +1,25 @@
+{
+  "milestone": 10,
+  "slice": 3,
+  "build_id": "m10-patterns-d2715fb981a3",
+  "url": "http://127.0.0.1:7577/",
+  "frozen_directory": "/private/tmp/lightlogweb-m10-patterns-d2715fb981a3",
+  "restart": "Rscript --vanilla dev/workbench-patterns/app.R 7577",
+  "library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "data_sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+  "initial_groups": ["IZTECH_S001", "IZTECH_S002", "IZTECH_S003", "IZTECH_S004"],
+  "reference_site": {"latitude": 38.3, "longitude": 26.6, "solar_depression": 0, "timezone": "Europe/Istanbul"},
+  "two_state_example": {"dataset": "IZTECH · two derived states", "recording": "IZTECH_S004", "dates": ["2025-01-22", "2025-01-26"], "observations": 7200, "light.state": "Recorded photopic illuminance, grouped at 10 and 100 lx", "temperature.state": "Recorded sensor temperature, grouped at 25 °C", "route": "Day profile → 24 Jan 2025 → Overlays: Photoperiod and Recorded state → State source"},
+  "reviewer": {
+    "host": "local",
+    "chat": "01a2329b-68cd-7f72-a657-2d28ba0d9f4d",
+    "record": "dev/workbench-patterns/review.md",
+    "date": "2026-12-03",
+    "verdict": "Accepted m10-patterns-d2715fb981a3. Switching sources changed the coloured strip and legend, and preserved night shading and the inspected interval across the day, timeline and double plots.",
+    "previous": "Accepted m10-patterns-3802db6106c5 on 3 December 2026. R34 and R35 closed."
+  },
+  "scope": "Adds a local example with two measured-channel classifications and prepared photoperiod for the existing day, timeline and double plots.",
+  "later_in_milestone": ["Consolidate option sections across views", "Add the Dashboard-style recording/date navigator with previous, next and a compact grid"],
+  "checks": {"data_check": "verify-data.R passed on the frozen build, including both state classifications each day and identical night spans", "browser_routes": "verify-browser.R passed with source switches on the day, timeline and double plots", "browser_seconds": {"opening_map": 6.11, "day_to_timeline": 0.65, "noon_distributions": 0.44}, "prior_package_checks": {"build": "m10-patterns-3802db6106c5", "focused_R_expectations": 345, "focused_failures_warnings_skips": 0, "R_CMD_check": "OK (tests run separately)"}},
+  "gate": "Johannes accepted m10-patterns-d2715fb981a3 on 3 December 2026, closed Slice 3 and authorized Slice 4."
+}

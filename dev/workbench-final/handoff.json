@@ -1,0 +1,63 @@
+{
+  "milestone": 10,
+  "slice": 4,
+  "slice_total": 4,
+  "owner_acceptance": {"date": "2026-12-03", "build": "m10-final-f09ae87dc7ec", "slice_status": "closed", "milestone_status": "closed"},
+  "build_id": "m10-final-f09ae87dc7ec",
+  "url": "http://127.0.0.1:7587/",
+  "frozen_directory": "/private/tmp/lightlogweb-m10-final-f09ae87dc7ec",
+  "library": "/Users/zauner/Library/Caches/org.R-project.R/R/renv/library/LightLogWeb-8aa9d61f/macos/R-4.6/aarch64-apple-darwin23",
+  "restart": "Rscript --vanilla dev/workbench-final/app.R 7587",
+  "source": {
+    "file": "dev/fixtures/melidos-iztech-light-glasses-1minute.rds",
+    "sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+    "doi": "10.5281/zenodo.16638739",
+    "license": "CC BY 4.0",
+    "timezone": "Europe/Istanbul",
+    "default_recordings": ["IZTECH_S001", "IZTECH_S002", "IZTECH_S003", "IZTECH_S004"],
+    "default_participant_dates": 24,
+    "default_observed_medi": 34560,
+    "s004_distribution_counts": {"whole_day": 7200, "06:00_to_10:00": 1200, "first_three_dates_06:00_to_10:00": 720},
+    "full_source_recordings": 17,
+    "full_source_rows": 151200
+  },
+  "versions": {"R": "4.6.1", "shiny": "1.15.0", "ggplot2": "4.0.3", "LightLogR": "0.10.3", "dplyr": "1.2.1", "scales": "1.4.0"},
+  "checks": ["dev/workbench-final/verify-data.R", "dev/workbench-final/verify-browser.R", "dev/workbench-final/verify-dense.R", "tests/testthat/test-visualize-final.R"],
+  "previous_browser_baseline": {"build": "m10-final-b2dcf8444e69", "seconds": {"initial_four_recordings": 6.42, "map_to_day": 0.82, "day_to_timeline_with_overlays": 0.58, "full_source_switch": 5.17, "eight_groups_on_full_source": 0.79}},
+  "closeout_browser_seconds": {"initial_four_recordings": 5.91, "map_to_day": 0.79, "day_to_timeline_with_overlays": 0.57, "full_source_switch": 4.69, "eight_groups_on_full_source": 0.69},
+  "package_closeout": {
+    "build": "m10-final-f09ae87dc7ec",
+    "source_check": "R CMD check --no-manual --no-tests --no-build-vignettes finished with status OK. Tests ran separately.",
+    "installed_app": "The public LightLogWeb() launcher opened with an empty session. Loading the built-in sample, selecting the exposure map, and opening a day profile and its interval readout passed in Chrome.",
+    "manifest": "All 111 app sources, assets and project files checked matched the staged manifest. The staged runtime reproduced the accepted build identity.",
+    "full_regression": {
+      "command": "testthat::test_local(\".\")",
+      "test_cases": 677, "files": 51, "passed": 9012, "failed": 0, "errors": 0, "warnings": 5, "skipped": 0,
+      "warning_sources": "One deliberate worker failure, one malformed import and three cancellations in worker recovery tests.",
+      "visualization": {"test_cases": 17, "files": 3, "passed": 177, "failed": 0, "errors": 0, "warnings": 0, "skipped": 0}
+    }
+  },
+  "navigation_check": "Rscript --vanilla dev/workbench-final/verify-browser.R --navigation",
+  "navigation_results": {
+    "initial_four_recordings_seconds": 6.22,
+    "tested_window_widths_px": [320, 390, 768, 1024, 1280, 1390, 1540],
+    "day_and_timeline_single_row_at_px": [1280, 1390, 1540],
+    "keyboard": "Space on Next local date advanced S004 by one date and preserved focus and the inspected interval.",
+    "phone": "Recording and local date fit inside the viewport. The plot choices wrap in order, and the help button stays beside the overlay buttons."
+  },
+  "r_checks": {
+    "layout_revision_test_file": {"file": "tests/testthat/test-visualize-final.R", "passed": 36, "failed": 0, "warnings": 0, "skipped": 0},
+    "full_check_build": "m10-final-b2dcf8444e69",
+    "full_source_basis_and_slots_seconds": 1.181,
+    "visualize_expectations": 177, "visualize_failures": 0, "visualize_warnings": 0, "visualize_skips": 0,
+    "package_check": "R CMD check --no-manual --no-tests --no-build-vignettes: OK. The focused tests and browser checks ran separately.",
+    "previous_build_full_suite": {"passed": 8750, "failed": 0, "errors": 0, "warnings": 2, "worker_socket_skips": 18},
+    "previous_build_worker_files_with_sockets": {"passed": 1953, "failed": 0, "errors": 0, "warnings": 4, "skipped": 0}
+  },
+  "reviewer": {
+    "host": "local", "chat": "01a2329b-68cd-7f72-a657-2d28ba0d9f4d", "record": "dev/workbench-final/review.md",
+    "date": "2026-12-03", "accepted_build": "m10-final-f09ae87dc7ec", "previous_accepted_build": "m10-final-1e0f3e12fbb9", "closed_findings": ["M10-UX-R36", "M10-UX-R37", "M10-UX-R38", "M10-UX-R39", "M10-UX-R40"],
+    "verdict": "Accepted for Johannes's final design feedback. The reviewer confirmed the shared navigation row at desktop widths, help alignment at two phone widths, and keyboard focus when opening and closing help."
+  },
+  "gate": "Johannes accepted the reviewed build and closed Slice 4 and Milestone 10 on 3 December 2026."
+}

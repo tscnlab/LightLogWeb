@@ -1,0 +1,45 @@
+{
+  "milestone": 10,
+  "slice": 2,
+  "build_id": "m10-prepared-81e8eb5eb9fb",
+  "url": "http://127.0.0.1:7570/",
+  "frozen_directory": "/private/tmp/lightlogweb-m10-prepared-81e8eb5eb9fb",
+  "restart_from_frozen_directory_with_project_R_library": "Rscript --vanilla dev/workbench-prepared/app.R 7570",
+  "build_identity_function": "m10_prepared_build() in dev/workbench-prepared/app.R",
+  "fixture_definition": "dev/workbench-prepared/fixtures.R",
+  "iztech_snapshot_sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+  "default_participants": [
+    "IZTECH_S001",
+    "IZTECH_S002",
+    "IZTECH_S003",
+    "IZTECH_S004"
+  ],
+  "default_participant_days": 24,
+  "temperature_example": "TEMPERATURE, Celsius, from the pinned IZTECH snapshot. S001 to S004 have 34,560 finite readings. The optional bands use the range of interval means in the active prepared dataset.",
+  "real_native_intervals_seconds": [
+    10,
+    30,
+    60
+  ],
+  "derived_five_minute_example": "IZTECH_S003, 299 original readings, one of 300 scheduled readings intentionally omitted",
+  "reviewer": {
+    "host": "local",
+    "chat": "01a2329b-68cd-7f72-a657-2d28ba0d9f4d",
+    "record": "dev/workbench-prepared/review.md",
+    "date": "2026-12-02",
+    "verdict": "Accepted for Johannes's Slice 2 review. Light and temperature scales, fixed-height cards, long phone plots and missing comparison statistics were checked. The reviewer closed R29 after verifying all three selector labels at 320 CSS pixels.",
+    "owner_decision": "R22 accepted by Johannes on 2 December 2026. Applying Prepare changes may change the downstream selection."
+  },
+  "owner_status": "Johannes accepted this build and closed Slice 2 on 2 December 2026.",
+  "owner_route_and_boundaries": "dev/workbench-prepared/README.md",
+  "next_gate": "Johannes authorized Slice 3 with the approved visual style and interactions.",
+  "previous_vision": {
+    "build_id": "m10-guided-60bca508f937",
+    "url": "http://127.0.0.1:7553/"
+  },
+  "previous_integration": {
+    "build_id": "m10-prepared-b3e18b88bfe2",
+    "url": "http://127.0.0.1:7562/",
+    "status": "Owner endorsed the content and requested the Slice 1 visual design."
+  }
+}

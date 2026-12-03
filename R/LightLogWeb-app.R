@@ -313,7 +313,7 @@ lightlogweb_app <- function(
         "Main content"
       )
     ),
-    sidebar = datasetSidebarUI("datasets"),
+    sidebar = datasetSidebarUI("datasets", open = if (identical(initial_panel, "visualize")) "closed" else "desktop"),
     nav_panel(
       "Import",
       tags$main(
@@ -363,6 +363,7 @@ lightlogweb_app <- function(
       )
     ),
     nav_panel("Group", value = "group", grouping_overview_ui("grouping")),
+    nav_panel("Visualize", value = "visualize", visualize_ui("visualize", dataset_picker = TRUE)),
     nav_panel(
       "Metadata",
       value = "metadata",
@@ -493,6 +494,18 @@ lightlogweb_app <- function(
         nav_select("main_nav", selected = "prepare", session = session)
       }
     )
+    visualized <- visualize_server(
+      "visualize", dataset = store$selected_committed_dataset,
+      active = reactive(identical(input$main_nav, "visualize")),
+      on_prepare = function() nav_select("main_nav", selected = "prepare", session = session),
+      on_group = function() nav_select("main_nav", selected = "group", session = session),
+      sources = reactive({
+        records <- store$datasets()
+        stats::setNames(names(records) %||% character(), vapply(records, `[[`, character(1), "display_name"))
+      }),
+      on_source = manager$request_select,
+      dark = reactive(identical(input$color_mode, "dark"))
+    )
     metadata <- metadata_explorer_server(
       "metadata",
       dataset = store$selected_committed_dataset,
@@ -526,6 +539,7 @@ lightlogweb_app <- function(
 
     restore_manager_selection <- function() {
       manager$resync_selection()
+      visualized$resync_source()
       invisible(NULL)
     }
 

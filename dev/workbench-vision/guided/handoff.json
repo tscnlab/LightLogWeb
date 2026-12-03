@@ -1,0 +1,57 @@
+{
+  "milestone": 10,
+  "slice": 1,
+  "build_id": "m10-guided-60bca508f937",
+  "base_commit": "0a54312505aa2051f50cdd66edc33e6687cf37a0",
+  "runtime_sha256": {
+    "dev/workbench-vision/guided/app.R": "4a1152236bee6f4000de34e336aa7ac209269b2735c3b838090cb9127354b5ea",
+    "dev/workbench-vision/guided/measurements.R": "23c5969347a0a1c50c72577bbbe3b0debdb8eab09e8ee342b4cc75b5fe2c4a27",
+    "dev/workbench-vision/guided/plots.R": "20c72d61527c535d168ea646205776ba8aaf6825d0ad2415ab1bc77fd9a1a957",
+    "dev/workbench-vision/guided/workbench.css": "e5d7bf772620929f2325d5a11e8835c6243a895e45394dd3650ae5b54dc73f2f"
+  },
+  "url": "http://127.0.0.1:7553/",
+  "restart": "Rscript --vanilla dev/workbench-vision/guided/app.R",
+  "brief": "dev/workbench-vision/guided/README.md",
+  "fixture": "dev/fixtures/melidos-iztech-light-glasses-1minute.rds",
+  "fixture_sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+  "people": [
+    "IZTECH_S001",
+    "IZTECH_S002",
+    "IZTECH_S003",
+    "IZTECH_S004"
+  ],
+  "rows": 34560,
+  "dates": 24,
+  "previous_build": "m10-guided-610cfea1bbca",
+  "reviewer_chat": "01a2329b-68cd-7f72-a657-2d28ba0d9f4d",
+  "review": "dev/workbench-vision/guided/review.md",
+  "status": "Slice 1 closed after independent review and Johannes’s instruction to continue with Slice 2 on 2026-12-02",
+  "next_gate": "Johannes authorized Slice 2 after the 1 lx correction is integrated",
+  "source_interval_seconds": 60,
+  "display_intervals_minutes": [5, 15, 30, 60],
+  "other_native_intervals": "Planned for Slice 2 with the active prepared recording and its per-recording sampling interval",
+  "comparison_table": "Min, median and max of the available minute readings in the selected interval. Group rows pool observations across eligible participant-days, including partial intervals. The dashed group reference uses complete interval means with equal participant weight.",
+  "same_date_scope": {
+    "source_people": 17,
+    "joined_rows": 41760,
+    "participant_ids": [
+      "IZTECH_S001",
+      "IZTECH_S002",
+      "IZTECH_S003",
+      "IZTECH_S004",
+      "IZTECH_S005"
+    ],
+    "rule": "All other source participants recorded on the selected Europe/Istanbul date within the inspected file’s recording dates"
+  },
+  "coverage_window": "Local dates from first to last timestamp, inclusive. Exterior minutes on either boundary date are Outside file. Unobserved minutes within the file are Missing.",
+  "continuous_symlog_key": "Label zero and the 1, 10, 100 and 1,000 lx landmarks. An overlapping maximum label is hidden while fill_limits retains the full domain.",
+  "review_note": "On phones, a hidden maximum can be read under fill_limits in Plot settings and source. A plain-language range there would be easier to find (M10-UX-R15).",
+  "missing_example": {
+    "focus": "IZTECH_S004/2025-01-24",
+    "interval": "10:00–10:30",
+    "measure": "MEDI",
+    "rule": "strictly above 5000 lx becomes missing in session",
+    "original_minutes": 30,
+    "remaining_minutes": 21
+  }
+}

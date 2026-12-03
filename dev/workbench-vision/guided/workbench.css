@@ -1,0 +1,111 @@
+.workbench {max-width:1390px; margin:0 auto; padding:clamp(16px,2.4vw,36px); color:#102f35}
+.workbench h1 {font-size:clamp(1.9rem,3vw,2.65rem); line-height:1.04; letter-spacing:-.035em; margin:0 0 .45rem}
+.workbench h2 {font-size:1.38rem; line-height:1.13; margin:0 0 .4rem; letter-spacing:-.02em}
+.workbench h3 {font-size:1.03rem; font-weight:650; margin:0}
+.data-context {display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; color:#405c60; margin:0 0 1.15rem}
+.data-context span {color:#738787}
+.dev-label {align-self:center; font-size:.86rem; padding:.45rem .7rem; color:#415b5e}
+.workbench .nav-tabs {gap:4px; border-bottom:1px solid #bdceca}
+.workbench .nav-tabs .nav-link {border:0; border-radius:0; background:transparent; color:#425e61; padding:.65rem .95rem}
+.workbench .nav-tabs .nav-link.active {font-weight:650; color:#075d64; box-shadow:inset 0 -3px #08737b}
+.workbench .nav-tabs .nav-link svg {margin-right:.16rem}
+.workbench-toolbar {display:flex; flex-wrap:wrap; align-items:flex-end; gap:.55rem 1rem; padding:.85rem 0 0}
+.workbench-toolbar .form-group, .workbench-toolbar .shiny-input-container {margin:0}
+.workbench-toolbar label {font-size:.87rem; margin-bottom:.2rem; color:#38545a}
+.workbench-toolbar select,.workbench .form-select {border-color:#b4c6c4; padding-top:.35rem; padding-bottom:.35rem; min-height:36px}
+.workbench-toolbar > div {max-width:100%; min-width:0}
+.toolbar-field {min-width:140px; width:max-content; max-width:100%}
+.workbench .toolbar-field select {appearance:auto; background-image:none; padding-right:1rem}
+.scope {color:#4b6466; font-size:.9rem; margin:.48rem 0 .8rem}
+.window-note {color:#315451; padding:.15rem 0 .22rem .65rem; border-left:3px solid #618f88; margin:0 0 .75rem; font-size:.9rem}
+.empty-scope {background:#fff5da; border:1px solid #c9a46c; padding:.75rem; margin:.65rem 0}
+.adjust {position:relative; margin-left:auto; z-index:2}
+.adjust > summary {cursor:pointer; list-style:none; color:#065d65; border:1px solid #b1c6c2; background:white;
+  padding:.38rem .8rem; border-radius:7px; font-weight:600; min-height:36px}
+.adjust summary::-webkit-details-marker {display:none}
+.adjust summary::after {content:"⌄"; margin-left:.45rem}
+.adjust[open] summary::after {content:"⌃"}
+.adjust-fields {position:absolute; right:0; top:calc(100% + 5px); background:white; padding:1rem;
+  border:1px solid #b8cbc7; border-radius:10px; min-width:265px; box-shadow:0 8px 24px #1f423520}
+.adjust-fields .shiny-input-container,.adjust-fields .form-group {margin-bottom:.55rem}
+.view-grid {display:grid; grid-template-columns:minmax(0,2.45fr) minmax(245px,1fr); align-items:start; gap:clamp(12px,1.3vw,22px)}
+.surface {min-width:0; background:white; border:1px solid #c5d3cf; border-radius:12px; padding:clamp(13px,1.35vw,22px)}
+.section-head p {color:#496164; margin:0 0 .85rem; line-height:1.32}
+.guide-prompt {line-height:1.32; color:#496164; margin:.4rem 0 .7rem}
+.guide .shiny-input-container {margin:.3rem 0; max-width:100%}
+.guide-jump {display:none}
+#contrast_link:not(:empty) {margin:0 0 .9rem}
+.map-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 19px}
+.person-map {min-width:0}
+.map-heading {display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem; padding:0 0 .2rem .15rem}
+.map-heading span {font-size:.82rem; color:#52676c}
+.person-map .shiny-plot-output, #trace {cursor:crosshair}
+#coverage {cursor:pointer}
+.profile-controls {display:flex; align-items:flex-end; flex-wrap:wrap; gap:.45rem .8rem; margin:.5rem 0 .75rem}
+.profile-controls .shiny-input-container {width:auto!important; margin:0; max-width:100%}
+.profile-controls > * {max-width:100%}
+.profile-controls select {max-width:100%}
+.profile-help {display:inline-grid; place-items:center; height:36px; width:36px; border:0;
+  background:transparent; color:#205c65; border-radius:50%; cursor:help}
+.profile-help:hover,.profile-help:focus-visible {background:#e3efec}
+.mask-note {background:#fff7e6; border-color:#936625; padding:.45rem .65rem}
+.empty-day {margin:1rem 0}
+.band-key {display:flex; flex-wrap:wrap; gap:.25rem .4rem}
+.colour-key {border-top:1px solid #e0e7e3; margin-top:.65rem; padding-top:.65rem;
+  display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .8rem; font-size:.88rem}
+.gradient-wrap {position:relative; width:min(270px,100%); height:34px; margin-top:1px}
+.gradient {height:9px; margin-top:2px; border-radius:2px}
+.tick {position:absolute; top:13px; font-size:.77rem; transform:translateX(-50%); white-space:nowrap; color:#3e565c}
+.tick.first {transform:none}.tick.last {transform:translateX(-100%)}
+.tick:not(.first):not(.fits) {visibility:hidden}
+.legend-note {font-size:.8rem; color:#536b6b}
+.guide {background:#fafdFA; border-top:3px solid #297975}
+.peak-labels,.workbench .peak-row {display:grid; grid-template-columns:.73fr 1fr 1fr; text-align:left; align-items:center; gap:.3rem}
+.peak-labels {font-size:.8rem; color:#4e6768; padding:.2rem .45rem}
+.peak-labels span:last-child,.peak-row span:last-child {text-align:right}
+.workbench .peak-row {width:100%; line-height:1.2; margin:.1rem 0; padding:.65rem .45rem;
+  border:1px solid transparent; border-bottom-color:#cfddd7; border-radius:4px; color:#16454b; background:transparent; font-variant-numeric:tabular-nums}
+.workbench .peak-row:hover,.workbench .peak-row:focus-visible {background:#e8f1ec; border-color:#84ada6}
+.workbench details > summary {color:#075e69; font-weight:600; cursor:pointer}
+.explain {font-size:.9rem; margin-top:.75rem}
+.explain p,.footnote p {margin:.45rem 0}
+.swatch-label {display:inline-flex; align-items:center; gap:.35rem; margin-right:.75rem; font-size:.88rem}
+.swatch {width:.8rem; height:.8rem; display:inline-block; border:1px solid #56706d; border-radius:2px}
+.swatch.comparison-line {height:0;width:1.15rem;border:0;border-top:2px dashed;border-radius:0}
+#trace_legend {display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem}
+#trace_legend .swatch-label {margin:0; line-height:1.3}
+#trace_legend .swatch {flex:none}
+.view-grid .shiny-input-checkbox {margin-top:.55rem}
+.reading {margin:1rem 0}
+.reading > small {color:#496164}
+.big-number {font-size:2rem; line-height:1.05; font-weight:650; color:#155f62; font-variant-numeric:tabular-nums}
+.big-number small {font-size:1.1rem}
+.reading p {margin:.35rem 0 .65rem}
+.guide a.action-button {display:block; width:fit-content; margin-top:.8rem}
+.stat-table {width:100%; margin:.7rem 0 .95rem; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.88rem}
+.workbench .stat-table,.workbench .stat-table :where(thead,tbody,tfoot,tr,th,td) {background:transparent}
+.workbench .stat-table thead th:not(:first-child) {text-align:right}
+.stat-table caption {caption-side:top; padding:0 0 .3rem; text-align:left; color:#38545a; font-weight:600}
+.stat-table td,.stat-table th {text-align:right; padding:.32rem .15rem; vertical-align:middle; border-bottom:1px solid #d5e0dc}
+.stat-table tr > :first-child {text-align:left; padding-left:0}
+.stat-table thead th {font-size:.8rem; color:#456168}
+.stat-table tbody th {font-weight:500}
+.stat-table .swatch-label {margin:0; font-size:inherit}
+.stat-table .swatch {flex:none}
+.stat-table tfoot th,.stat-table tfoot td {font-weight:650; border:0}
+.coverage-stats caption {color:#62408c}
+.coverage-stats tr > :nth-child(2) {font-weight:650}
+.interval-stats th small {display:block; font-size:.78rem; color:#4e6768}
+.footnote, .workbench footer {font-size:.85rem; color:#4e6669; margin-top:.85rem}
+.footnote pre {max-height:17rem; max-width:100%; overflow:auto}
+.workbench :focus-visible {outline:3px solid #006d7a; outline-offset:2px}
+.workbench .shiny-output-error-validation {color:#685226}
+@media(max-width:900px){.view-grid{grid-template-columns:1fr}.guide{max-width:none}.adjust{margin-left:0}
+  .guide-jump{display:inline-block;margin:0 0 .6rem}}
+@media(max-width:620px){.map-grid{grid-template-columns:1fr}.workbench{padding:14px 10px}
+  .workbench .nav-tabs{gap:0; flex-wrap:wrap}.workbench .nav-tabs .nav-link{padding:.52rem .55rem;font-size:.93rem}
+  .workbench .nav-tabs .nav-link svg{display:none}.workbench-toolbar{gap:.4rem .6rem}
+  .workbench-toolbar > div{flex:1 1 125px}.workbench-toolbar .adjust{flex:1 1 100%}
+  .adjust-fields{position:static;min-width:0;box-shadow:none;margin-top:3px}.adjust > summary{width:fit-content}
+  .data-context{font-size:.9rem}.colour-key{align-items:flex-start; flex-direction:column}.gradient-wrap{width:min(270px,100%)}
+  .surface{padding:12px 10px}.peak-row,.status-row{min-height:40px}}

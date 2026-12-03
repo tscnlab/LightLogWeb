@@ -42,6 +42,7 @@ Imports:
     promises (>= 1.5.0),
     rlang,
     sass (>= 0.4.10),
+    scales,
     shiny (>= 1.14.0),
     shinycssloaders,
     sortable (>= 0.6.0),

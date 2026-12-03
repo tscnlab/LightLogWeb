@@ -1,0 +1,1090 @@
+visualization_widths <- c("5 minutes" = 300, "15 minutes" = 900, "30 minutes" = 1800, "1 hour" = 3600)
+visualization_styles <- c("Area to zero" = "area", "Points" = "points", "Line" = "line", "Boxplots" = "box", "Count tiles" = "tile")
+visualization_comparisons <- c("Other dates for this recording" = "recording", "All selected recordings" = "all",
+  "Same calendar date" = "calendar", "A specific date" = "date", "No comparison" = "none")
+
+visualization_icon <- function(name) bsicons::bs_icon(name, size = "1em", decorative = TRUE)
+
+visualization_plot_symbol <- function(name) {
+  path <- switch(name,
+    area = "M2 16V13L6 10L9 12L13 4L17 8V16Z",
+    points = "M3 13h.1 M7 9h.1 M10 12h.1 M13 4h.1 M17 8h.1",
+    line = "M2 14L6 10L9 12L13 4L17 8",
+    boxplot = "M7 2h6 M10 2v3 M5 5h10v9H5Z M5 9h10 M10 14v4 M7 18h6",
+    distribution = "M3 3h4 M5 3v3 M2 6h6v6H2Z M2 9h6 M5 12v4 M3 16h4 M13 5h4 M15 5v4 M12 9h6v6h-6Z M12 12h6 M15 15v3 M13 18h4")
+  if (is.null(path)) return(visualization_icon(name))
+  htmltools::tag("svg", list(viewBox = "0 0 20 20", `aria-hidden` = "true", focusable = "false",
+    fill = if (name == "area") "currentColor" else "none", stroke = "currentColor",
+    `stroke-width` = if (name == "points") 2.8 else 1.4, `stroke-linecap` = "round", `stroke-linejoin` = "round",
+    htmltools::tag("path", list(d = path))))
+}
+
+visualization_symbol_input <- function(id, label, choices, icons, descriptions, selected = NULL, multiple = FALSE,
+                                       captions = NULL) {
+  labels <- lapply(seq_along(choices), function(i) {
+    name <- names(choices)[i]
+    shiny::span(class = if (is.null(captions)) "vis-symbol" else "vis-symbol vis-captioned", visualization_plot_symbol(icons[i]),
+      if (!is.null(captions)) shiny::span(`aria-hidden` = "true", captions[i]),
+      shiny::span(class = "visually-hidden", paste0(name, ". ", descriptions[i])),
+      shiny::span(class = "vis-symbol-tip", role = "tooltip", `aria-hidden` = "true",
+        shiny::strong(name), descriptions[i]))
+  })
+  input <- if (multiple) shiny::checkboxGroupInput else shiny::radioButtons
+  shiny::div(class = "vis-symbol-group", input(id, label, choiceNames = labels,
+    choiceValues = unname(choices), selected = selected, inline = TRUE))
+}
+
+visualization_group_label <- function(name) {
+  parts <- strsplit(name, "(?<=[_./-])", perl = TRUE)[[1L]]
+  lapply(seq_along(parts), function(i) shiny::tagList(if (i > 1L) shiny::tags$wbr(), parts[i]))
+}
+
+visualization_swatch <- function(label, colour = NULL, kind = NULL) {
+  shiny::span(class = "vis-swatch-label", shiny::tags$i(
+    class = paste("vis-swatch", kind), `aria-hidden` = "true",
+    style = if (!is.null(colour)) paste0("background-color:", colour)), label)
+}
+
+visualize_ui <- function(id, dataset_picker = FALSE) {
+  ns <- shiny::NS(id)
+  select <- function(key, label, choices = character(), selected = NULL)
+    shiny::selectInput(ns(key), label, choices, selected = selected, selectize = FALSE, width = "100%")
+  field <- function(...) shiny::div(class = "vis-field", ...)
+  symbols <- function(key, ...) visualization_symbol_input(ns(key), ...)
+  when <- function(condition, ...) shiny::conditionalPanel(condition, ns = ns, ...)
+  temporal <- "input.view === 'patterns' && (input.family === 'timeline' || input.family === 'double')"
+  distribution_view <- "input.view === 'patterns' && input.family === 'distribution'"
+  measurement_plot <- "input.view !== 'coverage' && !(input.view === 'patterns' && input.family === 'gaps')"
+  physical <- "input.view === 'day' || input.view === 'coverage' || (input.view === 'patterns' && input.family !== 'distribution')"
+  with_layers <- paste0("(input.view === 'day' || (", temporal, "))")
+  back <- function(id) shiny::actionLink(ns(id), "Back to exposure map", icon = visualization_icon("arrow-left"))
+  appearance <- shiny::div(class = "vis-appearance",
+    shiny::tags$button(type = "button", class = "btn btn-outline-secondary vis-appearance-button",
+      popovertarget = ns("appearance"), visualization_icon("sliders"), "Appearance"),
+    shiny::div(id = ns("appearance"), class = "vis-appearance-panel", popover = "auto",
+      role = "group", `aria-labelledby` = ns("appearance_title"),
+      shiny::div(class = "vis-appearance-head", shiny::tags$h2(id = ns("appearance_title"), "Appearance"),
+        shiny::tags$button(type = "button", class = "btn-close", popovertarget = ns("appearance"),
+          popovertargetaction = "hide", `aria-label` = "Close appearance")),
+      when(paste0("(", measurement_plot, ") && (input.view !== 'map' || !input.banded || output.has_levels !== 'yes')"),
+        select("scale", "Measurement scale", c("Measurement default" = "auto", "Symlog" = "symlog", "Linear" = "linear"))),
+      when(paste0("(", measurement_plot, ") && (input.view !== 'map' || !input.banded)"),
+        select("extent", "Measurement range", c("Plot default" = "auto", "Full dataset readings" = "dataset"))),
+      when("input.view === 'map'", shiny::tagList(
+        select("palette", "Map colours", c("Viridis" = "D", "Cividis" = "E", "Magma" = "A")),
+        select("layout", "Map panels", c("Fit to width" = "auto", "One column" = "one", "Two columns" = "two")))),
+      select("size", "Chart height", c("Standard" = "standard", "Tall" = "tall")),
+      shiny::checkboxInput(ns("raw_labels"), "Use source column names", FALSE)))
+  toolbar <- shiny::div(class = "vis-controls",
+    shiny::div(class = "vis-toolbar", role = "group", `aria-label` = "Data selection",
+      field(select("variable", "Measurement")),
+      shiny::div(class = "vis-cell-field",
+        when(paste0("input.view !== 'coverage' && !((", distribution_view, ") && input.range_mode === 'day')"),
+          field(select("width", "Time per cell", visualization_widths, "3600")))),
+      shiny::div(class = "vis-group-field", shiny::uiOutput(ns("group_control"))),
+      shiny::div(class = "vis-dates-field",
+        when(paste0("input.view === 'map' || input.view === 'day' || (", distribution_view, ") || output.scope_ok !== 'yes'"),
+          field(select("window", "Dates per group", c("All dates" = "all", "First three dates" = "first", "Last three dates" = "last"))))),
+      shiny::div(class = "vis-clock-field",
+        when(paste0("output.scope_ok === 'yes' && (input.view === 'day' || input.view === 'patterns') && (!(",
+          distribution_view, ") || input.range_mode === 'cell')"), field(select("clock", "Inspect interval"))))),
+    when("output.scope_ok === 'yes' && input.view !== 'map'",
+      shiny::div(class = "vis-profile-controls", role = "group", `aria-label` = "Navigation and plot controls",
+        when(physical, visualization_navigation_ui(ns)),
+        when("input.view === 'patterns'", symbols("family", "Plot", visualization_families,
+          c("activity","layout-split","distribution","clock-history"),
+          c("Follow one recording across local dates.", "Compare consecutive dates across midnight.",
+            "Compare the spread of readings across groups.", "Inspect missing readings and timestamp spacing."), "timeline",
+          captions = c("Timeline", "Double plot", "Distributions", "Gaps"))),
+        when(distribution_view, symbols("range_mode", "Clock window",
+          c("Selected cell" = "cell", "Whole day" = "day", "Custom range" = "custom"),
+          c("bounding-box","clock","sliders"), c("Use the inspected time cell.", "Include all local clock times.",
+            "Choose start and end times on the cell grid."), "cell", captions = c("Selected cell", "Whole day", "Custom range"))),
+        when(paste(distribution_view, "&& input.range_mode === 'custom'"), shiny::div(class = "vis-clock-range",
+          field(select("range_from", "From")), field(select("range_until", "Until")))),
+        when("input.view === 'day'", symbols("style", "Show as", visualization_styles,
+          c("area","points","line","boxplot","grid-3x3"),
+          c("Fill the selected recording to zero.", "Show each observed reading.", "Join consecutive readings.",
+            "Show the spread within each time cell.", "Count readings by clock time and level."), "area")),
+        when("input.view === 'day'", symbols("compare", "Compare with", visualization_comparisons,
+          c("calendar3","people","calendar-event","calendar2-check","slash-circle"),
+          c("Use other selected dates in this recording.", "Weight the selected recordings equally.",
+            "Find other participants on this calendar date.", "Choose another recording and date.",
+            "Show this recording alone."), "recording")),
+        when("input.view === 'day' && input.compare === 'date'", field(select("peer", "Comparison recording and date"))),
+        when(temporal, symbols("temporal_style", "Show as",
+          c("Measurement default" = "auto", "Area to zero" = "area", "Line" = "line", "Points" = "points"),
+          c("magic","area","line","points"),
+          c("Use area for light and line for other measurements.", "Fill readings to zero.", "Join consecutive readings.",
+            "Show individual readings."), "auto")),
+        when(with_layers, shiny::div(class = "vis-layer-tools",
+          symbols("layers", "Overlays", c("Photoperiod" = "solar", "Recorded state" = "state"), c("moon-stars","layers"),
+            c("Shade night using prepared solar information.", "Mark recorded categories below the trace."), multiple = TRUE),
+          when("input.view === 'day'", shiny::uiOutput(ns("plot_help"))))),
+        when(paste0(with_layers, " && input.layers && input.layers.includes('solar') && output.many_solar === 'yes'"),
+          field(select("solar_column", "Photoperiod source"))),
+        when(paste0(with_layers, " && input.layers && input.layers.includes('state') && output.many_state === 'yes'"),
+          field(select("state_column", "State source"))))),
+    shiny::div(class = "vis-scope-row", shiny::uiOutput(ns("scope")),
+      shiny::actionLink(ns("restore"), "Restore view defaults", icon = visualization_icon("arrow-counterclockwise"))))
+  show_view <- function(...) shiny::conditionalPanel("output.scope_ok === 'yes'", ns = ns, ...)
+  shiny::tags$main(class = "llw-main-shell llw-visualize",
+    shiny::tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/visualize.css")),
+    shiny::div(class = "vis-page-head", shiny::tags$h1(shiny::textOutput(ns("title"), inline = TRUE)),
+      when("output.ready === 'yes'", appearance)),
+    shiny::div(class = "vis-basis",
+      if (dataset_picker) shiny::div(class = "vis-source-picker", visualization_icon("database"),
+        shiny::selectInput(ns("source"), shiny::span(class = "visually-hidden", "Session dataset"),
+          choices = character(), selectize = FALSE)),
+      shiny::uiOutput(ns("context"))),
+    shiny::conditionalPanel("output.ready === 'yes'", ns = ns,
+      bslib::navset_tab(id = ns("view"), selected = "map", header = toolbar,
+        bslib::nav_panel("Exposure map", value = "map", icon = visualization_icon("grid-3x3"),
+          show_view(shiny::div(class = "vis-grid",
+            shiny::tags$section(class = "vis-surface", shiny::tags$h2(shiny::textOutput(ns("map_title"), inline = TRUE)),
+              shiny::p(class = "vis-intro", "Read each date from left to right. Select a cell to inspect a recording."),
+              shiny::tags$a(class = "vis-jump", href = paste0("#", ns("guide_title")), "Jump to the guided comparison \u2193"),
+              shiny::div(class = "vis-plot-frame", tabindex = "0", role = "region", `aria-label` = "Dated heatmaps",
+                shiny::plotOutput(ns("map"), click = ns("map_click"), height = "auto")),
+              when("output.has_levels === 'yes'", shiny::checkboxInput(ns("banded"), "Use light-level bands", FALSE)),
+              shiny::uiOutput(ns("map_key"))),
+            shiny::tags$aside(class = "vis-surface vis-guide", shiny::tags$h2("Compare patterns", id = ns("guide_title"), tabindex = "-1"),
+              select("question", "Find an interval", c("When is light brightest?" = "peak", "When do days differ most?" = "spread")),
+              shiny::uiOutput(ns("guide")))))),
+        bslib::nav_panel("Day profile", value = "day", icon = visualization_icon("activity"),
+          show_view(shiny::div(class = "vis-grid",
+            shiny::tags$section(class = "vis-surface", shiny::uiOutput(ns("day_title")),
+              shiny::div(class = "vis-plot-frame", shiny::plotOutput(ns("trace"), click = ns("trace_click"), height = "100%")),
+              shiny::uiOutput(ns("trace_note"))),
+            shiny::tags$aside(class = "vis-surface vis-guide", shiny::tags$h2("Inside this interval"),
+              shiny::uiOutput(ns("readout")), shiny::actionButton(ns("coverage_link"), "Check recording coverage",
+                icon = visualization_icon("calendar3"), class = "btn-primary vis-next"), back("map_link"))))),
+        bslib::nav_panel("Recording coverage", value = "coverage", icon = visualization_icon("calendar3"),
+          show_view(shiny::div(class = "vis-grid",
+            shiny::tags$section(class = "vis-surface", shiny::uiOutput(ns("coverage_title")),
+              shiny::p(class = "vis-intro", "Select a date or strip to see its counts. The violet diamond marks the selected day."),
+              shiny::div(class = "vis-plot-frame", tabindex = "0", role = "region", `aria-label` = "Recording coverage strips",
+                shiny::plotOutput(ns("coverage"), click = ns("coverage_click"), height = "auto"))),
+            shiny::tags$aside(class = "vis-surface vis-guide", shiny::tags$h2("Recording status"),
+              shiny::uiOutput(ns("counts")), shiny::actionButton(ns("day_link"), "Open day profile",
+                icon = visualization_icon("activity"), class = "btn-primary vis-next"), back("coverage_to_map"))))),
+        bslib::nav_panel("Explore patterns", value = "patterns", icon = visualization_icon("bar-chart-line"),
+          show_view(shiny::div(class = "vis-grid",
+            shiny::tags$section(class = "vis-surface", shiny::uiOutput(ns("pattern_title")),
+              shiny::uiOutput(ns("pattern_intro")),
+              shiny::tags$a(class = "vis-jump", href = paste0("#", ns("pattern_guide_title")), "Jump to the plot summary \u2193"),
+              shiny::div(class = "vis-plot-frame vis-pattern-frame", tabindex = "0", role = "region", `aria-label` = "Pattern plot",
+                shiny::plotOutput(ns("pattern_plot"), click = ns("pattern_click"), height = "100%")),
+              shiny::uiOutput(ns("pattern_key"))),
+            shiny::tags$aside(class = "vis-surface vis-guide",
+              shiny::tags$h2(id = ns("pattern_guide_title"), tabindex = "-1", shiny::textOutput(ns("pattern_heading"), inline = TRUE)),
+              shiny::uiOutput(ns("pattern_readout")),
+              shiny::actionButton(ns("pattern_day"), "Open day profile", icon = visualization_icon("activity"), class = "btn-primary vis-next"),
+              shiny::actionLink(ns("pattern_coverage"), "Check recording coverage", icon = visualization_icon("calendar3")),
+              back("pattern_map")))))),
+      show_view(shiny::tags$details(class = "vis-settings", shiny::tags$summary("Plot settings and source"),
+        shiny::uiOutput(ns("settings_note")),
+        shiny::div(class = "vis-save-controls", shiny::actionButton(ns("save"), "Save this view", icon = visualization_icon("bookmark")),
+          shiny::actionButton(ns("replay"), "Replay saved view", icon = visualization_icon("arrow-counterclockwise"))),
+        shiny::div(role = "status", shiny::textOutput(ns("save_note"))),
+        shiny::verbatimTextOutput(ns("spec"))))))
+}
+
+visualization_group_window <- function(bins, groups, window) {
+  cells <- bins[bins$group %in% groups, , drop = FALSE]
+  dates <- dplyr::arrange(dplyr::distinct(cells, .data$group, .data$date), .data$date)
+  dates <- switch(window, first = dplyr::slice_head(dates, n = 3, by = "group"),
+    last = dplyr::slice_tail(dates, n = 3, by = "group"), dates)
+  dplyr::semi_join(cells, dates, by = c("group", "date"))
+}
+
+visualization_guides <- function(cells, question) {
+  good <- dplyr::filter(cells, !is.na(.data$expected), .data$observed == .data$expected, is.finite(.data$level))
+  ranked <- dplyr::summarise(good, typical = stats::median(.data$level), spread = if (dplyr::n() > 1L) diff(range(.data$level)) else 0,
+    days = dplyr::n(), .by = c("group", "bin"))
+  if (question == "spread") ranked <- ranked[ranked$days >= 2L, , drop = FALSE]
+  ranked$score <- if (question == "spread") ranked$spread else ranked$typical
+  best <- ranked |> dplyr::arrange(.data$group, dplyr::desc(.data$score), .data$bin) |>
+    dplyr::slice_head(n = 1, by = "group")
+  examples <- dplyr::inner_join(good, best, by = c("group","bin"))
+  examples$distance <- if (question == "spread") -examples$level else abs(examples$level - examples$typical)
+  examples |> dplyr::arrange(.data$distance, .data$date) |> dplyr::slice_head(n = 1, by = "group") |>
+    dplyr::arrange(.data$group)
+}
+
+# Read-only consumer of a committed session record. Each module instance owns its view and saved specification.
+visualize_server <- function(id, dataset, active, on_prepare, on_group, sources = NULL, on_source = NULL, dark = shiny::reactive(FALSE)) {
+  stopifnot(shiny::is.reactive(dataset), shiny::is.reactive(active), is.function(on_prepare), is.function(on_group))
+  shiny::moduleServer(id, function(input, output, session) {
+    ns <- session$ns
+    sync_source <- function() {
+      if (is.null(sources)) return(invisible(NULL))
+      shiny::freezeReactiveValue(input, "source")
+      shiny::updateSelectInput(session, "source", choices = sources(), selected = dataset()$id %||% character())
+    }
+    if (!is.null(sources)) {
+      shiny::observeEvent(list(sources(), dataset()$id), sync_source(), ignoreNULL = FALSE)
+      shiny::observeEvent(input$source, {
+        id <- input$source
+        if (length(id) != 1L || !id %in% sources()) { sync_source(); return() }
+        if (!identical(id, dataset()$id)) on_source(id)
+      })
+    }
+    committed <- shiny::reactiveVal(NULL)
+    shiny::observe({
+      shiny::req(active())
+      committed(dataset())
+    }, priority = 200)
+    result <- shiny::reactive({
+      tryCatch({
+        b <- visualization_basis(committed())
+        list(basis = b, slots = visualization_slots(b))
+      }, error = function(e) list(error = if (inherits(e, "llw_error")) llw_public_message(e) else conditionMessage(e)))
+    })
+    basis <- shiny::reactive({ r <- result(); shiny::req(!is.null(r$basis)); r$basis })
+    output$ready <- shiny::renderText(if (is.null(result()$basis)) "no" else "yes")
+    shiny::outputOptions(output, "ready", suspendWhenHidden = FALSE)
+    output$context <- shiny::renderUI({
+      r <- result()
+      if (is.null(r$basis)) return(shiny::div(class = "vis-empty", role = "status", shiny::p(r$error),
+        if (!is.null(dataset())) shiny::tagList(shiny::actionLink(ns("open_prepare"), "Open Prepare"), " \u00b7 ",
+          shiny::actionLink(ns("open_group"), "Open Group"))))
+      b <- r$basis
+      keys <- unname(grouping_keys(legacy = TRUE)[b$keys])
+      keys[is.na(keys)] <- b$keys[is.na(keys)]
+      lens <- if (length(keys)) paste(keys, collapse = " + ") else "All observations"
+      rule_label <- switch(b$rule, inherit = paste("Follow Prepare",lens,sep=" \u00b7 "),
+        custom = paste("Display keys",lens,sep=" \u00b7 "), pooled = "One pooled group", participant = "Group by participant")
+      divider <- function() shiny::span(class = "vis-divider", `aria-hidden` = "true", "/")
+      shiny::tagList(shiny::span(class = "vis-source-context",
+        if (is.null(sources)) shiny::span(visualization_icon("database"), b$name)
+        else shiny::span(class = "visually-hidden", b$name),
+        divider(), shiny::span(b$zone), divider(),
+        shiny::actionLink(ns("open_prepare"), paste("Prepared revision", b$revision), title = "Open Prepare"),
+        divider(), shiny::actionLink(ns("open_group"), rule_label, title = "Open Group")),
+        if (!identical(b$zone,b$prepared_zone)) shiny::p(paste("The applied grouping uses",b$zone,"for the clock. Prepared timestamps use",b$prepared_zone)),
+        if (b$excluded) shiny::p(sprintf("%d rows lack a usable participant or timestamp.", b$excluded)))
+    })
+    shiny::observeEvent(input$open_prepare, on_prepare())
+    shiny::observeEvent(input$open_group, on_group())
+    state <- shiny::reactiveValues(groups = NULL, day = NULL, peer = NULL, clock = 0L,
+      range_from = 21600, range_until = 36000)
+    saved <- shiny::reactiveVal(NULL)
+    notice <- shiny::reactiveVal("")
+    mode <- shiny::reactive(input$view %||% "map")
+    width <- shiny::reactive({
+      w <- suppressWarnings(as.numeric(input$width %||% 3600L))
+      if (w %in% visualization_widths) w else 3600L
+    })
+    available_groups <- shiny::reactive(sort(unique(basis()$groups)))
+    group_values <- shiny::reactive(paste0(basis()$display_reference, "/", available_groups()))
+    group_id <- shiny::reactive(paste0("groups_", substr(grouping_hash(list(basis()$id, basis()$display_reference, basis()$rule)),1,16)))
+    group_widget_ready <- shiny::reactiveVal(NULL)
+    output$group_control <- shiny::renderUI({
+      choices <- stats::setNames(group_values(), basis()$group_names[available_groups()])
+      shiny::selectizeInput(ns(group_id()), "Display groups", choices = choices,
+        selected = utils::head(unname(choices),4L), multiple = TRUE)
+    })
+    shiny::outputOptions(output,"group_control",suspendWhenHidden = FALSE)
+    groups <- shiny::reactive(intersect(state$groups, available_groups()))
+    variable_choices <- function(b, selected) {
+      labels <- vapply(b$variables, function(key) {
+        meta <- dashboard_variable_metadata(committed(), key)
+        paste0(if (isTRUE(input$raw_labels)) key else meta$label, " (", metadata_display_unit(meta$unit), ")")
+      }, character(1))
+      shiny::updateSelectInput(session, "variable", choices = stats::setNames(b$variables, labels), selected = selected)
+    }
+    shiny::observeEvent(basis(), {
+      b <- basis()
+      state$groups <- utils::head(available_groups(), 4L)
+      state$day <- state$peer <- NULL
+      group_widget_ready(NULL)
+      variable_choices(b, b$primary)
+      notice(if (!is.null(saved())) "A saved view is available for replay." else "")
+    }, priority = 100)
+    shiny::observeEvent(input[[group_id()]], {
+      value <- input[[group_id()]]
+      if (length(value) && all(value %in% group_values())) {
+        group_widget_ready(group_id())
+        state$groups <- available_groups()[match(value, group_values())]
+      } else if (!length(value) && identical(group_widget_ready(),group_id())) {
+        state$groups <- integer()
+      }
+    }, ignoreNULL = FALSE, ignoreInit = TRUE)
+    variable <- shiny::reactive({
+      b <- basis()
+      if (length(input$variable) && input$variable %in% b$variables) input$variable else b$primary
+    })
+    shiny::observeEvent(input$raw_labels, variable_choices(basis(), variable()), ignoreInit = TRUE)
+    measure <- shiny::reactive({
+      info <- dashboard_variable_metadata(shiny::req(committed()), variable())
+      list(label = if (isTRUE(input$raw_labels)) variable() else info$label %||% variable(), unit = metadata_display_unit(info$unit))
+    })
+    is_lux <- shiny::reactive(tolower(trimws(measure()$unit)) %in% c("lx", "lux"))
+    output$title <- shiny::renderText(if (!is.null(result()$basis) && is_lux()) "Explore light exposure" else "Explore recordings")
+    output$map_title <- shiny::renderText(paste(if (is_lux()) "Exposure" else measure()$label, "by date and clock time"))
+    shiny::observeEvent(is_lux(), {
+      light <- is_lux()
+      peak <- if (light) "When is light brightest?" else "When are values highest?"
+      shiny::updateSelectInput(session, "question", choices = stats::setNames(c("peak","spread"), c(peak,"When do days differ most?")),
+        selected = input$question %||% "peak")
+      shiny::updateCheckboxInput(session, "banded", label = if (light) "Use light-level bands" else "Use value bands")
+    })
+    obs <- shiny::reactive(visualization_observations(basis(), result()$slots, variable()))
+    bins <- shiny::reactive(visualization_bins(obs(), width()))
+    window <- shiny::reactive(input$window %||% "all")
+    window_cells <- shiny::reactive(visualization_group_window(bins(), groups(), window()))
+    scope_issue <- shiny::reactive({
+      if (!length(groups())) return("To see recordings, choose a display group or restore the view defaults.")
+      if (length(groups()) > 8L) return("Choose up to eight display groups.")
+      x <- window_cells()
+      if (!nrow(x)) return("This selection contains no recording dates. Choose another display group or date window.")
+      if (nrow(unique(x[c("group","date")])) > 160L) return("Choose fewer display groups or set Dates per group to the first or last three dates.")
+      NULL
+    })
+    output$scope_ok <- shiny::renderText(if (is.null(scope_issue())) "yes" else "no")
+    shiny::outputOptions(output,"scope_ok",suspendWhenHidden = FALSE)
+    cells <- shiny::reactive({
+      shiny::validate(shiny::need(is.null(scope_issue()), scope_issue() %||% "Choose a display group."))
+      dplyr::mutate(window_cells(), day_row = -dplyr::dense_rank(.data$date), .by = "group")
+    })
+    output$scope <- shiny::renderUI({
+      if (!is.null(scope_issue())) return(shiny::p(class = "vis-empty", role = "status", scope_issue()))
+      x <- cells()
+      n <- length(unique(x$group))
+      summary <- switch(mode(),
+        day = paste(focus()$label, comparison_label(), paste(scale(), "scale"), sep = " \u00b7 "),
+        coverage = paste("Full recording for", basis()$files[focus()$file]),
+        patterns = if (family() == "distribution") paste(n, "display groups \u00b7", range_label(), "on the selected dates") else
+          paste(focus()$label, if (family() == "gaps") "timestamp spacing and missing readings" else paste(scale(), "scale"), sep = " \u00b7 "),
+        sprintf("%d display %s \u00b7 %d dated rows \u00b7 %s", n, if (n == 1L) "group" else "groups",
+          nrow(unique(x[c("group","date")])), if (is_banded()) band_label() else paste(scale(), "scale")))
+      physical <- mode() %in% c("day", "coverage") || (mode() == "patterns" && family() != "distribution")
+      shiny::p(class = "vis-scope", id = ns("map_scope"), summary,
+        if (physical && !basis()$constant && length(groups()) < length(available_groups()))
+          "The navigator includes every local date in recordings that contribute to your selected groups.")
+    })
+    day_choices <- shiny::reactive({
+      slots <- shiny::req(result()$slots)
+      members <- sort(unique(slots$file[slots$group %in% groups()]))
+      x <- dplyr::distinct(slots[slots$file %in% members, , drop = FALSE], .data$file, .data$date)
+      if (!nrow(x)) return(data.frame(file = integer(), date = as.Date(character()), key = character(), label = character()))
+      x <- dplyr::reframe(x, date = seq(min(.data$date), max(.data$date), by = "day"), .by = "file")
+      x$key <- visualization_day_key(x$file, x$date)
+      x$label <- paste(basis()$files[x$file], format(x$date, "%d %b %Y"), sep = " \u00b7 ")
+      x
+    })
+    focus <- shiny::reactive({
+      days <- day_choices()
+      shiny::validate(shiny::need(nrow(days) > 0L, "Choose a display group with recordings."))
+      i <- match(state$day, days$key)[1L]
+      days[if (is.na(i)) 1L else i, , drop = FALSE]
+    })
+    shiny::observeEvent(day_choices(), {
+      d <- day_choices()
+      key <- if (length(state$day) && state$day %in% d$key) state$day else if (nrow(d)) d$key[1] else NULL
+      state$day <- key
+    })
+    peer_choices <- shiny::reactive({
+      d <- day_choices()
+      x <- d[d$key != focus()$key, , drop = FALSE]
+      x[order(x$file != focus()$file, abs(as.numeric(x$date - focus()$date)), x$date), , drop = FALSE]
+    })
+    shiny::observeEvent(peer_choices(), {
+      d <- peer_choices()
+      key <- if (length(state$peer) && state$peer %in% d$key) state$peer else utils::head(d$key,1)
+      state$peer <- key
+      shiny::updateSelectInput(session, "peer", choices = stats::setNames(d$key, d$label), selected = key)
+    })
+    shiny::observeEvent(input$peer, { if (input$peer %in% peer_choices()$key) state$peer <- input$peer })
+    start <- shiny::reactive(floor(state$clock / width()) * width())
+    range_mode <- shiny::reactive(input$range_mode %||% "cell")
+    clock_range <- shiny::reactive(visualization_clock_window(range_mode(), start(), width(), state$range_from, state$range_until))
+    range_label <- shiny::reactive(visualization_window_text(clock_range()))
+    sync_range <- function(w) {
+      bounds <- visualization_clock_window("custom", 0, w, state$range_from, state$range_until)
+      times <- seq(0, 86400, by = w)
+      choices <- stats::setNames(times, visualization_clock(times))
+      shiny::updateSelectInput(session, "range_from", choices = utils::head(choices, -1), selected = bounds[["start"]])
+      shiny::updateSelectInput(session, "range_until", choices = utils::tail(choices, -1), selected = bounds[["end"]])
+    }
+    shiny::observeEvent(width(), {
+      times <- seq(0, 86400 - width(), by = width())
+      label <- paste(visualization_clock(times), visualization_clock(times + width()), sep = "\u2013")
+      shiny::updateSelectInput(session, "clock", choices = stats::setNames(times, label), selected = start())
+      sync_range(width())
+    })
+    shiny::observeEvent(input$range_from, {
+      s <- suppressWarnings(as.numeric(input$range_from))
+      if (is.finite(s) && s >= 0 && s < 86400 && s %% width() == 0) state$range_from <- s
+    })
+    shiny::observeEvent(input$range_until, {
+      s <- suppressWarnings(as.numeric(input$range_until))
+      if (is.finite(s) && s > 0 && s <= 86400 && s %% width() == 0) state$range_until <- s
+    })
+    shiny::observeEvent(start(), shiny::updateSelectInput(session, "clock", selected = start()))
+    shiny::observeEvent(input$clock, {
+      s <- suppressWarnings(as.numeric(input$clock))
+      if (is.finite(s) && s >= 0 && s < 86400 && s %% width() == 0) state$clock <- s
+    }, priority = 10)
+    scale_choice <- shiny::reactive(visualization_scale_choice(input$scale))
+    scale <- shiny::reactive(switch(scale_choice(), auto = if (is_lux()) "symlog" else "linear", scale_choice()))
+    observed_range <- shiny::reactive({
+      values <- bins()$level
+      values <- values[is.finite(values)]
+      if (length(values)) range(values) else numeric()
+    })
+    output$has_levels <- shiny::renderText(if (length(observed_range())) "yes" else "no")
+    shiny::outputOptions(output, "has_levels", suspendWhenHidden = FALSE)
+    is_banded <- shiny::reactive(isTRUE(input$banded) && length(observed_range()) > 0L)
+    palette <- shiny::reactive(if (length(input$palette) && input$palette %in% c("D", "E", "A")) input$palette else "D")
+    layout <- shiny::reactive(if (length(input$layout) && input$layout %in% c("one","two")) input$layout else "auto")
+    full_extent <- shiny::reactive(identical(input$extent, "dataset"))
+    reading_limits <- shiny::reactive(visualization_limits(obs()$value, include_zero = is_lux()))
+    bands <- shiny::reactive(if (is_banded()) visualization_bands(is_lux(), observed_range(), palette()))
+    band_label <- shiny::reactive(if (is_lux()) "light-level bands" else "value bands")
+    signature <- shiny::reactive(substr(grouping_hash(list(basis()$display_reference, basis()$rule, basis()$zone, groups(), variable(), width(),
+      window(), scale(), is_banded(), palette(), layout(), full_extent())), 1, 16))
+    plot_width <- function(id) {
+      w <- session$clientData[[paste0("output_",ns(id),"_width")]]
+      if (length(w) && is.finite(w) && w > 0) w else 800
+    }
+    map_width <- shiny::reactive(plot_width("map"))
+    marked <- shiny::reactiveVal(NULL)
+    shiny::observe({
+      shiny::req(active(), mode() %in% c("day","coverage","patterns"), is.null(scope_issue()))
+      f <- focus()
+      marked(list(basis = basis()$display_reference, file = f$file, date = f$date, second = start()))
+    })
+    map_mark <- shiny::reactive({
+      m <- marked()
+      if (is.null(m) || !identical(m$basis,basis()$display_reference)) return(NULL)
+      bin <- floor(m$second / width()) * width()
+      x <- obs()
+      members <- unique(x$group[x$file == m$file & x$date == m$date & x$second >= bin & x$second < bin + width()])
+      selected <- cells()
+      selected[selected$group %in% members & selected$date == m$date & selected$bin == bin, , drop = FALSE]
+    })
+    map_height <- function() {
+      columns <- visualization_map_columns(map_width(), layout())
+      rows <- ceiling(max(1, length(groups())) / columns)
+      if (identical(input$size, "tall")) 228 * rows else 176 * rows
+    }
+    limits <- shiny::reactive(if (full_extent()) reading_limits() else visualization_limits(observed_range(), include_zero = is_lux()))
+    output$map <- shiny::renderPlot(visualization_map_plot(cells(), basis(), width(), scale(), bands(), signature(), measure()$unit,
+      limits(), map_width(), map_mark(), dark(), palette(), layout()),
+      height = map_height, res = 96, alt = shiny::reactive(paste(basis()$name, "dated heatmaps for", measure()$label,
+        "in", measure()$unit, "using", width()/60, "minute cells in", basis()$zone, "for", paste(basis()$group_names[groups()], collapse = ", "),
+        ". Use the guided interval buttons as a keyboard alternative.")))
+    output$map_key <- shiny::renderUI({
+      if (!length(observed_range())) return(shiny::p(class = "vis-colour-key vis-key-note",
+        "No observed values for this measurement. Grey marks incomplete intervals."))
+      key <- if (is_banded()) {
+        colours <- bands()$colours
+        shiny::div(class = "vis-bands", lapply(names(colours), function(b) visualization_swatch(b, colours[[b]])))
+      } else {
+        colours <- ggplot2::scale_fill_viridis_c(option = palette())$palette(seq(0, 1, length.out = 32))
+        ticks <- visualization_key_ticks(limits(), scale(), max(60, min(270, map_width())))
+        if (scale() == "symlog") {
+          marks <- visualization_symlog_marks(limits())
+          marks <- marks[!marks$value %in% ticks$value, , drop = FALSE]
+        }
+        shiny::div(class = if (any(ticks$lane == 2L)) "vis-gradient-wrap vis-two-lanes" else "vis-gradient-wrap",
+          shiny::div(class = "vis-gradient", style = paste0("background:linear-gradient(to right,", paste(colours, collapse = ","), ")")),
+          if (scale() == "symlog") lapply(seq_len(nrow(marks)), function(i) shiny::span(
+            class = if (marks$major[i]) "vis-tick-mark" else "vis-tick-mark vis-minor-mark", `aria-hidden` = "true",
+            style = sprintf("left:%.4f%%", 100*marks$position[i]),
+            title = paste(format(marks$value[i], trim = TRUE, big.mark = ",", scientific = FALSE), measure()$unit))),
+          lapply(seq_len(nrow(ticks)), function(i) {
+            n <- nchar(ticks$label[i])
+            css <- sprintf("width:%dch;left:clamp(0px,calc(%.4f%% - %gch),calc(100%% - %dch))", n, ticks$position[i]*100, n/2, n)
+            shiny::tagList(shiny::span(class = "vis-tick-mark", `aria-hidden` = "true", style = sprintf("left:%.4f%%", 100*ticks$position[i])),
+              shiny::span(class = if (ticks$lane[i] == 2L) "vis-tick vis-tick-lower" else "vis-tick", style = css, ticks$label[i]))
+          }))
+      }
+      shiny::div(class = "vis-colour-key",
+        shiny::tags$strong(paste0("Mean ", measure()$label, " (", measure()$unit, ")")), key,
+        shiny::span(class = "vis-key-note",
+          if (is_banded() && !is_lux()) "Bands use the range of interval means across this dataset.",
+          if (!is_banded() && scale() == "symlog") paste0(if (limits()[1] < 0) "Linear between \u22121 and 1 " else "Linear to 1 ", measure()$unit, ", then logarithmic."),
+          "Grey = incomplete. Blank = outside the group.",
+          if (any(is.na(cells()$expected))) "A plus marks uncertain timing.",
+          if (NROW(map_mark())) "Outline = inspected interval."))
+    })
+    go <- function(view) bslib::nav_select("view", selected = view, session = session)
+    set_day <- function(key) {
+      if (length(key) != 1L || !key %in% day_choices()$key) return(FALSE)
+      state$day <- key
+      TRUE
+    }
+    visualization_navigation_server(input, session, day_choices, focus, shiny::reactive(basis()$files), set_day)
+    set_clock <- function(value) {
+      s <- min(86400 - width(), max(0, floor(value / width()) * width()))
+      state$clock <- s
+      shiny::updateSelectInput(session, "clock", selected = s)
+    }
+    inspect <- function(group, date, bin) {
+      x <- obs()
+      eligible <- x$file[x$group %in% group & x$date == date & floor(x$second / width()) * width() == bin]
+      if (!length(eligible)) return()
+      file <- as.integer(names(sort(table(eligible), decreasing = TRUE))[1L])
+      if (set_day(visualization_day_key(file, date))) { set_clock(bin); go("day") }
+    }
+    shiny::observeEvent(input$map_click, {
+      hit <- input$map_click
+      key <- strsplit(as.character(hit$panelvar1 %||% ""), "/", fixed = TRUE)[[1]]
+      shiny::req(mode() == "map", length(key) == 2L, identical(key[1], signature()), is.finite(hit$x), is.finite(hit$y))
+      group <- as.integer(key[2])
+      dates <- cells()
+      date <- unique(dates$date[dates$group == group & dates$day_row == round(hit$y)])
+      if (length(date) == 1L) inspect(group, date, floor(hit$x / width()) * width())
+    })
+    guide <- shiny::reactive(visualization_guides(cells(), input$question %||% "peak"))
+    output$guide <- shiny::renderUI({
+      g <- guide()
+      if (!nrow(g)) return(shiny::p("No complete intervals are available for this comparison. Select a dated cell or open Day profile."))
+      spread <- identical(input$question, "spread")
+      shiny::tagList(shiny::p(class = "vis-prompt",
+        if (spread) "Find the clock interval with the largest difference between dates." else if (is_lux())
+          "Compare the brightest interval on a typical day." else "Find the highest readings on a typical day.",
+        "Select a row to see one contributing date."),
+        shiny::div(class = "vis-rank-head", shiny::span("Group"), shiny::span("Starts at"),
+          shiny::span(paste0(if (spread) "Range" else "Median", " (", measure()$unit, ")"))),
+        lapply(seq_len(nrow(g)), function(i) {
+          name <- basis()$group_names[g$group[i]]
+          time <- visualization_clock(g$bin[i])
+          value <- format_value(g$score[i])
+          shiny::actionButton(ns(paste0("pick", i)), class = "vis-rank-row",
+            label = shiny::tagList(shiny::tags$strong(visualization_group_label(name)), shiny::span(time),
+              shiny::span(value, visualization_icon("chevron-right"))),
+            `aria-label` = paste("Inspect", name, "at", time, "with", if (spread) "range" else "median", value, measure()$unit))
+        }),
+        shiny::tags$details(class = "vis-explain", shiny::tags$summary("How intervals are chosen"),
+          shiny::p(if (spread) "Each row uses the largest difference between complete date means at the same clock time. The link opens the higher date."
+            else "Each row uses the highest median of complete date means at the same clock time. The link opens a date closest to that median.")))
+    })
+    lapply(seq_len(8), function(i) shiny::observeEvent(input[[paste0("pick",i)]], {
+      g <- guide()
+      if (i <= nrow(g)) inspect(g$group[i], g$date[i], g$bin[i])
+    }, ignoreInit = TRUE))
+    shiny::observeEvent(input$coverage_link, go("coverage"))
+    shiny::observeEvent(input$day_link, go("day"))
+    shiny::observeEvent(input$map_link, go("map"))
+    shiny::observeEvent(input$coverage_to_map, go("map"))
+    shiny::observeEvent(input$restore, {
+      state$groups <- utils::head(available_groups(), 4L)
+      shiny::updateSelectizeInput(session, group_id(), selected = group_values()[match(state$groups,available_groups())])
+      values <- c(variable = basis()$primary, width = "3600", scale = "auto", window = "all", question = "peak",
+        extent = "auto", palette = "D", layout = "auto", size = "standard")
+      for (id in names(values)) shiny::updateSelectInput(session, id, selected = values[[id]])
+      shiny::updateCheckboxInput(session, "raw_labels", value = FALSE)
+      radios <- c(style = "area", compare = "recording", family = "timeline", temporal_style = "auto", range_mode = "cell")
+      for (id in names(radios)) shiny::updateRadioButtons(session, id, selected = radios[[id]])
+      shiny::updateCheckboxGroupInput(session, "layers", selected = character())
+      state$range_from <- 21600; state$range_until <- 36000
+      sync_range(3600)
+      for (kind in names(overlay_choices())) {
+        shiny::updateSelectInput(session, paste0(kind, "_column"), selected = utils::head(overlay_choices()[[kind]], 1))
+      }
+      shiny::updateCheckboxInput(session, "banded", value = FALSE)
+      state$clock <- 0L
+      state$day <- state$peer <- NULL
+      days <- day_choices()
+      if (nrow(days)) set_day(days$key[1])
+      marked(NULL)
+      go("map")
+    })
+    day <- shiny::reactive({
+      f <- focus()
+      x <- obs()
+      x[x$file == f$file & x$date == f$date, , drop = FALSE]
+    })
+    compare <- shiny::reactive(input$compare %||% "recording")
+    others <- shiny::reactive({
+      x <- obs()
+      f <- focus()
+      x$comparison_known <- x$regular
+      if (compare() == "recording") {
+        scope <- dplyr::semi_join(x[x$file == f$file,], dplyr::distinct(cells(), .data$group, .data$date), by = c("group","date"))
+        x <- x[x$date %in% scope$date, , drop = FALSE]
+      } else if (compare() == "all") {
+        x$bin <- floor(x$second / width()) * width()
+        x <- dplyr::mutate(x, comparison_known = all(.data$regular) && !anyNA(.data$group), .by = c("file","date","bin"))
+        dates <- dplyr::distinct(cells(), .data$group, .data$date)
+        x <- dplyr::semi_join(x, dates, by = c("group","date"))
+      }
+      use <- switch(compare(), recording = x$file == f$file & x$date != f$date,
+        all = x$group %in% groups() & !(x$file == f$file & x$date == f$date),
+        calendar = basis()$people[x$file] != basis()$people[f$file] & x$date == f$date,
+        date = visualization_day_key(x$file, x$date) %in% state$peer, none = rep(FALSE, nrow(x)))
+      x[use, , drop = FALSE]
+    })
+    ref <- shiny::reactive({
+      x <- others()
+      x$bin <- floor(x$second / width()) * width()
+      file_means <- dplyr::summarise(x, level = if (all(.data$comparison_known) && all(is.finite(.data$value))) mean(.data$value) else NA_real_,
+        .by = c("file","date","bin"))
+      per_file <- dplyr::summarise(dplyr::filter(file_means, is.finite(.data$level)),
+        level = stats::median(.data$level), dates = dplyr::n(), .by = c("file","bin"))
+      dplyr::summarise(per_file, level = stats::median(.data$level), recordings = dplyr::n(),
+        dates = sum(.data$dates), .by = "bin")
+    })
+    direct <- shiny::reactive({
+      x <- others()
+      if (compare() %in% c("calendar","date") && nrow(unique(x[c("file","date")])) == 1L) x
+    })
+    trace_key <- shiny::reactive(paste(signature(), focus()$key, compare(), paste(state$peer, collapse = ""), paste(overlay(), collapse = ","),
+      input$style %||% "area", sep = "/"))
+    output$day_title <- shiny::renderUI(shiny::tags$h2(paste(basis()$files[focus()$file], format(focus()$date, "%A, %d %B %Y"), sep = " \u00b7 ")))
+    output$plot_help <- shiny::renderUI({
+      style <- input$style %||% "area"
+      description <- if (compact_day()) compact_note else if (nrow(day()) && !all(day()$regular) && style %in% c("area","line"))
+        "Timing is irregular. Each point is one recorded observation." else switch(style,
+          area = "The filled area follows this recording down to zero and breaks at gaps.",
+          line = "The line joins consecutive observations and breaks at gaps.",
+          box = "Each box spans the middle 50% of readings in a clock interval. Its centre line is the median.",
+          tile = "Darker tiles contain more readings at that clock time and level.",
+          "Each point is one recorded observation.")
+      bslib::popover(shiny::tags$button(type = "button", class = "vis-help", `aria-label` = "About this plot",
+        visualization_icon("info-circle")), shiny::p(description,
+          if (compact_day() && !is.null(direct())) "Crosses mark the observed cell means for the comparison date."
+          else if (compare() != "none") "The dashed marks show the comparison wherever it has a reference value.",
+          "Click a time on the plot or use the Inspect interval menu to move the highlight."),
+        title = "About this plot", placement = "bottom")
+    })
+    compact_day <- shiny::reactive(nrow(day()) + NROW(direct()) > 65000L)
+    compact_note <- "For this dense day, each point is the mean of observed readings in one time cell. The interval statistics use the original readings."
+    output$trace <- shiny::renderPlot({
+      plot <- visualization_profile_plot(day(), ref(), start(), width(), input$style %||% "area",
+        scale(), paste0(measure()$label, " (", measure()$unit, ")"), trace_key(), direct(), dark(), day_layers(), compact_day())
+      if (full_extent()) plot <- plot + ggplot2::expand_limits(y = reading_limits())
+      plot
+    }, res = 96, alt = shiny::reactive(paste(focus()$label, measure()$label, "in", measure()$unit, "by local time in", basis()$zone,
+      "with", comparison_label(), "and the interval starting at", visualization_clock(start()), "highlighted.",
+      if (compact_day()) compact_note, overlay_description(day_layers()))))
+    shiny::observeEvent(input$trace_click, {
+      hit <- input$trace_click
+      shiny::req(mode() == "day", identical(hit$panelvar1, trace_key()), is.finite(hit$x))
+      set_clock(hit$x)
+    })
+    comparison_label <- shiny::reactive({
+      x <- direct()
+      if (!is.null(x)) return(paste(basis()$files[x$file[1L]], format(x$date[1L], "%d %b %Y"), sep = " \u00b7 "))
+      names(visualization_comparisons)[match(compare(), visualization_comparisons)]
+    })
+    output$trace_note <- shiny::renderUI(shiny::div(class = "vis-key",
+      visualization_swatch(focus()$label, kind = "vis-focus-mark"),
+      if (nrow(ref()) || !is.null(direct())) visualization_swatch(comparison_label(),
+        kind = if (compact_day() && !is.null(direct())) "vis-peer-point" else "vis-peer-mark"),
+      visualization_swatch("Inspected interval", kind = "vis-interval-mark"),
+      overlay_key(day_layers()),
+      if (compact_day()) shiny::p(class = "vis-detail", compact_note),
+      if (!any(is.finite(day()$value))) shiny::p("This date has no observed readings for the selected measurement.")))
+    format_value <- function(x) if (length(x) && is.finite(x)) format(signif(x,4), trim = TRUE, big.mark = ",") else "Unavailable"
+    output$readout <- shiny::renderUI({
+      within <- function(x) x[x$second >= start() & x$second < start() + width(), , drop = FALSE]
+      selected <- within(day())
+      own <- visualization_stats(selected)
+      peer <- visualization_stats(within(others()))
+      outside <- FALSE
+      if (!nrow(selected)) {
+        span <- coverage()
+        source <- obs()
+        source <- source[source$file == focus()$file, , drop = FALSE]
+        edge <- range(source$instant)
+        local <- visualization_local_clock(edge, basis()$zone)
+        outside <- (focus()$date == local$date[1] && start() + width() <= local$second[1]) ||
+          (focus()$date == local$date[2] && start() >= local$second[2] + if (span$regular) span$epoch else 0)
+        if (span$regular) own$expected <- 0L
+      }
+      row <- function(name, s) shiny::tags$tr(shiny::tags$th(scope = "row", name),
+        lapply(s[c("min","median","max")], function(v) shiny::tags$td(if (is.finite(v)) format_value(v) else
+          shiny::tags$abbr(title = "No observed readings in this interval", "N/A"))))
+      reference_note <- if (compare() != "none") {
+        if (!is.null(direct())) {
+          count <- if (is.finite(peer$expected)) sprintf("%d of %d expected readings",peer$n,peer$expected) else
+            sprintf("%d observed readings",peer$n)
+          if (peer$n) sprintf("%s averaged %s %s from %s.",comparison_label(),format_value(peer$mean),measure()$unit,count) else
+            paste(comparison_label(),"has no observed readings in this interval.")
+        } else {
+          summary <- ref()
+          value <- summary[summary$bin == start(), , drop = FALSE]
+          if (nrow(value)) sprintf("Dashed reference: %s %s from %d %s and %d complete %s.",
+            format_value(value$level),measure()$unit,value$recordings,if(value$recordings == 1) "recording" else "recordings",
+            value$dates,if(value$dates == 1) "day interval" else "day intervals") else
+            "No complete interval contributed to the dashed reference at this time."
+        }
+      }
+      shiny::tagList(shiny::p(class = "vis-intro", paste0(visualization_clock(start()), "\u2013", visualization_clock(start()+width()), " \u00b7 ", basis()$zone)),
+        shiny::div(class = "vis-reading", shiny::tags$small(paste("Mean", measure()$label)),
+          shiny::div(class = "vis-value", format_value(own$mean), if (is.finite(own$mean)) shiny::tags$small(measure()$unit))),
+        shiny::p(if (outside) "Outside file for this recording." else if (is.finite(own$expected)) sprintf("%d of %d expected readings observed.",own$n,own$expected) else
+          sprintf("%d readings observed. The expected count is unavailable.",own$n)),
+        shiny::div(class = "vis-table-wrap", shiny::tags$table(class = "vis-stat-table vis-interval-stats",
+          shiny::tags$caption(paste0("Observed readings (", measure()$unit, ")")),
+          shiny::tags$thead(shiny::tags$tr(lapply(c("Selection","Min","Median","Max"), shiny::tags$th))),
+          shiny::tags$tbody(row(shiny::tagList(basis()$files[focus()$file], shiny::tags$small(format(focus()$date,"%d %b"))), own),
+            if (compare() != "none") row(if (!is.null(direct())) shiny::tagList(basis()$files[direct()$file[1L]],
+              shiny::tags$small(format(direct()$date[1L], "%d %b"))) else comparison_label(), peer)))),
+        if (!is.null(reference_note)) shiny::p(class = "vis-reference", reference_note),
+        if (compare() != "none" && is.null(direct())) shiny::p(class = "vis-detail", sprintf("The table includes %d observed comparison readings.", peer$n)))
+    })
+    coverage <- shiny::reactive(visualization_coverage(obs(), focus()$file, basis()$zone))
+    coverage_key <- shiny::reactive(paste(signature(), focus()$file, sep = "/"))
+    output$coverage_title <- shiny::renderUI(shiny::tags$h2(paste(basis()$files[focus()$file], measure()$label, sep = " \u00b7 ")))
+    output$coverage <- shiny::renderPlot(visualization_coverage_plot(coverage(), focus()$date, coverage_key(), plot_width("coverage"), dark()),
+      height = function() max(250, min(900, 80 + 27 * nrow(coverage()$days))), res = 96,
+      alt = shiny::reactive(paste("Recording coverage for", focus()$label, ". Use the date selector to inspect a strip.")))
+    shiny::observeEvent(input$coverage_click, {
+      hit <- input$coverage_click
+      shiny::req(mode() == "coverage", identical(hit$panelvar1, coverage_key()), is.finite(hit$y))
+      dates <- rev(coverage()$days$date)
+      row <- round(hit$y)
+      if (row >= 1L && row <= length(dates)) set_day(visualization_day_key(focus()$file, dates[row]))
+    })
+    output$counts <- shiny::renderUI({
+      cov <- coverage()
+      d <- focus()$date
+      status <- c("Above zero","Measured zero","Below zero","Missing")
+      counts <- function(x) tabulate(match(x, status), length(status))
+      today <- counts(cov$states$state[cov$states$date == d]); total <- counts(cov$states$state)
+      outside <- (cov$days$hours - (cov$days$inside_end - cov$days$inside_start)) * 60
+      shiny::tagList(shiny::p(class = "vis-intro", if (cov$regular) paste("Estimated sampling interval:", cov$epoch, "seconds.") else
+          "Irregular or unknown sampling. In-file gaps have no reliable expected count."),
+        shiny::div(class = "vis-table-wrap", shiny::tags$table(class = "vis-stat-table vis-status",
+          shiny::tags$caption(paste("Selected day", focus()$label, sep = " \u00b7 ")),
+          shiny::tags$thead(shiny::tags$tr(lapply(c("Readings","Selected day","Recording"), shiny::tags$th))),
+          shiny::tags$tbody(lapply(seq_along(status), function(i) shiny::tags$tr(
+            shiny::tags$th(scope = "row", visualization_swatch(status[i],visualization_colour()[[status[i]]])),
+            shiny::tags$td(format(today[i], big.mark = ",")), shiny::tags$td(format(total[i], big.mark = ","))))),
+          shiny::tags$tfoot(shiny::tags$tr(
+            shiny::tags$th(scope = "row", visualization_swatch("Outside file",visualization_colour()[["Outside file"]])),
+            shiny::tags$td(paste(format_value(outside[cov$days$date == d]), "min")),
+            shiny::tags$td(paste(format_value(sum(outside)), "min")))))),
+        shiny::p(class = "vis-detail", "Counts cover the selected date and the whole recording. Outside-file time is shown in minutes."))
+    })
+    family <- shiny::reactive({
+      key <- input$family %||% "timeline"
+      if (key %in% visualization_families) key else "timeline"
+    })
+    overlay_choices <- shiny::reactive(visualization_overlay_choices(basis()$data))
+    overlay <- shiny::reactive({
+      active <- intersect(c("solar","state"), input$layers)
+      vapply(stats::setNames(active, active), function(kind) {
+        choices <- overlay_choices()[[kind]]
+        chosen <- input[[paste0(kind, "_column")]]
+        if (length(chosen) && chosen %in% choices) chosen else if (length(choices)) choices[[1L]] else paste0("missing_", kind)
+      }, character(1))
+    })
+    lapply(c("solar","state"), function(kind) {
+      id <- paste0(kind, "_column")
+      flag <- paste0("many_", kind)
+      output[[flag]] <- shiny::renderText(if (length(overlay_choices()[[kind]]) > 1L) "yes" else "no")
+      shiny::outputOptions(output, flag, suspendWhenHidden = FALSE)
+      shiny::observeEvent(overlay_choices(), {
+        choices <- overlay_choices()[[kind]]
+        selected <- input[[id]]
+        if (!length(selected) || !selected %in% choices) selected <- utils::head(choices, 1)
+        shiny::updateSelectInput(session, id, choices = choices, selected = selected)
+      })
+    })
+    layers_for <- function(x, clock_axis) {
+      keys <- as.list(overlay())
+      visualization_plot_overlays(x, basis(), keys$solar, keys$state, clock_axis)
+    }
+    day_layers <- shiny::reactive({
+      x <- day()
+      x$panel <- rep(trace_key(), nrow(x))
+      x$x <- x$second
+      layers_for(x, TRUE)
+    })
+    temporal_layers <- shiny::reactive(layers_for(pattern_panels(), family() == "double"))
+    overlay_description <- function(layers) {
+      keys <- as.list(overlay())
+      paste(c(if (!is.null(keys$solar)) {
+        if (keys$solar == "missing_solar") "To show night, add a photoperiod in Prepare with a documented location."
+        else paste(if (NROW(layers$night)) "Night uses prepared solar times." else "No night shading for these dates.",
+          visualization_overlay_source(committed(), keys$solar) %||% "")
+      }, if (!is.null(keys$state)) {
+        if (keys$state == "missing_state") "A recorded-state overlay needs a prepared state column with up to eight categories."
+        else if (!NROW(layers$states)) paste("No known values for", keys$state, "in this window.")
+        else paste("Recorded state from", paste0(keys$state, "."), "The band ends at \u22120.1 on the measurement axis.")
+      }), collapse = " ")
+    }
+    overlay_key <- function(layers) {
+      keys <- as.list(overlay())
+      shiny::tagList(if (NROW(layers$night)) visualization_swatch("Night", if (dark()) "#39494e" else "#dedede"),
+        lapply(sort(unique(layers$states$level)), function(level)
+          visualization_swatch(paste(keys$state, level, sep = " \u00b7 "), layers$palette[[level]])),
+        if (length(keys)) shiny::p(class = "vis-detail", overlay_description(layers)))
+    }
+    temporal_window <- shiny::reactive(visualization_temporal_window(obs(), focus()$file, focus()$date,
+      if (family() == "double") 4L else 7L, if (family() == "double") 2L else 1L))
+    pattern_rows <- shiny::reactive(temporal_window()$data)
+    temporal_style <- shiny::reactive(switch(input$temporal_style %||% "auto", area = "area", line = "line",
+      points = "points", if (is_lux()) "area" else "line"))
+    pattern_signature <- shiny::reactive(substr(grouping_hash(list(signature(), family(), focus()$key, start(),
+      if (family() == "distribution") clock_range(), overlay(), temporal_style())), 1, 16))
+    pattern_panels <- shiny::reactive(visualization_pattern_panels(pattern_rows(), family() == "double", pattern_signature()))
+    distribution <- shiny::reactive({
+      bounds <- clock_range()
+      duration <- bounds[["end"]] - bounds[["start"]]
+      if (duration < 0) duration <- duration + 86400
+      visualization_distributions(obs(), cells(), bounds[["start"]], duration)
+    })
+    distribution_dates <- shiny::reactive({
+      dates <- unique(cells()[c("group","date")])
+      span <- paste(format(range(dates$date), "%d %b %Y"), collapse = " to ")
+      window_label <- switch(window(), first = "first three dates per group", last = "last three dates per group", "all dates per group")
+      sprintf("%d group-date combinations from %s (%s)", nrow(dates), span, window_label)
+    })
+    gaps <- shiny::reactive(visualization_gaps(pattern_rows(), basis()$data))
+    pattern_issue <- shiny::reactive({
+      if (family() == "distribution") {
+        if (diff(clock_range()) == 0) return("Choose different start and end times, or select Whole day to include all times.")
+        if (!sum(distribution()$n)) return("No readings in this clock interval for the selected groups and dates. Choose another interval or measurement.")
+        return(NULL)
+      }
+      x <- pattern_rows()
+      if (!nrow(x)) return("This date window has no retained timestamps. Choose another recording date.")
+      if (nrow(x) > 65000L) return("This window exceeds 65,000 sampling slots. Open Day profile for the selected date, or choose Distributions to compare groups.")
+      if (family() == "double" && min(x$date) == max(x$date)) return("A double plot needs two consecutive local dates. Choose Multi-day timeline to see this date.")
+      if (family() != "gaps" && !any(is.finite(x$value))) return("This measurement has no observed readings in this recording window. Gaps and timing shows the retained timestamps.")
+      NULL
+    })
+    pattern_label <- shiny::reactive(names(visualization_families)[match(family(), visualization_families)])
+    output$pattern_title <- shiny::renderUI(shiny::tags$h2(if (family() == "distribution")
+      paste(measure()$label, "by display group") else paste(basis()$files[focus()$file], pattern_label(), sep = " \u00b7 ")))
+    output$pattern_heading <- shiny::renderText(switch(family(), timeline = "Across these dates", double = "Across midnight",
+      distribution = "Compare distributions", gaps = "Inspect recording gaps"))
+    output$pattern_intro <- shiny::renderUI({
+      explanation <- switch(family(), timeline = "Follow the recording across local dates. Select a time to inspect its interval.",
+        double = "Each row pairs consecutive dates. Follow the trace through the violet midnight line. Select either half to inspect its date.",
+        distribution = if (clock_range()[["end"]] < clock_range()[["start"]])
+          "Each displayed date contributes its late and early clock hours. Select a box to inspect a contributing recording."
+          else "Compare observed readings within the chosen clock window on each displayed date. Select a box to inspect a contributing recording.",
+        gaps = "Each point shows the seconds since the previous retained timestamp. Select a time to inspect it.")
+      shiny::p(class = "vis-intro", explanation,
+        if (family() != "distribution" && temporal_window()$shortened && nrow(pattern_rows()) <= 65000L)
+          "The plot uses a shorter window around the selected date to keep individual readings visible.")
+    })
+    output$pattern_plot <- shiny::renderPlot({
+      shiny::req(mode() == "patterns")
+      issue <- pattern_issue()
+      shiny::validate(shiny::need(is.null(issue), issue %||% ""))
+      key <- pattern_signature(); pixels <- plot_width("pattern_plot")
+      label <- paste0(measure()$label, " (", measure()$unit, ")")
+      plot <- switch(family(),
+        distribution = visualization_distribution_plot(distribution(), basis()$group_names, scale(), label, key, dark(), pixels),
+        gaps = visualization_gap_plot(gaps(), pattern_rows(), key, basis()$zone, dark(), pixels, focus()$date, start(), width()),
+        visualization_temporal_plot(pattern_panels(), basis(), temporal_layers(), focus()$date, start(), width(), scale(), label,
+          family() == "double", dark(), pixels, temporal_style()))
+      if (full_extent() && family() != "gaps") plot <- plot + ggplot2::expand_limits(y = reading_limits())
+      plot
+    }, res = 96, alt = shiny::reactive({
+      if (!is.null(pattern_issue())) return(pattern_issue())
+      clock <- paste(visualization_clock(start()), visualization_clock(start() + width()), sep = "\u2013")
+      if (family() == "distribution") return(paste0("Distributions of ", measure()$label, " (", measure()$unit,
+        ") for ", length(groups()), " display groups (", paste(basis()$group_names[groups()], collapse = ", "),
+        "). Clock interval ", range_label(), " in ", basis()$zone, ", across ", distribution_dates(), "."))
+      x <- pattern_rows()
+      dates <- if (nrow(x)) paste(format(range(x$date), "%d %b %Y"), collapse = " to ") else "no retained dates"
+      paste(pattern_label(), "for", basis()$files[focus()$file], "from", dates, "in", basis()$zone,
+        if (family() == "gaps") "showing timestamp spacing in seconds and missing readings."
+        else paste("showing", measure()$label, "in", measure()$unit, overlay_description(temporal_layers())),
+        "Selected", format(focus()$date, "%A"), focus()$label, clock)
+    }))
+    output$pattern_key <- shiny::renderUI({
+      if (!is.null(pattern_issue())) return(NULL)
+      if (family() == "distribution") return(shiny::p(class = "vis-detail", "Box = middle 50% \u00b7 Centre line = median \u00b7 Whiskers = minimum and maximum."))
+      if (family() == "gaps") return(shiny::div(class = "vis-key", visualization_swatch("Timestamp spacing", kind = "vis-focus-mark"),
+        if (gaps()$regular) visualization_swatch("Expected spacing", kind = "vis-midnight-mark"),
+        if (nrow(gaps()$missing)) visualization_swatch("\u00d7 Missing reading at baseline", "#ad5319"),
+        visualization_swatch("Inspected interval", kind = "vis-interval-mark")))
+      shiny::div(class = "vis-key", visualization_swatch(basis()$files[focus()$file], kind = "vis-focus-mark"),
+        visualization_swatch("Inspected interval", kind = "vis-interval-mark"),
+        if (family() == "double") visualization_swatch("Midnight", kind = "vis-midnight-mark"),
+        overlay_key(temporal_layers()))
+    })
+    inspect_pattern_day <- function(file, date, second) {
+      if (set_day(visualization_day_key(file, date))) { set_clock(second); go("day") }
+    }
+    open_distribution <- function(i) {
+      d <- distribution()
+      if (i >= 1L && i <= nrow(d) && d$n[i] > 0) inspect_pattern_day(d$file[i], d$date[i], d$second[i])
+    }
+    shiny::observeEvent(input$pattern_click, {
+      h <- input$pattern_click
+      shiny::req(mode() == "patterns", is.null(pattern_issue()), is.finite(h$x))
+      parts <- strsplit(h$panelvar1 %||% "", "|", fixed = TRUE)[[1]]
+      shiny::req(length(parts) >= 1L, identical(parts[1], pattern_signature()))
+      if (family() == "distribution") { open_distribution(round(h$x)); return() }
+      if (family() == "double") {
+        shiny::req(length(parts) == 2L, h$panelvar1 %in% unique(pattern_panels()$panel), h$x >= 0, h$x < 172800)
+        date <- as.Date(parts[2]) + floor(h$x / 86400); second <- h$x %% 86400
+      } else {
+        clock <- visualization_local_clock(as.POSIXct(h$x, origin = "1970-01-01", tz = basis()$zone), basis()$zone)
+        date <- clock$date; second <- clock$second
+      }
+      shiny::req(date >= min(pattern_rows()$date), date <= max(pattern_rows()$date))
+      if (set_day(visualization_day_key(focus()$file, date))) set_clock(second)
+    })
+    lapply(seq_len(8), function(i) shiny::observeEvent(input[[paste0("pattern_pick", i)]], {
+      shiny::req(mode() == "patterns", is.null(pattern_issue()))
+      if (family() == "distribution") open_distribution(i)
+      if (family() == "gaps" && i <= nrow(gaps()$runs)) {
+        r <- gaps()$runs[i,]
+        inspect_pattern_day(focus()$file, r$date, r$second)
+      }
+    }, ignoreInit = TRUE))
+    output$pattern_readout <- shiny::renderUI({
+      issue <- pattern_issue()
+      if (!is.null(issue)) return(shiny::p(class = "vis-intro", issue))
+      time <- paste(visualization_clock(start()), visualization_clock(start() + width()), sep = "\u2013")
+      if (family() == "distribution") {
+        d <- distribution()
+        return(shiny::tagList(shiny::p(class = "vis-intro", paste(range_label(), "local time \u00b7", measure()$unit)),
+          shiny::p("Each observed reading counts once. Select a group to open the date whose median is closest to the group median."),
+          shiny::div(class = "vis-rank-head", shiny::span("Group"), shiny::span("Readings"), shiny::span("Median")),
+          lapply(seq_len(nrow(d)), function(i) {
+            row <- shiny::tagList(shiny::tags$strong(visualization_group_label(basis()$group_names[d$group[i]])), shiny::span(format(d$n[i], big.mark = ",")),
+              shiny::span(if (d$n[i]) format_value(d$midpoint[i]) else "N/A"))
+            if (d$n[i]) shiny::actionButton(ns(paste0("pattern_pick",i)), row, class = "vis-rank-row")
+            else shiny::div(class = "vis-rank-head", row)
+          })))
+      }
+      x <- pattern_rows()
+      dates <- range(x$date)
+      period <- paste(format(dates, "%a %d %b %Y"), collapse = " to ")
+      selected <- shiny::p(class = "vis-detail", paste("Selected", basis()$files[focus()$file],
+        format(focus()$date, "%a %d %b %Y"), time, sep = " \u00b7 "))
+      if (family() == "gaps") {
+        g <- gaps()
+        spacing <- g$timing$spacing[is.finite(g$timing$spacing)]
+        return(shiny::tagList(shiny::p(class = "vis-intro", period),
+          shiny::div(class = "vis-reading", shiny::tags$small("Missing readings"),
+            shiny::div(class = "vis-value", format(nrow(g$missing), big.mark = ","))),
+          shiny::p(if (g$regular) sprintf("Expected spacing is %s seconds.", format_value(g$epoch)) else
+            "Timing is irregular or unknown. Only missing values at retained timestamps can be counted."),
+          if (length(spacing)) shiny::p(paste("The longest observed spacing was", format_value(max(spacing)), "seconds.")),
+          if (nrow(g$runs)) shiny::tagList(shiny::p(class = "vis-detail", "Open a gap at its first missing reading. Up to five are shown, longest first."),
+            lapply(seq_len(min(5L,nrow(g$runs))), function(i) shiny::actionButton(ns(paste0("pattern_pick",i)),
+              shiny::tagList(shiny::strong(format(g$runs$date[i], "%d %b")), shiny::span(visualization_clock(g$runs$second[i])),
+                shiny::span(paste(g$runs$n[i], "missing"))), class = "vis-rank-row"))),
+          selected))
+      }
+      s <- visualization_stats(day()[day()$second >= start() & day()$second < start() + width(), , drop = FALSE])
+      shiny::tagList(shiny::p(class = "vis-intro", period), selected,
+        shiny::div(class = "vis-reading", shiny::tags$small(paste("Mean", measure()$label, "in this interval")),
+          shiny::div(class = "vis-value", if (s$n) format_value(s$mean) else "N/A", " ", shiny::tags$small(measure()$unit))),
+        shiny::p(if (is.finite(s$expected)) sprintf("%d of %d expected readings observed.", s$n, s$expected) else paste(s$n, "observed readings.")),
+        if (family() == "double") shiny::p(class = "vis-detail", "The second date repeats at the start of the next row. Both appearances refer to the same readings."),
+        if (!all(x$regular)) shiny::p(class = "vis-detail", "Timing is uncertain. Individual timestamps are shown as points."))
+    })
+    shiny::observeEvent(input$pattern_day, go("day"))
+    shiny::observeEvent(input$pattern_coverage, go("coverage"))
+    shiny::observeEvent(input$pattern_map, go("map"))
+    settings <- shiny::reactive({
+      b <- basis(); f <- focus()
+      list(version = 2L, dataset = b$id, dataset_name = b$name, revision = b$revision,
+        prepared = b$binding$prepared_checksum, recipe = b$binding$recipe, display_reference = b$display_reference,
+        grouping_mode = b$rule, keys = as.list(b$keys), timezone = b$zone, variable = variable(), unit = measure()$unit,
+        cadence_seconds = if (all(day()$regular) && nrow(day())) day()$epoch[1L] else NA_real_,
+        display_groups = as.list(b$group_names[groups()]), file = b$files[f$file], date = as.character(f$date),
+        view = mode(), bin_seconds = width(), start_seconds = start(), scale = scale(), scale_choice = scale_choice(),
+        rendered_label = measure()$label, raw_labels = isTRUE(input$raw_labels),
+        extent = input$extent %||% "auto", reading_limits = if (full_extent()) reading_limits(),
+        palette = palette(), layout = layout(), size = input$size %||% "standard",
+        renderer = "static ggplot", day_resolution = if (mode() == "day" && compact_day()) "observed cell means" else "native",
+        bands = is_banded(), band_labels = if (is_banded()) as.list(names(bands()$colours)),
+        fill_limits = if (mode() == "map" && length(observed_range())) limits(),
+        date_window = window(), question = input$question %||% "peak", geometry = input$style %||% "area", comparison = compare(),
+        pattern = family(), overlays = as.list(overlay()), distribution_window = range_mode(),
+        distribution_clock = as.list(clock_range()), custom_from = state$range_from, custom_until = state$range_until,
+        temporal_style_choice = input$temporal_style %||% "auto",
+        temporal_geometry = if (mode() == "patterns" && family() %in% c("timeline","double")) temporal_style(),
+        pattern_scope = if (mode() == "patterns" && family() != "distribution" && nrow(pattern_rows())) as.character(range(pattern_rows()$date)),
+        pattern_statistic = if (mode() == "patterns") switch(family(), gaps = "Elapsed seconds between retained timestamps",
+          distribution = "Equal weight per finite reading in the selected clock interval. Type 7 quartiles, minimum and maximum.",
+          "Individual prepared readings at their original timestamps"),
+        peer = if (length(state$peer)) day_choices()$label[match(state$peer,day_choices()$key)] else NULL)
+    })
+    output$spec <- shiny::renderText(jsonlite::toJSON(settings(), auto_unbox = TRUE, pretty = TRUE, null = "null"))
+    output$settings_note <- shiny::renderUI({
+      if (mode() == "coverage") return(shiny::p(paste("Coverage for", basis()$files[focus()$file], "uses the first and last retained timestamps.",
+        "Each row is one local calendar date in", basis()$zone, "and reports the selected day alongside the whole recording.")))
+      if (mode() == "day") return(shiny::p(paste("The profile shows", measure()$label, "from", variable(),
+        "in", measure()$unit, "for", focus()$label, "in", basis()$zone, "."),
+        if (compact_day()) compact_note else "The interval table uses finite original observations.",
+        "Aggregated references use medians of complete recording intervals."))
+      if (mode() == "patterns") {
+        if (!is.null(pattern_issue())) return(shiny::p(pattern_issue()))
+        if (family() == "distribution") return(shiny::p(sprintf("Each finite %s reading counts once in the %s local window across %s, in %s. The start is included and the end is excluded. The box spans the 25th to 75th percentiles in measurement units, the line marks the median, and the whiskers reach the minimum and maximum.",
+          measure()$label, range_label(), distribution_dates(), basis()$zone)))
+        x <- pattern_rows()
+        if (!nrow(x)) return(shiny::p("There are no retained timestamps in this window."))
+        dates <- paste(format(range(x$date), "%d %b %Y"), collapse = " to ")
+        return(shiny::p(paste0(basis()$files[focus()$file], ", ", dates, " in ", basis()$zone, "."),
+          switch(family(), gaps = "Points show elapsed seconds between consecutive retained timestamps. A regular schedule identifies missing readings inside the file. With irregular timing, only missing values at actual timestamps are counted.",
+            double = "Each row uses two consecutive local dates. Adjacent rows repeat the shared date. The trace uses individual prepared readings and breaks at gaps and changes of local clock offset.",
+            "The timeline follows individual prepared readings on an elapsed-time axis. Its ticks use the displayed timezone. The trace breaks at gaps."),
+          if (family() != "gaps") overlay_description(temporal_layers())))
+      }
+      shiny::p("The map averages readings within each recording, then weights recording means equally.",
+      if (length(observed_range())) sprintf("The colour range across this dataset is %s %s.",
+        paste(vapply(limits(), format_value, character(1)), collapse = " to "), measure()$unit) else "This measurement has no observed interval means.",
+      "Local intervals include their start. Repeated clock hours share a cell. Dashed summaries use the median of each recording\u2019s complete interval means across dates, then the median across recordings.")
+    })
+    shiny::observeEvent(input$save, { saved(settings()); notice("View saved in this session.") })
+    shiny::observeEvent(input$replay, {
+      s <- saved(); b <- basis()
+      if (is.null(s)) { notice("Save a view first."); return() }
+      if (s$dataset != b$id || s$grouping_mode != b$rule || s$timezone != b$zone || s$display_reference != b$display_reference ||
+          s$prepared != b$binding$prepared_checksum || s$revision != b$revision ||
+          !identical(s$unit, metadata_display_unit(dashboard_variable_metadata(committed(), s$variable)$unit))) {
+        notice(paste("Saved for", s$dataset_name, "on its earlier prepared data and grouping. Return to that basis or save the current view.")); return()
+      }
+      g <- match(unlist(s$display_groups), b$group_names)
+      state$groups <- g; state$clock <- s$start_seconds
+      shiny::updateSelectizeInput(session, group_id(), selected = paste0(b$display_reference, "/", g))
+      for (key in c("variable","question")) shiny::updateSelectInput(session, key, selected = s[[key]])
+      shiny::updateSelectInput(session, "scale", selected = visualization_scale_choice(s$scale_choice %||% s$scale))
+      for (key in c("extent","palette","layout","size")) {
+        fallback <- c(extent = "auto", palette = "D", layout = "auto", size = "standard")
+        shiny::updateSelectInput(session, key, selected = s[[key]] %||% fallback[[key]])
+      }
+      shiny::updateCheckboxInput(session, "raw_labels", value = isTRUE(s$raw_labels))
+      shiny::updateSelectInput(session, "window", selected = s$date_window)
+      shiny::updateSelectInput(session, "width", selected = s$bin_seconds)
+      shiny::updateRadioButtons(session, "style", selected = s$geometry)
+      shiny::updateRadioButtons(session, "compare", selected = s$comparison)
+      shiny::updateCheckboxInput(session, "banded", value = s$bands)
+      shiny::updateRadioButtons(session, "family", selected = s$pattern %||% "timeline")
+      shiny::updateRadioButtons(session, "range_mode", selected = s$distribution_window %||% "cell")
+      state$range_from <- s$custom_from %||% 21600
+      state$range_until <- s$custom_until %||% 36000
+      sync_range(s$bin_seconds)
+      shiny::updateCheckboxGroupInput(session, "layers", selected = names(s$overlays) %||% character())
+      for (kind in names(s$overlays)) shiny::updateSelectInput(session, paste0(kind, "_column"), selected = s$overlays[[kind]])
+      shiny::updateRadioButtons(session, "temporal_style", selected = s$temporal_style_choice %||% "auto")
+      set_day(visualization_day_key(match(s$file, b$files), s$date))
+      if (length(s$peer)) {
+        d <- day_choices(); state$peer <- d$key[match(s$peer,d$label)]
+        shiny::updateSelectInput(session, "peer", selected = state$peer)
+      }
+      shiny::updateSelectInput(session, "clock", selected = s$start_seconds)
+      go(s$view); notice("Replayed on the matching prepared data and applied grouping.")
+    })
+    output$save_note <- shiny::renderText(notice())
+    list(basis = basis, settings = settings, saved = saved, resync_source = sync_source)
+  })
+}
+
+visualize_app <- function(record = NULL) {
+  ui <- lightlogweb_page(bslib::page_fluid(theme = lightlogweb_theme(), lightlogweb_head(), visualize_ui("visualize")))
+  shiny::shinyApp(ui, function(input, output, session) {
+    visualize_server("visualize", shiny::reactive(record), shiny::reactive(TRUE),
+      on_prepare = function() shiny::showNotification("Open Prepare in the full app."),
+      on_group = function() shiny::showNotification("Open Group in the full app."))
+  })
+}

@@ -1,0 +1,15 @@
+{
+  "milestone": 10,
+  "slice": 1,
+  "status": "ready_for_independent_visible_review",
+  "build_id": "m10-s1-3edf433ee1dc",
+  "source_sha256": "3edf433ee1dca9a36bde4dde03e36ffdded7882b28d09c28e5a63a9dc55771d0",
+  "url": "http://127.0.0.1:7540",
+  "brief": "dev/workbench-vision/README.md",
+  "source": "dev/workbench-vision/app.R",
+  "fixture": "dev/fixtures/melidos-iztech-light-glasses-1minute.rds",
+  "fixture_sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+  "participants": ["IZTECH_S001", "IZTECH_S002", "IZTECH_S003", "IZTECH_S004"],
+  "reviewer_chat": "01a2329b-68cd-7f72-a657-2d28ba0d9f4d",
+  "restart": "Rscript --vanilla dev/workbench-vision/app.R"
+}

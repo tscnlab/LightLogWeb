@@ -1,6 +1,6 @@
 # LightLogWeb full implementation plan
 
-Last updated: 2026-11-17
+Last updated: 2026-12-03
 
 This is the governing implementation plan for LightLogWeb. It is tracked in
 version control but excluded from package builds by the exact
@@ -2348,13 +2348,21 @@ strip, Show groups spacing, and measured participant/day performance correction.
 
 ### Milestone 10 — Visualization workbench
 
+Closed on 3 December 2026. Johannes accepted Slice 4 and the four-slice
+milestone on the independently reviewed build `m10-final-f09ae87dc7ec`.
+The main app’s Visualize tab uses the selected dataset, its committed Prepare
+revision and its applied Group settings. Users can move from an exposure map
+to a day profile, check recording coverage and compare distributions or
+multi-day patterns with the same selection.
+[Milestone closeout and verification](dev/workbench-final/README.md)
+
 1. Use a registry for 24-hour/day plots, multi-day timelines, double plots,
    heatmaps, overview/availability, gap/irregularity plots, distributions,
    participant comparisons, and photoperiod/state overlays.
 2. Share variable, participant, window, grouping, faceting, dimensions, labels,
    palette, scale, limits, and timezone controls.
-3. Default light displays to a documented symlog-friendly scale while keeping
-   linear and zero-aware log alternatives.
+3. Default measurements in lux to LightLogR symlog and other measurements to
+   linear. Offer either scale explicitly.
 4. Prefer reliable static ggplot/LightLogR output. Allow Plotly only below
    tested row/trace limits and explain fallbacks.
 5. Store reproducible plot specifications.
@@ -2362,6 +2370,58 @@ strip, Show groups spacing, and measured participant/day performance correction.
 
 Acceptance gate: every plot has a useful empty state, size guard, reproducible
 specification, and legible small/large defaults.
+
+On 2 December 2026 Johannes closed Slice 2 on the independently reviewed
+build `m10-prepared-81e8eb5eb9fb` and authorized Slice 3. The accepted
+workbench uses the active prepared revision and display grouping. The visual
+style and selection interactions carry into the remaining plot families.
+[Slice 2 handoff](dev/workbench-prepared/README.md)
+
+The independent reviewer accepted the timeline, consecutive-date double plots,
+group distributions, gap inspection and prepared overlays on 2 December 2026
+on `m10-patterns-011d3e5f4813`. The 3 December revision
+`m10-patterns-3802db6106c5` adds clock ranges for distributions, plot symbol
+controls, weekday dates and independent photoperiod and recorded-state layers
+on day and multi-day views. The independent reviewer accepted the revised build
+on 3 December, including the 320-pixel paired-date heading. The follow-up
+showcase `m10-patterns-d2715fb981a3` adds a second S004 example with two
+switchable state columns derived from measured light and temperature.
+The reviewer confirmed the selection and photoperiod persisted across all
+three temporal views and accepted this build on 3 December.
+Johannes accepted `m10-patterns-d2715fb981a3` on 3 December 2026,
+closed Slice 3 and authorized Slice 4, the final workbench integration.
+[Slice 3 handoff](dev/workbench-patterns/README.md)
+
+Johannes requested two end-of-milestone interaction checks on 3 December 2026.
+In Slice 4, review the controls together across all four views so a user can
+find the common adjustments and the options specific to the current plot.
+Add a recording and date navigator based on Dashboard. Its previous and next
+controls should show when either end has been reached. The local-date menu
+shows the weekday and lets the user jump directly to another date.
+Verify both tasks on a narrow screen and by keyboard with the applied grouping.
+
+Slice 4 brings these controls into the main Visualize tab. The map and
+distributions operate on the selected groups. The day, coverage and temporal
+plots share a recording and local-date navigator. The acceptance route
+includes the 151,200-row IZTECH source, the five-minute gap and irregular
+examples, an empty group selection and dense-day rendering. The handoff
+records the frozen build, timings and gate. The independent reviewer accepted
+`m10-final-62bc75b97c97` on 3 December 2026. R36, R37 and R38 are closed.
+At Johannes’s request, the revised Slice 4 showcase puts group selection,
+clock windows, comparisons, geometry and overlays directly in their working
+views. The Appearance popover holds presentation settings. Test the group
+boxplots by moving from a whole day to a custom morning window and opening a
+contributing profile. On 3 December 2026 the independent reviewer accepted
+`m10-final-b2dcf8444e69`. Their desktop and phone checks confirmed that the
+date filter stays in place across the map, day profile and distributions,
+and that shared controls keep their positions between Day profile and Timeline
+(R39). In the next owner review Johannes asked to remove the calendar grid.
+The recording and local-date menus, with their previous and next buttons,
+now sit beside the active plot controls on wide screens. On narrower screens
+the same controls wrap in reading order. The independent reviewer accepted
+`m10-final-f09ae87dc7ec` after confirming the compact desktop row and the phone
+layout, and closed R40. Johannes accepted this build for milestone closeout.
+[Slice 4 handoff](dev/workbench-final/README.md)
 
 ### Milestone 11 — Summary interface
 
