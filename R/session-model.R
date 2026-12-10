@@ -1274,6 +1274,25 @@ new_session_store <- function(profile, initialize_record = identity) {
     updated
   }
 
+  set_daily_coverage <- function(minimum, expected_id, expected_revision) {
+    current <- shiny::isolate(model_value())
+    record <- current$datasets[[current$selected_dataset_id]]
+    if (is.null(record) || !identical(record$id, expected_id) || !identical(record$revision, expected_revision))
+      abort_llw("The active dataset changed. Review its coverage setting and apply again.", "validation")
+    previous <- summary_coverage_minimum(record)
+    value <- summary_validate_coverage(minimum)
+    if (identical(previous, value)) return(invisible(record))
+    record$analysis_settings$daily_coverage_percent <- value
+    if (!is.null(record$draft)) {
+      record$draft$values$analysis_settings$daily_coverage_percent <- value
+      if (!is.null(record$draft$preview))
+        record$draft$preview$values$analysis_settings$daily_coverage_percent <- value
+    }
+    current$datasets[[record$id]] <- record
+    set_model(current)
+    invisible(record)
+  }
+
   list(
     model = model,
     datasets = datasets,
@@ -1291,6 +1310,7 @@ new_session_store <- function(profile, initialize_record = identity) {
     apply_overlay = apply_overlay,
     stage_preparation = stage_preparation,
     commit_preparation = commit_preparation,
+    set_daily_coverage = set_daily_coverage,
     commit_plot_grouping = commit_plot_grouping
   )
 }

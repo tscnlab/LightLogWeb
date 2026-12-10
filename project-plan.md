@@ -163,6 +163,10 @@ old dependency choices are not inherited by default.
 
 ### 2.6 Interaction and delivery
 
+- Open each new LightLogWeb milestone programming chat with the instruction:
+  “Use `$develop-shiny-apps` from the start, including for the runnable vision
+  slice”. Include the server cleanup rule below in the brief. The separate
+  UX reviewer uses `$review-shiny-ux`.
 - Use guided defaults with progressively disclosed advanced arguments.
 - Use plain language in interface labels, guidance, warnings, errors, reports,
   and documentation whenever this does not reduce scientific precision. Keep
@@ -172,9 +176,11 @@ old dependency choices are not inherited by default.
   consequential work is committed.
 - Every reduction, aggregation, exclusion, or sample shown as a preview is
   labelled.
-- Every feature milestone ends with automated tests, a build-ignored internal
-  module showcase, browser inspection, and owner acceptance before the next
-  milestone starts.
+- Include the [final styling and workflow slice](#29-final-slice-styling-and-workflow)
+  in every milestone brief and slice count. Close the milestone only after
+  automated tests, a build-ignored internal showcase, browser inspection,
+  independent review and owner acceptance of the final experience. Finish
+  this review before starting the next milestone.
 - Owner direction, reaffirmed 2026-11-23: every owner handover must first pass a
   review loop with a separate, independent review task. This includes initial
   showcases, small revisions, layout changes and rapid refinement iterations.
@@ -188,6 +194,24 @@ old dependency choices are not inherited by default.
   findings with the handover. A change after acceptance requires a proportional
   re-review before handover. Independent acceptance does not replace the owner's
   acceptance or authorize the next slice.
+
+**Shiny server cleanup throughout every milestone**
+
+- The programmer owns the Shiny instances they start. Record each build,
+  process ID, port, purpose and restart command. Keep only the instances
+  needed for active development, tests, independent review or owner feedback.
+- Stop each instance as soon as its purpose ends. Check after tests, when a
+  build is replaced, at each handover, on pause and at closeout. Keep the
+  frozen files and restart instructions. Run two builds side by side only
+  while someone needs the comparison.
+- When the reviewer finishes with a build, they release their review-only
+  sessions and tell the programmer. Keep a build available while the owner
+  is trying it. If use is unclear, confirm before stopping it.
+- Verify ownership from the launch record, working directory and command
+  line. Shut down gracefully and confirm the listener and its dedicated
+  workers have exited. Leave shared workers, unrelated processes and
+  uncertain cases alone. At handover, name any remaining ports and why
+  they are still needed.
 
 ### 2.7 Vision-first delivery from Milestone 9
 
@@ -270,7 +294,8 @@ The vision slice contains three connected deliverables:
 3. **An implementation-slice map.** Derive the remaining slices from that
    overall journey. For each slice, name the useful outcome, dependencies,
    important risks and acceptance checks. Show how the slices build toward
-   the proposed whole rather than presenting unrelated technical tasks.
+   the proposed whole. Reserve the last numbered slice for Section 2.9,
+   separate from feature implementation and integration.
 
 The independent reviewer first checks whether the vision is understandable,
 fits the app, makes the main components and boundaries clear, and handles
@@ -320,6 +345,39 @@ testing an edge case, not the default material for building the feature.
 - Data choice remains subject to existing access, privacy, licence and resource
   limits. Prefer the available retained data; obtain separate authorization
   when an additional live transfer or other new data access is needed.
+
+### 2.9 Final slice: styling and workflow
+
+Owner direction, 10 December 2026: **every milestone ends with a dedicated
+styling and workflow slice**, starting with Milestone 11. Apply
+this to existing plans when work resumes. Completed milestones stay closed.
+Start this slice once the owner is satisfied with all features in the
+milestone. It is a chance to redesign how the whole experience fits together.
+
+1. **Take a fresh look.** Start at the normal app entry point with real data.
+   Walk through a common task and a demanding one, including changing a
+   choice and returning from another view. Compare the result with the
+   intent of Slice 1 and with neighbouring screens. Notice where the user
+   has to hunt, remember something off-screen or retrace steps.
+2. **Make the workflow coherent.** Align language, visual hierarchy, controls,
+   spacing, actions and feedback with the rest of LightLogWeb. Reorder or
+   regroup content and add, combine or remove levels, dialogs, popovers,
+   collapsible sections and inline details as useful. Keep **every accepted
+   feature** discoverable and usable. Preserve scientific meaning, results,
+   safeguards, selection state and keyboard access.
+3. **Use monitor space well.** Check the complete app at normal zoom on both
+   a short laptop screen and a larger monitor, with realistic navigation,
+   expanded controls and populated results. Keep the main action, its context
+   and the result it changes close enough to compare. Cut avoidable scrolling
+   and repeated trips up and down the page without shrinking text, hiding
+   warnings or forcing long content onto one screen.
+
+**Closeout check:** repeat the same journeys before and after at recorded
+viewport widths **and heights**. Show what became easier, where scrolling is
+still useful and how to reach any relocated feature. Check the affected
+keyboard, focus, responsive and recovery paths. The independent reviewer
+checks the whole flow and feature parity on the final build before the owner
+tries it. A feature-slice pass alone cannot close the milestone.
 
 ## 3. Public and internal contracts
 
@@ -2424,6 +2482,25 @@ layout, and closed R40. Johannes accepted this build for milestone closeout.
 [Slice 4 handoff](dev/workbench-final/README.md)
 
 ### Milestone 11 — Summary interface
+
+Closed on 10 December 2026. Johannes accepted all [four Summary slices](dev/summary-integration/README.md#four-slices-for-milestone-11)
+on the integrated build `m11-integrated-ce96c10b0b58`. Summary follows the
+committed preparation, applied analysis groups and Dashboard coverage rule.
+Users can compare weighted results in the table and three distribution views,
+expand a group to inspect a participant-day in Visualize, and return to the
+same selection and date.
+
+The [independent reviewer](dev/summary-integration/review.md) passed
+`m11-integrated-6674fef630ba` with no open blockers. Johannes waived another
+review for the final selector spacing change in `summary.css`. The accepted
+build matched all 126 frozen inputs. The [verification record](dev/summary-integration/README.md)
+includes direct LightLogR 0.10.3 comparisons, tests and browser checks.
+All Summary servers and dedicated workers were stopped. The
+[handoff](dev/summary-integration/freeze.md) includes restart instructions.
+
+For future reuse of the multi-site example, select TUM and UCR recordings
+with usable measured days and verify in R that both sites contribute under
+the applied coverage rule. The current short extracts demonstrate exclusions.
 
 1. Wrap summary_table through a pure adapter accepting prepared data, primary
    variable, grouping, missing-data policy, labels, and units.

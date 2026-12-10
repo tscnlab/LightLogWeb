@@ -61,6 +61,7 @@ preparation_commit_record <- function(record, candidate, expected) {
   candidate$analysis_settings["plot_grouping"] <- list(record$analysis_settings$plot_grouping)
   if (is.null(record$analysis_settings$plot_grouping))
     candidate$analysis_settings$plot_grouping <- NULL
+  candidate$analysis_settings$daily_coverage_percent <- record$analysis_settings$daily_coverage_percent
   candidate
 }
 

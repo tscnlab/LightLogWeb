@@ -1,12 +1,13 @@
 # Frozen plot settings refer to committed prepared content and an applied display rule.
-visualization_basis <- function(record) {
+visualization_basis <- function(record, day_timezone = NULL) {
   if (is.null(record)) abort_llw("Select a dataset in the session library to explore its recordings.", "validation")
   source <- grouping_source(record)
   data <- dplyr::ungroup(source$data)
   if (!nrow(data)) abort_llw("The applied preparation contains no observations. Review the filters in Prepare.", "validation")
   if (nrow(data) > 500000L) abort_llw("This view supports 500,000 prepared rows. Narrow the recording period in Prepare.", "validation")
   main <- grouping_applied_spec(record)
-  rule <- validate_plot_grouping(record$analysis_settings$plot_grouping %||% new_plot_grouping())
+  rule <- if (is.null(day_timezone)) validate_plot_grouping(record$analysis_settings$plot_grouping %||% new_plot_grouping())
+    else new_plot_grouping("custom", "participant", day_timezone)
   legacy <- dplyr::group_vars(source$data)
   if (is.null(main) && rule$mode == "inherit") {
     keys <- legacy

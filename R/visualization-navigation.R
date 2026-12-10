@@ -23,8 +23,20 @@ visualization_navigation_ui <- function(ns) {
     axis("day", "Local date", "previous_date", "next_date"))
 }
 
-visualization_navigation_server <- function(input, session, days, focus, file_names, set_day) {
+visualization_navigation_server <- function(input, session, days, focus, file_names, set_day, visit = shiny::reactive(NULL)) {
   records <- shiny::reactive(sort(unique(days()$file)))
+  # A browser can acknowledge a previous set of options after a new Summary
+  # route has arrived. Only accept selections issued for this visit.
+  choices_for <- function(values, scope) {
+    if (is.null(scope)) values else paste0(scope, "/", values, recycle0 = TRUE)
+  }
+  selected <- function(value) {
+    scope <- visit()
+    if (length(value) != 1L) return(NULL)
+    if (is.null(scope)) return(value)
+    prefix <- paste0(scope, "/")
+    if (startsWith(value, prefix)) substring(value, nchar(prefix) + 1L)
+  }
   # Update the options only when the set of available dates or recordings changes.
   file_page <- shiny::reactiveVal(NULL)
   shiny::observe({
@@ -32,7 +44,7 @@ visualization_navigation_server <- function(input, session, days, focus, file_na
     all <- days()
     file_dates <- all[all$file == current$file, c("date", "key"), drop = FALSE]
     ids <- records()
-    file_page(list(names = file_names()[ids], current = file_names()[current$file], dates = file_dates))
+    file_page(list(names = file_names()[ids], current = file_names()[current$file], dates = file_dates, visit = visit()))
     index <- match(current$key, file_dates$key)
     position <- match(current$file, ids)
     disabled <- c(previous_record = position == 1L, next_record = position == length(ids),
@@ -41,19 +53,20 @@ visualization_navigation_server <- function(input, session, days, focus, file_na
   })
   shiny::observeEvent(file_page(), {
     page <- file_page()
-    shiny::updateSelectInput(session, "recording", choices = page$names, selected = page$current)
-    shiny::updateSelectInput(session, "day", choices = stats::setNames(page$dates$key,
-      format(page$dates$date, "%a %d %b %Y")), selected = focus()$key)
+    shiny::updateSelectInput(session, "recording", choices = stats::setNames(choices_for(page$names, page$visit), page$names),
+      selected = choices_for(page$current, page$visit))
+    shiny::updateSelectInput(session, "day", choices = stats::setNames(choices_for(page$dates$key, page$visit),
+      format(page$dates$date, "%a %d %b %Y")), selected = choices_for(focus()$key, page$visit))
   })
   shiny::observeEvent(focus()$key, {
-    shiny::updateSelectInput(session, "day", selected = focus()$key)
+    shiny::updateSelectInput(session, "day", selected = choices_for(focus()$key, visit()))
   }, priority = -1)
   select_file <- function(file) {
     if (length(file) == 1L && file %in% records())
       set_day(visualization_record_date(days(), file, focus()$date))
   }
-  shiny::observeEvent(input$recording, select_file(match(input$recording, file_names())))
-  shiny::observeEvent(input$day, set_day(input$day))
+  shiny::observeEvent(input$recording, select_file(match(selected(input$recording), file_names())))
+  shiny::observeEvent(input$day, set_day(selected(input$day)))
   move_record <- function(step) {
     ids <- records()
     index <- match(focus()$file, ids) + step

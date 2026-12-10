@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "dataset": "dataset_m11period",
+  "prepared_revision": 1,
+  "prepared_checksum": "sha256:a40429165f466a04a4e766f77df11620b14a6d7edfc9a4ec04e063f94b20f285",
+  "recipe": "sha256:1b2d055075cd9ede9d46394a6fd1c4813d637bfe4be8553038db4978b615f262",
+  "grouping": {
+    "version": 4,
+    "keys": ["category", "participant"],
+    "timezone": "Europe/Istanbul",
+    "temporal": {},
+    "other": {
+      "category": {
+        "columns": "clock_period",
+        "include_unused": true
+      }
+    }
+  },
+  "timezone": "Europe/Istanbul",
+  "participant_ids": [
+    "IZTECH_S001",
+    "IZTECH_S007"
+  ],
+  "measurement": "MEDI",
+  "window": "all prepared dates",
+  "minimum_coverage_percent": 80,
+  "focus": "duration_above_250",
+  "unit": "min",
+  "weighting": "groups",
+  "plot": "hist_groups",
+  "observation": "included participant-day",
+  "coverage_basis": "whole local participant-day",
+  "group_value": "exposure contributed inside the group",
+  "group_path": null,
+  "plot_scope": "all_groups",
+  "plot_range": null,
+  "plot_groups": null,
+  "histogram_groups": [
+    "Morning",
+    "Afternoon and evening"
+  ],
+  "histogram_layout": "stacked",
+  "histogram_stack_bottom_to_top": [
+    "Morning",
+    "Afternoon and evening"
+  ],
+  "histogram_bar_width": "equal_within_plot",
+  "histogram_group_position": null,
+  "histogram_ticks": "bin_edges",
+  "bin_reference": "prepared dataset, measurement, focus metric and applied coverage",
+  "bin_edges": [0, 20, 40, 60, 80, 100, 120, 140, 160, 180]
+}

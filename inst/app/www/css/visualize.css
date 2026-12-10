@@ -140,6 +140,8 @@
 .vis-grid > section { display: flex; flex-direction: column; }
 .vis-grid > section > * { flex: none; }
 .vis-grid .vis-plot-frame { flex: 1 0 12rem; min-width: 0; overflow: auto; }
+.vis-axis-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; margin-bottom: .35rem; font-size: .88rem; color: var(--llw-text-muted); }
+.vis-axis-range .btn-link { padding: .15rem 0; color: var(--llw-action); text-underline-offset: .15em; }
 .vis-guide { background: var(--vis-guide); border-top: 3px solid var(--vis-focus-ink); }
 .vis-intro, .vis-prompt { color: var(--llw-text-muted); line-height: 1.35; margin: 0 0 .85rem; }
 .vis-guide .shiny-input-container { margin: .36rem 0; max-width: 100%; }

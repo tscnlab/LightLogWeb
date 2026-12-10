@@ -1,0 +1,226 @@
+.llw-main-shell.llw-summary {
+  container: summary / inline-size;
+  width: min(100% - clamp(1.25rem, 4vw, 4.5rem), 84rem);
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-block: clamp(.4rem, 1.4vh, 1.25rem) 2rem;
+  --sum-rule: color-mix(in srgb, var(--llw-border) 78%, var(--llw-bg-surface));
+}
+.sum-page-head, .sum-panel-title, .sum-method-head, .sum-coverage-rule {
+  display: flex; justify-content: space-between; align-items: center; gap: .25rem .75rem;
+}
+.sum-page-head, .sum-coverage-rule { flex-wrap: wrap; }
+.llw-summary h1 { margin: 0; font-size: clamp(1.9rem, 3.15vw, 2.65rem); line-height: 1.05; letter-spacing: -.035em; }
+.llw-summary h2 { margin: 0; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.02em; color: var(--llw-text); }
+.sum-help-trigger, .sum-source, .sum-jumps a { display: inline-flex; align-items: center; gap: .4rem; }
+.sum-help-trigger { anchor-name: --summary-help; }
+.sum-methods {
+  position: fixed; inset: 0; margin: auto; width: min(30rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.1rem;
+  border: 1px solid var(--llw-border); border-radius: .75rem;
+  background: var(--llw-bg-surface); color: var(--llw-text); box-shadow: 0 .5rem 1.6rem #10282b29;
+}
+@supports (position-area: bottom span-left) {
+  .sum-methods {
+    position-anchor: --summary-help; position-area: bottom span-left; inset: auto; justify-self: end;
+    margin: .35rem 0; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    max-height: min(38rem, calc(100dvh - 2rem));
+  }
+}
+.sum-method-head .btn-close { flex: none; }
+.sum-methods h3 { font-size: 1.03rem; margin: 1rem 0 .25rem; }
+.sum-methods p { margin: 0; }
+.sum-context {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; color: var(--llw-text-muted);
+  margin-block: .3rem .6rem; line-height: 1.35;
+}
+.sum-context > .shiny-html-output { display: contents; }
+.sum-source { color: var(--llw-action); max-width: 100%; }
+.sum-source svg { flex: none; }
+.sum-context .shiny-input-container { margin: 0; width: auto; min-width: 0; max-width: 100%; }
+.sum-context label, .sum-panel-title label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.llw-summary select.form-control { appearance: auto; cursor: pointer; }
+.llw-summary .sum-context select {
+  color: var(--llw-action); width: auto; field-sizing: content; max-width: 100%; min-height: 2rem;
+  padding: .08rem .2rem; border: 0; border-bottom: 1px solid var(--llw-border);
+  border-radius: 0; background: transparent; font-size: 1rem; font-weight: 600;
+}
+.sum-context option { background: var(--llw-bg-surface); color: var(--llw-text); }
+.llw-summary a { text-underline-offset: .15em; }
+.llw-summary .sum-toolbar {
+  display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: start; gap: .65rem 1rem;
+  padding: .5rem 0 .75rem; border-top: 1px solid var(--llw-border); margin-bottom: .2rem;
+}
+.sum-toolbar > * { min-width: 0; }
+.llw-summary .sum-toolbar select.form-control { padding-inline: .75rem .25rem; }
+.sum-toolbar .shiny-input-container, .sum-card .shiny-input-container { margin-bottom: 0; width: 100%; }
+.sum-toolbar label, .sum-card label { font-size: .87rem; font-weight: 600; color: var(--llw-text); margin-bottom: .2rem; }
+.sum-grid { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,1fr); align-items: start; gap: 1rem; }
+.sum-card { --sum-inset: 1rem; min-width: 0; margin-bottom: 0; border: 1px solid var(--sum-rule); border-radius: .75rem; }
+.sum-card .card-header {
+  display: block; padding: var(--sum-inset); padding-bottom: .6rem; border-color: var(--sum-rule);
+  color: var(--llw-text-muted); font-size: .94rem; line-height: 1.35; font-weight: 500;
+}
+.sum-panel-title { margin-bottom: .35rem; }
+.llw-summary .sum-panel-title .shiny-input-container { width: auto; min-width: 0; max-width: 100%; flex: none; align-self: flex-start; }
+.sum-panel-title select.form-control {
+  width: auto; max-width: 100%; min-height: 2.5rem; font-size: 1rem; padding: .3rem .55rem;
+  color: var(--llw-action); font-weight: 600; background-color: var(--llw-bg-surface);
+}
+.sum-card .card-body { gap: 0; padding: .5rem var(--sum-inset) .8rem; }
+.sum-card .card-body > :not(:empty) + :not(:empty), .sum-pages { margin-top: .55rem; }
+.sum-jumps { display: none; }
+.sum-chart-context { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem .65rem; }
+.sum-chart-options { display: grid; flex: none; align-items: start; row-gap: .35rem; }
+.sum-chart-options:not(:has(.shiny-conditional--shown)) { display: none; }
+.sum-chart-context .form-switch { margin: 0; white-space: nowrap; }
+.sum-chart-context .form-switch :is(input, label) { cursor: pointer; }
+.sum-chart-context .shiny-input-container { width: auto; margin: 0; }
+.sum-tree, .sum-distribution h2, .sum-means h2 { scroll-margin-top: clamp(8rem, 30vh, 21rem); }
+/* Returning to a date needs room for its participant heading. Links in
+   the smaller scrolling group list need only the row and its focus ring. */
+.sum-days a { scroll-margin-top: clamp(11rem, 38vh, 24rem); }
+.sum-rows a { scroll-margin-block: .5rem 2rem; }
+.sum-days tr:focus-within { background-color: color-mix(in srgb, var(--llw-action) 10%, var(--llw-bg-surface)); }
+.sum-tree:focus-visible, .sum-tree [tabindex]:focus-visible, .sum-panel-title h2:focus-visible {
+  outline: 3px solid var(--llw-focus); outline-offset: 2px;
+}
+/* In the flowing app layout the document scrolls. Let a short card follow
+   its expanded neighbour without changing the other tabs' scroll areas. */
+.llw-app .bslib-sidebar-layout > .main:has(.tab-pane.active > .llw-summary) { overflow: visible; }
+.sum-distribution { position: sticky; top: .75rem; }
+.sum-grid:has(.sum-bin-counts) .sum-distribution { position: static; }
+.sum-grid:has(.sum-bin-counts) .sum-means { position: sticky; top: .75rem; }
+.sum-explainer, .sum-rule, .sum-day-caption, .sum-notes { color: var(--llw-text-muted); font-size: .91rem; }
+.sum-explainer, .sum-rule, .sum-day-caption { margin: 0; }
+.sum-rule { border-top: 1px solid var(--sum-rule); padding-top: .55rem; margin: 0; }
+.sum-card .sum-explainer { margin-top: .55rem; line-height: 1.35; }
+.sum-rule, .sum-explainer { text-wrap: pretty; }
+.sum-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; margin-block: .3rem; font-size: .88rem; }
+.sum-legend .vis-swatch-label { min-width: 0; overflow-wrap: anywhere; }
+.sum-stack-legend .shiny-input-container { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .75rem; }
+.sum-stack-legend .control-label { margin: 0; font-weight: 400; }
+.sum-stack-legend .shiny-options-group { display: flex; flex-wrap: wrap; gap: .35rem; }
+.sum-stack-legend .shiny-options-group label.radio-inline {
+  display: inline-flex; position: relative; margin: 0; padding: 0; max-width: 100%; cursor: pointer;
+}
+.sum-stack-legend input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.sum-stack-legend .vis-swatch-label {
+  height: 100%; min-height: 2.25rem; padding: .35rem .55rem; border: 1px solid var(--llw-border);
+  border-radius: .35rem; color: var(--llw-text); background: var(--llw-bg-surface);
+}
+.sum-stack-legend label:hover .vis-swatch-label { border-color: var(--llw-action); }
+.sum-stack-legend input:checked + span .vis-swatch-label {
+  border-color: var(--llw-action); background: var(--llw-bg-subtle); box-shadow: inset 0 -3px var(--llw-action);
+}
+.sum-stack-legend input:focus-visible + span .vis-swatch-label { outline: 3px solid var(--llw-focus); outline-offset: 2px; }
+@container summary (min-width: 60rem) {
+  .sum-stack-legend .shiny-options-group:has(label:nth-child(13)) .vis-swatch-label {
+    min-height: 2rem; padding: .25rem .45rem;
+  }
+}
+.sum-people-filter .selectize-control { margin-bottom: 0; }
+.sum-people-filter .selectize-input { min-height: 2.6rem; }
+.sum-people-filter .item { max-width: 100%; overflow-wrap: anywhere; }
+.sum-people-filter a.action-button { display: inline-block; margin-top: .25rem; font-size: .85rem; }
+.sum-bin-counts { margin-block: 1rem .5rem; }
+.sum-bin-counts h3 { font-size: 1rem; margin-bottom: .2rem; }
+.sum-bin-counts p { color: var(--llw-text-muted); margin: 0 0 .4rem; }
+.sum-bin-counts details { border-top: 1px solid var(--llw-border); }
+.sum-bin-counts summary { padding: .6rem .15rem; color: var(--llw-action); cursor: pointer; font-weight: 600; }
+.sum-bin-counts ul { padding-inline-start: 1.4rem; margin: 0 0 .6rem; }
+.sum-path { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .6rem; margin-bottom: .35rem; overflow-wrap: anywhere; }
+.sum-path a { font-weight: 600; }
+.sum-pages .shiny-input-container { display: flex; flex-wrap: wrap; gap: .3rem .65rem; align-items: center; margin: 0; }
+.sum-pages .shiny-options-group { display: flex; flex-wrap: wrap; gap: .3rem; }
+.sum-pages .shiny-options-group label.radio-inline { position: relative; margin: 0; padding: 0; cursor: pointer; }
+.sum-pages .radio-inline input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sum-pages .radio-inline span {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: .35rem .8rem;
+  border: 1px solid var(--llw-border); border-radius: var(--llw-radius-control); font-size: 1rem; color: var(--llw-action);
+}
+.sum-pages .radio-inline:hover span { border-color: var(--llw-action); }
+.sum-pages input:checked + span { background: var(--llw-action); border-color: var(--llw-action); color: var(--llw-on-action); }
+.sum-pages input:focus-visible + span { outline: 3px solid var(--llw-focus); outline-offset: 2px; }
+.sum-pages .control-label { margin: 0; }
+.sum-pages select { width: auto; }
+.sum-rows { max-height: clamp(17rem, 50dvh - .75rem, 38rem); overflow: auto; scroll-padding-top: 2.6rem; }
+.sum-rows .sum-hierarchy > thead { position: sticky; top: 0; z-index: 1; background: var(--llw-bg-surface); }
+.sum-plot-scroll { max-height: 31rem; overflow: auto; }
+.llw-summary .sum-fold.btn { min-height: 0; padding: 0; box-shadow: none; font-size: inherit; }
+.llw-summary .sum-fold.btn:hover, .llw-summary .sum-fold.btn:active {
+  color: var(--llw-action-hover); background: transparent; border-color: transparent;
+}
+.sum-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.sum-hierarchy { table-layout: fixed; }
+.sum-who { width: 40%; } .sum-mean { width: 25%; } .sum-coverage { width: 35%; }
+.sum-table td, .sum-table th { text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: .42rem .35rem; line-height: 1.34; }
+.sum-table th:first-child { padding-left: .2rem; }
+.sum-table thead th { font-size: .85rem; color: var(--llw-text-muted); border-bottom: 1px solid var(--llw-border); }
+.sum-table tbody tr + tr { border-top: 1px solid var(--llw-border); }
+.sum-table small { display: block; font-size: .84rem; font-weight: 400; color: var(--llw-text-muted); margin-top: .1rem; }
+.sum-overall th, .sum-overall td { background: var(--llw-bg-subtle); padding-block: .55rem; }
+.sum-overall .sum-value { font-size: 1.13rem; }
+.sum-overall th:first-child { border-left: 3px solid var(--llw-action); padding-left: .5rem; }
+.sum-value, .sum-fold { color: var(--llw-action); }
+.sum-table .sum-warning, .sum-warning { color: var(--bs-warning-text-emphasis); }
+.llw-summary .sum-fold { display: inline-flex; align-items: baseline; gap: .45rem; border: 0; background: transparent; padding: 0; text-align: left; font-weight: 650; color: var(--llw-action); }
+.sum-hierarchy a.sum-fold { text-decoration: none; }
+.sum-hierarchy a.sum-fold:is(:hover, :focus-visible), .sum-fold:hover, .sum-fold:focus-visible { text-decoration: underline; }
+.sum-chevron { display: inline-block; flex: none; width: .44rem; height: .44rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.sum-fold[aria-expanded="true"] .sum-chevron { transform: translateY(-.1rem) rotate(45deg); }
+.sum-table .sum-nested { border: 0; }
+.sum-nested > td { padding: 0; }
+.sum-nested > td > .collapse > .sum-hierarchy > thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.sum-nested .sum-hierarchy tbody th { padding-left: .85rem; }
+.sum-tree .sum-day-caption { border-left: 3px solid var(--llw-action); padding: .4rem .6rem; background: var(--llw-bg-subtle); }
+.sum-days, .sum-notes { background: var(--llw-bg-subtle); }
+.sum-notes { padding: .4rem; overflow-wrap: anywhere; }
+.sum-notes summary, .sum-nested details > summary { cursor: pointer; font-weight: 600; color: var(--llw-action); }
+.sum-empty { color: var(--llw-text-muted); padding: 1rem 0; }
+@container summary (max-width: 60rem) {
+  .sum-grid { grid-template-columns: minmax(0,1fr); }
+  .sum-grid .sum-card, .sum-grid:has(.sum-bin-counts) .sum-means { position: static; }
+  .sum-jumps { display: block; font-weight: 600; padding-block: .2rem .65rem; }
+  .sum-card .sum-jumps { padding: .25rem 0; }
+  .sum-panel-title h2 { scroll-margin-top: 1.25rem; }
+  /* Keep the range picker in place when 12 rows are replaced by a short
+     final page. Allow for the wrapped heading when tabbing back up. */
+  .sum-rows { height: clamp(17rem, 50dvh - .75rem, 26rem); scroll-padding-top: 3.75rem; }
+}
+@media (max-width: 600px) {
+  .llw-main-shell.llw-summary { width: 100%; padding-inline: 0; }
+}
+@media (max-width: 600px), (max-height: 730px) {
+  .sum-methods { position-anchor: auto; position-area: none; inset: 0; justify-self: auto; margin: auto; }
+}
+@container summary (max-width: 50rem) {
+  .llw-summary .sum-toolbar { grid-template-columns: 1fr .85fr 1fr; column-gap: .75rem; }
+}
+@container summary (max-width: 40rem) {
+  .llw-summary .sum-toolbar { grid-template-columns: minmax(0,1fr); gap: .42rem; }
+  .sum-toolbar .shiny-input-container, .sum-panel-title .shiny-input-container { max-width: 100%; min-width: 0; }
+  .sum-panel-title, .sum-chart-context { flex-wrap: wrap; }
+  .sum-chart-options { display: flex; flex-wrap: wrap; gap: .15rem 1rem; max-width: 100%; }
+  .sum-panel-title .shiny-input-container, .sum-panel-title select.form-control { width: 100% !important; }
+  .sum-card { --sum-inset: .7rem; }
+  .sum-context { gap: .25rem .45rem; }
+  .sum-chart-context .form-switch { margin: .2rem 0; }
+  .llw-summary .sum-fold { max-width: 100%; }
+  .sum-table th, .sum-table td { padding-inline: .18rem; }
+  .sum-nested .sum-hierarchy tbody th { padding-left: .38rem; }
+  .sum-days thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .sum-days, .sum-days tbody, .sum-days tr, .sum-days th { display: block; }
+  .sum-days tr { padding: .45rem; }
+  .sum-days td { display: grid; grid-template-columns: 1fr 1.2fr; gap: .1rem .5rem; padding: .12rem 0; }
+  .sum-days td:before { content: attr(data-label); color: var(--llw-text-muted); font-weight: 600; }
+  .sum-days td small { grid-column: 2; }
+}
+@container summary (max-width: 21rem) {
+  .sum-who { width: 45%; }
+  .sum-mean { width: 23%; }
+  .sum-coverage { width: 32%; }
+  .llw-summary .sum-fold { gap: .25rem; }
+}

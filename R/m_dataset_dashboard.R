@@ -819,6 +819,7 @@ datasetDashboardUI <- function(id) {
         nav_panel(
           title = "Quality & coverage",
           value = "quality",
+          uiOutput(ns("daily_policy")),
           layout_column_wrap(
             fill = FALSE,
             width = "15rem",
@@ -1650,7 +1651,8 @@ datasetDashboardServer <- function(
   snapshot_cache_max_bytes = 192 * 1024^2,
   snapshot_cache_max_entries = 2L,
   snapshot_builder = dashboard_dataset_snapshot,
-  record_bytes = function(record) as.numeric(utils::object.size(record))
+  record_bytes = function(record) as.numeric(utils::object.size(record)),
+  on_daily_coverage = NULL
 ) {
   reactive_inputs <- list(
     dataset = dataset,
@@ -1676,6 +1678,34 @@ datasetDashboardServer <- function(
   }
 
   moduleServer(id, function(input, output, session) {
+    policy_key <- reactive({
+      r <- req(dataset())
+      paste(r$id, r$revision, sep = "_")
+    })
+    output$daily_policy <- renderUI({
+      r <- dataset()
+      if (is.null(r) || is.null(on_daily_coverage)) return(NULL)
+      minimum <- summary_coverage_minimum(r)
+      card(fill = FALSE, class = "llw-dashboard-auto-height-card",
+        card_header(tags$h2(class = "h5 mb-0", "Daily coverage for analysis")),
+        card_body(tags$p(class = "llw-secondary", paste0("Summary currently includes days with at least ",
+          minimum, "% recorded for the selected measurement.")),
+          tags$div(class = "d-flex flex-wrap gap-2 align-items-end",
+            numericInput(session$ns(paste0("minimum_", policy_key())), "Minimum recorded coverage (%)",
+              value = minimum, min = 0, max = 100, step = "any", width = "16rem"),
+            actionButton(session$ns(paste0("apply_minimum_", policy_key())), "Apply coverage rule",
+              class = "btn-primary mb-3"))))
+    })
+    observeEvent(input[[paste0("apply_minimum_", policy_key())]], {
+      req(on_daily_coverage)
+      r <- req(dataset())
+      value <- input[[paste0("minimum_", policy_key())]]
+      tryCatch({
+        on_daily_coverage(value, r$id, r$revision)
+        showNotification("Daily coverage rule applied.", type = "message")
+      }, error = function(e) showNotification(if (inherits(e, "llw_error")) llw_public_message(e) else
+        "Enter a coverage percentage between 0 and 100.", type = "error"))
+    }, ignoreInit = TRUE)
     limits <- dashboard_plot_limits()
     table_contract <- dashboard_table_contract()
     event_value <- reactiveVal(NULL)
@@ -4787,6 +4817,7 @@ datasetDashboardServer <- function(
     list(
       event = reactive(event_value()),
       focus_variable = selected_focus_variable,
+      open_daily_policy = function() bslib::nav_select("dashboard_tabs", "quality", session = session),
       plot_settings = reactive(list(
         scale = plot_scale(),
         symlog_threshold = symlog_threshold(),

@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "dataset": "dataset_m11iztech",
+  "prepared_revision": 1,
+  "prepared_sha256": "sha256:6de2bd1eeb85ec84f1fd564bdd52ccc83396bcfa45573e2f62e13c6e2297af27",
+  "recipe": "sha256:7bdd5918c933026d3f97a26a0ea15134b42859571b49dd70ab73a9603d859ba8",
+  "fixture_sha256": "939bea8c78578db3b9840e20a505b0366e3c3ee347c1d838f2c6781844a65ab8",
+  "participant_sex_sha256": "2dab21b75a18d6980ec74d7ea267117b8843601408cddf2563b303a4fe9045ed",
+  "grouping": {
+    "version": 4,
+    "keys": ["category", "participant"],
+    "timezone": "Europe/Istanbul",
+    "temporal": {},
+    "other": {
+      "category": {
+        "columns": ["sex"],
+        "include_unused": false
+      }
+    }
+  },
+  "participant_ids": ["IZTECH_S001", "IZTECH_S002", "IZTECH_S003", "IZTECH_S004", "IZTECH_S006", "IZTECH_S007"],
+  "measurement": {
+    "column": "MEDI",
+    "label": "Melanopic EDI",
+    "unit": "lx"
+  },
+  "window": "all recorded dates in the prepared selection",
+  "calendar_timezone": "Europe/Istanbul",
+  "threshold_missing": 0.2,
+  "coverage_basis": "full represented participant-day",
+  "lightlogr": "0.10.3",
+  "public_metric": "duration_above_250",
+  "display_unit": "min",
+  "table": {
+    "levels": ["overall", "sex", "participant", "day"],
+    "weighting": "groups",
+    "weighting_unit": "each eligible immediate group at each level"
+  },
+  "plot": {
+    "mark": "dots",
+    "observation": "one included participant-day with an available metric",
+    "group": "participant",
+    "x": "duration_above_250",
+    "histogram_breaks": {},
+    "histogram_interval": {}
+  }
+}

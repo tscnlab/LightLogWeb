@@ -154,6 +154,10 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
         bslib::nav_panel("Day profile", value = "day", icon = visualization_icon("activity"),
           show_view(shiny::div(class = "vis-grid",
             shiny::tags$section(class = "vis-surface", shiny::uiOutput(ns("day_title")),
+              shiny::div(class = "vis-axis-range",
+                shiny::span(role = "status", shiny::textOutput(ns("day_range"), inline = TRUE)),
+                shiny::actionButton(ns("switch_day_range"), shiny::textOutput(ns("range_action"), inline = TRUE),
+                  class = "btn btn-link btn-sm")),
               shiny::div(class = "vis-plot-frame", shiny::plotOutput(ns("trace"), click = ns("trace_click"), height = "100%")),
               shiny::uiOutput(ns("trace_note"))),
             shiny::tags$aside(class = "vis-surface vis-guide", shiny::tags$h2("Inside this interval"),
@@ -213,7 +217,8 @@ visualization_guides <- function(cells, question) {
 }
 
 # Read-only consumer of a committed session record. Each module instance owns its view and saved specification.
-visualize_server <- function(id, dataset, active, on_prepare, on_group, sources = NULL, on_source = NULL, dark = shiny::reactive(FALSE)) {
+visualize_server <- function(id, dataset, active, on_prepare, on_group, sources = NULL, on_source = NULL,
+                             dark = shiny::reactive(FALSE), day_request = shiny::reactive(NULL), on_summary = NULL) {
   stopifnot(shiny::is.reactive(dataset), shiny::is.reactive(active), is.function(on_prepare), is.function(on_group))
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
@@ -235,9 +240,18 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       shiny::req(active())
       committed(dataset())
     }, priority = 200)
+    linked_day <- shiny::reactive({
+      request <- day_request()
+      if (is.null(request)) return(NULL)
+      record <- committed()
+      if (is.null(record) || !identical(record$id, request$dataset_id) || !identical(record$revision, request$revision) ||
+          !identical(sha256_raw(record$prepared_payload), request$prepared)) return(NULL)
+      request
+    })
+    shiny::observeEvent(input$back_summary, if (!is.null(on_summary)) on_summary())
     result <- shiny::reactive({
       tryCatch({
-        b <- visualization_basis(committed())
+        b <- visualization_basis(committed(), linked_day()$zone)
         list(basis = b, slots = visualization_slots(b))
       }, error = function(e) list(error = if (inherits(e, "llw_error")) llw_public_message(e) else conditionMessage(e)))
     })
@@ -261,7 +275,9 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
         else shiny::span(class = "visually-hidden", b$name),
         divider(), shiny::span(b$zone), divider(),
         shiny::actionLink(ns("open_prepare"), paste("Prepared revision", b$revision), title = "Open Prepare"),
-        divider(), shiny::actionLink(ns("open_group"), rule_label, title = "Open Group")),
+        divider(), if (is.null(linked_day())) shiny::actionLink(ns("open_group"), rule_label, title = "Open Group") else
+          shiny::tagList(shiny::span("Summary day profile"), divider(),
+            shiny::actionLink(ns("back_summary"), "Back to Summary", icon = visualization_icon("arrow-left")))),
         if (!identical(b$zone,b$prepared_zone)) shiny::p(paste("The applied grouping uses",b$zone,"for the clock. Prepared timestamps use",b$prepared_zone)),
         if (b$excluded) shiny::p(sprintf("%d rows lack a usable participant or timestamp.", b$excluded)))
     })
@@ -278,12 +294,20 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     available_groups <- shiny::reactive(sort(unique(basis()$groups)))
     group_values <- shiny::reactive(paste0(basis()$display_reference, "/", available_groups()))
-    group_id <- shiny::reactive(paste0("groups_", substr(grouping_hash(list(basis()$id, basis()$display_reference, basis()$rule)),1,16)))
+    route_visit <- shiny::reactive(linked_day()$visit)
+    group_id <- shiny::reactive(paste0("groups_", substr(grouping_hash(list(basis()$id, basis()$display_reference,
+      basis()$rule, route_visit())),1,16)))
     group_widget_ready <- shiny::reactiveVal(NULL)
+    initial_groups <- function(b) {
+      request <- linked_day()
+      file <- match(request$file, b$files)
+      if (length(file) == 1L && !is.na(file)) return(unique(b$groups[b$rows[[file]]]))
+      utils::head(sort(unique(b$groups)), 4L)
+    }
     output$group_control <- shiny::renderUI({
       choices <- stats::setNames(group_values(), basis()$group_names[available_groups()])
       shiny::selectizeInput(ns(group_id()), "Display groups", choices = choices,
-        selected = utils::head(unname(choices),4L), multiple = TRUE)
+        selected = paste0(basis()$display_reference, "/", initial_groups(basis())), multiple = TRUE)
     })
     shiny::outputOptions(output,"group_control",suspendWhenHidden = FALSE)
     groups <- shiny::reactive(intersect(state$groups, available_groups()))
@@ -296,10 +320,19 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     }
     shiny::observeEvent(basis(), {
       b <- basis()
-      state$groups <- utils::head(available_groups(), 4L)
+      state$groups <- initial_groups(b)
       state$day <- state$peer <- NULL
       group_widget_ready(NULL)
-      variable_choices(b, b$primary)
+      request <- linked_day()
+      variable_choices(b, if (is.null(request)) b$primary else request$variable)
+      if (!is.null(request)) {
+        file <- match(request$file, b$files)
+        if (!is.na(file) && identical(b$people[file], request$participant)) {
+          state$day <- visualization_day_key(file, as.Date(request$date))
+          shiny::updateSelectizeInput(session, group_id(), selected = paste0(b$display_reference, "/", state$groups))
+          bslib::nav_select("view", "day", session = session)
+        }
+      }
       notice(if (!is.null(saved())) "A saved view is available for replay." else "")
     }, priority = 100)
     shiny::observeEvent(input[[group_id()]], {
@@ -441,6 +474,12 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     layout <- shiny::reactive(if (length(input$layout) && input$layout %in% c("one","two")) input$layout else "auto")
     full_extent <- shiny::reactive(identical(input$extent, "dataset"))
     reading_limits <- shiny::reactive(visualization_limits(obs()$value, include_zero = is_lux()))
+    day_range <- shiny::reactive(if (full_extent()) "Y-axis uses the full dataset" else "Y-axis fits this profile")
+    output$day_range <- shiny::renderText(day_range())
+    output$range_action <- shiny::renderText(if (full_extent()) "Fit to this profile" else "Use full dataset range")
+    shiny::observeEvent(input$switch_day_range, {
+      shiny::updateSelectInput(session, "extent", selected = if (full_extent()) "auto" else "dataset")
+    })
     bands <- shiny::reactive(if (is_banded()) visualization_bands(is_lux(), observed_range(), palette()))
     band_label <- shiny::reactive(if (is_lux()) "light-level bands" else "value bands")
     signature <- shiny::reactive(substr(grouping_hash(list(basis()$display_reference, basis()$rule, basis()$zone, groups(), variable(), width(),
@@ -517,7 +556,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       state$day <- key
       TRUE
     }
-    visualization_navigation_server(input, session, day_choices, focus, shiny::reactive(basis()$files), set_day)
+    visualization_navigation_server(input, session, day_choices, focus, shiny::reactive(basis()$files), set_day, route_visit)
     set_clock <- function(value) {
       s <- min(86400 - width(), max(0, floor(value / width()) * width()))
       state$clock <- s
@@ -661,7 +700,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       plot
     }, res = 96, alt = shiny::reactive(paste(focus()$label, measure()$label, "in", measure()$unit, "by local time in", basis()$zone,
       "with", comparison_label(), "and the interval starting at", visualization_clock(start()), "highlighted.",
-      if (compact_day()) compact_note, overlay_description(day_layers()))))
+      day_range(), if (compact_day()) compact_note, overlay_description(day_layers()))))
     shiny::observeEvent(input$trace_click, {
       hit <- input$trace_click
       shiny::req(mode() == "day", identical(hit$panelvar1, trace_key()), is.finite(hit$x))
