@@ -1,9 +1,32 @@
+# Use the same physical file identity before and after a limited day visit.
+visualization_files <- function(data) {
+  grouped <- dplyr::group_by(data, dplyr::across(dplyr::all_of(preparation_identity_columns(data))))
+  files <- dplyr::group_keys(grouped)
+  labels <- do.call(paste, c(lapply(files, as.character), sep = " \u00b7 "))
+  list(files = make.unique(labels), people = as.character(files$Id), rows = dplyr::group_rows(grouped))
+}
+
 # Frozen plot settings refer to committed prepared content and an applied display rule.
-visualization_basis <- function(record, day_timezone = NULL) {
+visualization_basis <- function(record, day_timezone = NULL, day_request = NULL) {
   if (is.null(record)) abort_llw("Select a dataset in the session library to explore its recordings.", "validation")
   source <- grouping_source(record)
   data <- dplyr::ungroup(source$data)
   if (!nrow(data)) abort_llw("The applied preparation contains no observations. Review the filters in Prepare.", "validation")
+  # For a validated Metrics visit a single day fits even when the complete
+  # recording would exceed the plotting budget. Preserve original file labels
+  # and bind saved views to this exact subset of the committed data.
+  day_only <- nrow(data) > 500000L && identical(day_request$origin, "metrics")
+  if (day_only) {
+    all_files <- visualization_files(data)
+    file <- match(day_request$file, all_files$files)
+    if (length(file) != 1L || is.na(file) || !identical(all_files$people[file], day_request$participant))
+      abort_llw("This recording is unavailable. Recalculate in Metrics.", "validation")
+    rows <- all_files$rows[[file]]
+    dates <- as.Date(data$Datetime[rows], tz = day_timezone)
+    rows <- rows[which(dates == as.Date(day_request$date))]
+    if (!length(rows)) abort_llw("This date is unavailable. Recalculate in Metrics.", "validation")
+    source$data <- data <- data[rows, , drop = FALSE]
+  }
   if (nrow(data) > 500000L) abort_llw("This view supports 500,000 prepared rows. Narrow the recording period in Prepare.", "validation")
   main <- grouping_applied_spec(record)
   rule <- if (is.null(day_timezone)) validate_plot_grouping(record$analysis_settings$plot_grouping %||% new_plot_grouping())
@@ -42,13 +65,15 @@ visualization_basis <- function(record, day_timezone = NULL) {
   membership <- membership[valid]
   if (length(unique(membership)) > 2000L)
     abort_llw("The applied grouping has more than 2,000 display groups. Choose a coarser plot rule in Group.", "validation")
-  by_file <- dplyr::group_by(data, dplyr::across(dplyr::all_of(preparation_identity_columns(data))))
-  files <- dplyr::group_keys(by_file)
-  file_labels <- do.call(paste, c(lapply(files, as.character), sep = " \u00b7 "))
+  recordings <- visualization_files(data)
+  if (day_only) {
+    recordings$files <- day_request$file
+    reference <- grouping_hash(list(reference, day_request$file, day_request$date, day_timezone))
+  }
   list(data = data, id = record$id, name = record$display_name, revision = record$revision,
     reference = source$reference, display_reference = reference, rule = rule$mode, keys = keys,
     group_names = make.unique(group_names), groups = membership, constant = constant, zone = zone, prepared_zone = source$timezone,
-    files = make.unique(file_labels), people = as.character(files$Id), rows = dplyr::group_rows(by_file),
+    files = recordings$files, people = recordings$people, rows = recordings$rows, day_only = day_only,
     variables = vars, primary = intersect(c(record$analysis_settings$primary_variable, "MEDI", vars), vars)[1L],
     excluded = excluded, binding = source$binding)
 }

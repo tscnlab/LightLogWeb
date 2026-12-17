@@ -133,6 +133,7 @@ preparation_form_defaults <- function(context) {
     gap_seconds = 60,
     gap_bounds = "recording",
     aggregate_interval = "15 minutes",
+    aggregate_alignment = "floor",
     aggregate_numeric = "mean",
     aggregate_missing = "propagate",
     aggregate_max_missing = 20,
@@ -488,6 +489,7 @@ preparation_form_arguments <- function(form, context) {
         1L
       ]][1L]),
       unit = strsplit(form$aggregate_interval, " ", fixed = TRUE)[[1L]][2L],
+      alignment = form$aggregate_alignment %||% "floor",
       numeric = form$aggregate_numeric,
       missing = form$aggregate_missing,
       max_missing = form$aggregate_max_missing,
@@ -832,6 +834,7 @@ prepare_server <- function(
       gap_seconds = as.numeric(input$gap_seconds %||% 60),
       gap_bounds = input$gap_bounds %||% "recording",
       aggregate_interval = input$aggregate_interval %||% "15 minutes",
+      aggregate_alignment = input$aggregate_alignment %||% "floor",
       aggregate_numeric = input$aggregate_numeric %||% "mean",
       aggregate_missing = input$aggregate_missing %||% "propagate",
       aggregate_max_missing = as.numeric(
@@ -1321,6 +1324,7 @@ prepare_server <- function(
         "gap_epoch",
         "gap_bounds",
         "aggregate_interval",
+        "aggregate_alignment",
         "aggregate_numeric",
         "aggregate_missing",
         "aggregate_categorical",
@@ -2511,6 +2515,7 @@ prepare_server <- function(
       } else if (step$type == "aggregate") {
         args <- preparation_aggregation_arguments(args)
         values$aggregate_interval <- preparation_aggregation_unit(args)
+        values$aggregate_alignment <- args$alignment
         values$aggregate_numeric <- args$numeric
         values$aggregate_missing <- args$missing
         values$aggregate_max_missing <- args$max_missing
@@ -3615,14 +3620,17 @@ prepare_server <- function(
       {
         data <- aggregation_note()$coverage
         if (!nrow(data)) return(NULL)
-        for (name in c("Start", "End"))
-          data[[name]] <- format(data[[name]], "%Y-%m-%d %H:%M:%S %z")
+        for (name in intersect(c("Timestamp", "Start", "End"), names(data))) {
+          precision <- if (any(as.numeric(data[[name]]) %% 1 != 0)) "%OS1" else "%S"
+          data[[name]] <- format(data[[name]], paste0("%Y-%m-%d %H:%M:", precision, " %z"))
+        }
         identity <- intersect(
           c("Id", "file_group_id", "file.name"),
           names(data)
         )
         data[c(
           utils::head(identity, 2L),
+          intersect("Timestamp", names(data)),
           "Start",
           "End",
           "Input_rows",

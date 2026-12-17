@@ -363,6 +363,8 @@ preparation_step_label <- function(step, index) {
         )
       ],
       "\u00b7",
+      switch(args$alignment %||% "floor", floor = "floor", round = "nearest", ceiling = "ceiling"),
+      "\u00b7",
       args$numeric,
       "\u00b7",
       switch(

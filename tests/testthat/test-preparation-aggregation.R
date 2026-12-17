@@ -11,6 +11,57 @@ m8_aggregate_step <- function(
     context
   )
 
+test_that("clock alignment selects membership, labels and coverage independently of summary", {
+  origin <- as.POSIXct("2026-01-03 23:55:00", tz = "UTC")
+  raw <- data.frame(Id = "A", Datetime = origin + (0:20) * 30, MEDI = 0:20)
+  reference <- preparation_variability_reference(raw)
+  legacy <- list(length = 5, unit = "minutes", numeric = "mean", missing = "available")
+  run <- function(alignment) preparation_aggregate(raw,
+    c(legacy, list(alignment = alignment)), reference, "MEDI")
+  expect_identical(preparation_aggregate(raw, legacy, reference, "MEDI"), run("floor"))
+  expect_error(run("mean"), "supported")
+  membership <- list(floor = c(10, 10, 1), round = c(5, 10, 6), ceiling = c(1, 10, 10))
+  expected <- list(floor = c(4.5, 14.5, 20), round = c(2, 9.5, 17.5), ceiling = c(0, 5.5, 15.5))
+  for (method in names(expected)) {
+    result <- run(method)
+    observed <- result$note$coverage
+    expect_equal(result$data$Datetime, origin + c(0, 300, 600))
+    expect_equal(result$data$MEDI, expected[[method]])
+    expect_identical(result$membership, rep(1:3, membership[[method]]))
+    expect_equal(observed$Input_rows, membership[[method]])
+    expect_equal(observed$Timestamp, result$data$Datetime)
+    expect_equal(observed$Window_seconds, rep(300, 3))
+    expect_equal(observed$Coverage_percent[2], 100)
+    expect_equal(sum(observed$Observed_seconds), nrow(raw) * 30)
+    expect_equal(observed$Start, observed$Timestamp -
+      switch(method, floor = 0, round = 150, ceiling = 300))
+    expect_equal(observed$End, observed$Start + 300)
+  }
+})
+
+test_that("existing aggregation recipes stay on floor and changed alignments replay", {
+  record <- m8_record(days = 1, interval = 60)
+  context <- m8_context(record)
+  first <- m8_aggregate_step(context, length = 5)
+  first$parameters$arguments$alignment <- NULL
+  expect_equal(first$parameters$mapping_version, 1L)
+  old <- m8_preview(record, new_recipe(list(first)))$candidate
+  expect_identical(old$prepared_payload,
+    m8_preview(record, new_recipe(list(m8_aggregate_step(context, 5))))$candidate$prepared_payload)
+  for (method in c("round", "ceiling")) {
+    args <- c(first$parameters$arguments, list(alignment = method))
+    step <- new_preparation_step("aggregate", args, context)
+    expect_equal(step$parameters$mapping_version, 2L)
+    recipe <- new_recipe(list(step))
+    result <- m8_preview(record, recipe)$candidate
+    expect_identical(result$prepared_payload, m8_preview(record, result$recipe)$candidate$prepared_payload)
+    expect_false(identical(result$prepared_payload, old$prepared_payload))
+    expect_match(preparation_step_label(step, 1L), if (method == "round") "nearest" else "ceiling")
+    step$parameters$mapping_version <- 1L
+    expect_error(validate_preparation_recipe(new_recipe(list(step)), context), "alignment")
+  }
+})
+
 test_that("numeric missingness uses each column's input rows and allows the limit", {
   raw <- data.frame(
     Id = "P",
@@ -616,6 +667,7 @@ test_that("aggregation Save Edit Apply and reset preserve one recipe", {
         result$context(),
         "aggregate",
         aggregate_interval = "1 hours",
+        aggregate_alignment = "round",
         aggregate_numeric = "sum",
         aggregate_missing = "threshold",
         aggregate_max_missing = 25,
@@ -637,7 +689,8 @@ test_that("aggregation Save Edit Apply and reset preserve one recipe", {
           missing = "threshold",
           categorical = "last",
           logical = "any",
-          max_missing = 25
+          max_missing = 25,
+          alignment = "round"
         )
       )
       expect_match(output$impact_summary$html, "Source rows represented")
@@ -653,9 +706,10 @@ test_that("aggregation Save Edit Apply and reset preserve one recipe", {
       session$flushReact()
       acknowledge()
       expect_equal(form()$aggregate_max_missing, 25)
+      expect_equal(form()$aggregate_alignment, "round")
       expect_equal(form()$aggregate_categorical, "last")
       expect_equal(form()$aggregate_logical, "any")
-      session$setInputs(aggregate_interval = "15 minutes")
+      session$setInputs(aggregate_interval = "15 minutes", aggregate_alignment = "ceiling")
       session$setInputs(save_step = 2L)
       acknowledge()
       m8_wait(
@@ -666,6 +720,7 @@ test_that("aggregation Save Edit Apply and reset preserve one recipe", {
       )
       acknowledge()
       expect_length(result$recipe()$steps, 1)
+      expect_identical(result$recipe()$steps[[1]]$parameters$arguments$alignment, "ceiling")
       session$setInputs(apply = 2L)
       m8_wait(session, function() record()$revision == 2L)
       fresh <- m8_preview(original, record()$recipe)
@@ -844,6 +899,37 @@ test_that("retiming earlier aggregates reports unknown input support", {
     expect_identical(is.na(note$coverage_percent), method == "force")
     expect_true(all(is.finite(result$data$MEDI)))
     expect_equal(result$steps$removed, c(0, 0, 0))
+  }
+})
+
+test_that("a gap without a prior window does not erase the last observed bin", {
+  start <- as.POSIXct("2025-01-03", tz = "UTC")
+  times <- as.numeric(start) + c(0, NA, 600)
+  coverage <- function(value) preparation_bin_coverage(
+    times, value, 300, start, start + 900, times + 300
+  )
+  expect_equal(coverage(c(1, NA, 3)), 100 * 2 / 3)
+  expect_true(is.na(coverage(c(1, 2, 3))))
+})
+
+test_that("alignment accounts for clock changes and rejects ambiguous repeated hours", {
+  for (day in c("2026-03-29", "2026-10-25")) {
+    start <- as.POSIXct(paste(day, "00:00:00"), tz = "Europe/Berlin")
+    time <- seq(start, start + lubridate::days(1), by = 60)
+    raw <- data.frame(Id = "P", Datetime = time[-length(time)], MEDI = 1)
+    reference <- preparation_variability_reference(raw)
+    for (unit in c("hours", "days")) for (method in c("round", "ceiling")) {
+      args <- list(length = 1, unit = unit, numeric = "mean",
+        missing = "available", alignment = method)
+      run <- function() preparation_aggregate(raw, args, reference, "MEDI")
+      if (day == "2026-10-25" && unit == "hours") {
+        expect_error(run(), "ambiguous.*Floor.*UTC")
+      } else {
+        result <- run()
+        expect_equal(sum(result$note$coverage$Observed_seconds), nrow(raw) * 60)
+        expect_equal(sum(result$note$coverage$Input_rows), nrow(raw))
+      }
+    }
   }
 })
 

@@ -196,22 +196,27 @@
       if (previous) cancelAnimationFrame(previous.frame);
       const request = { frame: null, started: performance.now(), stable: 0 };
       pending.set(message.target, request);
+      // An existing link in a preserved table is ready as soon as its
+      // tab is visible. Other outputs may keep Shiny busy for seconds.
+      const preserved = message.preserved === true;
       const position = () => {
         const target = document.getElementById(message.target);
         const content = target?.querySelector("[data-selected-group]");
         const ready = target && target.getClientRects().length > 0 &&
           content?.dataset.selectedGroup === message.group_id &&
           !document.querySelector(".modal.show") &&
-          !document.documentElement.classList.contains("shiny-busy");
+          (preserved || !document.documentElement.classList.contains("shiny-busy"));
         if (ready) {
           const top = target.getBoundingClientRect().top;
           request.stable = top === request.top ? request.stable + 1 : 0;
           request.top = top;
-          if (request.stable >= 2) {
+          if (preserved || request.stable >= 2) {
             target.focus({ preventScroll: true });
-            target.scrollIntoView({ block: "start", behavior: "instant" });
-            pending.delete(message.target);
-            return;
+            if (document.activeElement === target) {
+              target.scrollIntoView({ block: "start", behavior: "instant" });
+              pending.delete(message.target);
+              return;
+            }
           }
         }
         if (performance.now() - request.started < 3000) {
@@ -220,7 +225,8 @@
           pending.delete(message.target);
         }
       };
-      request.frame = requestAnimationFrame(position);
+      if (preserved) position();
+      else request.frame = requestAnimationFrame(position);
     });
   };
 

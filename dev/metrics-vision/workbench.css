@@ -1,0 +1,122 @@
+.mv-main { --mv-divider: 1px solid var(--sum-rule); }
+.mv-main .shiny-input-container { margin-bottom: 0; min-width: 0; width: 100%; }
+.mv-main .sum-context { margin-block: .55rem 1rem; }
+.mv-main .sum-context strong { color: var(--llw-text); }
+.mv-main select.form-control { padding-inline: .6rem .2rem; }
+.mv-main .card { margin: 0; min-width: 0; }
+.mv-main .card-header { display: block; padding: .82rem 1rem; }
+.mv-main .card-body { display: block; padding: .85rem 1rem; }
+.mv-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.mv-question { margin-block: .9rem; border-block-start: var(--mv-divider); padding-top: .7rem; }
+.mv-question .checkbox { margin-block: 0 .4rem; }
+.mv-question .checkbox label { display: flex; align-items: baseline; gap: .5rem; font-weight: 600; }
+.mv-question .checkbox input { flex: none; }
+.mv-pair, .mv-edit, .mv-hours {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.mv-hours { grid-template-columns: minmax(6rem, 32%) 1fr; }
+.mv-hours > span, .mv-scale, .mv-footer, .mv-sub, .mv-answers .card-header [role="status"] {
+  color: var(--llw-text-muted);
+  font-size: .94rem;
+  line-height: 1.3;
+}
+.mv-hours > span { padding-bottom: .18rem; }
+.mv-edit { margin-bottom: .65rem; grid-template-columns: minmax(6rem, 1fr) minmax(9.4rem, 1.15fr); }
+.mv-main details { border-top: var(--mv-divider); }
+.mv-main summary { color: var(--llw-action); font-weight: 600; padding: .6rem .15rem; cursor: pointer; }
+.mv-main summary:focus-visible, .mv-main [tabindex]:focus-visible {
+  outline: 3px solid var(--llw-focus);
+  outline-offset: 2px;
+}
+.mv-main details p { font-size: .96rem; margin-bottom: .6rem; }
+.mv-actions, .mv-result-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+}
+.mv-actions { margin-top: .48rem; }
+.mv-actions .btn { min-width: 9rem; }
+.mv-result-head .shiny-input-container { width: auto; max-width: 100%; display: flex; gap: .5rem; align-items: baseline; }
+.mv-result-head select { min-width: 10rem; }
+.mv-result-head label { white-space: nowrap; }
+.mv-main .mv-result-head .shiny-panel-conditional { width: auto; max-width: 100%; }
+.mv-main .mv-warning, .mv-note strong { color: var(--llw-warning); }
+.mv-main p.mv-warning {
+  border-left: 3px solid var(--llw-warning); margin: .4rem 0;
+  padding: .45rem .65rem; background: var(--llw-warning-surface); font-size: 1rem;
+}
+.mv-main h3 { font-size: 1.12rem; font-weight: 600; margin: .28rem 0 .55rem; }
+.mv-ready { max-width: 36rem; padding-block: clamp(.6rem, 4vh, 3rem); margin: auto; }
+.mv-ready h3 { font-size: 1.4rem; }
+.mv-main .mv-basis { margin: 0 0 .5rem; }
+.mv-methods .modal-title { font-size: 1.3rem; }
+.mv-methods h3 { font-size: 1.08rem; margin-block: 1rem .25rem; }
+.mv-methods h3:first-child { margin-top: 0; }
+.mv-methods p { margin: 0 0 .35rem; }
+.mv-methods code { color: var(--llw-text); overflow-wrap: anywhere; }
+.mv-methods .modal-body:focus-visible { outline: 3px solid var(--llw-focus); outline-offset: -4px; }
+.mv-computed { container-type: inline-size; }
+.mv-section + .mv-section { margin-top: 1rem; }
+.mv-main table { width: 100%; font-variant-numeric: tabular-nums; }
+.mv-comparison { table-layout: fixed; }
+.mv-main th, .mv-main td { padding: .48rem .6rem; vertical-align: middle; overflow-wrap: anywhere; }
+.mv-main thead { background: var(--llw-bg-subtle); }
+.mv-main tbody tr { border-top: var(--mv-divider); }
+.mv-comparison th:first-child { width: 27%; text-align: left; }
+.mv-comparison :is(th, td):not(:first-child) { text-align: right; }
+.mv-date { margin-inline-start: .4rem; display: inline-block; font-weight: 400; }
+.mv-sub, .mv-warning { display: block; font-weight: 400; }
+.mv-comparison td strong { font-size: 1.2rem; line-height: 1.25; }
+.mv-comparison td.mv-note strong { font-size: 1rem; }
+/* Different grouping sections can contain different numbers of columns.
+   All tracks use the width of the same results area as their reference. */
+.mv-track {
+  display: block; height: .27rem; background: var(--llw-bg-subtle);
+  width: calc(24cqi - 1.25rem); margin: .22rem 0 0 auto;
+}
+.mv-track > span { display: block; height: 100%; background: var(--llw-action); }
+.mv-partial summary .mv-sub { margin-inline-start: .5rem; display: inline; }
+.mv-main .mv-scale { margin: .25rem 0 .68rem; }
+.mv-main .mv-detail-scroll { max-height: 20rem; overflow: auto; margin: .4rem; }
+.mv-detail { white-space: nowrap; font-size: .93rem; }
+.mv-detail thead { position: sticky; inset-block-start: 0; }
+.mv-main pre, .mv-main code { overflow-wrap: anywhere; color: var(--llw-text); }
+.mv-main pre { background: var(--llw-bg-subtle); padding: .8rem; white-space: pre-wrap; }
+.mv-main pre code, .mv-main p code, .mv-methods code { font-family: ui-monospace, monospace; }
+.mv-main .mv-future { margin-top: 1rem; }
+.llw-main-shell.mv-neighbour { max-width: 42rem; }
+.mv-neighbour > * { margin-block: 1rem; }
+.mv-neighbour > a { display: block; }
+.mv-footer { margin: .5rem auto 1rem; width: min(94%, 84rem); overflow-wrap: anywhere; }
+.mv-mobile, .mv-jump { display: none; }
+@container summary (max-width: 60rem) {
+  .mv-layout { grid-template-columns: minmax(0, 1fr); }
+  .mv-jump { display: inline-block; }
+  .mv-answers .mv-jump { margin-top: .4rem; }
+  .mv-controls .mv-question { margin-block: .65rem; padding-top: .55rem; }
+  .mv-controls .mv-hours { align-items: center; }
+}
+@container summary (max-width: 37rem) {
+  .mv-main .card-body, .mv-main .card-header { padding: .7rem; }
+  .mv-main .mv-result-head .shiny-input-container { flex-wrap: wrap; gap: .15rem; }
+  .mv-result-head select { min-width: 0; }
+  .mv-edit { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .mv-main .mv-comparison thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .mv-comparison, .mv-comparison tbody, .mv-comparison tr { display: block; }
+  .mv-main .mv-comparison th:first-child { display: block; width: 100%; background: var(--llw-bg-subtle); }
+  .mv-main .mv-comparison td {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-items: center;
+    width: 100%; padding-block: .36rem;
+  }
+  .mv-mobile { display: block; text-align: left; font-weight: 600; }
+  .mv-track { width: 100%; }
+  .mv-partial summary .mv-sub { margin: 0; display: block; }
+  .mv-main .mv-actions .btn { min-width: 0; }
+  .mv-main .mv-neighbour { max-width: 100%; }
+}

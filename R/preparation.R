@@ -96,18 +96,18 @@ preparation_call_map <- function() {
         "Expand missing timestamps",
         "Aggregate observations"
       ),
-      version = c(1L, 1L, 1L, 1L),
+      version = c(1L, 1L, 1L, 2L),
       public_call = c(
         "lubridate::with_tz / force_tz",
         "UTC-offset difference from recording start",
         "LightLogR::gap_handler(full_sequence); full-day base::seq/dplyr::full_join adapter",
-        "LightLogR::aggregate_Datetime(type = floor); typed summary handlers, per-variable missingness policy and observed-duration coverage"
+        "LightLogR::aggregate_Datetime with floor, round or ceiling alignment, typed summary handlers, per-variable missingness policy and observed-duration coverage"
       ),
       boundary = c(
         "Keep instant or explicitly reinterpret clock; skipped times rejected",
         "Fixed device offset from each recording start; explicit correction only",
         "Current groups and participant/file identity; added rows marked is.implicit; no imputation",
-        "Calendar-aligned bins labelled at start; preserve current groups and participant/file identity; explicit NA policy; no empty-bin insertion"
+        "Calendar bins aligned to the selected clock mark, retaining groups, recording identity and the missingness rule. Empty bins stay absent."
       ),
       stringsAsFactors = FALSE
     )
@@ -344,6 +344,7 @@ preparation_arguments <- function(type, args) {
 }
 
 preparation_mapping_version <- function(type, args) {
+  if (type == "aggregate" && !identical(args$alignment %||% "floor", "floor")) return(2L)
   if (type == "grouping" && !is.null(args$other$category$columns)) return(4L)
   if (type == "grouping" && "other" %in% names(args)) return(3L)
   if (type == "grouping" && "timezone" %in% names(args)) return(2L)
@@ -418,6 +419,7 @@ validate_preparation_recipe <- function(recipe, context) {
             c(
               "dates",
               "datetimes",
+              "aggregate",
               "clock",
               "coverage",
               "invalidate",
@@ -439,6 +441,8 @@ validate_preparation_recipe <- function(recipe, context) {
         "preparation"
       )
     args <- preparation_arguments(step$type, p$arguments)
+    if (step$type == "aggregate" && !identical(p$mapping_version, preparation_mapping_version(step$type, args)))
+      abort_llw("Aggregation alignment does not match the saved recipe version.", "preparation")
     if (step$enabled && step$type == "grouping" && args$action != "remove") {
       required <- c(if ("category" %in% args$keys) args$other$category$columns,
         if ("numeric_bin" %in% args$keys) args$other$numeric_bin$variable)

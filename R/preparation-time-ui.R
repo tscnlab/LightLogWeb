@@ -34,6 +34,17 @@ preparation_time_ui <- function(ns) {
         )
       ),
       shiny::selectInput(
+        ns("aggregate_alignment"),
+        "Time alignment",
+        preparation_alignments(),
+        selected = "floor",
+        width = "100%"
+      ),
+      shiny::tags$p(
+        class = "llw-prepare-hint",
+        "Alignment decides which readings go together. Exact clock marks stay in place. Nearest sends a halfway reading to the later mark."
+      ),
+      shiny::selectInput(
         ns("aggregate_missing"),
         "Missing readings (all summary types)",
         c(
@@ -42,6 +53,10 @@ preparation_time_ui <- function(ns) {
           "Set NA above a missingness limit" = "threshold"
         ),
         width = "100%"
+      ),
+      shiny::tags$p(
+        class = "llw-prepare-hint",
+        "Aggregation skips bins with no rows. To include empty bins in the output, add Gaps afterwards using the output interval."
       ),
       shiny::conditionalPanel(
         "input.aggregate_missing === 'threshold'",
@@ -93,16 +108,16 @@ preparation_time_ui <- function(ns) {
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Summarise readings within each current group and participant/file recording. Bins start on clock boundaries and include their start, but exclude their end. Choose an interval at least as long as the sampling interval entering this step."
+        "Each group and recording is aggregated separately. Choose an interval at least as long as the incoming sampling interval. Nearest and Ceiling can move late readings to the next date."
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Time coverage is reported separately and does not discard an aggregate. Empty intervals stay absent. Use Gaps explicitly if you need missing rows."
+        "Time coverage is reported separately. Low coverage does not discard an aggregate."
       ),
       preparation_help(
         "Coverage and aggregation details",
         shiny::tags$p(
-          "Coverage uses finite readings entering this step. Each timestamp represents at most one entering sampling interval, capped at the next timestamp and the bin boundary. Duplicate timestamps count once; missing values and gaps contribute no observed time. An unknown sampling interval gives unavailable coverage."
+          "For time coverage, Floor puts the timestamp at the start of a sampling interval, Nearest at its centre and Ceiling at its end. A centred interval can overlap two bins. A reading contributes to just one numeric summary. Duplicate timestamps count once for time coverage. Missing readings and gaps add no observed time. Unknown sampling intervals give unavailable coverage."
         ),
         shiny::tags$p(
           "The denominator is the full bin, including partial first and last bins. Local days have 23 or 25 hours at daylight-saving changes. Coverage is descriptive; means and medians are calculated from readings, without duration weighting."
@@ -245,7 +260,7 @@ preparation_time_ui <- function(ns) {
       preparation_help(
         "Expansion and resource limits",
         shiny::tags$p(
-          "The grid is anchored to the first timestamp, at the chosen interval. Complete days extend that grid towards the local day boundaries. Single-observation recordings are kept without expansion. Row and working-memory estimates are checked before allocation; previews exceeding the session budget or 5 million rows stop. Aggregation is a later step."
+          "The grid is anchored to the first timestamp, at the chosen interval. Complete days extend that grid towards the local day boundaries. Single-observation recordings are kept without expansion. Row and working-memory estimates are checked before allocation; previews exceeding the session budget or 5 million rows stop."
         )
       )
     )

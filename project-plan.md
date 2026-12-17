@@ -2514,6 +2514,22 @@ calls across representative grouping and timezone cases.
 
 ### Milestone 12 — Single-measurement-variable metric engine
 
+Closed on 17 December 2026. Johannes accepted the [six Metrics slices](dev/metrics-vision/README.md#six-proposed-slices)
+subject to fixing the clipped count above the first row in Distribution.
+The [independent reviewer](dev/metrics-integration/review.md#L424) accepted
+`m12-integrated-62cbbd7c075a` after confirming the full ×4 label, all four
+date links and the return from Visualize. R40 remains a low-priority follow-up
+for closely spaced labels. The [Slice 6 record](dev/metrics-integration/slice-6.md)
+covers verification, server cleanup and restart instructions.
+
+Metrics supports numeric measurements and checks regular sampling separately
+for each prepared recording. Repeated cards retain distinct identities through
+edits, calculation, display, R examples and the `metrics_settings()` snapshot.
+The [integration checks](dev/metrics-integration/README.md) include direct
+LightLogR comparisons and the sample with 10 s and 30 s recordings.
+Milestone 13 will use the saved settings to verify project reload, export
+and reusable R scripts when group membership or sampling changes.
+
 1. Use a curated, versioned registry rather than runtime form reflection.
 2. Initial registry:
    - barroso_lighting_metrics
@@ -2537,7 +2553,10 @@ calls across representative grouping and timezone cases.
 4. Disable ineligible metrics with a specific explanation.
 5. Permit repeated independently labelled instances with separate parameters
    and grouping.
-6. Provide a version-matched summary_metrics typical-metrics preset.
+6. Match Typical metrics to the installed version of LightLogR summary_metrics()
+   with one exception for 0.10.3. As confirmed by Johannes on 17 December 2026,
+   both darkest-window results default to 10 hours. Keep the usual per-card
+   editing and omit a separate preset for the earlier default.
 7. Require Calculate; run batches in the background; retain successes if
    another metric fails.
 8. Present tidy-long and readable-wide results with parameters, groups, units,
@@ -2555,6 +2574,13 @@ code as distinct instances.
    public LightLogR calls. For GLC sources, regenerate acquisition through
    public glcdp calls at the recorded exact commit and recorded selection, then
    assert the recorded package/glcdp compatibility before analysis.
+   For Metrics, rebuild each card's groups from the applied grouping rules,
+   time zone and card settings. Preserve the group keys in the output.
+   Derive and validate the sampling interval within each prepared recording
+   before filtering readings or splitting dates. Carry those intervals into
+   the calculations, including elapsed-time weighting for mixed pools.
+   Keep saved row numbers and literal example intervals confined to the
+   single-group examples shown in the app.
 3. Keep shinymeta out of the core dependency graph. Re-evaluate it only as an
    optional experiment; the explicit recipe/specification model remains the
    source of truth.
@@ -2574,6 +2600,10 @@ code as distinct instances.
 8. Default to HTML; explain missing PDF tooling precisely.
 9. Run generated scripts in clean R processes and compare data, metrics, and
    plot data with the interactive session.
+   Include the LightLogR sample with Participant at 10 s and Environment at
+   30 s. Reorder the recordings, add or remove a group and change one
+   recording's regular interval. Compare by group keys and metric instance
+   against a fresh app calculation for each input.
 10. Implement the validated-source GLC subset export deferred from Milestone 6
     through glc_download. Integrate it into the shared workflow rather than a
     separate GLC-only surface. Include exact revision and selection, metadata

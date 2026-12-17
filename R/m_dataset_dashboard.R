@@ -1688,8 +1688,8 @@ datasetDashboardServer <- function(
       minimum <- summary_coverage_minimum(r)
       card(fill = FALSE, class = "llw-dashboard-auto-height-card",
         card_header(tags$h2(class = "h5 mb-0", "Daily coverage for analysis")),
-        card_body(tags$p(class = "llw-secondary", paste0("Summary currently includes days with at least ",
-          minimum, "% recorded for the selected measurement.")),
+        card_body(tags$p(class = "llw-secondary", paste0("Summary and Metrics require at least ",
+          minimum, "% recorded for the selected measurement. Some metrics need a complete day.")),
           tags$div(class = "d-flex flex-wrap gap-2 align-items-end",
             numericInput(session$ns(paste0("minimum_", policy_key())), "Minimum recorded coverage (%)",
               value = minimum, min = 0, max = 100, step = "any", width = "16rem"),

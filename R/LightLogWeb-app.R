@@ -305,6 +305,7 @@ lightlogweb_app <- function(
     navbar_options = navbar_options(theme = "auto", underline = TRUE),
     header = tagList(
       lightlogweb_head(),
+      tags$script(src = lightlogweb_asset_url("js/dataset-selection.js")),
       lightlogweb_skip_link(),
       tags$span(
         id = "llw-main-content",
@@ -313,7 +314,7 @@ lightlogweb_app <- function(
         "Main content"
       )
     ),
-    sidebar = datasetSidebarUI("datasets", open = if (initial_panel %in% c("visualize", "summary")) "closed" else "desktop"),
+    sidebar = datasetSidebarUI("datasets", open = if (initial_panel %in% c("visualize", "summary", "metrics")) "closed" else "desktop"),
     nav_panel(
       "Import",
       tags$main(
@@ -365,6 +366,7 @@ lightlogweb_app <- function(
     nav_panel("Group", value = "group", grouping_overview_ui("grouping")),
     nav_panel("Visualize", value = "visualize", visualize_ui("visualize", dataset_picker = TRUE)),
     nav_panel("Summary", value = "summary", summary_ui("summary")),
+    nav_panel("Metrics", value = "metrics", metrics_ui("metrics")),
     nav_panel(
       "Metadata",
       value = "metadata",
@@ -521,36 +523,42 @@ lightlogweb_app <- function(
       day_request = summary_day,
       on_summary = function() {
         request <- summary_day()
-        nav_select("main_nav", "summary", session = session)
+        nav_select("main_nav", if (identical(request$origin, "metrics")) "metrics" else "summary", session = session)
         if (is.null(request$return_id)) return()
-        # The existing Dashboard-to-Metadata focus handler waits for a visible
-        # target containing the expected group before moving browser focus.
+        # Metrics keeps the original date link mounted under the inactive tab.
+        # Summary may need to render a replacement before moving focus.
         session$onFlushed(function() session$sendCustomMessage("llw-metadata-focus",
-          list(target = request$return_id, group_id = request$return_group)), once = TRUE)
+          list(target = request$return_id, group_id = request$return_group,
+            preserved = identical(request$origin, "metrics"))), once = TRUE)
       },
       dark = reactive(identical(input$color_mode, "dark"))
     )
-    summarized <- summary_server("summary", dataset = store$selected_committed_dataset,
-      active = reactive(identical(input$main_nav, "summary")), runtime = runtime, revision_lookup = store$revision,
-      on_day = function(request) {
-        r <- store$selected_committed_dataset()
-        if (is.null(r) || !identical(r$id, request$dataset_id) || !identical(r$revision, request$revision) ||
-            !identical(sha256_raw(r$prepared_payload), request$prepared)) return(invisible(FALSE))
-        request$visit <- new_stable_id("summary_visit")
-        summary_day(request)
-        nav_select("main_nav", "visualize", session = session)
-      },
-      on_prepare = function() nav_select("main_nav", "prepare", session = session),
-      on_group = function() nav_select("main_nav", "group", session = session),
-      on_policy = function() {
-        nav_select("main_nav", "dashboard", session = session)
-        dashboard$open_daily_policy()
-      },
-      sources = dataset_choices, on_source = manager$request_select,
-      dashboard_focus = reactive({
-        shown <- last_dashboard_measurement()
-        if (identical(shown$dataset_id, store$selected_dataset_id())) shown$variable
-      }), dark = reactive(identical(input$color_mode, "dark")))
+    visit_day <- function(request) {
+      r <- store$selected_committed_dataset()
+      if (is.null(r) || !identical(r$id, request$dataset_id) || !identical(r$revision, request$revision) ||
+          !identical(sha256_raw(r$prepared_payload), request$prepared)) return(invisible(FALSE))
+      request$visit <- new_stable_id("profile_visit")
+      summary_day(request)
+      nav_select("main_nav", "visualize", session = session)
+    }
+    analysis_panel <- function(module, id) {
+      module(id, dataset = store$selected_committed_dataset,
+        active = reactive(identical(input$main_nav, id)), runtime = runtime, revision_lookup = store$revision,
+        on_day = visit_day,
+        on_prepare = function() nav_select("main_nav", "prepare", session = session),
+        on_group = function() nav_select("main_nav", "group", session = session),
+        on_policy = function() {
+          nav_select("main_nav", "dashboard", session = session)
+          dashboard$open_daily_policy()
+        },
+        sources = dataset_choices, on_source = manager$request_select,
+        dashboard_focus = reactive({
+          shown <- last_dashboard_measurement()
+          if (identical(shown$dataset_id, store$selected_dataset_id())) shown$variable
+        }), dark = reactive(identical(input$color_mode, "dark")))
+    }
+    summarized <- analysis_panel(summary_server, "summary")
+    metrics <- analysis_panel(metrics_server, "metrics")
     metadata <- metadata_explorer_server(
       "metadata",
       dataset = store$selected_committed_dataset,
@@ -583,9 +591,11 @@ lightlogweb_app <- function(
     )
 
     restore_manager_selection <- function() {
+      session$sendCustomMessage("llw-selection-restored", list(id = store$selected_dataset_id()))
       manager$resync_selection()
       visualized$resync_source()
       summarized$resync_source()
+      metrics$resync_source()
       invisible(NULL)
     }
 

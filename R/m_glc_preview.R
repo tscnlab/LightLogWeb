@@ -5337,10 +5337,14 @@ glcPreviewServer <- function(
       invisible(attempted)
     }
 
-    inspection_attempt_poll <- reactiveTimer(100, session)
+    # Watch both queued retries and the startup deadline of an invoked
+    # worker. Idle polling makes Shiny repeatedly check every conditional
+    # panel, including large Metrics tables.
     observe({
-      inspection_attempt_poll()
-      if (!is.null(pending_inspection_attempt())) {
+      pending <- pending_inspection_attempt()
+      if (is.null(pending) && is.null(active_inspection_attempt())) return(invisible(NULL))
+      invalidateLater(100, session)
+      if (!is.null(pending)) {
         result <- isolate(tryCatch(
           submit_pending_inspection(),
           error = identity
@@ -5754,10 +5758,11 @@ glcPreviewServer <- function(
       invisible(attempted)
     }
 
-    planning_attempt_poll <- reactiveTimer(100, session)
     observe({
-      planning_attempt_poll()
-      if (!is.null(pending_planning_attempt())) {
+      pending <- pending_planning_attempt()
+      if (is.null(pending) && is.null(active_planning_attempt())) return(invisible(NULL))
+      invalidateLater(100, session)
+      if (!is.null(pending)) {
         result <- isolate(tryCatch(
           submit_pending_planning(),
           error = identity
@@ -6000,10 +6005,11 @@ glcPreviewServer <- function(
       invisible(attempted)
     }
 
-    transfer_attempt_poll <- reactiveTimer(100, session)
     observe({
-      transfer_attempt_poll()
-      if (!is.null(pending_transfer_attempt())) {
+      pending <- pending_transfer_attempt()
+      if (is.null(pending) && is.null(active_transfer_attempt())) return(invisible(NULL))
+      invalidateLater(100, session)
+      if (!is.null(pending)) {
         result <- isolate(tryCatch(
           submit_pending_transfer(),
           error = identity
@@ -6243,10 +6249,11 @@ glcPreviewServer <- function(
       invisible(attempted)
     }
 
-    apply_attempt_poll <- reactiveTimer(100, session)
     observe({
-      apply_attempt_poll()
-      if (!is.null(pending_apply_attempt())) {
+      pending <- pending_apply_attempt()
+      if (is.null(pending) && is.null(active_apply_attempt())) return(invisible(NULL))
+      invalidateLater(100, session)
+      if (!is.null(pending)) {
         result <- isolate(tryCatch(
           submit_pending_apply(),
           error = identity

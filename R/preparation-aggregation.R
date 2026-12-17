@@ -19,9 +19,16 @@ preparation_aggregation_intervals <- function()
     "1 local day" = "1 days"
   )
 
+preparation_alignments <- function() c(
+  "Floor \u00b7 previous clock mark" = "floor",
+  "Nearest \u00b7 closest clock mark" = "round",
+  "Ceiling \u00b7 next clock mark" = "ceiling"
+)
+
 preparation_aggregation_arguments <- function(args) {
   required <- c("length", "unit", "numeric", "missing")
-  defaults <- list(categorical = "mode", logical = "majority", max_missing = 20)
+  defaults <- list(categorical = "mode", logical = "majority", max_missing = 20,
+                   alignment = "floor")
   if (
     !is.list(args) ||
       anyDuplicated(names(args)) ||
@@ -35,10 +42,11 @@ preparation_aggregation_arguments <- function(args) {
   for (field in setdiff(names(defaults), names(args)))
     args[[field]] <- defaults[[field]]
   args <- args[c(required, names(defaults))]
-  for (field in c("unit", "numeric", "missing", "categorical", "logical"))
+  for (field in c("unit", "numeric", "missing", "categorical", "logical", "alignment"))
     assert_scalar_string(args[[field]], field)
   if (
     !args$unit %in% c("seconds", "minutes", "hours", "days") ||
+      !args$alignment %in% preparation_alignments() ||
       !args$numeric %in% c("mean", "median", "min", "max", "sum") ||
       !args$missing %in% c("propagate", "available", "threshold") ||
       !args$categorical %in% c("mode", "first", "last") ||
@@ -110,7 +118,21 @@ preparation_bin_end <- function(start, args) {
   end[match(start, unique_start)]
 }
 
-# Union of non-overlapping forward epochs, capped by the next timestamp.
+# Recover the time span represented by each public LightLogR label. Use
+# adjacent clock marks, since a local day need not contain exactly 24 h.
+preparation_bin_bounds <- function(label, args) {
+  if (args$alignment == "floor")
+    return(list(start = label, end = preparation_bin_end(label, args)))
+  previous <- lubridate::floor_date(label - 0.001, preparation_aggregation_unit(args))
+  if (args$alignment == "ceiling") return(list(start = previous, end = label))
+  following <- preparation_bin_end(label, args)
+  list(
+    start = label - as.numeric(label - previous, units = "secs") / 2,
+    end = label + as.numeric(following - label, units = "secs") / 2
+  )
+}
+
+# Union of non-overlapping epochs, capped by the next interval.
 # Duplicates share one epoch and gaps never inherit the preceding value.
 preparation_bin_coverage <- function(
   time,
@@ -129,8 +151,14 @@ preparation_bin_coverage <- function(
   finite <- is.finite(value[order])
   support_end <- if (is.null(support_end)) time + epoch else
     as.numeric(support_end[order])
-  if (any(finite & (!is.finite(support_end) | support_end <= time)))
+  if (any(finite & (!is.finite(time) | !is.finite(support_end) | support_end <= time)))
     return(rep(NA_real_, length(start)))
+  # Gaps inserted after aggregation have no input window. They cannot
+  # truncate the last observed window or contribute to its duration.
+  known <- is.finite(time)
+  time <- time[known]
+  finite <- finite[known]
+  support_end <- support_end[known]
   unique_time <- unique(time)
   # Bounds belong to timestamps, including after earlier aggregation. Missing
   # readings contribute no duration even if their support is unknown.
@@ -228,19 +256,22 @@ preparation_aggregate <- function(
     reference$keys,
     by = reference$columns
   )$.llw_variability_epoch
-  support_end <- NULL
+  support_start <- support_end <- NULL
   if (isTRUE(reference$unknown_support)) {
     support_end <- rep(NA_real_, nrow(data))
   } else if (!is.null(reference$windows)) {
     bounds <- reference$windows$keys
-    field <- utils::tail(make.unique(c(names(bounds), ".llw_bin_end")), 1L)
-    bounds[[field]] <- reference$windows$end
-    support_end <- dplyr::left_join(
+    fields <- utils::tail(make.unique(c(names(bounds), ".llw_bin_start", ".llw_bin_end")), 2L)
+    bounds[[fields[1L]]] <- reference$windows$start
+    bounds[[fields[2L]]] <- reference$windows$end
+    matched <- dplyr::left_join(
       dplyr::ungroup(data)[c(reference$columns, "Datetime")],
       bounds,
       by = c(reference$columns, "Datetime"),
       relationship = "many-to-one"
-    )[[field]]
+    )
+    support_start <- as.numeric(matched[[fields[1L]]])
+    support_end <- as.numeric(matched[[fields[2L]]])
   }
   width <- args$length *
     switch(args$unit, seconds = 1, minutes = 60, hours = 3600, days = 86400)
@@ -296,7 +327,7 @@ preparation_aggregate <- function(
   result <- LightLogR::aggregate_Datetime(
     summary_input,
     unit = preparation_aggregation_unit(args),
-    type = "floor",
+    type = args$alignment,
     numeric.handler = numeric_handler,
     character.handler = categorical_handler,
     factor.handler = categorical_handler,
@@ -307,7 +338,7 @@ preparation_aggregate <- function(
   binned <- LightLogR::cut_Datetime(
     grouped,
     unit = preparation_aggregation_unit(args),
-    type = "floor",
+    type = args$alignment,
     group_by = TRUE
   )
   rows <- dplyr::group_rows(binned)
@@ -324,7 +355,21 @@ preparation_aggregate <- function(
       function(i) all(data$is.implicit[i] %in% TRUE),
       logical(1)
     )
-  end <- preparation_bin_end(result$Datetime, args)
+  bounds <- preparation_bin_bounds(result$Datetime, args)
+  start <- bounds$start
+  end <- bounds$end
+  # In a repeated clock hour some lubridate versions can assign an
+  # observation to the other occurrence. Do not silently misdate it.
+  time <- as.numeric(data$Datetime)
+  left <- as.numeric(start)[membership]
+  right <- as.numeric(end)[membership]
+  outside <- if (args$alignment == "ceiling")
+    time <= left | time > right else time < left | time >= right
+  if (anyNA(outside) || any(outside))
+    abort_llw(
+      "Clock alignment is ambiguous at a time change. Choose Floor or change the time zone to UTC before aggregation.",
+      "preparation"
+    )
   numeric_columns <- setdiff(preparation_measurement_columns(data), groups)
   measured <- intersect(variable, numeric_columns)
   coverage <- matrix(
@@ -338,28 +383,35 @@ preparation_aggregate <- function(
   for (g in seq_along(group_rows)) {
     input <- group_rows[[g]]
     output <- unique(membership[input])
-    input_end <- if (!is.null(support_end))
-      as.numeric(support_end[input]) else if (is.finite(epochs[[g]]))
-      as.numeric(data$Datetime[input]) + epochs[[g]] else NULL
-    if (!is.null(input_end))
-      input_end <- pmin(input_end, as.numeric(end[membership[input]]))
+    # Raw timestamps mark the start, centre or end of their sampling
+    # interval. A previous aggregation already supplies both real edges.
+    shift <- switch(args$alignment, floor = 0, round = 0.5, ceiling = 1)
+    input_start <- if (!is.null(support_start)) support_start[input] else
+      time[input] - shift * epochs[[g]]
+    input_end <- if (!is.null(support_end)) support_end[input] else
+      input_start + epochs[[g]]
+    # Respect the legacy forward cap. With centred intervals the two
+    # halves at a boundary contribute to the two neighbouring windows.
+    if (args$alignment == "floor") input_end <- pmin(input_end, right[input])
+    if (args$alignment == "ceiling") input_start <- pmax(input_start, left[input])
     intended_seconds <- intended_seconds +
       as.numeric(
-        max(end[output]) - min(result$Datetime[output]),
+        max(end[output]) - min(start[output]),
         units = "secs"
       )
     for (name in measured)
       coverage[output, name] <- preparation_bin_coverage(
-        data$Datetime[input],
+        input_start,
         data[[name]][input],
         epochs[[g]],
-        result$Datetime[output],
+        start[output],
         end[output],
         input_end
       )
   }
   diagnostics <- as.data.frame(result[groups])
-  diagnostics$Start <- result$Datetime
+  diagnostics$Timestamp <- result$Datetime
+  diagnostics$Start <- start
   diagnostics$End <- end
   diagnostics$Input_rows <- lengths(rows)
   diagnostics$Missing_readings_percent <- if (length(measured) == 1L)
@@ -372,7 +424,7 @@ preparation_aggregate <- function(
     diagnostics$Missingness_limit_exceeded <- diagnostics$Missing_readings_percent >
       args$max_missing
   diagnostics$Window_seconds <- as.numeric(
-    end - result$Datetime,
+    end - start,
     units = "secs"
   )
   diagnostics$Coverage_percent <- if (
@@ -393,6 +445,7 @@ preparation_aggregate <- function(
     membership = membership,
     windows = list(
       keys = as.data.frame(result[c(groups, "Datetime")]),
+      start = start,
       end = end
     ),
     note = list(

@@ -81,7 +81,8 @@ preparation_operation_documentation <- function(form) {
     aggregate = reference(
       "LightLogR::aggregate_Datetime()",
       paste0(lightlogr, "aggregate_Datetime.html"),
-      "Uses start-labelled bins (type = floor) and the chosen numeric handler. The app reports observed-duration coverage separately; it never fills missing measurements."
+      paste0("Time alignment uses type = ", form$aggregate_alignment %||% "floor",
+        ". Numeric summary controls how the readings in each bin are combined. Observed time is reported separately.")
     )
   )
   if (is.null(method)) return(NULL)
