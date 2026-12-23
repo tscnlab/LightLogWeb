@@ -141,11 +141,11 @@ chart_day_links <- function(run, view, hit) {
   data <- run$results
   at <- which(data$instance %in% c(view$a$instance, view$b$instance) &
     data$group_key %in% intersect(hit$group_key, view$points$group_key) &
-    data$daily & metric_day_ok(data))
+    data$daily & metric_day_ok(data, run$variables))
   if (!length(at)) return(NULL)
   days <- data[at, c("instance", "group_key", "person", "period", "metric", "variable")]
   days$index <- at
-  days$variable <- metric_day_variable(days)
+  days$variable <- metric_day_variable(data[at, , drop = FALSE])
   days <- days[!duplicated(days[c("group_key", "variable")]), ]
   days$id <- vapply(seq_len(nrow(days)), function(i) paste0("chart_", metric_day_id(days[i, ])), "")
   days$measurement <- unname(run$variables[days$variable])
@@ -315,10 +315,15 @@ metric_chart <- function(view, style, dark = FALSE, pixels = 680, line = NULL, c
           colour = "black", show.legend = FALSE)
     }
     counts <- any(points$copies > 1L)
-    if (counts) plot <- plot +
-      ggplot2::geom_text(data = points[points$copies > 1L, ],
+    if (counts) {
+      # Give larger ties first use of the space at the actual device width.
+      # Only the text layer is thinned. Every result stays selectable.
+      ties <- points[points$copies > 1L, , drop = FALSE]
+      ties <- ties[order(ties$copies, decreasing = TRUE), , drop = FALSE]
+      plot <- plot + ggplot2::geom_text(data = ties, check_overlap = TRUE,
         ggplot2::aes(label = paste0("\u00d7", .data$copies)), vjust = -1.4, size = 3.3,
         colour = if (dark) "white" else "#173638")
+    }
     if (is.null(view$b)) {
       ids <- unique(view$rows[c("person", "y")])
       # The extra fraction of a row protects the first label. Proportional
@@ -428,6 +433,9 @@ metric_chart_server <- function(id, run, filter, dark, card_ns, can_visit) {
       stats <- fit()
       tags$div(class = "mc-counts",
         tags$div(chart_caption(v)),
+        if (style() != "histogram" && anyDuplicated(v$points[c("x", "y", "window")]))
+          tags$div(class = "mv-sub",
+            "Repeat counts appear where they fit. Use Inspect point to find each result."),
         if (!is.null(stats$reason)) tags$div(class = "mv-sub", stats$reason),
         if (!is.null(stats$line)) tags$div(class = "mv-sub", if (anyDuplicated(v$points$person))
           "Each pair counts equally. A person can contribute several days." else

@@ -31,7 +31,11 @@ grouping_server <- function(id, dataset, on_prepare = function() NULL, main_grou
     # generation on dataset changes prevents late browser events crossing data.
     current_input <- function(name) input[[paste0(prefix(), "-", name)]]
     set_state <- function(value) {
-      states[[source()$binding$dataset_id]] <- value
+      # The committed recipe can restore the preview on return. Keep drafts
+      # for inactive records without retaining their full row partitions.
+      saved <- value
+      if (!is.null(main_grouping)) saved$main_preview <- NULL
+      states[[source()$binding$dataset_id]] <- saved
       state(value)
       # Reactive expressions propagate invalidations even when their returned
       # mode is unchanged. A value keeps the live checkbox DOM stable while
@@ -44,12 +48,17 @@ grouping_server <- function(id, dataset, on_prepare = function() NULL, main_grou
         shiny::showNotification(llw_public_message(e), type = "error", duration = 7)
       })
     }
-    compute <- function(spec) {
-      key <- grouping_reference(source(), spec, TRUE)
+    compute <- function(spec, src = source()) {
+      key <- grouping_reference(src, spec, TRUE)
       if (!exists(key, cache, inherits = FALSE)) {
-        # Small per-session bounded result cache, never shared across sessions.
-        if (length(ls(cache)) >= 20L) rm(list = ls(cache), envir = cache)
-        cache[[key]] <- grouping_evaluate(source(), spec)
+        # A main grouping, a plot default and one in-progress plot edit.
+        value <- grouping_evaluate(src, spec)
+        bytes <- as.numeric(utils::object.size(value))
+        if (bytes > 64 * 1024^2) return(value)
+        if (length(ls(cache)) >= 3L ||
+            bytes + as.numeric(utils::object.size(as.list(cache))) > 64 * 1024^2)
+          rm(list = ls(cache), envir = cache)
+        cache[[key]] <- value
       }
       cache[[key]]
     }
@@ -57,15 +66,16 @@ grouping_server <- function(id, dataset, on_prepare = function() NULL, main_grou
       src <- source()
       prior <- states[[src$binding$dataset_id]]
       saved_plot <- validate_plot_grouping(dataset()$analysis_settings$plot_grouping %||% new_plot_grouping())
-      next_state <- if (is.null(prior)) new_grouping_state(src, plot = saved_plot) else grouping_rebind_state(prior, src)
+      main <- if (is.null(main_grouping)) new_grouping_spec() else grouping_migrate_spec(main_grouping())
+      next_state <- if (is.null(prior))
+        new_grouping_state(src, main, saved_plot, compute(main, src)) else grouping_rebind_state(prior, src)
       if (!is.null(on_plot) && !identical(next_state$plot_applied, saved_plot)) {
         next_state$plot_draft <- next_state$plot_applied <- saved_plot
         next_state$plot_template <- if (saved_plot$mode == "custom") saved_plot$spec else NULL
       }
       if (!is.null(main_grouping)) {
-        spec <- grouping_migrate_spec(main_grouping())
-        next_state$main_form <- next_state$main_saved <- next_state$main_applied <- spec
-        next_state$main_preview <- grouping_evaluate(src, spec)
+        next_state$main_form <- next_state$main_saved <- next_state$main_applied <- main
+        if (!is.null(prior)) next_state$main_preview <- compute(main, src)
       }
       set_state(next_state)
       next_generation <- shiny::isolate(generation()) + 1L
@@ -198,7 +208,7 @@ grouping_server <- function(id, dataset, on_prepare = function() NULL, main_grou
           disabled = if (changed && !inherits(plot_preview(), "error")) NULL else TRUE))
     })
     shiny::observeEvent(current_input("apply_plot"), transition(function(value, src) {
-      updated <- grouping_apply_plot(value, src)
+      updated <- grouping_apply_plot(value, src, function(source, spec) compute(spec, source))
       if (!is.null(on_plot)) on_plot(updated$plot_applied, src$binding)
       updated
     }), ignoreInit = TRUE)

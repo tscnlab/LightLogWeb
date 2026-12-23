@@ -90,9 +90,9 @@
 /* In the flowing app layout the document scrolls. Let a short card follow
    its expanded neighbour without changing the other tabs' scroll areas. */
 .llw-app .bslib-sidebar-layout > .main:has(.tab-pane.active > .llw-summary) { overflow: visible; }
-.sum-distribution { position: sticky; top: .75rem; }
+.sum-distribution { position: sticky; top: calc(var(--llw-session-height, 0px) + .75rem); }
 .sum-grid:has(.sum-bin-counts) .sum-distribution { position: static; }
-.sum-grid:has(.sum-bin-counts) .sum-means { position: sticky; top: .75rem; }
+.sum-grid:has(.sum-bin-counts) .sum-means { position: sticky; top: calc(var(--llw-session-height, 0px) + .75rem); }
 .sum-explainer, .sum-rule, .sum-day-caption, .sum-notes { color: var(--llw-text-muted); font-size: .91rem; }
 .sum-explainer, .sum-rule, .sum-day-caption { margin: 0; }
 .sum-rule { border-top: 1px solid var(--sum-rule); padding-top: .55rem; margin: 0; }

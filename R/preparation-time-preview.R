@@ -27,7 +27,7 @@ preparation_time_day_view <- function(
         as.numeric(prepared$Datetime[original])
   source <- data.frame(
     Id = as.character(raw$Id),
-    Day = format(raw$Datetime, "%Y-%m-%d", tz = zone),
+    Day = preparation_day_labels(raw$Datetime, zone),
     Rows = 1L,
     Removed = as.integer(removed_at != 0L),
     Changed = as.integer(affected & removed_at == 0L),
@@ -37,7 +37,7 @@ preparation_time_day_view <- function(
   )
   after <- data.frame(
     Id = as.character(prepared$Id),
-    Day = format(prepared$Datetime, "%Y-%m-%d", tz = zone),
+    Day = preparation_day_labels(prepared$Datetime, zone),
     Rows = rep(0L, nrow(prepared)),
     Removed = rep(0L, nrow(prepared)),
     Changed = rep(0L, nrow(prepared)),
@@ -63,9 +63,9 @@ preparation_time_day_view <- function(
   # zone must remain selectable even when every preview instant lies yesterday.
   # These additional choices carry no overlay counts, so totals and automatic
   # day selection retain their preview-zone meaning.
-  source_dates <- unique(data.frame(
+  source_dates <- dplyr::distinct(data.frame(
     Id = as.character(raw$Id),
-    Day = format(raw$Datetime, "%Y-%m-%d", tz = lubridate::tz(raw$Datetime))
+    Day = preparation_day_labels(raw$Datetime, lubridate::tz(raw$Datetime))
   ))
   extra_dates <- dplyr::anti_join(
     source_dates,
@@ -84,9 +84,7 @@ preparation_time_day_view <- function(
   }
   selected <- catalog[chosen, ]
   frame <- function(data, values, stage, frame_zone = zone) {
-    keep <- as.character(data$Id) == selected$Id &
-      format(data$Datetime, "%Y-%m-%d", tz = frame_zone) == selected$Day
-    rows <- which(keep)
+    rows <- preparation_day_rows(data, selected$Id, selected$Day, frame_zone)
     data <- data[rows, , drop = FALSE]
     values <- values[rows]
     group <- dplyr::group_indices(preparation_time_groups(data))

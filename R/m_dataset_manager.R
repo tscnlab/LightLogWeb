@@ -11,7 +11,6 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices(), op
     id = ns("library"),
     title = "Session datasets",
     class = "llw-dataset-sidebar",
-    h2(class = "h5", "Session datasets"),
     uiOutput(ns("dataset_empty")),
     radioButtons(
       ns("dataset_select"),
@@ -32,13 +31,8 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices(), op
       ),
       actionButton(
         ns("load_example"),
-        "Load selected example" |>
-          tooltip2(
-            paste(
-              "Add a reviewed development dataset directly to this session",
-              "without stepping through the import form."
-            )
-          ),
+        "Load selected example",
+        `aria-describedby` = ns("example_hint"),
         icon = icon("flask"),
         class = "btn-outline-secondary"
       ),
@@ -51,11 +45,9 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices(), op
       )
     ),
     tags$p(
-      class = "llw-secondary small mt-2 mb-0",
-      paste(
-        "Examples are session copies. The import workflow remains available",
-        "for new files whenever you need it."
-      )
+      id = ns("example_hint"), class = "llw-secondary small mt-2 mb-0",
+      "Load a session copy without stepping through the import form.",
+      "Use Start new import for your own files."
     ),
     hr(),
     h3(class = "h6", "Dataset actions"),
@@ -104,11 +96,12 @@ datasetSidebarUI <- function(id, example_choices = dataset_example_choices(), op
         ns("reset_dataset"),
         "Reset pre-processed data" |>
           tooltip2(
-            "Restore pre-processed data to the immutable source data; the reset remains undoable."
+            "Return to the source. Undo reset is available until the next edit."
           ),
         icon = icon("rotate-left"),
         class = "btn-outline-secondary"
       ),
+      uiOutput(ns("restore_action")),
       actionButton(
         ns("delete_dataset"),
         "Delete dataset" |>
@@ -139,6 +132,7 @@ new_dataset_manager_event <- function(type, dataset_id = NULL, value = NULL) {
       "select",
       "rename",
       "duplicate",
+      "restore_reset",
       "reset",
       "remove"
     )
@@ -150,6 +144,7 @@ new_dataset_manager_event <- function(type, dataset_id = NULL, value = NULL) {
         "select",
         "rename",
         "duplicate",
+        "restore_reset",
         "reset",
         "remove"
       )
@@ -349,8 +344,8 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
         session$ns,
         title = "Duplicate dataset",
         description = paste(
-          "Create an independent session record with a new stable ID.",
-          "Choose a unique name for the copy."
+          "Copy the applied data, recipe, groups and metadata.",
+          "The copy starts with its own history. Unsaved edits and drafts stay with the original."
         ),
         input_id = "duplicate_name",
         submit_id = "duplicate_dataset_real",
@@ -372,6 +367,7 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       )
     })
 
+    shiny::outputOptions(output, "dataset_empty", suspendWhenHidden = FALSE)
     last_library_choices <- NULL
     observe({
       current <- list(
@@ -425,6 +421,14 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       tags$div(
         class = "mt-3 pt-3 border-top small",
         tags$div(class = "fw-semibold", "Selected dataset"),
+        if (is.na(inventory$datetime_timezone)) {
+          llw_status_callout(
+            "warning",
+            dataset_timestamp_requirement(),
+            heading = "Time series unavailable",
+            compact = TRUE
+          )
+        },
         tags$div(
           class = "llw-secondary",
           paste(
@@ -455,7 +459,11 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
         ),
         tags$div(
           class = "llw-secondary",
-          paste("Metadata:", inventory$primary_metadata_provenance)
+          inventory$source_context
+        ),
+        tags$div(
+          class = "llw-secondary",
+          paste("Primary label and unit \u00b7", inventory$primary_metadata_provenance)
         ),
         tags$div(class = "llw-secondary", warning_label)
       )
@@ -543,11 +551,26 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
     }) |>
       bindEvent(input$duplicate_dataset_real, ignoreInit = TRUE)
 
+    output$restore_action <- renderUI({
+      id <- selected_dataset_id()
+      if (is.null(id) || !can_restore_reset(datasets()[[id]])) return(NULL)
+      actionButton(session$ns("undo_reset"), "Undo reset", width = "100%",
+        icon = icon("rotate-left"), class = "btn-outline-secondary")
+    })
+    shiny::outputOptions(output, "restore_action", suspendWhenHidden = FALSE)
+    observeEvent(input$undo_reset, {
+      id <- selected_dataset_id()
+      req(id, can_restore_reset(datasets()[[id]]))
+      emit("restore_reset", dataset_id = id)
+    }, ignoreInit = FALSE)
+
+    confirm_target <- NULL
     observe({
       dataset_id <- selected_dataset_id()
       req(dataset_id)
       record <- datasets()[[dataset_id]]
       req(record)
+      confirm_target <<- list("reset", dataset_id, record$revision)
       showModal(modalDialog(
         title = "Reset pre-processed data?",
         easyClose = TRUE,
@@ -555,7 +578,8 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
         p(
           "Pre-processed data for ",
           strong(record$display_name),
-          " will return to the unchanged source data. This action can be undone."
+          " will return to the unchanged source. Draft edits will be discarded.",
+          " Use Undo reset in Session datasets before making another edit to recover the applied recipe."
         ),
         actionButton(
           session$ns("reset_dataset_real"),
@@ -572,6 +596,8 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       dataset_id <- selected_dataset_id()
       req(dataset_id)
       removeModal()
+      req(identical(confirm_target, list("reset", dataset_id, datasets()[[dataset_id]]$revision)))
+      confirm_target <<- NULL
       emit("reset", dataset_id = dataset_id)
     }) |>
       bindEvent(input$reset_dataset_real, ignoreInit = TRUE)
@@ -624,6 +650,7 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       req(dataset_id)
       record <- datasets()[[dataset_id]]
       req(record)
+      confirm_target <<- list("remove", dataset_id, record$revision)
       showModal(modalDialog(
         title = "Delete dataset?",
         easyClose = TRUE,
@@ -648,6 +675,8 @@ datasetManagerServer <- function(id, datasets, selected_dataset_id) {
       dataset_id <- selected_dataset_id()
       req(dataset_id)
       removeModal()
+      req(identical(confirm_target, list("remove", dataset_id, datasets()[[dataset_id]]$revision)))
+      confirm_target <<- NULL
       emit("remove", dataset_id = dataset_id)
     }) |>
       bindEvent(input$delete_dataset_real, ignoreInit = TRUE)

@@ -2072,7 +2072,7 @@
     },
     "glcdp": {
       "Package": "glcdp",
-      "Version": "1.1.0",
+      "Version": "1.3.0",
       "Source": "GitHub",
       "Title": "Discover, Access, and Import Global Light Commons Data Packages",
       "Authors@R": "c( person( \"Johannes\", \"Zauner\", email = \"johannes.zauner@tum.de\", role = c(\"aut\", \"cre\", \"cph\"), comment = c(ORCID = \"0000-0003-2171-4566\") ), person( \"Salma M.\", \"Thalji\", email = \"salma.thalji@tum.de\", role = c(\"aut\", \"cph\"), comment = c(ORCID = \"0009-0002-7320-9289\") ), person( \"Manuel\", \"Spitschan\", email = \"manuel.spitschan@tum.de\", role = c(\"aut\", \"cph\"), comment = c(ORCID = \"0000-0002-8572-9268\") ) )",
@@ -2086,9 +2086,10 @@
         "cli",
         "digest",
         "dplyr",
+        "hms",
         "httr2",
         "jsonlite",
-        "lubridate",
+        "lubridate (>= 1.9.0)",
         "readr",
         "tibble"
       ],
@@ -2106,14 +2107,14 @@
       "Roxygen": "list(markdown = TRUE)",
       "Config/Needs/website": "pkgdown",
       "Config/roxygen2/version": "8.0.0",
-      "Author": "Johannes Zauner [aut, cre, cph] (ORCID: <https://orcid.org/0000-0003-2171-4566>), Salma M. Thalji [aut, cph] (ORCID: <https://orcid.org/0009-0002-7320-9289>), Manuel Spitschan [aut, cph] (ORCID: <https://orcid.org/0000-0002-8572-9268>)",
-      "Maintainer": "Johannes Zauner <johannes.zauner@tum.de>",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "tscnlab",
       "RemoteRepo": "glc-dp-r",
-      "RemoteRef": "58a16400dc6d30ec2686ebf1898f938d3721eb2c",
-      "RemoteSha": "58a16400dc6d30ec2686ebf1898f938d3721eb2c"
+      "RemoteRef": "5f8c9b4ee34b65cfc6a63f68ee6ff114390bbc9d",
+      "RemoteSha": "5f8c9b4ee34b65cfc6a63f68ee6ff114390bbc9d",
+      "Author": "Johannes Zauner [aut, cre, cph] (ORCID: <https://orcid.org/0000-0003-2171-4566>), Salma M. Thalji [aut, cph] (ORCID: <https://orcid.org/0009-0002-7320-9289>), Manuel Spitschan [aut, cph] (ORCID: <https://orcid.org/0000-0002-8572-9268>)",
+      "Maintainer": "Johannes Zauner <johannes.zauner@tum.de>"
     },
     "globals": {
       "Package": "globals",

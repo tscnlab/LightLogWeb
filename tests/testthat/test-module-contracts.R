@@ -30,7 +30,8 @@ test_that("dataset manager returns explicit stable-ID events", {
       )
       expect_match(summary_html, "Primary: MEDI", fixed = TRUE)
       expect_match(summary_html, "unit not specified", fixed = TRUE)
-      expect_match(summary_html, "Metadata: Not specified", fixed = TRUE)
+      expect_match(summary_html, "participant IDs linked", fixed = TRUE)
+      expect_match(summary_html, "Primary label and unit", fixed = TRUE)
       session$setInputs(import_newdata = 1)
       expect_identical(returned$event()$type, "open_import")
 
@@ -74,11 +75,23 @@ test_that("dataset manager returns explicit stable-ID events", {
       expect_identical(returned$event()$dataset_id, first$id)
       expect_identical(returned$event()$value, "First independent copy")
 
+      # An unprompted or stale confirmation cannot act on a different record.
       session$setInputs(reset_dataset_real = 1)
+      expect_identical(returned$event()$type, "duplicate")
+      session$setInputs(reset_dataset = 1)
+      selected(second$id)
+      session$setInputs(reset_dataset_real = 2)
+      expect_identical(returned$event()$type, "duplicate")
+      selected(first$id)
+      session$setInputs(reset_dataset = 2)
+      session$setInputs(reset_dataset_real = 3)
       expect_identical(returned$event()$type, "reset")
       expect_identical(returned$event()$dataset_id, first$id)
 
       session$setInputs(delete_dataset_real = 1)
+      expect_identical(returned$event()$type, "reset")
+      session$setInputs(delete_dataset = 1)
+      session$setInputs(delete_dataset_real = 2)
       expect_identical(returned$event()$type, "remove")
       expect_identical(returned$event()$dataset_id, first$id)
     }
@@ -299,9 +312,8 @@ test_that("append module returns a new record only after a current safe preview"
 
       session$setInputs(apply = 1)
       session$flushReact()
-      expect_identical(returned$action_state(), "create")
-      run_next()
-      session$flushReact()
+      # Reject stale clicks before even scheduling a create operation.
+      expect_length(scheduled, 0L)
       expect_null(returned$action_state())
       expect_null(returned$add_dataset())
 
@@ -338,9 +350,9 @@ test_that("append module returns a new record only after a current safe preview"
 
       session$setInputs(apply = 4)
       session$flushReact()
-      expect_identical(returned$action_state(), "create")
-      run_next()
-      session$flushReact()
+      # The consumed preview cannot schedule a second create.
+      expect_null(returned$action_state())
+      expect_length(scheduled, 0L)
       expect_identical(returned$add_dataset()$id, result$id)
     }
   )

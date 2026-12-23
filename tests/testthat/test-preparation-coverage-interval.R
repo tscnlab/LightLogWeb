@@ -116,7 +116,7 @@ test_that("Coverage form round-trips automatic and manual settings through Save 
     session$setInputs(save_step=1L)
     m8_wait(session, function() !is.null(result$preview()))
     expect_identical(recipe()$steps[[1L]]$parameters$arguments$epoch_seconds, 30)
-    session$setInputs(apply=1L)
+    session$setInputs(displayed_preview = preview()$display_id, apply_preview = preview()$display_id, apply = 1L)
     m8_wait(session, function() record()$revision == 1L && !is.null(result$context()))
     expect_equal(record()$recipe$steps[[1L]]$parameters$arguments$epoch_seconds, 30)
     session$setInputs(selected_step=recipe()$steps[[1L]]$id, edit=1L)

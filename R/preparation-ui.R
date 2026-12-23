@@ -912,11 +912,11 @@ prepare_ui <- function(id) {
               shiny::actionButton(ns("cancel"), "Cancel preview")
             ),
             shiny::uiOutput(ns("preview_notice")),
+            shiny::uiOutput(ns("impact_summary")),
             shiny::uiOutput(ns("grouping_preview")),
             shiny::conditionalPanel(
               "output.preview_visible === 'yes'",
               ns = ns,
-              shiny::uiOutput(ns("impact_summary")),
               bslib::navset_pill(
                 bslib::nav_panel(
                   "Plot",
@@ -1192,6 +1192,7 @@ preparation_existing_filters_ui <- function(ns) {
 preparation_step_icon <- function(type) {
   switch(
     type,
+    annotate = "tag",
     select_variables = "table-columns", add_photoperiod = "sun", add_metadata = "tags",
     grouping = "object-group",
     participants = "users",
@@ -1223,7 +1224,7 @@ preparation_recipe_source_ui <- function() {
     ),
     "Your original data stay available throughout. Saved steps run in the order shown.",
     title = "Your recipe starts here",
-    options = list(trigger = "hover click")
+    options = list(trigger = "click")
   )
 }
 
@@ -1267,6 +1268,16 @@ preparation_recipe_choices_ui <- function(
     query$find(".radio")$each(function(tag, i) {
       tag$attribs$class <- paste(tag$attribs$class, "llw-flow-step-card")
       tag$children <- c(list(preparation_step_tools_ui(ns, steps[[i]], i, length(steps), disabled)), tag$children)
+      if (steps[[i]]$type == "annotate" && steps[[i]]$enabled) {
+        a <- steps[[i]]$parameters$arguments
+        labels <- annotation_labels(a)
+        tag$children <- c(tag$children, list(shiny::actionButton(
+          ns(preparation_step_action_id(steps[[i]]$id, "exclude")),
+          if (length(labels) == 1L) paste0("Exclude \u201c", labels, "\u201d in a new step") else
+            "Exclude a label in a new step", icon = shiny::icon("filter"),
+          title = paste("Keep all other values of", a$column, "including unlabelled readings"),
+          class = "btn-outline-primary btn-sm ann-exclude", disabled = if (disabled) TRUE)))
+      }
     })
   } else query$find(".radio > label")$prepend(shiny::tags$span(
       class = "llw-prepare-drag-handle",

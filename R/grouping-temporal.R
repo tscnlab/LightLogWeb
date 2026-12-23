@@ -138,10 +138,10 @@ grouping_solar_frame <- function(source, zone, settings, counter = FALSE) {
   result
 }
 
-grouping_temporal_frame <- function(source, spec) {
+grouping_temporal_frame <- function(source, spec, date = NULL) {
   zone <- if (spec$timezone == "prepared") source$timezone else spec$timezone
   times <- source$data$Datetime
-  date <- as.Date(format(times, "%Y-%m-%d", tz = zone))
+  if (is.null(date)) date <- as.Date(as.POSIXlt(times, tz = zone))
   n <- length(times)
   out <- data.frame(.row = seq_len(n))
   settings <- spec$temporal

@@ -44,6 +44,9 @@
   padding-block: .8rem .65rem; border-bottom: 1px solid var(--vis-rule);
 }
 .vis-toolbar > .vis-field { grid-area: measurement; }
+@container visualize (min-width:60rem) {
+  .vis-toolbar {grid-template-columns: minmax(13rem,26cqi) 7.5rem minmax(12rem,1fr) 9.5rem 9.5rem;}
+}
 .vis-toolbar .vis-group-field { grid-area: groups; }
 .vis-toolbar .vis-cell-field { grid-area: width; }
 .vis-toolbar .vis-dates-field { grid-area: dates; }
@@ -117,7 +120,9 @@
   display: inline-flex; gap: .35rem; align-items: center; scroll-margin-block: 1.25rem;
   min-height: 2.25rem; font-weight: 600;
 }
-.vis-metrics-return + .shiny-html-output { flex: 1 1 auto; }
+.vis-reading-context {flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.35;}
+.vis-reading-context > .shiny-html-output, .vis-reading-context .vis-scope {display:inline;}
+.vis-reading-context > .shiny-text-output:not(:empty):has(+ div .vis-scope)::after {content:" · ";}
 .vis-scope { font-size: .9rem; color: var(--llw-text-muted); margin: 0; }
 .vis-scope-row > .action-button { color: var(--llw-action); font-size: .82rem; padding-block: .15rem; }
 .vis-empty { padding: .65rem .85rem; margin-block: .75rem; background: var(--llw-warning-surface); border-left: 3px solid var(--llw-warning); }
@@ -237,11 +242,6 @@
 .vis-settings pre { max-height: 18rem; overflow: auto; }
 .vis-save-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
 .llw-visualize :focus-visible { outline: 3px solid var(--llw-focus); outline-offset: 2px; }
-/* On phones the open library covers the workbench. Its controls should be next in the tab order. */
-@media (max-width: 899.98px) {
-  .llw-app .bslib-sidebar-layout:not(.sidebar-collapsed):has(> .llw-dataset-sidebar)
-    > .main:has(.tab-pane.active > .llw-visualize) { visibility: hidden; }
-}
 @media (max-width: 600px) {
   .llw-main-shell.llw-visualize { width: 100%; padding-inline: 0; }
 }

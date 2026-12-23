@@ -9,8 +9,14 @@ metric_period_label <- function(rows) {
   ifelse(nzchar(rows$stratum), paste(rows$period, rows$stratum, sep = " \u00b7 "), rows$period)
 }
 
-metric_day_ok <- function(row) {
-  !is.na(row$date) & !is.na(row$file) & row$n_people == 1L & row$by_person
+metric_day_ok <- function(row, variables) {
+  # A date can still be inspected when coverage is low. Incomplete inputs
+  # have no reliable target, even if Dashboard has a compatible channel.
+  choices <- names(variables)
+  available <- ifelse(row$metric == "mder",
+    row$numerator %in% choices & row$denominator %in% choices,
+    row$variable %in% choices)
+  available & !is.na(row$date) & !is.na(row$file) & row$n_people == 1L & row$by_person
 }
 
 metric_day_variable <- function(row) {
@@ -85,6 +91,7 @@ result_label <- function(row, precise = FALSE, average = FALSE) {
 }
 
 coverage_label <- function(row) {
+  if (isTRUE(row$reason == channel_absence)) return("No channel in source")
   if (is.na(row$recorded)) return("Check inputs")
   if (row$within_day) return(paste(format_minutes(row$recorded), "recorded in group"))
   if (is.finite(row$epoch) && !whole_intervals(86400, row$epoch))
@@ -233,6 +240,18 @@ weight_note <- function(data) {
     counts <- table(daily$person[keep], daily$instance[keep])
     clock <- daily$unit[keep] == "local time"
     balanced <- function(x) length(unique(x[x > 0])) == 1L
+    if ("channel_days" %in% names(daily) && any(daily$reason == channel_absence)) {
+      # A balanced table of eligible results can omit an entire source.
+      available <- tapply(daily$reason != channel_absence, daily$instance, sum)
+      if (ncol(counts) != length(available) || any(counts == 0L))
+        return(tags$p(class = "mv-scale",
+          "Contributors differ by metric. Only people and days with usable results enter each mean."))
+      if (nrow(counts) == 1L && length(unique(available)) == 1L && length(unique(c(counts))) == 1L)
+        return(tags$p(class = "mv-scale", paste0("One person contributes to each daily metric, with ",
+          counts[1], " of ", available[1], if (available[1] == 1L) " applicable day." else " applicable days.",
+          " Both weightings give the same means.")))
+      unit <- "contributing person"
+    }
     if (all(apply(counts, 2, balanced))) {
       n <- unique(as.integer(counts[counts > 0]))
       return(tags$p(class = "mv-scale",
@@ -302,10 +321,11 @@ result_rows <- function(data, scale, caption, flat = FALSE) {
     tags$tr(
       tags$th(scope = "row", tags$strong(class = if (daily) "visually-hidden", short_person(first$person)),
         if (flat && nzchar(first$stratum)) tags$span(class = "mv-sub", first$stratum),
-        if (isTRUE(first$can_visit) && metric_day_ok(first))
+        if (isTRUE(first$can_visit))
           shiny::actionLink(metrics_ns(metric_day_id(first)),
             tags$span(`data-selected-group` = first$period, first$period), class = "mv-date",
-            title = paste("Open", first$person, first$period, "in Visualize"),
+            title = paste("Open", first$person, first$period, "in Visualize",
+              if (first$metric == "mder") paste("using the numerator", first$numerator) else first$variable),
             icon = visualization_icon("graph-up"))
         else tags$span(class = "mv-date", first$period),
         if (nzchar(first$window)) tags$span(class = "mv-sub", first$window),
@@ -370,7 +390,7 @@ person_means <- function(data, complete_only = FALSE) {
   data |>
     dplyr::summarise(
       clock = dplyr::first(.data$unit) == "local time",
-      days = dplyr::n(), available = sum(is.finite(.data$value)),
+      days = sum(.data$reason != channel_absence), available = sum(is.finite(.data$value)),
       partial = sum(is.finite(.data$value) & .data$partial_input, na.rm = TRUE),
       shorter = sum(.data$status == "Fewer complete days"),
       skipped = sum(.data$omitted), warnings = sum(nzchar(.data$diagnostic)), missing = common_reason(.data$reason),
@@ -389,7 +409,7 @@ daily_means <- function(data, complete_only = FALSE) {
       by_day = if (dplyr::first(.data$clock))
         mean_clock_seconds(results[[dplyr::first(.data$instance)]], data$zone[1]) else
         valid_mean(results[[dplyr::first(.data$instance)]]),
-      contributors = sum(is.finite(.data$value)), people = dplyr::n(),
+      contributors = sum(is.finite(.data$value)), people = sum(.data$days > 0L),
       cancelled = sum(.data$available > 0 & !is.finite(.data$value)),
       value = if (dplyr::first(.data$clock)) mean_clock_seconds(.data$value, seconds = TRUE) else valid_mean(.data$value),
       days = sum(.data$days), available = sum(.data$available), partial = sum(.data$partial), shorter = sum(.data$shorter),
@@ -402,7 +422,7 @@ daily_means <- function(data, complete_only = FALSE) {
 record_means <- function(data) {
   data |>
     dplyr::summarise(
-      people = dplyr::n(), contributors = sum(is.finite(.data$value)),
+      people = sum(.data$reason != channel_absence), contributors = sum(is.finite(.data$value)),
       available = .data$contributors, skipped = 0L,
       partial = sum(.data$partial_input & is.finite(.data$value), na.rm = TRUE),
       shorter = sum(.data$status == "Fewer complete days"), warnings = sum(nzchar(.data$diagnostic)),
@@ -423,7 +443,7 @@ mean_body <- function(column, summary, scale, single = FALSE, by_day = FALSE) {
   count <- if (record) contributors else
     paste0(summary$available, "/", summary$days, " days")
   column$reason <- paste(c(
-    if (record || single || clock || summary$available < summary$days) count,
+    if (!identical(summary$missing, channel_absence) && (record || single || clock || summary$available < summary$days)) count,
     if (!summary$available && !summary$skipped) {
       if (nzchar(summary$missing)) summary$missing else if (record) "See recordings" else "See dates"
     },
@@ -448,6 +468,7 @@ mean_body <- function(column, summary, scale, single = FALSE, by_day = FALSE) {
   result_body(column, scale, label)
 }
 daily_coverage_note <- function(dates, minimum) {
+  if ("reason" %in% names(dates)) dates <- dates[dates$reason != channel_absence, , drop = FALSE]
   if (anyNA(dates$recorded) || !any(dates$recorded > 0)) return(NULL)
   partial <- dates$partial_input
   if (!any(partial)) return(NULL)
@@ -571,6 +592,22 @@ metric_group_orders <- function(summaries) {
   metric_orders(collect(FALSE), "group", collect(TRUE))
 }
 
+# Do not label every selected person or date as part of the mean.
+# Complete-day filters use the same summaries as their result cells.
+metric_day_hint <- function(rows, ids) {
+  days <- unique(rows$days)
+  if (length(days) != 1L) return("Applicable dates vary by metric")
+  if (!days) return(paste(if (length(ids) == 1L) short_person(ids) else "Selection", "\u00b7 No channel"))
+  n <- unique(rows[["contributors"]] %||% as.integer(rows$available > 0L))
+  who <- if (length(n) == 1L) paste(n, if (n == 1L) "contributor" else "contributors") else
+    "Contributors vary by metric"
+  used <- unique(rows$available)
+  period <- paste(days, if (days == 1L) "applicable day" else "applicable days")
+  if (length(used) == 1L) period <- paste(used, "of", period)
+  if (length(ids) == 1L) who <- paste(short_person(ids), who, sep = " \u00b7 ")
+  paste(who, period, sep = " \u00b7 ")
+}
+
 metric_comparison <- function(data, scale, heading, minimum, key = "table", fold = default_fold,
                               start_open = TRUE, mount = NULL, branches = NULL, label = "Overall",
                               summary = metric_summary(data), sortable = FALSE) {
@@ -586,6 +623,13 @@ metric_comparison <- function(data, scale, heading, minimum, key = "table", fold
   if (daily) {
     totals <- mean_cells(columns, summary$rows, summary$full, scale, single, header = TRUE, sortable = sortable)
     hint <- if (single) paste(short_person(ids), "\u00b7 Daily mean") else paste(length(ids), units, "\u00b7", nrow(dates), "days")
+    if ("channel_days" %in% names(data)) {
+      hint <- metric_day_hint(summary$rows, ids)
+      kept <- metric_day_hint(summary$full, ids)
+      if (!identical(kept, hint)) hint <- shiny::tagList(
+        metric_panel(ns = metrics_ns, "!input.complete_means", hint),
+        metric_panel(ns = metrics_ns, "input.complete_means", kept))
+    }
   } else if (pooled || single) {
     # Already one result per card. Keep its values, units and period intact.
     totals <- lapply(seq_len(nrow(columns)), function(i)
@@ -594,6 +638,11 @@ metric_comparison <- function(data, scale, heading, minimum, key = "table", fold
   } else {
     totals <- mean_cells(columns, summary$rows, NULL, scale, header = TRUE, sortable = sortable)
     hint <- paste(length(ids), units, "\u00b7 Mean")
+    if ("channel_days" %in% names(data)) {
+      n <- unique(summary$rows$contributors)
+      hint <- if (length(n) == 1L) paste(n, if (n == 1L) "contributor" else "contributors") else
+        "Contributors vary by metric"
+    }
   }
   detail <- function() {
     if (!is.null(branches)) return(branches)
@@ -868,10 +917,24 @@ duration_scales <- function(data) {
   vapply(split(rows$value, rows$instance), function(x) max(c(0, x[is.finite(x)])), numeric(1))
 }
 
+metric_channel_notes <- function(data) {
+  if (is.null(data$channel_days) || !nrow(data)) return(NULL)
+  notes <- vapply(split(data, data$instance), function(rows) {
+    days <- dplyr::bind_rows(rows$channel_days) |>
+      dplyr::summarise(applies = any(.data$applies), contributes = any(.data$contributes),
+        .by = c("Id", "date"))
+    paste(rows$measurement[1], "\u00b7", channel_counts(days$Id, days$applies, days$contributes),
+      if (!any(days$applies)) "Change the measurement or participant filter.")
+  }, "")
+  lapply(unique(notes), function(note) tags$p(class = "mv-scale", note))
+}
+
 card_results <- function(run, filter, fold = default_fold,
                          linked = run$specs$instance, mount = NULL, can_visit = FALSE, flat = FALSE) {
   data <- run$results
-  data$can_visit <- can_visit
+  reused <- if (is.null(run$outcomes)) run$reused else
+    run$outcomes$instance[run$outcomes$outcome == "reused"]
+  data$can_visit <- can_visit & metric_day_ok(data, run$variables)
   if (nrow(data)) data$environment_sample <- isTRUE(run$environment_sample)
   data$linked <- data$instance %in% linked
   if (filter != "all") data <- data[data$person == filter | !data$by_person, ]
@@ -895,6 +958,7 @@ card_results <- function(run, filter, fold = default_fold,
       tags$p(class = "mv-scale", "Overall combines the Environment and Participant recordings. Choose Participant to see personal exposure alone."),
     if (length(run$empty)) tags$p(class = "mv-warning", "No prepared observations in ", paste(run$empty, collapse = ", ")),
     if (nrow(data) && !flat) weight_note(data),
+    metric_channel_notes(data),
     tags$p(class = "mv-basis", paste(run$zone, paste("revision", run$revision),
       paste(metric_interval_label(sort(unique(run$intervals))), collapse = ", "), coverage_rule(run$minimum), sep = " \u00b7 ")),
     if (length(run$excluded_files)) tags$p(class = "mv-scale", "Recordings excluded from this calculation \u00b7 ",
@@ -947,7 +1011,7 @@ card_results <- function(run, filter, fold = default_fold,
         card_example(run, x[!x$metric %in% trace_metrics, ])),
       trace_examples(all_rows)),
     tags$details(tags$summary("Tidy results and calculation details"),
-      if (length(run$reused)) tags$p("Reused from the previous calculation \u00b7 ",
-        paste(metric_number(run$specs)[match(run$reused, run$specs$instance)], collapse = ", ")),
+      if (length(reused)) tags$p("Reused from the previous calculation \u00b7 ",
+        paste(metric_number(run$specs)[match(reused, run$specs$instance)], collapse = ", ")),
       if (is.null(mount)) card_detail(run, all_rows) else mount("tidy", function() card_detail(run, all_rows))))
 }

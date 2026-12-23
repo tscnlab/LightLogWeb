@@ -6,28 +6,35 @@ visualization_files <- function(data) {
   list(files = make.unique(labels), people = as.character(files$Id), rows = dplyr::group_rows(grouped))
 }
 
+visualization_row_limit <- function() 1000000L
+visualization_slot_limit <- function() 1000000L
+
 # Frozen plot settings refer to committed prepared content and an applied display rule.
-visualization_basis <- function(record, day_timezone = NULL, day_request = NULL) {
+visualization_basis <- function(record, day_timezone = NULL, day_request = NULL, narrow = FALSE) {
   if (is.null(record)) abort_llw("Select a dataset in the session library to explore its recordings.", "validation")
   source <- grouping_source(record)
   data <- dplyr::ungroup(source$data)
   if (!nrow(data)) abort_llw("The applied preparation contains no observations. Review the filters in Prepare.", "validation")
-  # For a validated Metrics visit a single day fits even when the complete
+  # For a validated Summary or Metrics visit a day can fit when the complete
   # recording would exceed the plotting budget. Preserve original file labels
   # and bind saved views to this exact subset of the committed data.
-  day_only <- nrow(data) > 500000L && identical(day_request$origin, "metrics")
+  day_only <- !is.null(day_request) && (narrow || nrow(data) > visualization_row_limit())
   if (day_only) {
     all_files <- visualization_files(data)
     file <- match(day_request$file, all_files$files)
     if (length(file) != 1L || is.na(file) || !identical(all_files$people[file], day_request$participant))
-      abort_llw("This recording is unavailable. Recalculate in Metrics.", "validation")
+      abort_llw("This recording is unavailable. Return to the results and recalculate.", "validation")
     rows <- all_files$rows[[file]]
     dates <- as.Date(data$Datetime[rows], tz = day_timezone)
     rows <- rows[which(dates == as.Date(day_request$date))]
-    if (!length(rows)) abort_llw("This date is unavailable. Recalculate in Metrics.", "validation")
+    if (!length(rows)) abort_llw("This date is unavailable. Return to the results and recalculate.", "validation")
     source$data <- data <- data[rows, , drop = FALSE]
   }
-  if (nrow(data) > 500000L) abort_llw("This view supports 500,000 prepared rows. Narrow the recording period in Prepare.", "validation")
+  if (nrow(data) > visualization_row_limit())
+    abort_llw(paste("This view supports", session_number(visualization_row_limit()),
+      "prepared rows. Open an interval from Dashboard > Quality & coverage,",
+      "open a day from Summary or Metrics, or split the dataset."),
+      "validation", subclass = "llw_visualization_row_limit")
   main <- grouping_applied_spec(record)
   rule <- if (is.null(day_timezone)) validate_plot_grouping(record$analysis_settings$plot_grouping %||% new_plot_grouping())
     else new_plot_grouping("custom", "participant", day_timezone)
@@ -80,19 +87,30 @@ visualization_basis <- function(record, day_timezone = NULL, day_request = NULL)
 
 visualization_local_clock <- function(time, zone) {
   local <- as.POSIXlt(time, tz = zone)
-  list(date = as.Date(time, tz = zone), second = local$hour * 3600 + local$min * 60 + local$sec)
+  list(date = local_calendar_dates(local), second = local$hour * 3600 + local$min * 60 + local$sec)
+}
+
+visualization_workspace <- function(record, request = NULL) {
+  basis <- visualization_basis(record, request$zone, request)
+  tryCatch(list(basis = basis, slots = visualization_slots(basis)),
+    llw_visualization_span_limit = function(e) {
+      if (is.null(request) || basis$day_only) stop(e)
+      day <- visualization_basis(record, request$zone, request, narrow = TRUE)
+      list(basis = day, slots = visualization_slots(day))
+    })
 }
 
 # Estimate timing per physical recording before applying any display group.
 # Only a unique phase-aligned cadence supports an expected-observation count.
-visualization_slots <- function(basis, max_slots = 1000000L) {
+visualization_slots <- function(basis, max_slots = visualization_slot_limit()) {
   data <- basis$data
   clocks <- lapply(basis$rows, function(rows) {
     rows <- rows[order(data$Datetime[rows])]
     time <- as.numeric(data$Datetime[rows])
     endpoints <- as.Date(data$Datetime[rows[c(1L,length(rows))]], tz = basis$zone)
     if (diff(as.numeric(endpoints)) >= 366L)
-      abort_llw("A recording spans more than 366 local dates. Narrow the date range in Prepare.", "validation")
+      abort_llw("A recording spans more than 366 local dates. Narrow the date range in Prepare.",
+        "validation", subclass = "llw_visualization_span_limit")
     epoch <- lightlogr_dominant_epoch_seconds(data$Datetime[rows])
     regular <- is.finite(epoch) && epoch > 0 && !anyDuplicated(time)
     if (regular) {
@@ -109,7 +127,9 @@ visualization_slots <- function(basis, max_slots = 1000000L) {
     list(rows = rows, time = time, epoch = epoch, regular = regular, n = n)
   })
   if (sum(vapply(clocks, function(x) x$n, 0.0)) > max_slots)
-    abort_llw("The recording span exceeds the native timestamp budget. Narrow the dates in Prepare.", "validation")
+    abort_llw(paste("The recording span exceeds the native timestamp budget of", session_number(max_slots),
+      "positions including gaps. Open an interval in Dashboard coverage, open a day from Summary or Metrics,",
+      "or split the dataset."), "validation", subclass = "llw_visualization_span_limit")
   chunks <- lapply(seq_along(clocks), function(i) {
     clock <- clocks[[i]]
     row <- clock$rows

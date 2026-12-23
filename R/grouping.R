@@ -118,11 +118,15 @@ grouping_hash <- function(x) digest::digest(x, algo = "sha256")
 
 grouping_source <- function(record) {
   record <- validate_dataset_record(record)
-  data <- dataset_prepared_data(record)
-  if (!all(c("Id", "Datetime") %in% names(data)) ||
-      !(is.character(data$Id) || is.factor(data$Id)) ||
-      !inherits(data$Datetime, "POSIXct"))
-    abort_llw("Grouping requires Id and POSIXct Datetime columns.", "grouping")
+  grouping_source_data(record, unserialize(record$prepared_payload))
+}
+
+# The caller has validated the record and holds its full prepared table.
+grouping_source_data <- function(record, data) {
+  if (!inherits(data[["Datetime"]], "POSIXct"))
+    abort_llw(dataset_timestamp_requirement(), "grouping")
+  if (!"Id" %in% names(data) || !(is.character(data$Id) || is.factor(data$Id)))
+    abort_llw("Grouping requires a participant Id column.", "grouping")
   zone <- attr(data$Datetime, "tzone")
   if (length(zone) != 1L || is.na(zone) || !zone %in% OlsonNames())
     abort_llw("Prepared timestamps need one explicit valid timezone.", "grouping")
@@ -137,23 +141,53 @@ grouping_source <- function(record) {
        reference = grouping_hash(binding), label = record$display_name), context)
 }
 
-grouping_key_frame <- function(source, timezone = "prepared", spec = NULL) {
+grouping_participant <- function(x) {
+  id <- as.character(x)
+  ids <- unique(id)
+  position <- match(id, ids)
+  ids[!is.na(ids) & !nzchar(trimws(ids))] <- NA_character_
+  ids[position]
+}
+
+# Non-temporal partitions need no calendar. Summaries still
+# use grouping_key_frame() because they report participant-days and dates.
+grouping_partition_frame <- function(source, spec) {
+  if (all(spec$keys %in% c("participant", names(grouping_other_keys())))) {
+    frame <- data.frame(participant = grouping_participant(source$data$Id))
+    return(grouping_attach_other(frame, source, spec))
+  }
+  grouping_key_frame(source, spec = spec, selected_only = TRUE)
+}
+
+grouping_key_frame <- function(source, timezone = "prepared", spec = NULL, selected_only = FALSE) {
   if (!is.null(spec)) timezone <- spec$timezone
   timezone <- new_grouping_spec(character(), timezone)$timezone
   zone <- if (timezone == "prepared") source$timezone else timezone
-  id <- as.character(source$data$Id)
-  id[!is.na(id) & !nzchar(trimws(id))] <- NA_character_
-  date <- as.Date(format(source$data$Datetime, tz = zone, format = "%Y-%m-%d"))
-  weekday <- as.integer(format(source$data$Datetime, tz = zone, format = "%u"))
-  frame <- data.frame(participant = id, local_date = date,
-    day_type = ifelse(is.na(weekday), NA_character_, ifelse(weekday >= 6L, "Weekend", "Weekday")),
-    weekday = factor(weekday, levels = 1:7,
-      labels = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")),
-    iso_week = format(source$data$Datetime, tz = zone, format = "%G-W%V"),
-    local_hour = format(source$data$Datetime, tz = zone, format = "%Y-%m-%d %H:00 %z"),
-    stringsAsFactors = FALSE)
+  id <- grouping_participant(source$data$Id)
+  # Resolve each instant once in the requested zone. Dates and participants
+  # are also needed for the summary, even for an ungrouped calculation.
+  local <- as.POSIXlt(source$data$Datetime, tz = zone)
+  date <- local_calendar_dates(local)
+  frame <- data.frame(participant = id, local_date = date, stringsAsFactors = FALSE)
+  if (!selected_only || any(spec$keys %in% c("day_type", "weekday"))) {
+    weekday <- local$wday
+    weekday[weekday == 0L] <- 7L
+    frame$day_type <- ifelse(is.na(weekday), NA_character_, ifelse(weekday >= 6L, "Weekend", "Weekday"))
+    frame$weekday <- factor(weekday, levels = 1:7,
+      labels = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"))
+  }
+  if (!selected_only || "iso_week" %in% spec$keys) {
+    days <- unique(date)
+    frame$iso_week <- format(days, "%G-W%V")[match(date, days)]
+  }
+  if (!selected_only || "local_hour" %in% spec$keys)
+    frame$local_hour <- format(local, "%Y-%m-%d %H:00 %z", tz = zone)
   if (!is.null(spec) && spec$version >= 2L)
-    frame <- cbind(frame, grouping_temporal_frame(source, spec))
+    frame <- cbind(frame, grouping_temporal_frame(source, spec, date))
+  grouping_attach_other(frame, source, spec)
+}
+
+grouping_attach_other <- function(frame, source, spec) {
   if (!is.null(spec) && spec$version >= 3L) {
     other <- grouping_other_frame(source, spec)
     frame <- cbind(frame, other)
@@ -244,26 +278,30 @@ grouping_reference <- function(source, spec, presentation = FALSE) {
 
 grouping_evaluate <- function(source, spec = new_grouping_spec()) {
   spec <- grouping_migrate_spec(spec)
-  frame <- grouping_key_frame(source, spec = spec)
+  frame <- grouping_key_frame(source, spec = spec, selected_only = TRUE)
   canonical <- names(grouping_keys())[names(grouping_keys()) %in% spec$keys]
   partition <- grouping_partition(frame, canonical)
   sizes <- lengths(partition$rows)
-  known <- function(x) { x <- as.character(x); length(unique(x[!is.na(x)])) }
+  known <- function(x) {
+    if (!inherits(x, "Date")) x <- as.character(x)
+    length(unique(x[!is.na(x)]))
+  }
   marginal <- data.frame(key = spec$keys,
     distinct = vapply(frame[spec$keys], known, integer(1)),
     missing_rows = vapply(frame[spec$keys], function(x) sum(is.na(x)), integer(1)),
     row.names = NULL)
-  hierarchy <- data.frame(key = spec$keys,
-    groups = vapply(seq_along(spec$keys), function(i)
-      length(grouping_partition(frame, spec$keys[seq_len(i)])$rows), integer(1)),
-    observed = vapply(seq_along(spec$keys), function(i)
-      sum(lengths(grouping_partition(frame, spec$keys[seq_len(i)])$rows) > 0L), integer(1)))
+  counts <- vapply(seq_along(spec$keys), function(i) {
+    prefix <- spec$keys[seq_len(i)]
+    n <- if (identical(prefix, canonical)) sizes else lengths(grouping_partition(frame, prefix)$rows)
+    c(length(n), sum(n > 0L))
+  }, integer(2))
+  hierarchy <- data.frame(key = spec$keys, groups = counts[1L, ], observed = counts[2L, ])
   components <- attr(frame, "category_components")
   category_counts <- if (!is.null(components)) data.frame(column = names(components),
     observed = vapply(components, known, integer(1)), missing = vapply(components, function(x) sum(is.na(as.character(x))), integer(1))) else NULL
   valid_days <- frame[!is.na(frame$participant) & !is.na(frame$local_date),
                       c("participant", "local_date"), drop = FALSE]
-  days <- unique(valid_days)
+  days <- dplyr::distinct(valid_days)
   participant_days <- dplyr::count(days, .data$participant, name = "days")
   dates <- frame$local_date[!is.na(frame$local_date)]
   missing_values <- vapply(source$data[vapply(source$data, is.numeric, logical(1))],
@@ -296,7 +334,7 @@ grouping_evaluate <- function(source, spec = new_grouping_spec()) {
 grouping_materialize <- function(source, spec) {
   spec <- grouping_migrate_spec(spec)
   data <- dplyr::ungroup(source$data)
-  keys <- grouping_key_frame(source, spec = spec)
+  keys <- grouping_partition_frame(source, spec)
   if (!length(spec$keys)) return(list(data = data, columns = stats::setNames(character(), character())))
   input <- grouping_partition_input(keys, spec$keys)
   generated <- utils::tail(make.unique(c(names(data), paste0(".llw_group_", input$owners))), ncol(input$data))

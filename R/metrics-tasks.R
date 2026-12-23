@@ -54,12 +54,58 @@ combine_cards <- function(specs, previous, fresh = NULL) {
   run$specs <- specs
   run$calculated <- calculated %||% character()
   run$reused <- reused
+  run$outcomes <- metric_outcomes(run)
   run
 }
 
+# Execution and availability are separate. A missing ratio input can yield
+# several explanatory rows without a single usable result. Count cards once,
+# while retaining every cell and its original diagnostic for inspection.
+metric_outcomes <- function(run) {
+  specs <- run$specs
+  cells <- split(seq_len(nrow(run$results)), run$results$instance)
+  dplyr::bind_rows(lapply(seq_len(nrow(specs)), function(i) {
+    card <- specs[i, , drop = FALSE]
+    id <- card$instance
+    j <- cells[[id]]
+    statuses <- run$results$status[j]
+    failed <- statuses == "Failed"
+    usable <- !failed & (is.finite(run$results$value[j]) | statuses == "No match")
+    missing <- input_problem(run, card)
+    outcome <- if (!is.null(missing)) "incomplete" else if (any(failed)) "failed" else
+      if (!any(usable)) "omitted" else if (id %in% run$reused) "reused" else "calculated"
+    reasons <- run$results$reason[j[if (any(failed)) failed else !usable]]
+    reason <- if (!is.null(missing)) missing else if (length(reasons)) {
+      # Different dates can be unavailable for different reasons.
+      notes <- table(reasons[nzchar(reasons)])
+      paste(paste0(as.integer(notes), " \u00d7 ", names(notes)), collapse = " ")
+    } else ""
+    data.frame(instance = id, outcome = outcome, groups = length(j), available = sum(usable),
+      failures = sum(failed), reason = reason)
+  }))
+}
+
 calculation_status <- function(run) {
-  sprintf("Calculation %d \u00b7 %.2f s \u00b7 %d calculated \u00b7 %d reused", run$number, run$elapsed,
-          length(run$calculated), length(run$reused))
+  counts <- table(factor(run$outcomes$outcome, levels = c("calculated","reused","failed","omitted","incomplete")))
+  present <- counts > 0
+  paste(c(sprintf("Calculation %d", run$number), sprintf("%.2f s", run$elapsed),
+    paste(counts[present], names(counts)[present])), collapse = " \u00b7 ")
+}
+
+metric_outcomes_ui <- function(run) {
+  items <- run$outcomes
+  tags$details(class = "mc-outcomes",
+    tags$summary(paste("Card outcomes", "\u00b7", nrow(items))),
+    tags$ul(lapply(seq_len(nrow(items)), function(i) {
+      s <- run$specs[i, ]
+      row <- items[i, ]
+      measurement <- if (s$metric == "mder")
+        paste(if (nzchar(s$numerator)) s$numerator else "?", "/", if (nzchar(s$denominator)) s$denominator else "?") else
+          paste(s$variable, s$input_unit)
+      tags$li(tags$strong(paste(metric_number(s), s$label)), paste0(" (", measurement, ") "),
+        tags$strong(row$outcome), paste0(" \u00b7 ", row$available, "/", row$groups, " groups with a result. "),
+        row$reason, if (row$failures) " Calculate again to retry failed cards.")
+    })))
 }
 
 # Use the app's per-session runtime and task lifecycle. Only serializable
@@ -110,6 +156,7 @@ card_task <- function(input, session, basis, draft, problem, last, error, runtim
     run <- last()
     if (is.null(run) || settings_changed() || !is.null(error()) ||
         any(run$results$status == "Failed")) return("ready")
+    if (any(run$outcomes$outcome == "incomplete")) return("incomplete")
     "current"
   })
   # A bslib task button only disables its busy state. A native disabled
@@ -120,7 +167,7 @@ card_task <- function(input, session, basis, draft, problem, last, error, runtim
     if (identical(state, displayed)) return()
     displayed <<- state
     shiny::updateActionButton(session, "calculate", disabled = state != "ready",
-      label = switch(state, busy = "Calculating\u2026", current = "Up to date", "Calculate"),
+      label = switch(state, busy = "Calculating\u2026", current = "Up to date", incomplete = "Check inputs", "Calculate"),
       icon = switch(state,
         busy = tags$span(class = "spinner-border spinner-border-sm", `aria-hidden` = "true"),
         current = visualization_icon("check2"), visualization_icon("calculator")))

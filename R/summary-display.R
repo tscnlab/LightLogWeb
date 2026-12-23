@@ -30,6 +30,7 @@ summary_category_label <- function(value) {
 
 summary_metric_cell <- function(x, view) {
   if (x$days == 0L) return(shiny::span(class = "text-body-secondary", "No observations"))
+  if (isTRUE(x[["unmapped"]] == x$days)) return(shiny::span("No channel in source"))
   if (!is.finite(x$value)) return(shiny::span(class = "text-body-secondary",
     if (x$unavailable > 0) "Unavailable" else "Excluded"))
   shiny::tags$strong(class = "sum-value", paste(summary_number(x$value), view$unit))
@@ -37,7 +38,10 @@ summary_metric_cell <- function(x, view) {
 
 summary_coverage_cell <- function(x, grouped = FALSE) {
   if (!x$days) return(shiny::span("No recordings"))
-  shiny::tagList(shiny::span(paste0(x$included, "/", x$days, " days")),
+  absent <- x[["unmapped"]] %||% 0L
+  if (absent == x$days) return(shiny::span(paste(absent, "days without channel")))
+  shiny::tagList(shiny::span(paste0(x$included, "/", x$days - absent, " days")),
+    if (absent) shiny::tags$small(paste(absent, "without channel")),
     if (is.finite(x$recorded_h) && is.finite(x$expected_h)) shiny::tags$small(
       paste0(summary_number(x$recorded_h), "/", summary_number(x$expected_h), " h recorded")) else shiny::tags$small("Recorded hours unknown"),
     if (x$excluded) shiny::tags$small(class = "sum-warning", paste(x$excluded, "excluded")),
@@ -102,9 +106,12 @@ summary_days_ui <- function(ns, days, view, action_ids) {
     value <- if (x$status == "Included") paste(summary_number(x$value), view$unit) else x$status
     time <- if (is.finite(x$first_s)) visualization_clock(x$first_s) else if (x$status == "Included" && isTRUE(x$value == 0)) "Not reached" else "Unavailable"
     recorded <- if (is.finite(x$recorded_h)) paste0(summary_number(x$recorded_h), " of ", summary_number(x$expected_h), " h") else "Unknown"
+    if (identical(x$note, channel_absence)) return(shiny::tags$tr(
+      shiny::tags$th(scope = "row", date), field("Daily value", "No channel"),
+      if (crossing) field("First reached", "N/A"), field("Recorded", "Outside source mapping")))
     shiny::tags$tr(shiny::tags$th(scope = "row", shiny::actionLink(ns(action_ids[i]),
       shiny::span(`data-selected-group` = x$Id, date),
-      title = paste("Open day profile for", x$Id, "on", date), `aria-label` = paste("Open", x$Id, date, "in Visualize"))),
+      title = paste("Open day profile for", x$Id, "on", date), `aria-label` = paste("Open", x$Id, date, "in Visualize for", view$label, "(lx)"))),
       field("Daily value", value), if (crossing) field("First reached", time),
       field("Recorded", recorded, shiny::tags$small(if (nzchar(x$note)) x$note else x$status),
         if ("group_h" %in% names(x) && isTRUE(x$group_h < x$recorded_h))
@@ -112,7 +119,7 @@ summary_days_ui <- function(ns, days, view, action_ids) {
   })
   diagnostics <- unique(days$diagnostic[nzchar(days$diagnostic)])
   shiny::tagList(shiny::p(class = "sum-day-caption", shiny::strong(days$Id[1]),
-    paste("\u00b7", view$label, "\u00b7", view$metric, "\u00b7", view$zone)),
+    paste("\u00b7", view$label, "(lx)", "\u00b7", view$metric, "\u00b7", view$zone)),
     summary_table_tag(headings, rows, paste("Daily values and recording coverage for", days$Id[1])),
     if (length(diagnostics)) shiny::tags$details(class = "sum-notes", shiny::tags$summary("LightLogR calculation notes"),
       lapply(diagnostics, function(note) shiny::tags$p(if (grepl("first_timing_above_250", note, fixed = TRUE))

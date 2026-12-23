@@ -2,6 +2,19 @@
 # LightLogR's implicit/explicit distinction concerns absent timestamps versus
 # present rows with NA values. is.implicit on an expanded row records its origin;
 # once that row exists, its NA is an explicit gap in the preview.
+# Format each distinct local date once. Select the participant before resolving
+# dates for a single panel. No fixed 24-hour window is assumed.
+preparation_day_labels <- function(time, zone) {
+  dates <- local_calendar_dates(as.POSIXlt(time, tz = zone))
+  days <- unique(dates)
+  format(days, "%Y-%m-%d")[match(dates, days)]
+}
+
+preparation_day_rows <- function(data, id, day, zone) {
+  rows <- which(as.character(data$Id) == id)
+  rows[which(preparation_day_labels(data$Datetime[rows], zone) == day)]
+}
+
 preparation_gap_marks <- function(
   raw,
   prepared,
@@ -13,14 +26,11 @@ preparation_gap_marks <- function(
 ) {
   columns <- union(preparation_identity_columns(raw), dplyr::group_vars(raw))
   columns <- union(columns, "Datetime")
-  on_day <- function(data) {
-    as.character(data$Id) == id &
-      format(data$Datetime, "%Y-%m-%d", tz = timezone) == day
-  }
-  before <- as.data.frame(raw[removed & on_day(raw), columns, drop = FALSE])
+  absent_rows <- if (any(removed)) preparation_day_rows(raw, id, day, timezone) else integer()
+  before <- as.data.frame(raw[absent_rows[removed[absent_rows]], columns, drop = FALSE])
   after <- prepared %||% raw
-  present <- if (is.null(prepared)) !removed else rep(TRUE, nrow(after))
-  rows <- which(present & on_day(after))
+  rows <- preparation_day_rows(after, id, day, timezone)
+  if (is.null(prepared)) rows <- rows[!removed[rows]]
   # Match within the same recording and current group. A retained duplicate or
   # an explicit replacement row means this timestamp is still present.
   absent <- dplyr::anti_join(
@@ -95,7 +105,7 @@ preparation_day_view <- function(
     ]
   }
   changed <- kept & preparation_values_differ(value, preview_value)
-  day <- format(raw$Datetime, "%Y-%m-%d", tz = context$timezone)
+  day <- preparation_day_labels(raw$Datetime, context$timezone)
   id <- as.character(raw$Id)
   .data <- NULL
   catalog <- data.frame(

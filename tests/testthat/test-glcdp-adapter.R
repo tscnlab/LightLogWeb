@@ -13,8 +13,8 @@ fake_glcdp_api <- function(call_log = new.env(parent = emptyenv())) {
         class = "glc_package"
       )
     },
-    glc_schema_versions = function() data.frame(),
-    glc_summary = function(x) data.frame(dataset_count = 1L),
+    glc_schema_versions = glc_fixture_versions,
+    glc_summary = glc_fixture_summary,
     glc_datasets = function(x, dataset_id = NULL) {
       data.frame(dataset_id = "dataset-a")
     },
@@ -40,6 +40,7 @@ fake_glcdp_api <- function(call_log = new.env(parent = emptyenv())) {
     add_metadata = function(dataset, ...) dataset,
     glc_collection_plan = function(...) stop("not used"),
     glc_collection_refine = function(...) stop("not used"),
+    glc_collection_read_columns = glc_fixture_read_columns,
     glc_read = function(...) {
       call_log$read <- list(...)
       structure(list(), class = "glc_data_collection")
@@ -59,7 +60,7 @@ test_that("GLC source and selection objects are serializable data only", {
     resolved_revision = paste(rep("a", 40L), collapse = ""),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0",
     cache_dir = cache_dir
   )
@@ -93,7 +94,7 @@ test_that("the GLC worker reopens the exact revision and returns no live handle"
     requested_revision = "exact",
     resolved_revision = paste(rep("b", 40L), collapse = ""),
     validation_state = "passed",
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0",
     cache_dir = tempfile("glc-cache-")
   )
@@ -121,7 +122,7 @@ test_that("the worker boundary revalidates modified GLC value objects", {
     requested_revision = "exact",
     resolved_revision = strrep("d", 40L),
     validation_state = "passed",
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0",
     cache_dir = tempfile("glc-cache-")
   )
@@ -262,7 +263,7 @@ test_that("documented glcdp conditions map to recoverable public errors", {
 })
 
 test_that("the installed glcdp seam matches the reviewed public export contract", {
-  skip_if_not_installed("glcdp", minimum_version = "1.1.0")
+  skip_if_not_installed("glcdp", minimum_version = "1.3.0")
   exports <- getNamespaceExports("glcdp")
 
   expect_true(all(glcdp_export_contract() %in% exports))
@@ -299,10 +300,10 @@ test_that("the installed glcdp seam matches the reviewed public export contract"
     )
   )
   provenance <- glcdp_runtime_provenance()
-  expect_identical(provenance$version, "1.1.0")
+  expect_identical(provenance$version, "1.3.0")
   expect_identical(
     provenance$revision,
-    "58a16400dc6d30ec2686ebf1898f938d3721eb2c"
+    "5f8c9b4ee34b65cfc6a63f68ee6ff114390bbc9d"
   )
 })
 test_that("task payload construction rejects a live glcdp package handle", {
@@ -312,7 +313,7 @@ test_that("task payload construction rejects a live glcdp package handle", {
     requested_revision = "exact",
     resolved_revision = strrep("c", 40L),
     validation_state = "passed",
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0",
     cache_dir = tempfile("glc-cache-")
   )
@@ -341,7 +342,7 @@ glc_adapter_rich_api <- function() {
   fake$calls$plan <- NULL
   fake$api$glc_schema_versions <- function() {
     data.frame(
-      version = "3.0.2",
+      version = "4.0.0",
       status = "stable",
       notes = "Current stable schema.",
       stringsAsFactors = FALSE
@@ -349,7 +350,7 @@ glc_adapter_rich_api <- function() {
   }
   fake$api$glc_summary <- function(x) {
     data.frame(
-      schema_version = "3.0.2",
+      schema_version = "4.0.0",
       dataset_count = 2L,
       participant_count = 2L,
       file_count = 2L,
@@ -360,10 +361,9 @@ glc_adapter_rich_api <- function() {
   fake$api$glc_datasets <- function(x, dataset_id = NULL) {
     value <- data.frame(
       dataset_id = c("dataset-a", "dataset-b"),
-      schema_version = "3.0.2",
+      schema_version = "4.0.0",
       study_id = "study-a",
       participant_id = c("participant-a", "participant-b"),
-      timezone = "UTC",
       file_group_count = 1L,
       file_count = 1L,
       stringsAsFactors = FALSE
@@ -408,6 +408,8 @@ glc_adapter_rich_api <- function() {
     value <- data.frame(
       dataset_id = c("dataset-a", "dataset-b", "dataset-a"),
       file_group_id = c("dataset-a:1", "dataset-b:1", "dataset-a:1"),
+      format = NA_character_, timezone = NA_character_,
+      time_standalone = NA, date_column = NA_character_,
       name = c("MEDI", "melEDI", "Datetime"),
       label = c("Melanopic EDI", "Melanopic EDI", "Date and time"),
       description = c(
@@ -452,7 +454,6 @@ glc_adapter_rich_api <- function() {
       ),
       datasets = data.frame(
         dataset_internal_id = c("dataset-a", "dataset-b"),
-        dataset_timezone = "UTC",
         stringsAsFactors = FALSE
       ),
       devices = data.frame(
@@ -482,7 +483,6 @@ glc_adapter_rich_api <- function() {
     }
     values <- list(
       dataset_internal_id = ids,
-      dataset_timezone = rep("UTC", length(ids)),
       participant_internal_id = sub("dataset", "participant", ids),
       participant_age = ifelse(ids == "dataset-a", 30, NA_real_),
       participant_sex = ifelse(ids == "dataset-a", "female", "male"),
@@ -558,7 +558,6 @@ glc_adapter_plan_fixture <- function(
   groups$device_link_status <- "resolved"
   groups$device_location <- "wrist"
   groups$device_location_type <- "body_worn"
-  groups$dataset_timezone <- "UTC"
   groups$dataset_latitude <- c(48.1372, 48.2082)
   groups$dataset_longitude <- c(11.5756, 16.3738)
   groups$description <- c("Group A", "Group B")
@@ -705,7 +704,7 @@ glc_adapter_plan_fixture <- function(
     "dataset-b",
     "dataset-unselected"
   )
-  metadata$datasets$schema_version <- "3.0.2"
+  metadata$datasets$schema_version <- "4.0.0"
   metadata$datasets$study_id <- c("study-a", "study-a", "study-other")
   metadata$datasets$study_link_status <- "resolved"
   metadata$datasets$participant_id <- c(
@@ -715,7 +714,6 @@ glc_adapter_plan_fixture <- function(
   )
   metadata$datasets$participant_associated <- TRUE
   metadata$datasets$participant_link_status <- "resolved"
-  metadata$datasets$timezone <- c("UTC", "UTC", "Europe/Berlin")
   metadata$datasets$latitude <- c(48.1372, 48.2082, 52.5200)
   metadata$datasets$longitude <- c(11.5756, 16.3738, 13.4050)
   metadata$datasets$file_group_count <- 1L
@@ -746,7 +744,7 @@ glc_adapter_plan_fixture <- function(
     "device-b",
     "device-unselected"
   )
-  metadata$devices$schema_version <- "3.0.2"
+  metadata$devices$schema_version <- "4.0.0"
   metadata$devices$manufacturer <- "Fixture"
   metadata$devices$model <- c("WristOne", "ChestOne", "UnusedOne")
   metadata$studies <- glc_adapter_empty_table(
@@ -754,7 +752,7 @@ glc_adapter_plan_fixture <- function(
     2L
   )
   metadata$studies$study_id <- c("study-a", "study-other")
-  metadata$studies$schema_version <- "3.0.2"
+  metadata$studies$schema_version <- "4.0.0"
   metadata$studies$title <- c("Selected study", "Unselected study")
   metadata$studies$dataset_ids <- list(
     c("dataset-a", "dataset-b"),
@@ -838,6 +836,7 @@ glc_adapter_plan_fixture <- function(
       plan_schema = "glc-collection-plan",
       plan_version = "1.2.0",
       provenance = list(
+        package_schema_version = "4.0.0",
         repository = source$repository,
         source_revision = source$resolved_revision,
         verification = "registry_latest_pass",
@@ -941,7 +940,7 @@ glc_adapter_projection_fixture <- function() {
     resolved_revision = strrep("e", 40L),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0.9000",
     cache_dir = tempfile("glc-preview-cache-"),
     registry_generated_at = "2026-08-01T00:00:00Z"
@@ -1003,7 +1002,8 @@ glc_adapter_projection_fixture <- function() {
     parent_request = request,
     parent_plan = plan,
     parent_compatibility_id = compatibility_id,
-    parent_refinement = refinement
+    parent_refinement = refinement,
+    collection_read_columns = glc_fixture_read_columns
   )
   list(
     source = source,
@@ -1127,7 +1127,7 @@ test_that("public collection planning preserves exact assurance and no transfer"
     resolved_revision = strrep("b", 40L),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0.9000",
     cache_dir = tempfile("glc-plan-cache-"),
     registry_generated_at = "2026-08-01T00:00:00Z"
@@ -1199,7 +1199,7 @@ test_that("modality planning uses stable public file-group restrictions", {
     resolved_revision = strrep("c", 40L),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0.9000",
     cache_dir = tempfile("glc-plan-cache-"),
     registry_generated_at = "2026-08-01T00:00:00Z"
@@ -1275,7 +1275,7 @@ test_that("variable projection preserves the exact Slice 2A structure", {
     resolved_revision = strrep("e", 40L),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0.9000",
     cache_dir = tempfile("glc-plan-cache-"),
     registry_generated_at = "2026-08-01T00:00:00Z"
@@ -1345,7 +1345,8 @@ test_that("variable projection preserves the exact Slice 2A structure", {
     parent_plan = parent_plan,
     parent_compatibility_id = parent_id,
     parent_refinement = refinement,
-    metadata_filters = list(characteristic_numeric_tokens = token_map)
+    metadata_filters = list(characteristic_numeric_tokens = token_map),
+    collection_read_columns = glc_fixture_read_columns
   )
   expect_s3_class(review, "llw_glc_projection_review")
   expect_identical(review$review_version, "1.2.0")
@@ -1440,7 +1441,8 @@ test_that("variable projection preserves the exact Slice 2A structure", {
       parent_request = parent_request,
       parent_plan = parent_plan,
       parent_compatibility_id = parent_id,
-      parent_refinement = refinement
+      parent_refinement = refinement,
+      collection_read_columns = glc_fixture_read_columns
     ),
     class = "llw_validation_error",
     regexp = "unique exact source names"
@@ -1452,7 +1454,8 @@ test_that("variable projection preserves the exact Slice 2A structure", {
       parent_request = parent_request,
       parent_plan = parent_plan,
       parent_compatibility_id = parent_id,
-      parent_refinement = refinement
+      parent_refinement = refinement,
+      collection_read_columns = glc_fixture_read_columns
     ),
     class = "llw_validation_error",
     regexp = "not available in every retained file group"
@@ -1467,7 +1470,8 @@ test_that("variable projection preserves the exact Slice 2A structure", {
       parent_request = parent_request,
       parent_plan = parent_plan,
       parent_compatibility_id = parent_id,
-      parent_refinement = stale_refinement
+      parent_refinement = stale_refinement,
+      collection_read_columns = glc_fixture_read_columns
     ),
     class = "llw_validation_error",
     regexp = "retained parent plan"
@@ -1491,7 +1495,8 @@ test_that("variable projection preserves the exact Slice 2A structure", {
       parent_request = matched_request,
       parent_plan = matched_plan,
       parent_compatibility_id = matched_id,
-      parent_refinement = matched_refinement
+      parent_refinement = matched_refinement,
+      collection_read_columns = glc_fixture_read_columns
     ),
     class = "llw_validation_error",
     regexp = "complete file schema"
@@ -1528,7 +1533,8 @@ test_that("variable projection remaps contracts to refined public unit IDs", {
     parent_compatibility_id = fixture$plan$compatibility_sets$compatibility_id[[
       1L
     ]],
-    parent_refinement = refinement
+    parent_refinement = refinement,
+    collection_read_columns = glc_fixture_read_columns
   )
 
   expect_identical(review$selected_unit_ids, refined_unit_id)
@@ -1557,7 +1563,8 @@ test_that("variable projection remaps contracts to refined public unit IDs", {
       parent_compatibility_id = fixture$plan$compatibility_sets$compatibility_id[[
         1L
       ]],
-      parent_refinement = contradictory
+      parent_refinement = contradictory,
+      collection_read_columns = glc_fixture_read_columns
     ),
     class = "llw_validation_error",
     regexp = "contradicts"
@@ -1682,6 +1689,8 @@ test_that("full Apply uses a fresh complete read and never accepts preview rows"
     lapply(exports, function(name) function(...) NULL),
     exports
   )
+  api$glc_summary <- glc_fixture_summary
+  api$glc_schema_versions <- glc_fixture_versions
   api$glc_open <- function(...) {
     calls$open <- calls$open + 1L
     calls$open_args <- list(...)
@@ -1776,8 +1785,7 @@ test_that("full Apply uses a fresh complete read and never accepts preview rows"
   expect_s3_class(first$metadata, "llw_glc_selected_metadata")
   expect_identical(first$metadata, fixture$projection$metadata)
   tampered_handoff <- first
-  tampered_handoff$metadata$tables$datasets$timezone[[1L]] <-
-    "Europe/Berlin"
+  tampered_handoff$metadata$tables$datasets$latitude[[1L]] <- -12
   expect_error(
     validate_glc_full_import_result(tampered_handoff, review),
     class = "llw_validation_error",
@@ -2241,7 +2249,7 @@ test_that("public collection refinement is exact, serializable, and zero access"
     resolved_revision = strrep("d", 40L),
     validation_state = "passed",
     attestation_verified = TRUE,
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     glcdp_version = "1.0.0.9000",
     cache_dir = tempfile("glc-plan-cache-"),
     registry_generated_at = "2026-08-01T00:00:00Z"
@@ -2278,7 +2286,7 @@ test_that("public collection refinement is exact, serializable, and zero access"
 })
 
 test_that("installed planner API matches the exact reviewed public contract", {
-  skip_if_not_installed("glcdp", minimum_version = "1.1.0")
+  skip_if_not_installed("glcdp", minimum_version = "1.3.0")
   expect_identical(
     names(formals(glcdp::glc_collection_plan)),
     c(
@@ -2295,10 +2303,28 @@ test_that("installed planner API matches the exact reviewed public contract", {
     names(formals(glcdp::glc_collection_refine)),
     c("plan", "file_group", "compatibility_id")
   )
+  expect_identical(
+    names(formals(glcdp::glc_collection_read_columns)),
+    c("plan", "variables", "file_group")
+  )
+  expect_null(formals(glcdp::glc_collection_read_columns)$file_group)
   provenance <- glcdp_runtime_provenance()
-  expect_identical(provenance$version, "1.1.0")
+  expect_identical(provenance$version, "1.3.0")
   expect_identical(
     provenance$revision,
-    "58a16400dc6d30ec2686ebf1898f938d3721eb2c"
+    "5f8c9b4ee34b65cfc6a63f68ee6ff114390bbc9d"
   )
+})
+test_that("storage sizes and package declarations stay separate", {
+  files <- data.frame(expected_bytes = c(255, NA), storage = "git", available = TRUE)
+  attr(files, "local_inventory") <- TRUE
+  expect_match(glc_inventory_size(files), "Local files 255 B + 1 unknown", fixed = TRUE)
+  files$storage[1] <- "lfs"
+  expect_match(glc_inventory_size(files), "Inventory size")
+  fake <- fake_glcdp_api()
+  fake$api$glc_files <- function(x, dataset_id = NULL, file_group = NULL) files
+  result <- glcdp_inventory_preview(structure(list(source_type = "local"), class = "glc_package"),
+    new_glc_selection(dataset_ids = "dataset-a"), fake$api)
+  expect_true(is.na(result$transfer_bytes))
+  expect_true(result$estimate_uncertain)
 })

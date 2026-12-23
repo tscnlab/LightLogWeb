@@ -10,7 +10,9 @@ preparation_has_file_identity <- function(data) {
   if (!length(columns)) return(FALSE)
   known <- lapply(data[columns], function(value) {
     value <- as.character(value)
-    !is.na(value) & nzchar(trimws(value))
+    files <- unique(value)
+    valid <- !is.na(files) & nzchar(trimws(files))
+    valid[match(value, files)]
   })
   all(Reduce(`|`, known))
 }
@@ -62,7 +64,7 @@ preparation_check_budget <- function(record, budget, raw = NULL) {
 preparation_context <- function(record, raw) {
   dashboard_assert_canonical_data(raw, "canonical raw data")
   columns <- preparation_identity_columns(raw)
-  identities <- unique(as.data.frame(
+  identities <- dplyr::distinct(as.data.frame(
     lapply(raw[columns], as.character),
     stringsAsFactors = FALSE
   ))
@@ -96,7 +98,7 @@ preparation_context <- function(record, raw) {
   list(
     grouping_source_id = group_context$grouping_source_id,
     grouping_units = group_context$grouping_units,
-    metadata_columns = preparation_metadata_context(record, raw),
+    metadata_columns = preparation_metadata_context(record, raw, identities),
     dataset_id = record$id,
     initial_grouping = if (!is.null(record$analysis_settings$initial_grouping))
       validate_grouping_spec(record$analysis_settings$initial_grouping) else NULL,
@@ -247,7 +249,18 @@ preparation_comparison <- function(
   source_context <- context
   source_context$variable <- context$source_variable %||% context$variable
   before <- preparation_summary(raw, source_context)
-  after <- preparation_summary(prepared, context)
+  # Recording counts, clock range, epoch and gap counts depend only on
+  # the identities and timestamps. Measurements can still change or go NA.
+  same_recordings <- nrow(raw) > 0L && identical(nrow(raw), nrow(prepared)) &&
+    identical(preparation_identity_columns(raw), preparation_identity_columns(prepared)) &&
+    all(vapply(c(context$identity_columns, "Datetime"), function(key)
+      identical(raw[[key]], prepared[[key]]), logical(1)))
+  if (same_recordings) {
+    values <- if (!is.null(context$variable)) prepared[[context$variable]]
+    after <- before
+    after$missing <- sum(is.na(values))
+    after$values <- length(values)
+  } else after <- preparation_summary(prepared, context)
   value <- function(x)
     c(
       x$rows,
@@ -342,7 +355,7 @@ preparation_comparison <- function(
 preparation_step_label <- function(step, index) {
   map <- preparation_call_map()
   args <- step$parameters$arguments
-  detail <- if (step$type == "select_variables")
+  detail <- if (step$type == "annotate") annotation_description(args) else if (step$type == "select_variables")
     paste(switch(args$mode, keep = "keep", drop = "drop", necessary = "required variables only"), paste(args$columns, collapse = ", ")) else if (step$type == "add_metadata")
     paste(args$output, "\u00b7", args$layer, "metadata") else if (step$type == "add_photoperiod")
     paste(args$method, "coordinates \u00b7", args$solar_depression, "degrees", if (nzchar(args$prefix)) paste("\u00b7 prefix", args$prefix)) else if (step$type == "grouping")

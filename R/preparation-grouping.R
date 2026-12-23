@@ -60,16 +60,22 @@ preparation_recipe_grouping <- function(recipe, initial = new_grouping_spec()) {
   spec
 }
 
-preparation_grouping_source <- function(data, context = list()) {
-  units <- grouping_stage_units(data, context$grouping_units)
+# Only persistent references need a fingerprint of all the measurements.
+preparation_group_input <- function(data, context) {
   list(data = data, timezone = lubridate::tz(data$Datetime), binding = list(),
-    reference = grouping_hash(list(data, units, context$grouping_source_id)),
-    grouping_units = units, grouping_source_id = context$grouping_source_id)
+    grouping_units = grouping_stage_units(data, context$grouping_units),
+    grouping_source_id = context$grouping_source_id)
+}
+
+preparation_grouping_source <- function(data, context = list()) {
+  source <- preparation_group_input(data, context)
+  source$reference <- grouping_hash(list(data, source$grouping_units, source$grouping_source_id))
+  source
 }
 
 preparation_group_data <- function(data, spec, generated = character(), context = list()) {
   clean <- dplyr::ungroup(data)[setdiff(names(data), unname(generated))]
-  grouping_materialize(preparation_grouping_source(clean, context), spec)
+  grouping_materialize(preparation_group_input(clean, context), spec)
 }
 
 

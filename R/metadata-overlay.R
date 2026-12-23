@@ -610,6 +610,76 @@ metadata_overlay_preparation_catalog <- function(record) {
   dplyr::bind_rows(c(list(metadata_overlay_empty_catalog()), rows))
 }
 
+# Imported tables have their own field names. Keep the existing overlay keys,
+# but link a retained value only to the same source, field and exact identity.
+metadata_overlay_bind_import <- function(catalog, source, index) {
+  facts <- source$records[["factual_metadata"]]
+  if (!is.list(facts)) return(catalog)
+  prefix <- paste0(source$namespace_id, "/factual_metadata/")
+  paths <- index$entries$path
+  unique_paths <- !duplicated(paths) & !duplicated(paths, fromLast = TRUE)
+  blocked <- logical(nrow(catalog))
+  bind <- function(rows, suffix, values) {
+    if (!length(rows)) return(invisible(NULL))
+    full <- paste0(prefix, suffix)
+    position <- match(full, paths)
+    expected <- vapply(values, metadata_scalar_text, character(1))
+    found <- index$entries$value[position]
+    exact <- !is.na(position) & unique_paths[position] &
+      ((is.na(expected) & is.na(found)) |
+         (!is.na(expected) & !is.na(found) & expected == found))
+    blocked[rows[!exact]] <<- TRUE
+    catalog$source_path[rows[exact]] <<- full[exact]
+    catalog$source_value[rows[exact]] <<- values[exact]
+  }
+  people <- facts[["participants"]]
+  if (is.data.frame(people) && "sex" %in% names(people)) {
+    target <- which(catalog$table == "participants" & catalog$field == "sex")
+    ids <- people[["Id"]]
+    sex <- people[["sex"]]
+    if (sum(names(people) == "Id") != 1L || sum(names(people) == "sex") != 1L ||
+        !is.atomic(ids) || !is.null(dim(ids)) ||
+        !(is.character(sex) || is.factor(sex)) || !is.null(dim(sex))) {
+      blocked[target] <- TRUE
+    } else {
+      ids <- as.character(ids)
+      pos <- match(catalog$participant_id[target], ids)
+      ambiguous <- duplicated(ids) | duplicated(ids, fromLast = TRUE)
+      present <- !is.na(pos)
+      blocked[target[present]] <- ambiguous[pos[present]]
+      keep <- present & !blocked[target]
+      bind(target[keep], paste0("participants[", pos[keep], "]/sex"),
+           as.list(as.character(sex)[pos[keep]]))
+    }
+  }
+  # Multiple sites cannot be replaced by one dataset-wide assertion.
+  for (field in c("site", "country", "latitude", "longitude")) {
+    value <- facts[[field]]
+    if (is.null(value)) next
+    target <- which(catalog$table == "sites" & catalog$field == field)
+    numeric_field <- field %in% c("latitude", "longitude")
+    valid <- if (numeric_field) is.numeric(value) else is.character(value)
+    if (length(value) == 1L && valid && is.null(dim(value))) {
+      bind(target, field, list(value))
+    } else {
+      blocked[target] <- TRUE
+    }
+  }
+  coordinates <- catalog$table == "sites" & catalog$field %in% c("latitude", "longitude")
+  if (any(blocked & coordinates)) blocked[coordinates] <- TRUE
+  variables <- facts[["variables"]]
+  if (is.list(variables)) {
+    for (row in which(catalog$table == "variables")) {
+      name <- catalog$name[[row]]
+      field <- catalog$field[[row]]
+      if (!is.list(variables[[name]]) || is.null(variables[[name]][[field]])) next
+      path <- paste("variables", name, field, sep = "/")
+      bind(row, path, catalog$source_value[row])
+    }
+  }
+  catalog[!blocked, ]
+}
+
 metadata_overlay_context <- function(record) {
   if (!inherits(record, "llw_dataset_record"))
     abort_llw("Select a dataset first.", type = "validation")
@@ -679,6 +749,7 @@ metadata_overlay_context <- function(record) {
       sources = stats::setNames(list(temporary), source$namespace_id)
     ))
     catalog$source_path <- NA_character_
+    catalog <- metadata_overlay_bind_import(catalog, source, bundle$index)
     catalog$source_label <- paste(source$label, "(imported identities)")
   }
   prepared_catalog <- metadata_overlay_preparation_catalog(record)

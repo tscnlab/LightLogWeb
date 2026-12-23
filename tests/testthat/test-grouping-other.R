@@ -253,7 +253,7 @@ test_that("Prepare saves configured keys, rejects invalid edits, and retains the
     m8_wait(session, function() !is.null(returned$preview()))
     expect_equal(returned$preview()$comparison$grouping$other$numeric_bin$cuts, c(5, 10))
     expect_length(record()$recipe$steps, 0L)
-    session$setInputs(apply = 1L)
+    session$setInputs(displayed_preview = preview()$display_id, apply_preview = preview()$display_id, apply = 1L)
     m8_wait(session, function() record()$revision == 1L && !is.null(returned$context()))
     expect_equal(preparation_recipe_grouping(record()$recipe)$other$numeric_bin$cuts, c(5, 10))
     edit_step(record()$recipe$steps[[1L]]$id)

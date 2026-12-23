@@ -89,6 +89,7 @@ metrics_exclude_irregular <- function(basis) {
   basis$excluded_files <- basis$issues$file
   keep <- !basis$file %in% basis$excluded_files
   basis$source$data <- basis$source$data[keep, , drop = FALSE]
+  basis$masks <- lapply(basis$masks, function(mask) mask[keep])
   components <- attr(basis$frame, "category_components")
   basis$frame <- basis$frame[keep, , drop = FALSE]
   if (length(components)) attr(basis$frame, "category_components") <- components[keep, , drop = FALSE]

@@ -65,8 +65,11 @@ visualization_navigation_server <- function(input, session, days, focus, file_na
     if (length(file) == 1L && file %in% records())
       set_day(visualization_record_date(days(), file, focus()$date))
   }
-  shiny::observeEvent(input$recording, select_file(match(selected(input$recording), file_names())))
-  shiny::observeEvent(input$day, set_day(selected(input$day)))
+  # updateSelectInput also sends the displayed selection back to Shiny.
+  # Those acknowledgements can arrive several clicks late. Only native menu
+  # choices (including keyboard changes) should act as navigation requests.
+  shiny::observeEvent(input$recording_pick, select_file(match(selected(input$recording_pick), file_names())))
+  shiny::observeEvent(input$day_pick, set_day(selected(input$day_pick)))
   move_record <- function(step) {
     ids <- records()
     index <- match(focus()$file, ids) + step

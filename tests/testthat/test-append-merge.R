@@ -841,7 +841,10 @@ test_that("optional type conflicts require separate targets or explicit text coe
   expect_false(blocked$can_apply)
   expect_match(paste(blocked$errors, collapse = " "), "incompatible types")
   expect_identical(blocked$error_step, "mapping")
-  coerced <- preview_append_merge(records, make_spec("character"))
+  explicit <- make_spec("character")
+  expect_false(preview_append_merge(records, explicit)$can_apply)
+  explicit$optional_confirmation <- append_optional_review(records, explicit$mappings)$id
+  coerced <- preview_append_merge(records, explicit)
   expect_true(coerced$can_apply)
   expect_match(paste(coerced$warnings, collapse = " "), "as text")
   expect_type(unserialize(coerced$merged_payload)$Context, "character")

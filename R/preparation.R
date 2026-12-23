@@ -79,6 +79,9 @@ preparation_call_map <- function() {
   )
   rbind(
     base,
+    data.frame(type = "annotate", label = "Annotate", version = 1L,
+      public_call = "base::match / [<- / numeric comparison",
+      boundary = "Recording and exact instants or scoped threshold. Retain all rows and source columns."),
     data.frame(type = preparation_column_types(),
       label = c("Choose variables", "Add photoperiod", "Add metadata"), version = 1L,
       public_call = c("base::[; protected current columns", "LightLogR::add_photoperiod", "glcdp::add_metadata"),
@@ -206,6 +209,7 @@ preparation_local_instant <- function(date, time, timezone) {
 }
 
 preparation_arguments <- function(type, args) {
+  if (type == "annotate") return(annotation_arguments(args))
   if (type %in% preparation_column_types()) return(preparation_column_arguments(type, args))
   if (type == "group_coverage")
     abort_llw("Group coverage has been retired. Replace this step with Coverage and choose its basis explicitly; the old fixed-source denominator is not converted automatically.", "preparation")
@@ -708,6 +712,7 @@ evaluate_preparation <- function(
     )
       args$timezone <- context$timezone
     time_note <- NULL
+    labels <- c(selected = 0L, existing = 0L, conflicts = 0L, written = 0L)
     variability_diagnostics <- NULL
     changes_values <- step$enabled &&
       step$type %in% c("invalidate", "calibrate", "transform", "variability")
@@ -722,10 +727,15 @@ evaluate_preparation <- function(
       step$enabled &&
         (nrow(data) > 0L ||
           changes_values ||
-          step$type %in% c(preparation_time_types(), preparation_column_types(), "grouping"))
+          step$type %in% c(preparation_time_types(), preparation_column_types(), "grouping", "annotate"))
     )
       data <- switch(
         step$type,
+        annotate = {
+          tagged <- annotation_apply(data, args, raw_data)
+          labels <- tagged$counts
+          tagged$data
+        },
         select_variables = {
           stage_context <- context
           stage_context$grouping <- group_spec
@@ -880,10 +890,10 @@ evaluate_preparation <- function(
           dplyr::filter(data, .env$keep[dplyr::cur_group_rows()])
         }
       )
-    if (step$enabled && (changes_values || step$type %in% preparation_column_types()))
+    if (step$enabled && (changes_values || step$type %in% c(preparation_column_types(), "annotate")))
       context <- preparation_recipe_context(context, new_recipe(list(step)))
     context$grouping <- group_spec
-    if (grouping_enabled && step$enabled && (step$type %in% preparation_time_types() || changes_values || keep_empty)) {
+    if (grouping_enabled && step$enabled && (step$type %in% c(preparation_time_types(), "annotate") || changes_values || keep_empty)) {
       grouped <- preparation_group_data(data, group_spec, group_columns, context)
       data <- grouped$data
       group_columns <- grouped$columns
@@ -916,6 +926,8 @@ evaluate_preparation <- function(
         max(0L, before - nrow(data))
       step_counts[[i]] <- data.frame(
         id = step$id,
+        matched_labels = labels[["selected"]], existing_labels = labels[["existing"]],
+        conflicting_labels = labels[["conflicts"]], written_labels = labels[["written"]],
         variables_before = length(columns_before),
         variables_after = length(visible_columns),
         variables_added = length(setdiff(visible_columns, columns_before)),
@@ -985,7 +997,7 @@ evaluate_preparation <- function(
                   "timezone",
                   "dst",
                   "gaps",
-                  "aggregate", preparation_column_types()
+                  "aggregate", "annotate", preparation_column_types()
                 ),
           logical(1)
         ))
@@ -1146,7 +1158,10 @@ preparation_task_response <- function(payload, spec = NULL) {
   # Return known public errors as data so the background transport preserves
   # their safe message and class. Unexpected errors retain normal sanitization.
   tryCatch(
-    preparation_task_worker(payload, spec),
+    {
+      result <- preparation_task_worker(payload, spec)
+      if (is.null(spec)) result else preparation_pack(result, payload)
+    },
     llw_error = function(cnd) list(error = cnd)
   )
 }
@@ -1154,7 +1169,7 @@ preparation_task_response <- function(payload, spec = NULL) {
 preparation_task_worker <- function(payload, spec = NULL) {
   action <- match.arg(
     payload$action,
-    c("inspect", "preview", "view", "reset", "undo")
+    c("inspect", "preview", "view", "reset", "undo", "sections")
   )
   record <- payload$record
   budget <- payload$budget
@@ -1165,14 +1180,25 @@ preparation_task_worker <- function(payload, spec = NULL) {
     cache <- payload$view_cache
     if (as.numeric(utils::object.size(cache)) > budget / 2)
       abort_llw("The cached comparison exceeds the preview memory budget.", "resource")
-    return(list(action = action, view_cache = cache,
-      view = preparation_recipe_view(NULL, NULL, NULL, payload$view, cache = cache$data)))
+    # The requesting session still holds this exact comparison.
+    data <- preparation_unpack_view(cache, record)
+    return(list(action = action, reused_cache = TRUE,
+      view = preparation_recipe_view(NULL, NULL, NULL, payload$view, cache = data)))
   }
   record <- validate_dataset_record(record)
   raw <- unserialize(record$raw_payload)
   preparation_check_budget(record, budget, raw)
-  context <- preparation_context(record, raw)
+  # Reuse the active inspection only for the same immutable input and
+  # applied settings. A new draft never supplies source metadata or bounds.
+  inspected <- payload$inspection
+  context <- if (!is.null(inspected) &&
+                 identical(inspected$key, preparation_inspection_key(record))) {
+    inspected$context
+  } else preparation_context(record, raw)
+  original_context <- context
   context <- preparation_focus_request(context, record, payload$focus_variable)
+  if (action == "sections")
+    return(annotation_reopen(record, payload$recipe, payload$view$step, raw, context, budget))
   if (action == "view") {
     view <- preparation_recipe_view(raw, payload$recipe, context, payload$view,
       budget = budget, retain_cache = TRUE)
@@ -1181,7 +1207,8 @@ preparation_task_worker <- function(payload, spec = NULL) {
       view_cache = preparation_bounded_view_cache(cache_key, cache, budget)))
   }
   if (action == "inspect") {
-    prepared <- unserialize(record$prepared_payload)
+    prepared <- if (identical(record$prepared_payload, record$raw_payload)) raw else
+      unserialize(record$prepared_payload)
     context$prepared_rows <- nrow(prepared)
     context$prepared_columns <- length(setdiff(names(prepared),
       setdiff(dplyr::group_vars(prepared), names(raw))))
@@ -1201,29 +1228,28 @@ preparation_task_worker <- function(payload, spec = NULL) {
         evaluated$time_after
       )
     } else NULL
-    return(list(action = action, context = context, catalogs = catalogs))
+    reply <- list(action = action, context = context, catalogs = catalogs)
+    if (isTRUE(payload$keep_inspection) &&
+        as.numeric(utils::object.size(original_context)) <= min(budget / 32, 2 * 1024^2))
+      reply$inspection <- list(key = preparation_inspection_key(record), context = original_context)
+    return(reply)
   }
   started <- proc.time()[["elapsed"]]
   if (action == "preview") {
     recipe <- validate_preparation_recipe(payload$recipe, context)
-    draft <- stage_dataset_draft(record, list(recipe = recipe))
-    evaluated <- NULL
-    draft <- preview_dataset_draft(draft, function(raw_data, recipe, ...) {
-      evaluated <<- evaluate_preparation(
-        raw_data,
-        recipe,
-        context,
-        details = TRUE,
-        budget = budget
-      )
-      evaluated$data
-    })
-    after <- unserialize(draft$draft$preview$prepared_payload)
-    # Keep the committed column inventory with the recipe snapshot. Metadata
-    # edits can then resolve retained creators without decoding measurements.
-    draft$draft$preview$values$analysis_settings$preparation_schema <- list(
+    # The validated record and full recipe are already in this worker.
+    # Evaluate once and build the same private snapshot directly. Passing
+    # through the generic draft API repeatedly decodes the whole history.
+    evaluated <- evaluate_preparation(raw, recipe, context, details = TRUE, budget = budget)
+    after <- evaluated$data
+    candidate <- push_dataset_history(record, dataset_snapshot(record))
+    candidate$recipe <- recipe
+    candidate$prepared_payload <- serialize_dataset_data(after, "preview result")
+    candidate$analysis_settings$preparation_schema <- list(
       recipe = recipe_fingerprint(recipe), columns = evaluated$columns)
-    candidate <- apply_dataset_draft(draft)
+    candidate$revision <- record$revision + 1L
+    candidate["draft"] <- list(NULL)
+    candidate <- validate_dataset_record(candidate)
     comparison_context <- preparation_focus_context(context, recipe)
     comparison_context$added_columns <- intersect(preparation_output_names(recipe), names(after))
     columns_after <- evaluated$columns
@@ -1260,7 +1286,7 @@ preparation_task_worker <- function(payload, spec = NULL) {
     comparison$column_changes <- preparation_column_changes(names(raw), columns_after)
     comparison$grouping <- evaluated$grouping
     comparison$grouping_summary <- if (!is.null(evaluated$grouping)) {
-      summary <- grouping_evaluate(grouping_source(candidate), evaluated$grouping)
+      summary <- grouping_evaluate(grouping_source_data(candidate, after), evaluated$grouping)
       summary$group_rows <- summary$group_index <- NULL
       summary
     } else NULL
@@ -1332,6 +1358,12 @@ preparation_task_worker <- function(payload, spec = NULL) {
 
 # A single session-owned comparison, bounded independently of the raw-data budget.
 # Metadata and focus participate in the key because both affect labels and results.
+preparation_inspection_key <- function(record) {
+  list(binding = preparation_binding(record),
+    metadata = metadata_fingerprint(list(record$source_manifest, record$metadata_bundle,
+      record$factual_metadata, record$analysis_settings, record$display_name)))
+}
+
 preparation_view_cache_key <- function(record, recipe, focus, step) {
   list(binding = preparation_binding(record, recipe %||% record$recipe),
     metadata = metadata_fingerprint(list(record$metadata_bundle, record$factual_metadata,

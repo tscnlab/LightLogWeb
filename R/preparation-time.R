@@ -67,6 +67,11 @@ preparation_assert_times <- function(data) {
 # Difference between the local wall clock interpreted as UTC and its instant.
 # Unlike a fixed one-hour adjustment, this supports half-hour DST transitions.
 preparation_utc_offset <- function(time) {
+  # Use the offset of each instant, including the second occurrence of a
+  # repeated clock hour. Keep the wall-clock fallback for platforms without it.
+  offset <- as.POSIXlt(time, tz = lubridate::tz(time))$gmtoff
+  if (length(offset) == length(time) && !anyNA(offset))
+    return(as.numeric(offset))
   wall <- as.POSIXct(
     format(time, "%Y-%m-%d %H:%M:%OS6", tz = lubridate::tz(time)),
     tz = "UTC",
@@ -92,12 +97,19 @@ preparation_time_diagnostics <- function(data) {
   dplyr::bind_rows(lapply(seq_along(rows), function(i) {
     time <- sort(data$Datetime[rows[[i]]])
     offsets <- preparation_utc_offset(time)
+    # Whole seconds plus their actual UTC offsets are exact local clock
+    # keys, including repeated hours. Preserve microsecond display rounding
+    # for fractional timestamps and the fallback for unusual offsets.
+    seconds <- as.numeric(time)
+    repeated <- if (all(seconds == trunc(seconds)) && all(is.finite(offsets)))
+      sum(duplicated(seconds + offsets)) else
+      sum(duplicated(format(time, "%Y-%m-%d %H:%M:%OS6")))
     data.frame(
       Recording = i,
       Rows = length(time),
       Offset_changes = sum(diff(offsets) != 0),
       Duplicate_instants = sum(duplicated(time)),
-      Repeated_clocks = sum(duplicated(format(time, "%Y-%m-%d %H:%M:%OS6"))),
+      Repeated_clocks = repeated,
       First = if (length(time)) format(time[[1]], usetz = TRUE) else "",
       Last = if (length(time)) format(utils::tail(time, 1), usetz = TRUE) else
         ""

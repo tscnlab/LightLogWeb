@@ -35,11 +35,12 @@ grouping_store_plot <- function(record, rule, expected) {
   record
 }
 
-new_grouping_state <- function(source, main = new_grouping_spec(), plot = new_plot_grouping()) {
+new_grouping_state <- function(source, main = new_grouping_spec(), plot = new_plot_grouping(),
+                               preview = grouping_evaluate(source, main)) {
   main <- grouping_migrate_spec(main)
   plot <- validate_plot_grouping(plot)
   list(source_ref = source$reference, main_form = main, main_saved = main,
-    main_applied = main, main_preview = grouping_evaluate(source, main),
+    main_applied = main, main_preview = preview,
     main_history = list(), plot_draft = plot, plot_applied = plot,
     plot_template = if (plot$mode == "custom") plot$spec else NULL,
     notice = "Grouping is up to date.")
@@ -124,10 +125,10 @@ grouping_edit_plot <- function(state, source, mode, keys = NULL) {
   state
 }
 
-grouping_apply_plot <- function(state, source) {
+grouping_apply_plot <- function(state, source, evaluate = grouping_evaluate) {
   grouping_assert_source(state, source)
   # One explicit Apply, with no plot history or changes to recipe state/notices.
-  grouping_evaluate(source, resolve_plot_grouping(state$plot_draft, state$main_applied))
+  evaluate(source, resolve_plot_grouping(state$plot_draft, state$main_applied))
   state$plot_applied <- validate_plot_grouping(state$plot_draft)
   state
 }

@@ -45,7 +45,7 @@ glc_preview_test_inspection <- function(
 ) {
   request <- glc_preview_test_request(selection, cache_dir)
   summary <- data.frame(
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     dataset_count = 2L,
     participant_count = 2L,
     file_count = 3L,
@@ -54,10 +54,9 @@ glc_preview_test_inspection <- function(
   )
   datasets <- data.frame(
     dataset_id = c("dataset-a", "dataset-b"),
-    schema_version = "3.0.2",
+    schema_version = "4.0.0",
     study_id = "study-a",
     participant_id = c("participant-a", "participant-b"),
-    timezone = "UTC",
     file_group_count = c(2L, 1L),
     file_count = c(2L, 1L),
     stringsAsFactors = FALSE
@@ -100,6 +99,8 @@ glc_preview_test_inspection <- function(
       "dataset-b:1",
       "dataset-b:1"
     ),
+    format = NA_character_, timezone = NA_character_,
+    time_standalone = NA, date_column = NA_character_,
     name = c("MEDI", "MEDI", "Datetime", "melEDI", "Datetime"),
     label = c(
       "Melanopic EDI",
@@ -159,7 +160,7 @@ glc_preview_test_inspection <- function(
     )
   )
   new_glc_inspection(
-    source = new_glc_inspection_source(request, "3.0.2"),
+    source = new_glc_inspection_source(request, "4.0.0"),
     summary = summary,
     datasets = datasets,
     files = files,
@@ -307,7 +308,6 @@ glc_preview_test_plan <- function(
   groups$device_link_status <- c("resolved", "resolved", "not_applicable")
   groups$device_location <- c("wrist", "chest", NA_character_)
   groups$device_location_type <- c("body_worn", "body_worn", NA_character_)
-  groups$dataset_timezone <- "UTC"
   groups$dataset_latitude <- c(48.1372, 48.2082, 48.1372)
   groups$dataset_longitude <- c(11.5756, 16.3738, 11.5756)
   groups$description <- c(
@@ -472,13 +472,12 @@ glc_preview_test_plan <- function(
     2L
   )
   metadata$datasets$dataset_id <- c("dataset-a", "dataset-b")
-  metadata$datasets$schema_version <- "3.0.2"
+  metadata$datasets$schema_version <- "4.0.0"
   metadata$datasets$study_id <- "study-a"
   metadata$datasets$study_link_status <- "resolved"
   metadata$datasets$participant_id <- c("participant-a", "participant-b")
   metadata$datasets$participant_associated <- TRUE
   metadata$datasets$participant_link_status <- "resolved"
-  metadata$datasets$timezone <- "UTC"
   metadata$datasets$latitude <- c(48.1372, 48.2082)
   metadata$datasets$longitude <- c(11.5756, 16.3738)
   metadata$datasets$file_group_count <- c(2L, 1L)
@@ -499,7 +498,7 @@ glc_preview_test_plan <- function(
     2L
   )
   metadata$devices$device_id <- c("device-a", "device-b")
-  metadata$devices$schema_version <- "3.0.2"
+  metadata$devices$schema_version <- "4.0.0"
   metadata$devices$manufacturer <- c("Fixture", "Fixture")
   metadata$devices$model <- c("WristOne", "ChestOne")
   metadata$instruments <- glc_preview_empty_table(
@@ -521,7 +520,7 @@ glc_preview_test_plan <- function(
     1L
   )
   metadata$studies$study_id <- "study-a"
-  metadata$studies$schema_version <- "3.0.2"
+  metadata$studies$schema_version <- "4.0.0"
   metadata$studies$title <- "Fixture study"
   metadata$studies$geographical_location <- "Munich"
   metadata$participant_characteristics <- glc_preview_empty_table(
@@ -591,6 +590,7 @@ glc_preview_test_plan <- function(
       plan_schema = "glc-collection-plan",
       plan_version = "1.2.0",
       provenance = list(
+        package_schema_version = "4.0.0",
         repository = inspection$source$repository,
         source_revision = inspection$source$resolved_revision,
         verification = "registry_latest_pass",
@@ -1258,7 +1258,8 @@ test_that("import display is compact and uses neutral missing-value copy", {
   table_html <- htmltools::renderTags(glc_transfer_preview_table(sample))$html
   row_tags <- gregexpr("<tr>", table_html, fixed = TRUE)[[1L]]
   expect_identical(sum(row_tags > 0L), 7L)
-  expect_false(grepl("Unknown", table_html, fixed = TRUE))
+  # A literal source string is distinct from a missing cell.
+  expect_match(table_html, "Unknown", fixed = TRUE)
   expect_match(table_html, "---", fixed = TRUE)
 })
 
@@ -1405,6 +1406,7 @@ test_that("term search uses human labels, identifiers, and descriptions", {
 })
 
 test_that("progress UI exposes real phase completion accessibly", {
+  phase_count <- length(glc_inspection_phases())
   progress <- data.frame(
     phase = c("open", "inventory"),
     label = c("Opening exact revision", "Loading public inventories"),
@@ -1415,20 +1417,21 @@ test_that("progress UI exposes real phase completion accessibly", {
   )
   html <- htmltools::renderTags(glc_task_progress_ui(
     progress,
-    total_phases = 6L,
+    total_phases = phase_count,
     heading = "Exact-package inspection",
     idle_message = "Idle."
   ))$html
 
   expect_match(html, "role=\"progressbar\"", fixed = TRUE)
-  expect_match(html, "aria-valuenow=\"25\"", fixed = TRUE)
+  expect_match(html, "aria-valuenow=\"19\"", fixed = TRUE)
+  expect_match(html, "1 of 8 phases complete", fixed = TRUE)
   expect_match(html, "Opening exact revision", fixed = TRUE)
   expect_match(html, "Loading public inventories", fixed = TRUE)
   expect_match(html, "Running", fixed = TRUE)
 
   active_html <- htmltools::renderTags(glc_task_progress_ui(
     NULL,
-    total_phases = 6L,
+    total_phases = phase_count,
     heading = "Exact-package inspection",
     idle_message = "Idle.",
     active = TRUE,
@@ -1445,13 +1448,13 @@ test_that("progress UI exposes real phase completion accessibly", {
 
   cancelled_html <- htmltools::renderTags(glc_task_progress_ui(
     progress,
-    total_phases = 6L,
+    total_phases = phase_count,
     heading = "Exact-package inspection",
     idle_message = "Idle.",
     terminal_state = "cancelled",
     terminal_message = "Cancellation was requested."
   ))$html
-  expect_match(cancelled_html, "Cancelled after 1 of 6 phases", fixed = TRUE)
+  expect_match(cancelled_html, "Cancelled after 1 of 8 phases", fixed = TRUE)
   expect_match(cancelled_html, ">Cancelled<", fixed = TRUE)
   expect_false(grepl(">Running<", cancelled_html, fixed = TRUE))
   expect_false(grepl("progress-bar-animated", cancelled_html, fixed = TRUE))
@@ -1800,6 +1803,13 @@ test_that("cancelled inspection attempts use fresh controllers on retry", {
   calls$count <- 0L
   inspection_worker <- function(payload, spec) {
     calls$count <- calls$count + 1L
+    log <- new_glc_phase_log(payload$progress_path)
+    phases <- glc_inspection_phases()
+    for (id in names(phases)) {
+      log$begin(id, phases[[id]], "Running.")
+      if (calls$count == 1L && id == "terms") break
+      log$complete("Done.")
+    }
     glc_preview_test_inspection(
       glc_preview_test_selection(
         repository = payload$request$repository,
@@ -1825,6 +1835,9 @@ test_that("cancelled inspection attempts use fresh controllers on retry", {
       expect_equal(calls$count, 1L)
       session$setInputs(cancel_inspection = 1L)
       expect_identical(returned$inspection_status()$state, "cancelled")
+      cancelled <- htmltools::renderTags(output$inspection_progress)$html
+      expect_match(cancelled, "Cancelled after 6 of 8 phases", fixed = TRUE)
+      expect_false(grepl("progress-bar-animated|>Running<", cancelled))
       # Retry immediately. A synchronous test worker may already have released
       # its runtime slot, while the separate bounded-deadline test exercises
       # the queued path. In both cases the retry must use a fresh controller.
@@ -1835,6 +1848,9 @@ test_that("cancelled inspection attempts use fresh controllers on retry", {
       expect_equal(returned$inspection_controller_revision(), 1L)
       expect_false(returned$inspection_pending())
       expect_identical(returned$inspection_status()$state, "complete")
+      ready <- htmltools::renderTags(output$inspection_progress)$html
+      expect_match(ready, "All 8 phases completed successfully", fixed = TRUE)
+      expect_false(grepl("Cancelled|progressbar|list-group-numbered", ready))
 
       session$setInputs(inspect = 3L)
       expect_equal(calls$count, 3L)
@@ -3329,6 +3345,8 @@ glc_preview_test_preview_worker <- function(
       lapply(exports, function(name) function(...) NULL),
       exports
     )
+    api$glc_summary <- glc_fixture_summary
+    api$glc_schema_versions <- glc_fixture_versions
     api$glc_open <- function(...) list(fixture = TRUE)
     api$glc_read <- function(...) collection
     api$glc_collect <- function(x, standardize) collected
@@ -3425,6 +3443,8 @@ glc_preview_test_full_import_worker <- function(
       lapply(exports, function(name) function(...) NULL),
       exports
     )
+    api$glc_summary <- glc_fixture_summary
+    api$glc_schema_versions <- glc_fixture_versions
     api$glc_open <- function(...) list(fixture = TRUE)
     api$glc_read <- function(...) collection
     api$glc_collect <- function(x, standardize) collected
@@ -3622,6 +3642,7 @@ test_that("variable projection preserves the fixed Slice 2A structure", {
       inspection_worker = inspection_worker,
       planning_worker = planning_worker,
       refine_collection = glc_preview_test_refinement,
+      collection_read_columns = glc_fixture_read_columns,
       preview_worker = glc_preview_test_preview_worker(calls),
       apply_worker = glc_preview_test_full_import_worker(calls),
       enable_library_integration = TRUE,
@@ -4377,6 +4398,7 @@ test_that("bounded preview workers release for immediate repeated retries", {
       inspection_worker = inspection_worker,
       planning_worker = planning_worker,
       refine_collection = glc_preview_test_refinement,
+      collection_read_columns = glc_fixture_read_columns,
       preview_worker = preview_worker,
       apply_worker = apply_worker,
       task_start_timeout_seconds = 2

@@ -59,6 +59,8 @@ test_that("preview caching matches fresh results and rejects a different compari
   first <- preparation_task_worker(payload)
   payload$view_cache <- first$view_cache; payload$view$id <- "P2"
   cached <- preparation_task_worker(payload)
+  expect_true(cached$reused_cache)
+  expect_null(cached$view_cache)
   payload$view_cache <- NULL; fresh <- preparation_task_worker(payload)
   expect_identical(cached$view, fresh$view)
   expect_false(identical(preparation_view_cache_key(r, recipe, NULL, "only:1"), first$view_cache$key))

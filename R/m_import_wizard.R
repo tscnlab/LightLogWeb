@@ -196,7 +196,7 @@ import_wizard_source_ui <- function(ns) {
       import_wizard_step_heading(
         "file-earmark-arrow-up",
         "Choose what to import",
-        "Select files and identify their device format",
+        "Choose files and device format",
         paste(
           "Start with exports from one device and one compatible file format.",
           "Files remain unchanged in a private session copy."
@@ -480,14 +480,15 @@ import_wizard_check_ui <- function(ns) {
         )
       ),
       uiOutput(ns("wizard_check_summary")),
+      uiOutput(ns("wizard_fix")),
       tags$div(
         class = "llw-action-row llw-import-actions llw-wizard-import-actions",
-        input_task_button(
+        htmltools::tagAppendAttributes(actionButton(
           ns("import"),
           span(strong("Start import")),
           icon = icon("file-import"),
           class = "btn-primary btn-lg llw-wizard-import-primary"
-        ),
+        ), disabled = "disabled"),
         uiOutput(ns("cancel_import_button"), inline = TRUE)
       ),
       card(
@@ -553,7 +554,7 @@ import_wizard_review_ui <- function(ns) {
   )
 }
 
-importWizardUI <- function(id) {
+importWizardUI <- function(id, entry = FALSE) {
   ns <- NS(id)
   tags$section(
     class = "llw-import-wizard",
@@ -566,22 +567,22 @@ importWizardUI <- function(id) {
         bsicons::bs_icon("magic")
       ),
       tags$div(
-        tags$p(class = "llw-wizard-eyebrow", "Guided data import"),
-        tags$h2(id = ns("wizard_title"), "Import wearable data"),
-        tags$p(
-          paste(
-            "Import wearable data in four guided steps.",
-            "LightLogR reads the files, and LightLogWeb keeps the setup,",
-            "data checks, and imported result together for review."
-          )
+        if (entry) tags$h1(id = ns("wizard_title"), "Import light exposure data") else
+          tags$h2(id = ns("wizard_title"), "Import wearable data"),
+        tags$details(class = "llw-import-guide",
+          tags$summary("Guided data import"),
+          tags$p("Import wearable data in four guided steps. Choose files and a device,",
+            "check participant IDs and time zones, then review the data checks and cleaning",
+            "choices before import. You can inspect the resulting session copy here."),
+          tags$span(class = "llw-import-wizard__engine-note",
+            bsicons::bs_icon("shield-check"), " Powered by LightLogR")
         )
       ),
-      tags$span(
-        class = "llw-import-wizard__engine-note",
-        bsicons::bs_icon("shield-check"),
-        " Powered by LightLogR"
-      )
+      if (entry) tags$button(id = "llw-examples", type = "button",
+        class = "btn btn-outline-primary", `aria-controls` = "datasets-library",
+        icon("flask"), " Try an example")
     ),
+    wizard_controls(),
     uiOutput(ns("wizard_stepper")),
     navset_hidden(
       id = ns("wizard_steps"),

@@ -224,7 +224,10 @@ grouping_identity_text <- function(x) {
 # Quoting all actual strings keeps blank and literal '(missing)' values distinct
 # from missing labels, including delimiters embedded in identity components.
 grouping_quoted <- function(x) {
-  out <- encodeString(as.character(x), quote = '"', na.encode = FALSE)
+  # A site or device is often repeated for every reading in a recording.
+  text <- as.character(x)
+  values <- unique(text)
+  out <- encodeString(values, quote = '"', na.encode = FALSE)[match(text, values)]
   out[is.na(x)] <- NA_character_
   out
 }

@@ -20,6 +20,7 @@ preparation_output_name <- function(name) {
 preparation_output_names <- function(recipe) {
   unname(unlist(lapply(recipe$steps, function(s) {
     args <- s$parameters$arguments
+    if (s$type == "annotate" && isTRUE(args$create)) return(args$column)
     if (s$type == "add_photoperiod") return(preparation_photoperiod_names(args))
     if (s$type %in% c("invalidate", "calibrate", "transform", "variability", "add_metadata")) args$output else NULL
   }), use.names = FALSE))
@@ -465,6 +466,9 @@ preparation_metadata_override <- function(record, variable) {
 preparation_recipe_context <- function(context, recipe) {
   context["grouping"] <- list(context[["grouping"]] %||% context$initial_grouping)
   for (step in recipe$steps) {
+    if (annotation_time_change(step)) context$annotation_time_changed <- TRUE
+    if (step$enabled && step$type == "annotate")
+      context <- annotation_context(context, step$parameters$arguments)
     if (step$enabled && step$type == "grouping")
       context$grouping <- preparation_change_grouping(context[["grouping"]] %||%
         context$initial_grouping %||% new_grouping_spec(), step$parameters$arguments)

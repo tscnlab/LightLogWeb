@@ -1,10 +1,14 @@
-primary_variable_eligibility <- function(data) {
+primary_variable_eligibility <- function(data, record = NULL) {
   if (!is.data.frame(data)) {
     abort_llw("`data` must be a data frame.", type = "validation")
   }
   structural <- c("Id", "Datetime", "file.name", "is.implicit")
+  if (length(record$provenance$append_merge$source_records))
+    structural <- union(structural, append_provenance_columns())
   rows <- lapply(names(data), function(variable) {
     value <- data[[variable]]
+    mapped <- channel_mask(record, data, variable)
+    if (!is.null(mapped)) value <- value[mapped]
     missing <- sum(is.na(value))
     finite <- if (is.numeric(value)) sum(is.finite(value)) else NA_integer_
     eligible <- TRUE
@@ -218,7 +222,8 @@ lightlogr_dominant_epoch_seconds <- function(datetime) {
 participant_import_quality_details <- function(
   data,
   participant_id,
-  source_timezone
+  source_timezone,
+  record = NULL
 ) {
   rows <- which(as.character(data$Id) == participant_id)
   participant <- data[rows, , drop = FALSE]
@@ -235,7 +240,14 @@ participant_import_quality_details <- function(
     names(participant),
     c("Id", "Datetime", "file.name", "is.implicit")
   )
-  explicit_missing <- if (length(measurement_names) == 0L) {
+  explicit_missing <- if (length(record$provenance$append_merge$source_records)) {
+    sum(vapply(setdiff(measurement_names, append_provenance_columns()), function(variable) {
+      value <- participant[[variable]]
+      if (!anyNA(value)) return(0L)
+      mapped <- channel_mask(record, participant, variable)
+      sum(is.na(if (is.null(mapped)) value else value[mapped]))
+    }, integer(1)))
+  } else if (length(measurement_names) == 0L) {
     0L
   } else {
     sum(is.na(participant[, measurement_names, drop = FALSE]))
@@ -357,7 +369,7 @@ raw_import_signal_profile <- function(data, eligibility) {
     )
     data.frame(
       variable = variable,
-      missing = sum(is.na(value)),
+      missing = eligibility$missing_values[match(variable, eligibility$variable)],
       exact_zero = sum(value == 0, na.rm = TRUE),
       negative = sum(value < 0, na.rm = TRUE),
       minimum = min(finite),
@@ -454,11 +466,11 @@ raw_import_diagnostic_row <- function(check, status, value, detail) {
   )
 }
 
-summarize_raw_import_quality <- function(data, source_timezone) {
+summarize_raw_import_quality <- function(data, source_timezone, record = NULL) {
   validate_imported_light_data(data, source_timezone)
   ids <- unique(as.character(data$Id))
   participant_details <- lapply(ids, function(id) {
-    participant_import_quality_details(data, id, source_timezone)
+    participant_import_quality_details(data, id, source_timezone, record)
   })
   participants <- do.call(
     rbind,
@@ -476,7 +488,7 @@ summarize_raw_import_quality <- function(data, source_timezone) {
     empty_raw_import_gaps(source_timezone)
   }
   rownames(gaps) <- NULL
-  eligibility <- primary_variable_eligibility(data)
+  eligibility <- primary_variable_eligibility(data, record)
   signal_profile <- raw_import_signal_profile(data, eligibility)
 
   duplicate_rows <- sum(participants$duplicate_timestamp_rows)
@@ -672,7 +684,8 @@ summarize_raw_import_quality <- function(data, source_timezone) {
       diagnostics = diagnostics,
       eligibility = eligibility,
       signal_profile = signal_profile,
-      warnings = unique(warnings)
+      warnings = unique(warnings),
+      channel_scoped = length(record$provenance$append_merge$source_records) > 0L
     ),
     class = c("llw_raw_import_quality", "list")
   )

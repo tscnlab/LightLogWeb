@@ -93,7 +93,8 @@ summary_observed_sum <- function(x) if (length(x) && all(is.na(x))) NA_real_ els
 summary_node_stats <- function(days) {
   dplyr::summarise(days, days = dplyr::n(), people = dplyr::n_distinct(.data$Id),
     included = sum(.data$status == "Included"), excluded = sum(.data$status == "Excluded"),
-    unavailable = sum(.data$status == "Unavailable"), partial = sum(.data$note == "Partial day included"),
+    unmapped = sum(.data$note == channel_absence),
+    unavailable = sum(.data$status == "Unavailable" & .data$note != channel_absence), partial = sum(.data$note == "Partial day included"),
     recorded_h = summary_observed_sum(.data$recorded_h), expected_h = summary_observed_sum(.data$expected_h),
     used_h = summary_observed_sum(.data$group_h[.data$status == "Included"]),
     value = summary_mean(.data$value[.data$status == "Included"]), .by = "node")

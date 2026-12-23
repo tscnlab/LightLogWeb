@@ -144,8 +144,10 @@ card_problem <- function(basis, specs, numbers = specs$instance) {
 
 input_problem <- function(basis, spec) {
   if (spec$metric == "mder") {
-    if (!all(c(spec$numerator, spec$denominator) %in% names(basis$variables)))
-      return("Choose two numeric inputs on the MDER card.")
+    if (!all(c(spec$numerator, spec$denominator) %in% names(basis$variables))) {
+      role <- c("numerator", "denominator")[!c(spec$numerator, spec$denominator) %in% names(basis$variables)]
+      return(paste0("Choose two numeric inputs on the MDER card. Missing ", paste(role, collapse = " and "), "."))
+    }
   } else if (!spec$variable %in% names(basis$variables)) {
     return("Choose a prepared numeric measurement.")
   }
@@ -160,7 +162,7 @@ paired_minutes <- function(basis, spec) {
   numerator <- data[[spec$numerator]] %||% empty
   denominator <- data[[spec$denominator]] %||% empty
   numerator[!is.finite(denominator)] <- NA_real_
-  rows <- metric_coverage(basis, spec$numerator, numerator)
+  rows <- metric_coverage(basis, spec$numerator, numerator, spec$denominator)
   rows$photopic <- denominator
   rows$ratio <- minute_mder(rows$reading, rows$photopic)
   rows
@@ -432,7 +434,19 @@ calculate_cards <- function(basis, specs) {
     cells <- dplyr::bind_rows(lapply(seq_along(p$rows), function(j) {
       spec$stratum <- p$label[j]
       spec$scope_id <- p$scope[j]
-      card_cell(rows[p$rows[[j]], , drop = FALSE], spec, basis$minimum, issues[[i]])
+      group <- rows[p$rows[[j]], , drop = FALSE]
+      if (is.null(group$mapped)) return(card_cell(group, spec, basis$minimum, issues[[i]]))
+      # Preserve a labelled row when the group has no channel. Pooled
+      # cells receive only applicable rows, with original trace indices.
+      absent <- !any(group$mapped)
+      selected <- if (absent || all(group$mapped)) group else group[group$mapped, , drop = FALSE]
+      cell <- card_cell(selected, spec, basis$minimum, if (absent) channel_absence else issues[[i]])
+      if (absent) cell$partial_input <- FALSE
+      cell$channel_days <- list(dplyr::summarise(group,
+        applies = any(.data$mapped),
+        contributes = is.finite(cell$value) && any(.data$pass & is.finite(.data$reading)),
+        .by = c("Id", "date")))
+      cell
     }))
     cells[names(p$fields)] <- p$fields
     cells

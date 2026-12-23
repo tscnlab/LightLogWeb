@@ -96,7 +96,7 @@ test_that("Prepare previews grouped recipes and commits through its existing App
     expect_equal(result$preview()$comparison$after$rows, 1380L)
     expect_equal(nrow(dataset_prepared_data(record())), 1440L)
     expect_match(output$grouping_preview$html, "23 of 24 groups pass")
-    session$setInputs(apply = 1L)
+    session$setInputs(displayed_preview = preview()$display_id, apply_preview = preview()$display_id, apply = 1L)
     m8_wait(session, function() record()$revision == 1L && !is.null(result$context()))
     expect_equal(nrow(dataset_prepared_data(record())), 1380L)
     expect_identical(preparation_recipe_grouping(record()$recipe), new_grouping_spec())

@@ -195,14 +195,21 @@ prepare_flow_ui <- function(id) {
       shiny::tags$h2("Prepare your data"),
       shiny::conditionalPanel(
         "output.flow_has_observations === 'yes'", ns = ns,
-        shiny::tags$p("Build a recipe. Review its effect. Apply when ready.")
+        shiny::tags$p("Steps run in order from the original observations.")
       ),
       shiny::conditionalPanel(
-        "output.flow_has_observations !== 'yes'", ns = ns,
+        "output.flow_has_observations === 'no'", ns = ns,
         shiny::tags$p("Choose a dataset containing observations to prepare data.")
       )
     ),
     by_id("heading"),
+    shiny::conditionalPanel("output.over_budget === 'yes'", ns = ns, class = "llw-prepare-over-budget",
+      shiny::tags$section(class = "llw-flow-result-card",
+        shiny::tags$h3("Prepare a smaller copy"),
+        shiny::uiOutput(ns("split_reason")),
+        shiny::tags$p("Choose participants, local dates or categories. The original remains in your library."),
+        shiny::actionButton(ns("open_split"), "Split or reduce this dataset",
+          shiny::icon("scissors"), class = "btn-primary"))),
     shiny::tags$div(
       class = "llw-flow-workspace",
       shiny::tags$aside(
@@ -279,19 +286,14 @@ prepare_flow_ui <- function(id) {
               shiny::tags$div(
                 class = "llw-flow-stage-heading",
                 shiny::tags$div(
-                  shiny::tags$span(class = "llw-flow-eyebrow", "Recipe result"),
                   shiny::tags$h3(
                     id = ns("flow_heading_result"),
                     class = "llw-flow-destination",
                     tabindex = "-1",
-                    "See the effect of your recipe"
+                    "Review your recipe"
                   ),
                   shiny::conditionalPanel(
-                    "output.flow_has_observations === 'yes'", ns = ns,
-                    shiny::tags$p("Inspect the saved recipe, then apply it to your prepared dataset.")
-                  ),
-                  shiny::conditionalPanel(
-                    "output.flow_has_observations !== 'yes'", ns = ns,
+                    "output.flow_has_observations === 'no'", ns = ns,
                     shiny::tags$p("This source is empty. Your saved recipe remains available for review.")
                   )
                 ),
@@ -321,6 +323,11 @@ prepare_flow_ui <- function(id) {
                   )
                 )
               ),
+              shiny::div(class = "ann-route",
+                shiny::actionButton(ns("ann_route"), "Annotate readings", shiny::icon("tag"),
+                  class = "btn-outline-primary"),
+                shiny::span("Choose a date in Quality & coverage and open it in Visualize.")),
+              shiny::uiOutput(ns("pending_operation")),
               pick
             ),
             bslib::nav_panel(
@@ -352,13 +359,14 @@ prepare_flow_ui <- function(id) {
               shiny::tags$header(
                 class = "llw-flow-panel-heading llw-flow-result-heading",
                 shiny::tags$div(
-                  shiny::tags$h3(shiny::icon("chart-line"), "Recipe preview"),
+                  shiny::conditionalPanel("input.flow_view === 'edit'", ns = ns,
+                    shiny::tags$h3(shiny::icon("chart-line"), "Recipe preview")),
                   shiny::conditionalPanel(
-                    "output.flow_has_observations === 'yes'", ns = ns,
-                    shiny::tags$p("Save a step to refresh. Apply when ready.")
+                    "input.flow_view !== 'edit' && output.flow_has_observations === 'yes'", ns = ns,
+                    shiny::tags$p("Compare counts and a day of readings before applying the recipe.")
                   ),
                   shiny::conditionalPanel(
-                    "output.flow_has_observations !== 'yes'", ns = ns,
+                    "output.flow_has_observations === 'no'", ns = ns,
                     shiny::tags$p("There are no observations to prepare or apply.")
                   )
                 ),
@@ -391,12 +399,19 @@ preparation_flow_navigation <- function(
   loading_form,
   dirty,
   new_form_defaults,
-  set_form
+  set_form,
+  opening,
+  active_key
 ) {
+  # The operation catalogue contains no data. Let people browse it while
+  # inspection runs. A choice opens settings only for that same source.
+  choice <- shiny::reactiveVal(NULL)
   view <- shiny::reactiveVal("result")
   has_observations <- shiny::reactive(!is.null(context()) && context()$rows > 0L)
   go <- function(to) {
-    if (to != "result" && !has_observations()) to <- "result"
+    if (to != "choose") choice(NULL)
+    if (to != "result" && !has_observations() &&
+        !(to == "choose" && opening())) to <- "result"
     view(to)
     bslib::nav_select("flow_view", selected = to, session = session)
     session$onFlushed(
@@ -414,7 +429,7 @@ preparation_flow_navigation <- function(
   # Empty sources have no editable operation. Keep their saved recipe and
   # zero-row result visible, without showing another dataset's retained form.
   shiny::observeEvent(context(), {
-    if (!has_observations()) go("result")
+    if (!has_observations() && !opening()) go("result")
   })
   start <- function() {
     shiny::req(context(), is.null(loading_form()))
@@ -422,7 +437,10 @@ preparation_flow_navigation <- function(
     go("choose")
   }
   shiny::observeEvent(input$flow_add, {
-    if (dirty()) {
+    if (opening()) {
+      choice(list(source = active_key()))
+      go("choose")
+    } else if (dirty()) {
       shiny::showModal(shiny::modalDialog(
         title = "Start a new step?",
         "Your current step has unsaved changes. Save them first, or discard them to start another step.",
@@ -446,35 +464,48 @@ preparation_flow_navigation <- function(
   shiny::observeEvent(input$flow_expand, go("result"))
   shiny::observeEvent(input$flow_back, go("edit"))
   shiny::observeEvent(input$flow_resume, go("edit"))
+  select_operation <- function(group, key) {
+    bslib::nav_select("preparation_category", selected = group, session = session)
+    control <- switch(group, grouping = NULL, filter = "step_type",
+      values = "value_type", sampling = "sampling_type")
+    if (!is.null(control)) shiny::updateRadioButtons(
+      session, control, selected = if (key == "dates") "time" else key)
+    go("edit")
+  }
   for (category in names(preparation_flow_catalog()))
     for (operation in names(preparation_flow_catalog()[[category]]$operations))
       local({
         key <- operation
         group <- category
         shiny::observeEvent(input[[paste0("flow_pick_", key)]], {
-          shiny::req(context(), is.null(loading_form()))
-          # Selection itself is browsing, just like the original category tabs.
-          # Existing parameter edits remain dirty; no form baseline is replaced.
-          bslib::nav_select(
-            "preparation_category",
-            selected = group,
-            session = session
-          )
-          control <- switch(
-            group,
-            grouping = NULL,
-            filter = "step_type",
-            values = "value_type",
-            sampling = "sampling_type"
-          )
-          if (!is.null(control)) shiny::updateRadioButtons(
-            session,
-            control,
-            selected = if (key == "dates") "time" else key
-          )
-          go("edit")
+          if (opening() || !is.null(loading_form())) {
+            if (identical(view(), "choose") && !is.null(active_key()))
+              choice(list(source = active_key(), group = group, key = key))
+            return()
+          }
+          shiny::req(has_observations())
+          select_operation(group, key)
         })
       })
+  shiny::observe({
+    selected <- choice()
+    if (is.null(selected)) return()
+    if (!identical(selected$source, active_key()) || (!opening() && !has_observations())) {
+      # Do not strand a new dataset on the old chooser after a switch,
+      # a failed inspection or a cancelled source check.
+      shiny::isolate(go("result"))
+    } else if (has_observations() && is.null(loading_form())) {
+      if (is.null(selected$key)) choice(NULL) else
+        shiny::isolate(select_operation(selected$group, selected$key))
+    }
+  })
+  output$pending_operation <- shiny::renderUI({
+    selected <- choice()
+    if (is.null(selected$key)) return(NULL)
+    label <- preparation_flow_catalog()[[selected$group]]$operations[[selected$key]][[1L]]
+    shiny::tags$p(role = "status", shiny::tags$strong(label),
+      "selected. Settings will open when the source check finishes.")
+  })
   output$flow_operation <- shiny::renderText({
     type <- form_type()
     key <- if (type %in% c("datetimes", "clock")) "dates" else if (
@@ -490,14 +521,17 @@ preparation_flow_navigation <- function(
   output$flow_editing <- shiny::renderText(
     if (is.null(editing_id())) "no" else "yes"
   )
-  output$flow_has_observations <- shiny::renderText(if (has_observations()) "yes" else "no")
+  # A pending, failed or cancelled inspection cannot certify an empty source.
+  output$flow_has_observations <- shiny::renderText({
+    if (is.null(context())) "unknown" else if (has_observations()) "yes" else "no"
+  })
   for (name in c("flow_dirty", "flow_editing", "flow_has_observations"))
     shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
   shiny::observe({
     shiny::updateActionButton(
       session,
       "flow_add",
-      disabled = !has_observations() || !is.null(loading_form())
+      disabled = !opening() && (!has_observations() || !is.null(loading_form()))
     )
     shiny::updateActionButton(
       session,

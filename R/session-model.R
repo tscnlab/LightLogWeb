@@ -748,12 +748,29 @@ apply_dataset_draft <- function(record) {
 
 reset_dataset_record <- function(record) {
   record <- validate_dataset_record(record)
-  record <- push_dataset_history(record, dataset_snapshot(record))
+  previous <- dataset_snapshot(record)
+  attr(previous, "llw_change_type") <- "reset"
+  record <- push_dataset_history(record, previous)
   record$prepared_payload <- record$raw_payload
   record$recipe <- new_recipe()
   record$revision <- record$revision + 1L
   record["draft"] <- list(NULL)
   validate_dataset_record(record)
+}
+
+can_restore_reset <- function(record) {
+  length(record$history) > 0L && is.null(record$draft) &&
+    identical(attr(record$history[[1L]], "llw_change_type"), "reset")
+}
+
+restore_reset <- function(record) {
+  if (!can_restore_reset(record))
+    abort_llw("The reset is no longer the latest change.", "validation")
+  previous <- undo_dataset_record(record)
+  # Display grouping and daily rules may change independently of preparation.
+  for (key in c("plot_grouping", "daily_coverage_percent"))
+    previous$analysis_settings[[key]] <- record$analysis_settings[[key]]
+  validate_dataset_record(previous)
 }
 
 undo_dataset_record <- function(record) {
@@ -1205,6 +1222,19 @@ new_session_store <- function(profile, initialize_record = identity) {
     invisible(next_model)
   }
 
+  # Stage both parts in a local model. A rejected second name or invalid
+  # record must leave the entire library and current selection intact.
+  add_split <- function(source, records) {
+    current <- shiny::isolate(model_value())
+    if (!identical(source, shiny::isolate(selected_committed_dataset())) ||
+        !length(records) %in% 1:2)
+      abort_llw("The selected dataset changed. Review the split again.", "validation")
+    for (i in seq_along(records))
+      current <- session_add_dataset(current, initialize_record(records[[i]]), select = i == 1L)
+    set_model(current)
+    invisible(current)
+  }
+
   select_dataset <- function(dataset_id) {
     assert_scalar_string(dataset_id, "dataset_id")
     current <- shiny::isolate(model_value())
@@ -1305,6 +1335,7 @@ new_session_store <- function(profile, initialize_record = identity) {
       if (is.null(record)) NULL else record$revision
     },
     dispatch = dispatch,
+    add_split = add_split,
     select_dataset = select_dataset,
     record_bytes = record_bytes,
     apply_overlay = apply_overlay,

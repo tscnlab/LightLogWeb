@@ -299,7 +299,11 @@ glc_task_status_tag <- function(
       finalizing = paste("Validating", tolower(task_label), "result"),
       complete = paste(task_label, "ready"),
       warning = paste(task_label, "ready with warnings"),
-      error = paste(task_label, "failed: retry is available"),
+      error = if (inherits(status$error, "llw_glc_schema_error")) {
+        "Check the package revision"
+      } else {
+        paste(task_label, "failed: retry is available")
+      },
       cancelled = paste(task_label, "cancelled"),
       stale = "Stale result discarded",
       idle_heading
@@ -643,12 +647,20 @@ glc_modality_choice_labels <- function(modalities) {
   stats::setNames(modalities$modality, labels)
 }
 
+glc_inventory_size <- function(files) {
+  sizes <- as.numeric(files$expected_bytes)
+  known <- is.finite(sizes)
+  local <- isTRUE(attr(files, "local_inventory")) &&
+    all(files$storage[known] %in% "git") && all(files$available[known] %in% TRUE)
+  if (!any(known)) return("Inventory size unknown")
+  paste0(if (local) "Local files " else "Inventory size ",
+    glc_format_bytes(sum(sizes[known])),
+    if (any(!known)) paste0(" + ", sum(!known), " unknown"))
+}
+
 glc_inventory_metrics_ui <- function(inspection) {
   inspection <- validate_glc_inspection(inspection)
   file_groups <- unique(as.character(inspection$files$file_group_id))
-  expected_bytes <- as.numeric(inspection$files$expected_bytes)
-  known_bytes <- sum(expected_bytes, na.rm = TRUE)
-  unknown_files <- sum(is.na(expected_bytes))
   modalities <- glc_modality_catalogue(inspection$files)
   variable_keys <- unique(data.frame(
     name = as.character(inspection$variables$name),
@@ -711,14 +723,10 @@ glc_inventory_metrics_ui <- function(inspection) {
         "file-earmark",
         "Files",
         format(nrow(inspection$files), big.mark = ","),
-        if (unknown_files > 0L) {
-          paste(unknown_files, "size(s) unavailable")
-        } else {
-          paste(glc_format_bytes(known_bytes), "listed size")
-        },
+        glc_inventory_size(inspection$files),
         paste(
-          "The number of measurement files listed by the package. Size values",
-          "come from package metadata and do not require opening those files."
+          "Inventory sizes can come from local files, repository objects or storage pointers.",
+          "The transfer review uses only package-declared sizes. An unknown size stays unknown."
         )
       ),
       glc_metric_with_help(
@@ -754,8 +762,49 @@ glc_inventory_metrics_ui <- function(inspection) {
   )
 }
 
+glc_metadata_browse_ui <- function(inspection, ns) {
+  without_files <- setdiff(
+    inspection$datasets$dataset_id, inspection$files$dataset_id
+  )
+  only_metadata <- nrow(inspection$files) == 0L
+  if (!only_metadata && !length(without_files)) return(NULL)
+  tagList(
+    llw_status_callout(
+      "idle",
+      if (only_metadata) {
+        paste(
+          "This revision declares no recording files. You can search its",
+          "metadata below. Import and download are unavailable."
+        )
+      } else {
+        paste(
+          glc_pluralized_count(length(without_files), "dataset"),
+          "with metadata only. You can search all records here.",
+          "Only datasets with recordings appear in the import steps."
+        )
+      },
+      heading = if (only_metadata) "Metadata only" else "Datasets without recordings",
+      compact = TRUE
+    ),
+    tags$details(
+      class = "llw-glc-package-metadata",
+      open = if (only_metadata) "open" else NULL,
+      tags$summary("Search package metadata"),
+      DT::DTOutput(ns("package_metadata"))
+    )
+  )
+}
+
 glc_inventory_detail_ui <- function(inspection) {
   inspection <- validate_glc_inspection(inspection)
+  source <- tags$span(
+    class = "small llw-secondary",
+    tags$strong("Exact source: "),
+    inspection$source$repository,
+    " at ",
+    tags$code(inspection$source$resolved_revision)
+  )
+  if (!nrow(inspection$files)) return(source)
   tags$section(
     class = "llw-wizard-field-group llw-glc-explorer-link",
     tags$div(
@@ -763,8 +812,8 @@ glc_inventory_detail_ui <- function(inspection) {
       tags$p(
         class = "mb-0 llw-secondary",
         paste(
-          "This wizard focuses on selecting compatible package parts for a",
-          "later download. For the complete datasets, file groups, variables,",
+          "This wizard selects compatible package parts for import.",
+          "For the complete datasets, file groups, variables,",
           "and metadata inventory, use the dedicated glcdp package explorer."
         )
       )
@@ -780,13 +829,7 @@ glc_inventory_detail_ui <- function(inspection) {
         bsicons::bs_icon("box-arrow-up-right"),
         " Explore package with glcdp"
       ),
-      tags$span(
-        class = "small llw-secondary",
-        tags$strong("Exact source: "),
-        inspection$source$repository,
-        " at ",
-        tags$code(inspection$source$resolved_revision)
-      )
+      source
     )
   )
 }
@@ -1741,6 +1784,13 @@ glc_transfer_preview_table <- function(
   }
   assert_scalar_string(caption, "caption")
   display_data <- utils::head(data, glc_transfer_display_row_limit())
+  for (name in names(display_data)) {
+    if (inherits(display_data[[name]], "POSIXct")) {
+      display_data[[name]] <- append_format_datetime_for_display(
+        display_data[[name]]
+      )
+    }
+  }
   tags$div(
     class = "table-responsive llw-glc-preview-table",
     tags$table(
@@ -1752,7 +1802,7 @@ glc_transfer_preview_table <- function(
       tags$thead(tags$tr(lapply(names(display_data), tags$th, scope = "col"))),
       tags$tbody(lapply(seq_len(nrow(display_data)), function(row) {
         tags$tr(lapply(display_data[row, , drop = FALSE], function(value) {
-          tags$td(glc_compact_display_value(value))
+          tags$td(if (is.na(value)) "---" else as.character(value))
         }))
       }))
     )
@@ -1764,6 +1814,7 @@ new_glc_library_add_request <- function(
   request_id = new_stable_id("glc_library_request")
 ) {
   validate_glc_full_import_result(full_import)
+  glc_dataset_source_timezone(full_import$data)
   assert_scalar_string(request_id, "request_id")
   request <- structure(
     list(
@@ -2089,6 +2140,14 @@ glc_library_add_action_ui <- function(
   show_error = TRUE
 ) {
   if (!inherits(result, "llw_glc_full_import_result")) return(NULL)
+  issue <- glc_timeline_issue(result$data)
+  if (!is.null(issue)) {
+    if (!show_error) return(NULL)
+    return(llw_status_callout(
+      "warning", paste(issue, "You can still inspect the collected rows below."),
+      heading = "Time series unavailable", compact = TRUE
+    ))
+  }
   already_added <-
     is.list(added) &&
     identical(added$full_import_fingerprint, result$fingerprint)
@@ -3146,9 +3205,35 @@ glc_device_model_catalogue <- function(devices) {
   ))
 }
 
+# glcdp keeps age bands as reported text in participant extensions and
+# leaves the corresponding numeric ages missing. Never parse a band as years.
+glc_reported_ages <- function(participants, extensions) {
+  reported <- as.character(participants$age)
+  missing_ids <- participants$participant_id[is.na(participants$age)]
+  rows <- which(
+    extensions$resource == "participants" &
+      extensions$entity_type == "participant" &
+      extensions$entity_id %in% missing_ids
+  )
+  if (length(rows) == 0L) return(reported)
+  bands <- vapply(
+    extensions$metadata[rows],
+    function(fields) fields[["participant_age"]] %||% NA_character_,
+    character(1)
+  )
+  keep <- !is.na(bands) & nzchar(trimws(bands))
+  ids <- extensions$entity_id[rows[keep]]
+  reported[match(ids, participants$participant_id)] <- trimws(bands[keep])
+  reported
+}
+
 glc_metadata_filter_catalogue <- function(plan, compatibility_id) {
   context <- glc_compatibility_context(plan, compatibility_id)
   participants <- context$participants
+  reported_ages <- glc_reported_ages(
+    participants,
+    glc_plan_metadata_table(plan, "extensions")
+  )
   devices <- context$devices
   participant_characteristics <- glc_plan_metadata_table(
     plan,
@@ -3176,7 +3261,9 @@ glc_metadata_filter_catalogue <- function(plan, compatibility_id) {
   }
   list(
     context = context,
-    ages = glc_nonempty_unique(participants$age),
+    ages = glc_nonempty_unique(reported_ages),
+    reported_ages = reported_ages,
+    has_age_bands = any(is.na(participants$age) & !is.na(reported_ages)),
     age_values = suppressWarnings(as.numeric(participants$age)),
     sexes = glc_nonempty_unique(participants$sex),
     genders = glc_nonempty_unique(participants$gender),
@@ -3236,7 +3323,7 @@ glc_filter_compatibility_groups <- function(
   ages <- selected("ages")
   if (length(ages) > 0L) {
     allowed <- participants$participant_id[
-      as.character(participants$age) %in% ages
+      catalogue$reported_ages %in% ages
     ]
     keep <- keep & participant_ids %in% allowed
   }
@@ -3450,11 +3537,19 @@ glc_metadata_filter_inputs <- function(ns, catalogue, revision = NULL) {
   participant_controls <- Filter(
     Negate(is.null),
     list(
-      numeric_control(
-        "filter_age_range",
-        "Participant age range",
-        catalogue$age_values
-      ),
+      if (catalogue$has_age_bands) {
+        add_multi(
+          "filter_ages",
+          "Reported participant ages and bands",
+          catalogue$ages
+        )
+      } else {
+        numeric_control(
+          "filter_age_range",
+          "Participant age range",
+          catalogue$age_values
+        )
+      },
       add_multi("filter_sex", "Participant sex", catalogue$sexes),
       add_multi("filter_gender", "Participant gender", catalogue$genders),
       if (length(characteristic_names) > 0L) {
@@ -3626,10 +3721,14 @@ glc_metadata_filters_from_input <- function(input, catalogue, revision = NULL) {
       glc_nonempty_unique(allowed)
     )
   }
-  age_range <- input_value("filter_age_range", numeric())
   age_limits <- glc_numeric_filter_limits(catalogue$age_values)
-  if (glc_numeric_range_is_full(age_range, age_limits)) {
-    age_range <- numeric()
+  age_range <- numeric()
+  ages <- character()
+  if (catalogue$has_age_bands) {
+    ages <- selected_allowed("filter_ages", catalogue$ages)
+  } else if (!is.null(age_limits) && age_limits$min < age_limits$max) {
+    age_range <- input_value("filter_age_range", numeric())
+    if (glc_numeric_range_is_full(age_range, age_limits)) age_range <- numeric()
   }
   characteristic_name <- glc_nonempty_unique(input_value(
     "filter_characteristic_name",
@@ -3689,6 +3788,7 @@ glc_metadata_filters_from_input <- function(input, catalogue, revision = NULL) {
       selected_allowed("filter_location_type", catalogue$location_types)
     } else character(),
     age_range = age_range,
+    ages = ages,
     sexes = selected_allowed("filter_sex", catalogue$sexes),
     genders = selected_allowed("filter_gender", catalogue$genders),
     characteristic_name = characteristic_name,
@@ -3713,6 +3813,7 @@ glc_active_metadata_filter_count <- function(filters) {
       "positions",
       "location_types",
       "age_range",
+      "ages",
       "sexes",
       "genders",
       "device_models"
@@ -4058,6 +4159,11 @@ glcPreviewUI <- function(id, source_ui = NULL) {
       ".llw-glc-unit-selector .shiny-options-group {grid-template-columns: 1fr;}",
       ".llw-glc-variable-list {grid-template-columns: repeat(2, minmax(0, 1fr));}}",
       "@media (max-width: 36rem) {",
+      ".llw-glc-package-metadata {min-width: 0; max-width: 100%;}",
+      ".llw-glc-package-metadata .dataTables_scrollBody {overflow-x: auto;}",
+      ".llw-glc-package-metadata table.dataTable th {",
+      "white-space: nowrap; overflow-wrap: normal; word-break: normal;}",
+      ".llw-glc-package-metadata table.dataTable :is(th, td) {min-width: 7rem;}",
       ".llw-glc-wizard .llw-import-stepper {grid-template-columns:",
       "minmax(0, 1fr);}",
       ".llw-glc-metrics > .bslib-grid {grid-template-columns:",
@@ -4117,7 +4223,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
             "Choose from the live registry",
             "Select one validated package source",
             paste(
-              "Search the official registry and select one exact repository.",
+              "Search the official registry and select a revision with GLC package schema 4.0.0 or later.",
               "A valid deep link can preselect a source and begin its",
               "metadata-only inspection automatically."
             )
@@ -4651,7 +4757,8 @@ glcPreviewServer <- function(
   apply_worker = glcdp_full_import_task_worker,
   refine_collection = glcdp_refine_collection,
   task_start_timeout_seconds = 15,
-  enable_library_integration = FALSE
+  enable_library_integration = FALSE,
+  collection_read_columns = glcdp::glc_collection_read_columns
 ) {
   if (!shiny::is.reactive(source_selection)) {
     abort_llw("source_selection must be reactive.", type = "validation")
@@ -4918,6 +5025,7 @@ glcPreviewServer <- function(
     create_planning_task <- function() {
       task <- new_long_task(
         worker = planning_worker,
+        operation = "GLC file selection",
         task_type = "glc_discovery",
         runtime = runtime,
         revision_lookup = revision_lookup,
@@ -4993,6 +5101,7 @@ glcPreviewServer <- function(
     create_transfer_task <- function() {
       task <- new_long_task(
         worker = preview_worker,
+        operation = "GLC preview",
         task_type = "glc_read",
         runtime = runtime,
         revision_lookup = transfer_revision_lookup,
@@ -5187,11 +5296,21 @@ glcPreviewServer <- function(
         parent_compatibility_id = parent_compatibility_id,
         parent_refinement = parent_refinement,
         metadata_filters = current_metadata_filters(),
-        source_metadata_snapshot = inspection$metadata_snapshot
+        source_metadata_snapshot = inspection$metadata_snapshot,
+        collection_read_columns = collection_read_columns
       )
     }
 
     prepare_projection_review <- function() {
+      if (!isolate(recordings_ready())) return(invisible(FALSE))
+      # Source, refinement, filter and variable changes clear the review.
+      # Continuing an unchanged review must not rebuild its metadata index.
+      current <- isolate(scope_review_value())
+      if (!is.null(current) &&
+          setequal(current$selected_source_variables, isolate(scope_projection_variables())) &&
+          setequal(current$refined_file_group_ids, isolate(refined_file_group_ids()))) {
+        return(invisible(TRUE))
+      }
       scope_review_value(NULL)
       scope_review_error(NULL)
       result <- tryCatch(
@@ -5203,7 +5322,12 @@ glcPreviewServer <- function(
               type = "validation"
             )
           }
-          build_projection_review(variables)
+          withProgress(
+            message = "Reviewing output variables",
+            detail = "Checking required columns and indexing selected metadata.",
+            value = 0.5,
+            build_projection_review(variables)
+          )
         },
         error = identity
       )
@@ -5236,7 +5360,19 @@ glcPreviewServer <- function(
       )
     }
 
+    recordings_ready <- reactive({
+      inspection <- inspection_value()
+      !is.null(inspection) && nrow(inspection$files) > 0L &&
+        identical(
+          glc_source_selection_key(source_selection()),
+          paste0(inspection$source$repository, "@", inspection$source$resolved_revision)
+        )
+    })
+
     select_wizard_step <- function(value) {
+      if (!value %in% c("source", "inspect") && !isolate(recordings_ready())) {
+        return(invisible(FALSE))
+      }
       wizard_step(value)
       bslib::nav_select("wizard_steps", selected = value, session = session)
     }
@@ -5682,6 +5818,7 @@ glcPreviewServer <- function(
     }
 
     start_planning <- function() {
+      if (!isolate(recordings_ready())) return(invisible(FALSE))
       planning_attempted(TRUE)
       planning_pending_error(NULL)
       planning_terminal_override(NULL)
@@ -5938,6 +6075,7 @@ glcPreviewServer <- function(
     }
 
     start_transfer <- function() {
+      if (!isolate(recordings_ready())) return(invisible(FALSE))
       transfer_attempted(TRUE)
       transfer_pending_error(NULL)
       transfer_terminal_override(NULL)
@@ -6181,6 +6319,7 @@ glcPreviewServer <- function(
     }
 
     start_apply <- function() {
+      if (!isolate(recordings_ready())) return(invisible(FALSE))
       apply_attempted(TRUE)
       apply_pending_error(NULL)
       apply_terminal_override(NULL)
@@ -6585,14 +6724,7 @@ glcPreviewServer <- function(
 
     observeEvent(
       input$scope_apply,
-      {
-        withProgress(
-          message = "Reviewing output variables",
-          detail = "Validating the fixed projection without reopening data.",
-          value = 0.5,
-          prepare_projection_review()
-        )
-      },
+      prepare_projection_review(),
       ignoreInit = TRUE
     )
 
@@ -6648,7 +6780,7 @@ glcPreviewServer <- function(
         session$ns,
         active = wizard_step(),
         source_ready = !is.null(selection) && isTRUE(selection$has_latest_pass),
-        inspection_ready = !is.null(inspection_value()),
+        inspection_ready = recordings_ready(),
         plan_ready = !is.null(plan_value()),
         structure_ready = !is.null(selected_compatibility_id()),
         refinement_ready = !is.null(refinement_value()),
@@ -6876,7 +7008,7 @@ glcPreviewServer <- function(
       }
       progress <- glc_task_progress_ui(
         read_glc_task_progress(inspection_progress_path()),
-        total_phases = 6L,
+        total_phases = length(glc_inspection_phases()),
         heading = "Package inspection",
         idle_message = paste(
           "Start inspection to see each descriptive phase.",
@@ -6919,6 +7051,7 @@ glcPreviewServer <- function(
     })
 
     output$continue_discovery_button <- renderUI({
+      if (!is.null(inspection_value()) && !recordings_ready()) return(NULL)
       ready <- !is.null(inspection_value())
       button <- actionButton(
         session$ns("continue_discovery"),
@@ -6941,6 +7074,17 @@ glcPreviewServer <- function(
       button
     })
 
+    output$package_metadata <- DT::renderDT({
+      inspection <- req(inspection_value())
+      entries <- inspection$metadata_snapshot$bundle$index$entries
+      DT::datatable(
+        entries[, c("resource", "record", "field", "value"), drop = FALSE],
+        colnames = c("Section", "Record", "Field", "Value"),
+        rownames = FALSE, escape = TRUE,
+        options = list(pageLength = 10L, scrollX = TRUE)
+      )
+    }, server = TRUE)
+
     output$inventory_view <- renderUI({
       inspection <- inspection_value()
       if (is.null(inspection)) return(NULL)
@@ -6949,6 +7093,7 @@ glcPreviewServer <- function(
         card_header("Package overview", container = h3),
         tagList(
           glc_inventory_metrics_ui(inspection),
+          glc_metadata_browse_ui(inspection, session$ns),
           glc_inventory_detail_ui(inspection)
         )
       )
@@ -7653,6 +7798,7 @@ glcPreviewServer <- function(
     })
 
     output$transfer_preview_button <- renderUI({
+      if (!is.null(inspection_value()) && !recordings_ready()) return(NULL)
       review <- transfer_review_value()
       review_error <- transfer_review_error()
       busy <- !is.null(pending_transfer_attempt()) ||
@@ -7768,6 +7914,7 @@ glcPreviewServer <- function(
     })
 
     output$apply_full_import_button <- renderUI({
+      if (!is.null(inspection_value()) && !recordings_ready()) return(NULL)
       review <- transfer_review_value()
       completed <- !is.null(full_import_value())
       busy <- !is.null(pending_apply_attempt()) ||
@@ -7951,7 +8098,9 @@ glcPreviewServer <- function(
     })
 
     queue_library_add <- function() {
-      if (!enable_library_integration) return(invisible(NULL))
+      if (!enable_library_integration || !isolate(recordings_ready())) {
+        return(invisible(NULL))
+      }
       current_status <- isolate(library_add_status())
       if (
         is.list(current_status) &&
@@ -8060,6 +8209,8 @@ glcPreviewServer <- function(
     for (output_id in c(
       "import_review",
       "transfer_review",
+      "transfer_preview_button",
+      "apply_full_import_button",
       "transfer_cancellation_drain",
       "transfer_progress_card",
       "transfer_preview_result",
@@ -8072,14 +8223,16 @@ glcPreviewServer <- function(
       outputOptions(output, output_id, suspendWhenHidden = FALSE)
     }
 
+    # The source picker can start a different inspection before the previous
+    # notification expires. Clear only this module's old inspection error.
+    inspection_notice <- session$ns("inspection_error")
     observe({
       status <- inspection_display_status()
-      req(identical(status$state, "error"))
-      showNotification(
-        status$message,
-        type = "error",
-        duration = 8
-      )
+      if (identical(status$state, "error")) {
+        showNotification(status$message, id = inspection_notice, type = "error", duration = 8)
+      } else {
+        shiny::removeNotification(inspection_notice)
+      }
     })
 
     observe({

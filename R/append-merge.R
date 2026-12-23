@@ -174,9 +174,13 @@ dataset_record_variable_metadata <- function(record, variable) {
   )
 }
 
-dataset_record_warning_messages <- function(record) {
+dataset_record_warning_messages <- function(record, data = NULL) {
   record <- validate_dataset_record(record)
   quality <- record$provenance$raw_import_quality
+  if (length(record$provenance$append_merge$source_records) && !isTRUE(quality$channel_scoped)) {
+    data <- data %||% dataset_raw_data(record)
+    quality <- dashboard_quality_summary(record, data, lubridate::tz(data$Datetime))$quality
+  }
   warnings <- if (inherits(quality, "llw_raw_import_quality")) {
     quality$warnings
   } else {
@@ -251,7 +255,10 @@ dataset_record_inventory <- function(record) {
   record <- validate_dataset_record(record)
   data <- dataset_raw_data(record)
   id_column <- if ("Id" %in% names(data)) "Id" else NA_character_
-  datetime_column <- if ("Datetime" %in% names(data)) {
+  datetime_column <- if (
+    inherits(data[["Datetime"]], "POSIXct") &&
+      dashboard_valid_timezone(attr(data[["Datetime"]], "tzone"))
+  ) {
     "Datetime"
   } else {
     NA_character_
@@ -262,10 +269,8 @@ dataset_record_inventory <- function(record) {
   } else {
     NA_integer_
   }
-  valid_datetimes <- if (
-    !is.na(datetime_column) && inherits(data[[datetime_column]], "POSIXct")
-  ) {
-    data[[datetime_column]][!is.na(data[[datetime_column]])]
+  valid_datetimes <- if (!is.na(datetime_column)) {
+    data[[datetime_column]][is.finite(data[[datetime_column]])]
   } else {
     as.POSIXct(character(), tz = "UTC")
   }
@@ -319,7 +324,7 @@ dataset_record_inventory <- function(record) {
   } else {
     NA_real_
   }
-  warnings <- dataset_record_warning_messages(record)
+  warnings <- dataset_record_warning_messages(record, data)
 
   structure(
     list(
@@ -336,7 +341,7 @@ dataset_record_inventory <- function(record) {
       span_end_utc = span_end,
       source_timezone = record$source_manifest$source_timezone,
       datetime_timezone = if (!is.na(datetime_column)) {
-        lubridate::tz(data[[datetime_column]])
+        attr(data[[datetime_column]], "tzone")
       } else {
         NA_character_
       },
@@ -353,6 +358,7 @@ dataset_record_inventory <- function(record) {
       primary_display_label = primary_display_metadata$display_label,
       primary_display_unit = primary_display_metadata$unit,
       primary_metadata_provenance = primary_display_metadata$provenance,
+      source_context = metadata_context_label(record_metadata_context(record, data)),
       recipe_revision = record$revision,
       recipe_steps = length(record$recipe$steps),
       warning_count = length(warnings),
@@ -373,7 +379,33 @@ duplicate_dataset_record <- function(record, display_name) {
     duplicated_at = as.POSIXct(Sys.time(), tz = "UTC")
   )
   record$id <- new_stable_id("dataset")
+  # The recipe is applied, but its owner has changed. Only rebind steps
+  # belonging to this exact source. Never repair a foreign or corrupt recipe.
+  prior_key <- recipe_fingerprint(record$recipe)
+  record$recipe$steps <- lapply(record$recipe$steps, function(step) {
+    p <- step$parameters
+    if (is.null(p$mapping_version)) return(step)
+    if (!identical(p$dataset_id, source_reference$dataset_id) ||
+        !identical(p$raw_checksum, record$raw_checksum))
+      abort_llw("The applied recipe does not match this source.", "preparation")
+    step$parameters$dataset_id <- record$id
+    step
+  })
+  if (identical(record$analysis_settings$preparation_schema$recipe, prior_key))
+    record$analysis_settings$preparation_schema$recipe <- recipe_fingerprint(record$recipe)
   bundle <- record$metadata_bundle
+  # Derived-variable overrides belong to the library entry even when
+  # the source is an append or has its own persistent GLC identifiers.
+  derived <- bundle$overlay$tables$variables
+  local <- which(derived$dataset_id == source_reference$dataset_id &
+    derived$source_scope == metadata_overlay_scope(c("llw_preparation", source_reference$dataset_id)) &
+    startsWith(as.character(derived$file_group_id), "llw:prepare:"))
+  if (length(local)) {
+    derived$dataset_id[local] <- record$id
+    derived$source_scope[local] <- metadata_overlay_scope(c("llw_preparation", record$id))
+    bundle$overlay$tables$variables <- derived
+    record$metadata_bundle <- new_metadata_bundle(bundle$sources, bundle$overlay)
+  }
   if (
     length(bundle$sources) == 1L &&
       !identical(bundle$sources[[1L]]$source_type, "append_source") &&
@@ -532,6 +564,11 @@ validate_append_source_mapping <- function(mapping) {
   do.call(new_append_source_mapping, unclass(mapping))
 }
 
+invalid_append_prefixes <- function(prefixes) {
+  prefixes <- trimws(prefixes)
+  which(is.na(prefixes) | !grepl("^[A-Za-z0-9-]+$", prefixes) | duplicated(prefixes))
+}
+
 new_append_spec <- function(
   mappings,
   display_name,
@@ -546,7 +583,8 @@ new_append_spec <- function(
   confirm_quantity = FALSE,
   acknowledge_unit_difference = FALSE,
   acknowledge_unknown_units = FALSE,
-  acknowledge_device_difference = FALSE
+  acknowledge_device_difference = FALSE,
+  optional_confirmation = NULL
 ) {
   if (!is.list(mappings) || length(mappings) < 2L) {
     abort_llw(
@@ -609,9 +647,7 @@ new_append_spec <- function(
       character(1)
     )
     if (
-      any(!nzchar(prefixes)) ||
-        anyDuplicated(prefixes) ||
-        any(!grepl("^[A-Za-z0-9-]+$", prefixes))
+      length(invalid_append_prefixes(prefixes)) || any(prefixes != trimws(prefixes))
     ) {
       abort_llw(
         paste(
@@ -711,7 +747,8 @@ new_append_spec <- function(
       confirm_quantity = confirm_quantity,
       acknowledge_unit_difference = acknowledge_unit_difference,
       acknowledge_unknown_units = acknowledge_unknown_units,
-      acknowledge_device_difference = acknowledge_device_difference
+      acknowledge_device_difference = acknowledge_device_difference,
+      optional_confirmation = optional_confirmation
     ),
     class = c("llw_append_spec", "list")
   )
@@ -1210,21 +1247,24 @@ append_compatibility_issues <- function(profiles, spec) {
   list(errors = unique(errors), warnings = unique(warnings))
 }
 
-append_optional_comparison <- function(records, spec) {
+append_optional_comparison <- function(records, spec, contracts = NULL) {
   rows <- list()
   for (mapping in spec$mappings) {
-    record <- append_mapping_record(records, mapping)
-    data <- dataset_raw_data(record)
     if (length(mapping$optional_columns) == 0L) next
+    contract <- append_contract_value(records, mapping$dataset_id, contracts)
     for (index in seq_along(mapping$optional_columns)) {
       source <- mapping$optional_columns[[index]]
       target <- mapping$optional_targets[[index]]
+      if (!source %in% names(contract$types)) abort_llw("Choose an available optional column.", "validation")
+      meta <- contract$variable_metadata[[source]]
       rows[[length(rows) + 1L]] <- data.frame(
-        dataset_id = record$id,
-        dataset = record$display_name,
+        dataset_id = contract$dataset_id,
+        dataset = contract$display_name,
         source_column = source,
         target_column = target,
-        source_type = append_column_family(data[[source]]),
+        source_type = contract$types[[source]],
+        meaning = meta$label,
+        unit = meta$unit,
         coercion = mapping$optional_coercions[[index]],
         stringsAsFactors = FALSE
       )
@@ -1237,11 +1277,25 @@ append_optional_comparison <- function(records, spec) {
       source_column = character(),
       target_column = character(),
       source_type = character(),
+      meaning = character(),
+      unit = character(),
       coercion = character(),
       stringsAsFactors = FALSE
     ))
   }
   do.call(rbind, rows)
+}
+
+# Bind the confirmation to this exact set of output collisions and sources.
+append_optional_review <- function(records, mappings, contracts = NULL, comparison = NULL) {
+  targets <- unlist(lapply(mappings, function(x) x$optional_targets), use.names = FALSE)
+  if (!anyDuplicated(targets)) return(NULL)
+  if (is.null(comparison)) comparison <- append_optional_comparison(records, list(mappings = mappings), contracts)
+  shared <- targets[duplicated(targets)]
+  rows <- comparison[comparison$target_column %in% shared, , drop = FALSE]
+  signatures <- vapply(unique(rows$dataset_id), function(id) append_ui_record_signature(records[[id]]), "")
+  id <- paste0("confirm_optional_", digest::digest(list(signatures, rows), algo = "xxhash64"))
+  list(id = id, rows = rows, errors = append_optional_issues(rows)$errors)
 }
 
 append_optional_issues <- function(comparison) {
@@ -1254,6 +1308,14 @@ append_optional_issues <- function(comparison) {
     rows <- comparison[comparison$target_column == target, , drop = FALSE]
     families <- unique(rows$source_type)
     compatible_numeric <- all(families %in% c("integer", "double"))
+    if (nrow(rows) > 1L && any(families %in% c("integer", "double"))) {
+      units <- rows$unit
+      if (!compatible_numeric || length(unique(units)) != 1L ||
+          is.na(normalize_append_unit(units[1])) || !nzchar(trimws(units[1]))) {
+        errors <- c(errors, paste("Optional column", target,
+          "needs numeric inputs with the same known unit. Choose separate output names or omit a column."))
+      }
+    }
     if (length(families) <= 1L || compatible_numeric) next
     if (all(rows$coercion == "character")) {
       warnings <- c(
@@ -1415,6 +1477,11 @@ preview_append_merge <- function(records, spec, max_preview_rows = 100L) {
   time_plan <- append_time_plan(profiles, spec)
   optional_comparison <- append_optional_comparison(records, spec)
   optional_issues <- append_optional_issues(optional_comparison)
+  review <- append_optional_review(records, spec$mappings, comparison = optional_comparison)
+  if (!is.null(review) && !identical(review$id, spec$optional_confirmation)) {
+    optional_issues$errors <- c(optional_issues$errors,
+      "Confirm the shared optional outputs or choose separate names.")
+  }
   existing_names <- vapply(records, `[[`, character(1), "display_name")
   name_conflict <- dataset_display_name_conflict(
     spec$display_name,
@@ -1596,6 +1663,7 @@ preview_append_merge <- function(records, spec, max_preview_rows = 100L) {
       factual_metadata = record$factual_metadata %||% list(),
       metadata_bundle = metadata_bundle_for_record(record),
       provenance = record$provenance %||% list(),
+      unmapped_rows = append_unmapped_rows(record, spec$mappings[[index]], spec$participant_policy),
       mapping = spec$mappings[[index]]
     )
   })
@@ -1790,7 +1858,22 @@ new_appended_dataset_record <- function(preview) {
       )
     }
   }
-  quality <- summarize_raw_import_quality(merged, spec$output_timezone)
+  # Carry optional channel units only if every mapping is numeric and the
+  # retained sources agree on the exact literal unit. Never fill in blanks.
+  for (target in unique(unlist(lapply(spec$mappings, function(m) m$optional_targets)))) {
+    if (!is.numeric(merged[[target]])) next
+    inputs <- Filter(function(s) target %in% s$mapping$optional_targets, preview$source_provenance)
+    units <- vapply(inputs, function(s) {
+      pos <- match(target, s$mapping$optional_targets)
+      column <- s$mapping$optional_columns[pos]
+      value <- s$factual_metadata$variables[[column]]$unit
+      if (is.character(value) && length(value) == 1L) value else NA_character_
+    }, "")
+    if (!anyNA(units) && length(unique(units)) == 1L && nzchar(trimws(units[1])))
+      variable_metadata[[target]] <- list(label = target, unit = unname(units[1]))
+  }
+  context <- list(provenance = list(append_merge = list(source_records = preview$source_provenance)))
+  quality <- summarize_raw_import_quality(merged, spec$output_timezone, context)
   quality <- mark_append_provenance_ineligible(quality)
   primary_variable <- append_default_primary_variable(
     merged,

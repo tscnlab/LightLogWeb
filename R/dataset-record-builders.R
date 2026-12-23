@@ -104,35 +104,22 @@ glc_dataset_display_name <- function(full_import) {
   paste0(repository, " (", revision, ")")
 }
 
+glc_timeline_issue <- function(data) {
+  timestamp <- data[["Datetime"]]
+  if (!inherits(timestamp, "POSIXct") ||
+      !dashboard_valid_timezone(attr(timestamp, "tzone"))) {
+    return(dataset_timestamp_requirement())
+  }
+  if (!length(timestamp) || any(!is.finite(timestamp))) {
+    return("Time-series analysis needs a valid timestamp for every row.")
+  }
+  NULL
+}
+
 glc_dataset_source_timezone <- function(data) {
-  if (!is.data.frame(data) || !"Datetime" %in% names(data)) {
-    abort_llw(
-      "The complete GLC handoff has no canonical `Datetime` column.",
-      type = "validation",
-      public_message = paste(
-        "The collected GLC result cannot be added to the dashboard because",
-        "its canonical timestamp column is unavailable."
-      )
-    )
-  }
-  timezone <- lubridate::tz(data$Datetime)
-  if (
-    !is.character(timezone) ||
-      length(timezone) != 1L ||
-      is.na(timezone) ||
-      !nzchar(timezone) ||
-      !timezone %in% OlsonNames()
-  ) {
-    abort_llw(
-      "The complete GLC handoff has no valid IANA timestamp time zone.",
-      type = "validation",
-      public_message = paste(
-        "The collected GLC result has no unambiguous time zone for the",
-        "dashboard. No dataset was added."
-      )
-    )
-  }
-  timezone
+  issue <- glc_timeline_issue(data)
+  if (!is.null(issue)) abort_llw(issue, type = "validation", public_message = issue)
+  attr(data[["Datetime"]], "tzone")
 }
 
 glc_dataset_primary_variable <- function(data, full_import, eligibility) {
@@ -239,7 +226,6 @@ glc_dataset_location_metadata <- function(full_import) {
   from_datasets <- datasets[,
     c(
       "dataset_id",
-      "timezone",
       "latitude",
       "longitude"
     ),
@@ -248,7 +234,6 @@ glc_dataset_location_metadata <- function(full_import) {
   from_context <- context[,
     c(
       "dataset_id",
-      "dataset_timezone",
       "dataset_latitude",
       "dataset_longitude"
     ),
@@ -266,14 +251,12 @@ glc_dataset_location_metadata <- function(full_import) {
   if (nrow(locations) == 0L) {
     return(data.frame(
       dataset_id = character(),
-      timezone = character(),
       latitude = numeric(),
       longitude = numeric(),
       stringsAsFactors = FALSE
     ))
   }
   locations$dataset_id <- as.character(locations$dataset_id)
-  locations$timezone <- as.character(locations$timezone)
   locations$latitude <- suppressWarnings(as.numeric(locations$latitude))
   locations$longitude <- suppressWarnings(as.numeric(locations$longitude))
   locations <- locations[!duplicated(locations$dataset_id), , drop = FALSE]

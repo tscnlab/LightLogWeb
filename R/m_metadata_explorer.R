@@ -1221,8 +1221,29 @@ metadata_navigation_dependency <- function() {
     all_files = FALSE
   )
 }
-metadata_group_values_ui <- function(group, presentation = NULL) {
+# Only resolve identifiers from an exact sibling under the same retained
+# participant record. Repeated and missing identifiers keep the source path.
+metadata_row_labels <- function(entries, index) {
+  label <- entries$record
+  inside <- grepl("/participants\\[[0-9]+\\]/[^/]+$", entries$path)
+  if (!any(inside) || is.null(index)) return(label)
+  parent <- sub("/[^/]+$", "", entries$path[inside])
+  id <- index$entries
+  id <- id[grepl("/participants\\[[0-9]+\\]/Id$", id$path), , drop = FALSE]
+  if (!nrow(id)) return(label)
+  paths <- paste0(parent, "/Id")
+  index_row <- match(paths, id$path)
+  key <- paste(id$namespace_id, id$value, sep = "/")
+  duplicate <- duplicated(key) | duplicated(key, fromLast = TRUE)
+  value <- id$value[index_row]
+  known <- !is.na(index_row) & !is.na(value) & nzchar(trimws(value)) & !duplicate[index_row]
+  label[inside] <- ifelse(known, value, parent)
+  label
+}
+
+metadata_group_values_ui <- function(group, presentation = NULL, index = NULL) {
   entries <- group$entries
+  records <- metadata_row_labels(entries, index)
   values <- entries$value
   values[is.na(values) | !nzchar(values)] <- "not specified"
   source_values <- values
@@ -1244,7 +1265,7 @@ metadata_group_values_ui <- function(group, presentation = NULL) {
     "Record"
   }
   rows <- lapply(seq_len(nrow(entries)), function(index) {
-    cells <- list(tags$td(tags$code(entries$record[[index]])))
+    cells <- list(tags$td(tags$code(title = entries$path[[index]], records[[index]])))
     if (show_semantic_item) {
       cells <- c(
         cells,
@@ -1444,7 +1465,7 @@ metadata_group_detail_ui <- function(
             ". Original source values are retained unchanged alongside them."
           )
         ),
-      metadata_group_values_ui(group, presentation)
+      metadata_group_values_ui(group, presentation, bundle$index)
     ),
     tags$h4(class = "llw-metadata-field-description", "About this field"),
     tags$dl(
@@ -2693,7 +2714,18 @@ metadata_explorer_server <- function(
           heading = "No dataset selected"
         ))
       }
-      metadata_state_callout(value)
+      current <- record()
+      tagList(metadata_state_callout(value), if (inherits(current, "llw_dataset_record")) {
+        primary <- current$analysis_settings$primary_variable
+        facts <- record_metadata_context(current, dataset_raw_data(current))
+        tags$p(class = "small", metadata_context_label(facts),
+          if (length(primary) && !is.na(primary)) {
+            unit <- dashboard_variable_metadata(current, primary)
+            paste0(". ", primary, " \u00b7 ", metadata_display_unit(unit$unit), ". ",
+              if (identical(metadata_display_unit(unit$unit), "unit not specified"))
+                "Only set a unit when the source confirms it. Use the measurement controls in Dashboard.")
+          })
+      })
     })
 
     output$dataset_identity <- renderUI({

@@ -164,7 +164,7 @@ test_that("Visualize preserves session choices across navigation, applies only c
     session$setInputs(width="300", view="day", compare="all")
     session$flushReact()
     expect_equal(settings()$bin_seconds,300)
-    session$setInputs(day=day_choices()$key[2],clock=46800,save=1L)
+    session$setInputs(day_pick=day_choices()$key[2],clock=46800,save=1L)
     expect_equal(focus()$file,2L)
     expect_equal(ref()$level[ref()$bin == 46800],2)
     expect_equal(ref()$recordings[ref()$bin == 46800],1L)

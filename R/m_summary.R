@@ -30,8 +30,9 @@ summary_ui <- function(id) {
     shiny::div(class = "sum-context", shiny::uiOutput(ns("source_control")), shiny::uiOutput(ns("context"))),
     when("output.has_basis === 'yes'",
       shiny::div(class = "sum-toolbar", role = "group", `aria-label` = "Summary selection",
-        shiny::uiOutput(ns("measure_control")), shiny::uiOutput(ns("people_control")),
+        measurement_field(ns, shiny::uiOutput(ns("measure_control"))), shiny::uiOutput(ns("people_control")),
         control("focus", "Focus metric", stats::setNames(names(summary_focus_labels), summary_focus_labels)))),
+    when("output.has_basis === 'yes'", shiny::uiOutput(ns("measurement_notice"))),
     shiny::div(role = "status", shiny::uiOutput(ns("notice"))),
     when(results,
       shiny::tags$nav(class = "sum-jumps", `aria-label` = "Summary results",
@@ -70,7 +71,7 @@ summary_ui <- function(id) {
 
 summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day, on_prepare, on_group,
                            on_policy, sources = NULL, on_source = NULL, dashboard_focus = shiny::reactive(NULL),
-                           dark = shiny::reactive(FALSE)) {
+                           dark = shiny::reactive(FALSE), on_unit = NULL, measurements_hub = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     committed <- shiny::reactiveVal(NULL)
@@ -110,15 +111,18 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
       focus <- shiny::isolate(dashboard_focus())
       if (length(focus) == 1L && focus %in% names(b$variables)) focus else b$primary
     }
+    link_measure <- measurement_link(input, output, session, measurements_hub, "Summary",
+      shiny::reactive({
+        b <- basis()
+        list(id = b$id, primary = default_measure(b),
+          units = stats::setNames(rep("lx", length(b$variables)), names(b$variables)))
+      }), active, function() control_id("measurement"))
+    variable <- link_measure$key
     output$measure_control <- shiny::renderUI({
-      b <- basis(); key <- control_id("measurement"); old <- shiny::isolate(input[[key]])
-      chosen <- if (length(old) == 1L && old %in% names(b$variables)) old else default_measure(b)
+      b <- basis(); key <- control_id("measurement")
+      chosen <- shiny::isolate(variable())
       shiny::selectInput(ns(key), "Measurement", stats::setNames(names(b$variables), paste0(b$variables, " (lx)")),
         selected = chosen, selectize = FALSE)
-    })
-    variable <- shiny::reactive({
-      b <- basis(); value <- input[[control_id("measurement")]]
-      if (length(value) == 1L && value %in% names(b$variables)) value else default_measure(b)
     })
     all_members <- shiny::reactive({
       b <- basis()
@@ -139,7 +143,7 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
       shiny::div(class = "sum-people-filter",
         shiny::selectizeInput(ns(key), "Filter participants", choices, selected = selected, multiple = TRUE,
           options = list(placeholder = paste("All", nrow(m), if (nrow(m) == 1L) "participant" else "participants"),
-            plugins = list("remove_button"), selectOnTab = TRUE, closeAfterSelect = TRUE)),
+            plugins = list("remove_button"), selectOnTab = FALSE, closeAfterSelect = TRUE)),
         shiny::uiOutput(ns("filter_reset"), inline = TRUE))
     })
     selected_ids <- shiny::reactive({
@@ -168,6 +172,7 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
     last_request <- shiny::reactiveVal(NULL)
     retry <- shiny::reactiveVal(0L)
     task <- new_long_task(summary_worker, "metrics", runtime, revision_lookup,
+      operation = "Summary",
       on_result = function(value, spec) {
         cache_key <- spec$payload$key
         entries <- shiny::isolate(cache())
@@ -196,7 +201,13 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
       if (inherits(b,"error")) return(llw_status_callout("idle",
         if (inherits(b,"llw_error")) llw_public_message(b) else conditionMessage(b),
         heading = "Summary is unavailable", compact = TRUE,
-        action = if (!is.null(committed())) shiny::actionLink(ns("repair"), "Review preparation")))
+        action = if (!is.null(committed())) {
+          primary <- committed()$analysis_settings$primary_variable
+          if (is.function(on_unit) && length(primary) && !is.na(primary) &&
+              inherits(b, "llw_summary_unit"))
+            shiny::actionLink(ns("check_unit"), paste("Review", primary, "unit"))
+          else shiny::actionLink(ns("repair"), "Review preparation")
+        }))
       if (!is.null(calculated())) {
         if (b$excluded_rows) return(shiny::p(class = "sum-warning", paste(b$excluded_rows, "rows lack a participant or timestamp.")))
         return(NULL)
@@ -208,6 +219,10 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         heading = "Calculating summary", compact = TRUE)
     })
     shiny::observeEvent(input$repair, on_prepare())
+    shiny::observeEvent(input$check_unit, {
+      shiny::req(active(), is.function(on_unit))
+      on_unit(committed()$id, committed()$analysis_settings$primary_variable)
+    })
     output$has_results <- shiny::renderText(if (!inherits(context(),"error") && !is.null(calculated())) "yes" else "no")
     shiny::outputOptions(output,"has_results",suspendWhenHidden = FALSE)
     # A date link opens the same physical day when the measurement changes.
@@ -299,8 +314,19 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         page <= ceiling(NROW(view()$children) / 12L))
       group_page(page)
     })
-    output$counts <- shiny::renderText(paste(summary_scope_label(view()), summary_count_label(view()$overall), sep = " \u00b7 "))
-    output$table_basis <- shiny::renderText(paste(view()$metric, view()$label, sep = " \u00b7 "))
+    output$counts <- shiny::renderText({
+      v <- view()
+      if (length(basis()$mapping$provenance$append_merge$source_records)) {
+        d <- v$days
+        mapped <- d$note != channel_absence
+        return(paste(channel_counts(d$Id, mapped, d$status == "Included"),
+          if (!any(mapped)) "Choose a different measurement or participant.",
+          if (any(mapped & d$status != "Included")) paste(sum(d$status == "Excluded"),
+            "below the daily minimum,", sum(mapped & d$status == "Unavailable"), "unavailable.")))
+      }
+      paste(summary_scope_label(v), summary_count_label(v$overall), sep = " \u00b7 ")
+    })
+    output$table_basis <- shiny::renderText(paste(view()$metric, paste0(view()$label," (lx)"), sep = " \u00b7 "))
     output$weight_note <- shiny::renderText({
       v <- view()
       if (v$weighting == "days") "Every included participant-day counts once in each average."
@@ -324,7 +350,7 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
     # Have the current rule and measurement ready as soon as the help opens.
     for (id in c("method", "table_basis", "coverage_note"))
       shiny::outputOptions(output, id, suspendWhenHidden = FALSE)
-    output$plot_basis <- shiny::renderText(paste(view()$label, view()$metric, view()$zone, sep = " \u00b7 "))
+    output$plot_basis <- shiny::renderText(paste(paste0(view()$label," (lx)"), view()$metric, view()$zone, sep = " \u00b7 "))
     output$chart_caption <- shiny::renderText(summary_chart_caption(plot_view(), chart(), stacked()))
     output$plot_region <- shiny::renderUI({
       v <- plot_view()
@@ -333,6 +359,8 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         return(shiny::p(class = "sum-empty", "This group has no recorded days.",
           summary_branch_link(ns, "empty_parent", paste("Back to", parent))))
       }
+      if (nrow(v$days) && "note" %in% names(v$days) && all(v$days$note == channel_absence))
+        return(shiny::p(class = "sum-empty", "This source has no such channel. Change the measurement or clear the participant filter."))
       if (!any(v$days$status == "Included")) return(shiny::p(class = "sum-empty",
         if (length(v$plot_rows)) "No eligible days in this range. Choose another range or turn off Table range only."
         else "No eligible day to plot. Select another participant or review the coverage rule."))

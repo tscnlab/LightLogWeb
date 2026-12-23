@@ -277,15 +277,17 @@ test_that("the real app isolates datasets and invalidates stale preparation and 
       `metrics-w1-M2_label` = "", `metrics-w1-M2_group` = "shared", `metrics-w1-M2_variable` = "shared",
       `metrics-w1-M2_value` = 1000, `metrics-w1-M2_comparison` = "above",
       `metrics-w1-M3_label` = "", `metrics-w1-M3_group` = "shared", `metrics-w1-M3_variable` = "shared",
-      `metrics-w1-M3_value` = 13, `metrics-w1-M3_comparison` = "above")
+      `metrics-w1-M3_value` = 10, `metrics-w1-M3_field` = "mean",
+      `metrics-w1-M3_period` = "brightest", `metrics-w1-M3_scale` = "raw",
+      `metrics-w1-M3_wrap` = FALSE)
     button <- metrics$current()$task$button_state
     expect_identical(button(), "ready")
     # The correction belongs with Calculate even before any saved run.
     feedback <- function() output[["metrics-w1-quick_results"]]$html
     session$setInputs(`metrics-w1-M3_value` = 0)
-    expect_match(feedback(), "M3.*1 to 24")
+    expect_match(feedback(), "M3.*1 to 23")
     expect_false(grepl("View previous results", feedback(), fixed = TRUE))
-    session$setInputs(`metrics-w1-M3_value` = 13)
+    session$setInputs(`metrics-w1-M3_value` = 10)
     expect_null(feedback())
     session$setInputs(`metrics-w1-calculate` = 1L)
     flush_m1_promises(session)
@@ -294,14 +296,14 @@ test_that("the real app isolates datasets and invalidates stale preparation and 
     # A late duplicate click must leave the saved calculation intact.
     session$setInputs(`metrics-w1-calculate` = 2L)
     expect_identical(panel$last()$number, 1L)
-    session$setInputs(`metrics-w1-M3_value` = 25)
+    session$setInputs(`metrics-w1-M3_value` = 24)
     expect_identical(button(), "invalid")
-    expect_match(feedback(), "M3.*1 to 24")
+    expect_match(feedback(), "M3.*1 to 23")
     expect_match(feedback(), "View previous results")
     session$setInputs(`metrics-w1-M3_value` = 14)
     expect_identical(button(), "ready")
     expect_false(grepl("mc-correction", feedback(), fixed = TRUE))
-    session$setInputs(`metrics-w1-M3_value` = 13)
+    session$setInputs(`metrics-w1-M3_value` = 10)
     expect_identical(button(), "current")
     session$setInputs(`metrics-w1-M1_label` = "New name")
     expect_identical(button(), "ready")

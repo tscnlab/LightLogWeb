@@ -66,13 +66,21 @@
   overflow: auto; max-height: 65vh; margin-block: .6rem; container-type: inline-size;
   --mc-person-width: min(11rem, 40cqi);
   scroll-padding-inline-start: var(--mc-person-width);
+  scroll-snap-type: x mandatory;
 }
 .mc-flat {
   /* Percentages use the scrollport width after a vertical scrollbar. */
-  --mc-value-width: min(10rem, calc(100% - var(--mc-person-width)));
+  /* Use complete columns between the fixed ID and the viewport edge.
+     Horizontal scrolling settles on a boundary, including the final result. */
+  --mc-visible: 1;
+  --mc-value-width: calc((100% - var(--mc-person-width)) / var(--mc-visible));
   min-width: calc(var(--mc-person-width) + var(--mc-columns) * var(--mc-value-width));
   table-layout: fixed; border-collapse: separate; border-spacing: 0;
 }
+@container (min-width: 31rem) { .mc-flat { --mc-visible: 2; } }
+@container (min-width: 41rem) { .mc-flat { --mc-visible: 3; } }
+@container (min-width: 51rem) { .mc-flat { --mc-visible: 4; } }
+.mc-flat thead th:not(:first-child) { scroll-snap-align: start; }
 .mc-flat th:first-child { width: var(--mc-person-width); text-align: left; position: sticky; left: 0; background: var(--llw-bg-surface); z-index: 1; }
 .mc-flat thead th { position: sticky; top: 0; z-index: 2; background: var(--llw-bg-subtle); }
 .mc-flat thead th:first-child { z-index: 3; background: var(--llw-bg-subtle); }
@@ -88,7 +96,6 @@
   .mc-flat thead th { top: auto; }
 }
 @container (max-width: 24rem) {
-  .mc-flat-scroll { scroll-snap-type: x mandatory; }
   /* Show a whole result beside the fixed heading. A sliver of the next
      column can otherwise keep keyboard focus on a clipped sort button. */
   .mc-flat { --mc-value-width: calc(100% - var(--mc-person-width)); }
@@ -216,15 +223,19 @@
 .mc-category { margin-bottom: .14rem; font-size: .85rem; color: var(--llw-text-muted); }
 .mc-main .mc-tile strong { font-weight: 650; font-size: 1.02rem; }
 .mc-left { min-width: 0; }
-.mc-left :is(.mc-slot,.mc-active,.mc-shared select,.mc-active :is(input, select, a, button, summary)) {
-  scroll-margin-block-start: calc(var(--mc-action-height, 4rem) + 1rem);
+.mc-left :is(.mc-slot,.mc-active,.mc-shared select,.llw-measure-mode button,.mc-active :is(input, select, a, button, summary)) {
+  scroll-margin-block-start: calc(var(--llw-session-height, 0px) + var(--mc-action-height, 4rem) + 1rem);
 }
-.mc-command { position: sticky; top: 0; z-index: 4; background: var(--bs-body-bg); padding-block: .25rem; }
+.mc-command {
+  position: sticky; top: var(--llw-session-height, 0px); z-index: 4;
+  background: var(--bs-body-bg); padding-block: .5rem;
+}
+.mc-command :is(button,a) { scroll-margin-block-start: calc(var(--llw-session-height, 0px) + .5rem); }
 .mc-command:has(.mc-quick-row) { border-bottom: var(--mv-divider); margin-bottom: .42rem; }
 @container summary (width > 60rem) {
   .mc-main .mv-layout > :is(.mc-left, .mv-answers) {
     position: sticky;
-    top: min(.5rem, calc(100dvh - var(--mc-height, 100dvh) - .5rem));
+    top: min(calc(var(--llw-session-height, 0px) + .5rem), calc(100dvh - var(--mc-height, 100dvh) - .5rem));
   }
   .mc-left:has(.mc-settings[open], [id$="-card-list"] > :nth-child(5)) .mc-quick { display: block; }
 }
@@ -236,7 +247,7 @@
 .mc-quick-row .mc-correction { font-weight: 600; overflow-wrap: anywhere; }
 .mc-quick-row {
   display: flex; align-items: center; justify-content: space-between; gap: .3rem .7rem;
-  flex-wrap: wrap; margin-top: .32rem; font-size: .91rem;
+  flex-wrap: wrap; margin-top: .5rem; font-size: .91rem;
 }
 .mc-quick-row a { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; }
 .mc-command { margin-bottom: .25rem; }
@@ -333,7 +344,9 @@
 @container chart (max-width: 29rem) {
   .mc-main .mc-inspect .shiny-input-container { display: block; }
 }
-.mc-main [id$="-library-title"], .mc-main [id$="-selected"], .mc-main [id$="-answers"] { scroll-margin-block: 1rem; }
+.mc-main [id$="-library-title"], .mc-main [id$="-selected"], .mc-main [id$="-answers"] {
+  scroll-margin-block: calc(var(--llw-session-height, 0px) + 1rem) 1rem;
+}
 .mc-main .mc-tile:focus-visible, .mc-main .mc-remove a:focus-visible {
   outline: 3px solid var(--llw-focus); outline-offset: 2px;
 }
@@ -570,7 +583,7 @@
 .mc-main .mc-library-head .mc-preset { min-height: 2.45rem; }
 @container summary (max-width: 71rem) {
   .mc-family { padding-inline: .4rem; }
-  .mc-family svg { display: none; }
+  .mc-main .mc-family { padding-inline: .3rem; gap: .22rem; }
 }
 @container summary (width > 60rem) {
   .mc-shelf:has(> :nth-child(5)) { grid-template-columns: repeat(5,minmax(0,1fr)); }

@@ -124,7 +124,8 @@ card_identity <- function(key, field = NULL) {
 initial_cards <- list(
   list(id = "M1", type = "minutes", setting = 250),
   list(id = "M2", type = "minutes", setting = 1000),
-  list(id = "M3", type = "level", setting = 13)
+  list(id = "M3", type = "window", setting = 10, period = "brightest",
+       field = "mean", scale = "raw", wrap = FALSE)
 )
 
 # The start sets contain editable cards. Each card has one plotted field.

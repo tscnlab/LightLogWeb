@@ -102,6 +102,23 @@
       else el.style.setProperty("--mc-height", height + "px");
     }
   });
+  // A browser can consider an input visible while it is behind Calculate.
+  // Account for both the sticky column and its independently sticky header.
+  document.addEventListener("focusin", ({target}) => {
+    const column = target.closest(".mc-left");
+    if (!column || target.closest(".mc-command")) return;
+    requestAnimationFrame(() => {
+      if (target !== document.activeElement || !target.matches(":focus-visible")) return;
+      const command = column.querySelector(".mc-command");
+      const field = target.closest(".mc-shared .shiny-input-container, .llw-measure-field") || target;
+      const top = field.getBoundingClientRect().top;
+      const edge = Math.max(command.getBoundingClientRect().bottom,
+        document.getElementById("llw-session")?.getBoundingClientRect().bottom || 0);
+      if (top >= edge + 2) return;
+      const stuck = Math.max(0, column.getBoundingClientRect().top - column.parentElement.getBoundingClientRect().top);
+      window.scrollBy({top: top - edge - stuck - 8, behavior: "instant"});
+    });
+  });
   document.addEventListener("DOMContentLoaded", () => {
     Shiny.addCustomMessageHandler("llw-metric-numbers", cards => {
       for (const {target, number} of cards) {

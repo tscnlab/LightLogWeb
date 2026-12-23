@@ -48,8 +48,8 @@ summary_basis <- function(record) {
   infos <- lapply(vars, function(v) dashboard_variable_metadata(record, v))
   lux <- vapply(infos, function(m) !isTRUE(m$conflict) && tolower(trimws(metadata_display_unit(m$unit))) %in% c("lx","lux"), logical(1))
   vars <- vars[lux]
-  if (!length(vars)) abort_llw("No prepared measurement has a confirmed lux unit. Review the measurement units in Metadata.", "validation")
-  labels <- stats::setNames(vapply(infos[lux], function(m) m$label, character(1)), vars)
+  if (!length(vars)) abort_llw("No prepared measurement has a confirmed lux unit. Check the source before adding a unit.", "validation", subclass = "llw_summary_unit")
+  labels <- measurement_labels(record, vars, infos[lux])
   by_file <- dplyr::group_by(d, dplyr::across(dplyr::all_of(preparation_identity_columns(d))))
   files <- dplyr::group_keys(by_file)
   file_names <- make.unique(do.call(paste, c(lapply(files, as.character), sep = " \u00b7 ")))
@@ -59,6 +59,8 @@ summary_basis <- function(record) {
     minimum = summary_coverage_minimum(record), variables = labels,
     primary = intersect(c(record$analysis_settings$primary_variable, "MEDI", vars), vars)[1],
     data = d, ids = id, file = dplyr::group_indices(by_file), file_names = file_names,
+    mapping = list(provenance = list(append_merge = record$provenance$append_merge),
+                   recipe = record$recipe),
     excluded_rows = sum(!valid))
 }
 
@@ -70,7 +72,9 @@ summary_payload <- function(b, variable) {
   if (!is.null(implicit)) value[is.na(implicit) | implicit] <- NA_real_
   value[!is.finite(value)] <- NA_real_
   times <- lubridate::with_tz(b$data$Datetime, b$zone)
-  rows <- data.frame(Id = b$ids, Datetime = times, date = as.Date(times, tz = b$zone), reading = value, file = b$file)
+  rows <- data.frame(Id = b$ids, Datetime = times, date = local_calendar_dates(as.POSIXlt(times, tz = b$zone)),
+    reading = value, file = b$file)
+  rows$mapped <- channel_mask(b$mapping, b$data, variable)
   if (!is.null(b$hierarchy)) rows$leaf <- b$hierarchy$row_leaf
   list(rows = rows, minimum = b$minimum, label = unname(b$variables[variable]))
 }
@@ -87,11 +91,46 @@ summary_public_values <- function(d, missing, label) {
   numbers
 }
 
+# A complete, regular day without missing values needs only the five
+# LightLogR outputs shown here. Keep the table path for edge cases and
+# diagnostics, including a day without any reading reaching 250 lx.
+summary_regular_values <- function(d, recorded, expected) {
+  x <- d$reading
+  time <- d$Datetime
+  if (!isTRUE(recorded == 24 && expected == 24) || !all(is.finite(x)) ||
+      min(x) < 0 || min(x) == max(x) || !any(x >= 250)) return(NULL)
+  epoch <- 86400 / length(x)
+  if (!epoch %in% c(1, 10, 30, 60) || any(diff(as.numeric(time)) != epoch)) return(NULL)
+  # A constant hourly average can make LightLogR's stability measures
+  # undefined even when readings vary. Retain the table's diagnostics.
+  endpoints <- time[c(1L, length(time))]
+  if (length(unique(format(endpoints, "%z"))) != 1L) return(NULL)
+  hourly <- colMeans(matrix(x, ncol = 24L))
+  if (isTRUE(all.equal(min(hourly), max(hourly)))) return(NULL)
+  duration <- function(level, comparison = "above") {
+    as.numeric(LightLogR::duration_above_threshold(x, time, comparison, level, na.rm = TRUE))
+  }
+  first <- LightLogR::timing_above_threshold(x, time, "above", 250, na.rm = TRUE)$first
+  values <- c(duration_above_250 = duration(250), duration_above_1000 = duration(1000),
+    duration_below_1 = duration(1, "below"), dose = LightLogR::dose(x, time, na.rm = TRUE),
+    first_timing_above_250 = as.numeric(LightLogR::Datetime2Time(data.frame(first))$first))
+  # Match the existing gt character round trip, including the dose precision.
+  stats::setNames(as.numeric(as.character(values)), names(values))
+}
+
 summary_one_day <- function(d, minimum, label) {
   result <- dplyr::tibble(Id = d$Id[1], date = d$date[1], files = list(sort(unique(d$file))),
     recorded_h = NA_real_, expected_h = NA_real_, status = "Unavailable", note = "", diagnostic = "",
     duration_above_250 = NA_real_, duration_above_1000 = NA_real_, duration_below_1 = NA_real_,
     dose = NA_real_, first_s = NA_real_)
+  if ("mapped" %in% names(d) && !all(d$mapped)) {
+    if (!any(d$mapped)) {
+      result$note <- channel_absence
+      return(result)
+    }
+    d <- d[d$mapped, , drop = FALSE]
+    result$files <- list(sort(unique(d$file)))
+  }
   if (anyDuplicated(d$Datetime)) {
     result$note <- "Overlapping timestamps. Review this participant\u2019s recordings in Prepare."
     return(result)
@@ -110,7 +149,9 @@ summary_one_day <- function(d, minimum, label) {
       result$status <- if (coverage$marked.for.removal) "Excluded" else "Unavailable"
       result$note <- if (!any(is.finite(d$reading))) "No recorded values" else "Below daily coverage rule"
     } else {
-      values <- summary_public_values(d, missing, label)
+      values <- tryCatch(summary_regular_values(d, result$recorded_h, result$expected_h),
+        warning = function(w) NULL, error = function(e) NULL)
+      if (is.null(values)) values <- summary_public_values(d, missing, label)
       for (key in names(summary_focus_labels)) {
         if (is.finite(values[[key]])) result[[key]] <- if (key == "dose") values[[key]] else values[[key]] / 60
       }
@@ -135,6 +176,7 @@ summary_worker <- function(payload, spec = NULL) {
   rows <- dplyr::group_split(groups)
   dplyr::bind_rows(lapply(rows, function(d) {
     day <- summary_one_day(d, payload$minimum, payload$label)
+    if ("mapped" %in% names(d)) d$reading[!d$mapped] <- NA_real_
     if ("leaf" %in% names(d)) day$parts <- list(summary_day_parts(d, day))
     day
   }))
@@ -146,7 +188,7 @@ summary_mean <- function(values, weights = rep(1, length(values))) {
 }
 
 summary_rollup <- function(children, weighting, keys = character()) {
-  counts <- c("included", "excluded", "unavailable", "partial", "days", "people", "contributing_people",
+  counts <- c("included", "excluded", "unavailable", "unmapped", "partial", "days", "people", "contributing_people",
     "recorded_h", "expected_h", "used_h")
   children |> dplyr::summarise(value = if (weighting == "days") summary_mean(.data$value, .data$included) else summary_mean(.data$value),
     dplyr::across(dplyr::all_of(counts), function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)),
@@ -163,7 +205,8 @@ summary_view <- function(calculated, basis, variable, focus, ids, weighting = "g
       status = dplyr::if_else(.data$missing_metric, "Unavailable", .data$status))
   people <- d |> dplyr::summarise(value = summary_mean(.data$value[.data$status == "Included"]),
     days = dplyr::n(), included = sum(.data$status == "Included"), excluded = sum(.data$status == "Excluded"),
-    unavailable = sum(.data$status == "Unavailable"), partial = sum(.data$note == "Partial day included"),
+    unmapped = sum(.data$note == channel_absence),
+    unavailable = sum(.data$status == "Unavailable" & .data$note != channel_absence), partial = sum(.data$note == "Partial day included"),
     used_h = sum(.data$recorded_h[.data$status == "Included"], na.rm = TRUE),
     recorded_h = if (all(is.na(.data$recorded_h))) NA_real_ else sum(.data$recorded_h, na.rm = TRUE),
     expected_h = if (all(is.na(.data$expected_h))) NA_real_ else sum(.data$expected_h, na.rm = TRUE),

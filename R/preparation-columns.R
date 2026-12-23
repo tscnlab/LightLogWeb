@@ -75,10 +75,12 @@ preparation_selected_columns <- function(context, args) {
 
 # A metadata field is resolved onto exact observed identity tuples once, not
 # joined anew through guessed IDs for each reading. Unknown namespaces stay NA.
-preparation_metadata_context <- function(record, raw) {
+preparation_metadata_context <- function(record, raw, identities = NULL) {
   keys <- preparation_identity_columns(raw)
-  identities <- unique(as.data.frame(lapply(raw[keys], as.character), stringsAsFactors = FALSE))
-  rownames(identities) <- NULL
+  if (is.null(identities)) {
+    identities <- dplyr::distinct(as.data.frame(lapply(raw[keys], as.character), stringsAsFactors = FALSE))
+    rownames(identities) <- NULL
+  }
   catalog_context <- metadata_overlay_context(record)
   catalog <- catalog_context$catalog
   overlay <- metadata_overlay_upgrade(record$metadata_bundle$overlay, catalog)

@@ -666,7 +666,8 @@ prepare_server <- function(
   active = NULL,
   on_draft = NULL,
   color_mode = NULL,
-  flow = FALSE
+  flow = FALSE,
+  on_sections = NULL
 ) {
   if (!shiny::is.reactive(dataset) || !is.function(on_commit))
     abort_llw(
@@ -701,10 +702,26 @@ prepare_server <- function(
     recipe <- shiny::reactiveVal(new_recipe())
     preview <- shiny::reactiveVal(NULL)
     impact_snapshot <- shiny::reactiveVal(NULL)
+    comparison_number <- 0L
+    next_comparison <- function() {
+      comparison_number <<- comparison_number + 1L
+      as.character(comparison_number)
+    }
+    displayed <- shiny::reactive({
+      !flow || (!is.null(preview()) && identical(input$displayed_preview, preview()$display_id))
+    })
+    # Permission follows only this immutable source at the same budget.
+    acknowledged <- shiny::reactiveVal(NULL)
+    cost_scope <- function(record) list(record$id, record$raw_checksum,
+      length(record$raw_payload), runtime$profile$cache_max_bytes)
+    cost_allowed <- shiny::reactive(isTRUE(input$ack_cost) &&
+      identical(acknowledged(), cost_scope(dataset())))
     view_cache <- NULL
+    inspection <- NULL
     editing_id <- shiny::reactiveVal(NULL)
     form_base <- shiny::reactiveVal(NULL)
     loading_form <- shiny::reactiveVal(NULL)
+    opening_defaults <- shiny::reactiveVal(FALSE)
     loading_origins <- list()
     notice_value <- shiny::reactiveVal("Select a dataset to begin.")
     notice_level <- shiny::reactiveVal("info")
@@ -737,6 +754,9 @@ prepare_server <- function(
     invalidation_control_name <- NULL
     metadata_name_field <- ""
     open_grouping_request <- shiny::reactiveVal(NULL)
+    annotation_request <- shiny::reactiveVal(NULL)
+    annotation_edit <- shiny::reactiveVal(NULL)
+    annotation_error <- shiny::reactiveVal(NULL)
     recipe_history <- shiny::reactiveVal(list())
     recipe_render <- shiny::reactiveVal(0L)
     auto_preview <- shiny::reactiveVal(FALSE)
@@ -931,6 +951,7 @@ prepare_server <- function(
         if (!is.null(expected)) {
           if (preparation_same_form(actual, current)) {
             loading_form(NULL)
+            opening_defaults(FALSE)
             loading_origins <<- list()
           } else if (!preparation_same_form(current, expected)) {
             loading_form(current)
@@ -1010,7 +1031,8 @@ prepare_server <- function(
     output$metadata_plan <- shiny::renderUI({
       current <- editor_context(); shiny::req(current)
       field <- current$metadata_columns$fields[[input$metadata_field %||% ""]]
-      if (is.null(field)) return(shiny::tags$p("Choose an available field."))
+      if (is.null(field)) return(shiny::tags$p(class = "llw-prepare-hint",
+        "Choose a metadata field first. Its source and matching IDs determine which rows receive a value."))
       value <- if (identical(input$metadata_layer, "source")) field$source_value else field$value
       shiny::div(class = "llw-prepare-notice",
         shiny::tags$strong(paste(field$source, field$table, field$label, sep = " \u00b7 ")),
@@ -1160,7 +1182,7 @@ prepare_server <- function(
     })
     output$grouping_preview <- shiny::renderUI({
       snapshot <- grouping_summary_snapshot()
-      shiny::req(snapshot)
+      if (is.null(snapshot) || is.null(preview())) return(NULL)
       comparison <- snapshot
       summary <- if (!is.null(comparison$grouping_summary))
         preparation_group_summary_ui(comparison$grouping_summary, grouping_work())
@@ -1640,8 +1662,12 @@ prepare_server <- function(
     shiny::observeEvent(
       form(),
       {
-        if (is.null(loading_form()) && dirty()) {
+        if (!is.null(editor_error())) {
+          if (identical(notice_title(), "Check the settings"))
+            notice("Review the current settings before saving.")
           editor_error(NULL)
+        }
+        if (is.null(loading_form()) && dirty()) {
           invalidate_preview()
           notice(
             "Form edits are not saved. Saving the step updates the preview automatically."
@@ -1675,6 +1701,14 @@ prepare_server <- function(
       })
     }
     output$editor_error <- shiny::renderText(editor_error())
+    shiny::outputOptions(output, "editor_error", suspendWhenHidden = FALSE)
+    if (flow) shiny::observeEvent(input$flow_change, {
+      if (!is.null(editor_error())) {
+        editor_error(NULL)
+        if (identical(notice_title(), "Check the settings"))
+          notice("Review the current settings before saving.")
+      }
+    })
 
     publish_view <- function(view) {
       expected <- list(
@@ -1712,9 +1746,19 @@ prepare_server <- function(
     }
     handle_result <- function(value, spec) {
       if (inherits(value$error, "llw_error")) stop(value$error)
-      if (value$action %in% c("preview", "view")) view_cache <<- value$view_cache
+      value <- preparation_unpack(value, spec$payload)
+      if (value$action == "sections") {
+        if (is_active() && !dirty() && identical(value$binding, preparation_binding(dataset(), recipe()))) {
+          notice("Review the sections in Visualize. The recipe is unchanged until you update it.")
+          on_sections(value)
+        } else notice("The recipe or view changed. Reopen the annotation step.")
+        return(invisible(NULL))
+      }
+      if (value$action %in% c("preview", "view") && !isTRUE(value$reused_cache))
+        view_cache <<- value$view_cache
       value$view_cache <- NULL
       if (value$action == "inspect") {
+        inspection <<- value$inspection
         context(value$context)
         variable_catalog(value$catalogs)
         saved <- restore_editor
@@ -1750,7 +1794,13 @@ prepare_server <- function(
         if (restoring) {
           set_form(values, saved$editing_id)
           form_base(saved$base)
-        } else set_form(values)
+        } else {
+          set_form(values)
+          # Keep the operation chooser usable while the first defaults
+          # are being acknowledged by the browser.
+          opening_defaults(is.null(saved) && !is.null(loading_form()) &&
+            is.null(open_grouping_request()) && is.null(annotation_request()))
+        }
         if (!is.null(saved)) {
           recipe_history(saved$history)
           automatic_day(saved$automatic_day)
@@ -1788,6 +1838,7 @@ prepare_server <- function(
           baseline$step_type <- saved_type
           form_base(baseline)
         }
+        value$display_id <- next_comparison()
         preview(value)
         impact_snapshot(value$comparison[setdiff(names(value$comparison), "view")])
         grouping_summary_snapshot(value$comparison[c("grouping_summary", "coverage_notes")])
@@ -1803,13 +1854,18 @@ prepare_server <- function(
             "This source has no observations. Choose a dataset containing observations before preparing data." else if (
             value$comparison$after$rows == 0L
           )
-            "Preview retains no rows. Edit, disable or remove a step before applying." else
+            "Preview retains no rows. Edit, disable or remove a step before applying." else if (
+            identical(recipe(), dataset()$recipe)
+          )
+            if (length(recipe()$steps)) "This recipe is already applied. Edit or add a step to make a change." else
+              "Showing the original observations. Add a step to preview a change." else
             "Preview is ready. Review the comparison before Apply."
         )
       } else if (value$action == "view") {
         current <- preview()
         if (is.null(current)) return(invisible(NULL))
         current$comparison$view <- value$view
+        current$display_id <- next_comparison()
         preview(current)
         publish_view(value$view)
       } else {
@@ -1820,7 +1876,7 @@ prepare_server <- function(
             "Undo restored the previous applied snapshot."
         )
       }
-      if (value$action %in% c("inspect", "preview")) {
+      if (value$action == "preview") {
         # A full refresh replaces data/plot snapshots and leaves temporary
         # objects behind. Reclaim them after rendering, at this heavy-work
         # boundary, instead of letting a major collection stall the next edit.
@@ -1897,12 +1953,18 @@ prepare_server <- function(
         if (
           preparation_memory_estimate(length(record$raw_payload)) >
             runtime$profile$cache_max_bytes / 2 &&
-            !isTRUE(input$ack_cost)
-        )
+            !cost_allowed()
+        ) {
+          if (flow) {
+            notice("The estimate exceeds half the budget. Review the amount below and acknowledge it to start the preview.",
+              "warning", "Large preview")
+            return(invisible(FALSE))
+          }
           abort_llw(
             "This preview is estimated to use more than half the preparation budget. Review the memory estimate and acknowledge it before Preview.",
             "resource"
           )
+        }
         validate_preparation_recipe(recipe(), context())
         if (is.null(view) && !automatic_day()) {
           view <- last_view()
@@ -1925,12 +1987,19 @@ prepare_server <- function(
         view = view,
         defer = defer,
         focus_variable = requested_focus(),
-        view_cache = if (action == "view") view_cache else NULL
+        keep_inspection = identical(action, "inspect"),
+        inspection = if (action %in% c("preview", "view")) inspection,
+        view_cache = if (action == "view" && !is.null(view_cache) &&
+          identical(view_cache$key, preparation_view_cache_key(record, recipe(),
+            requested_focus(), view$step %||% "all"))) view_cache else NULL
       ))
       if (action != "view") notice(
         if (task$state() == "cancelled" && busy())
           "Retry queued. Waiting for the cancelled worker to release." else
-          paste("Queued:", action, "from immutable source data.")
+          if (flow && action == "preview") {
+            if (length(recipe()$steps)) "Recipe comparison queued." else "Original day view queued."
+          } else if (flow && action == "inspect") "Source check queued." else
+            paste("Queued:", action, "from immutable source data.")
       )
       invisible(TRUE)
     }
@@ -1984,6 +2053,12 @@ prepare_server <- function(
         record <- record_input()
         key <- current_key(record)
         if (identical(key, record_key)) {
+          # Dashboard can confirm the same focus while the first inspection
+          # runs. Leave it alone, but still replace a cancelled inspection.
+          if (task$state() %in% c("queued", "running", "finalizing") &&
+              identical(running_request$action, "inspect") &&
+              identical(running_request$focus_variable, requested_focus()) &&
+              identical(running_request$record, dataset())) return()
           if (
             is_active() &&
               !is.null(record) &&
@@ -1995,6 +2070,21 @@ prepare_server <- function(
             # changes faster than that worker finishes.
             safely(enqueue("inspect", replace = TRUE))
           return()
+        }
+        # A committed derived variable may become Dashboard's focus on
+        # the next flush. Only reuse the exact preview we just committed.
+        if (!is.null(record) && !is.null(record_key) && !is.null(preview()) &&
+            identical(key[1:3], record_key[1:3]) && identical(recipe(), record$recipe) &&
+            identical(preview()$candidate$revision, record$revision) &&
+            !dirty() && !busy() && is.null(pending()) && is.null(loading_form())) {
+          applied <- preparation_applied_focus(preview(), context(), record, requested_focus())
+          if (!is.null(applied)) {
+            record_key <<- key
+            view_cache <<- NULL
+            context(applied$context)
+            preview(applied)
+            return()
+          }
         }
         if (!is.null(record_key) && !is.null(context())) {
           editor_cache[[record_key[[1L]]]] <<- list(
@@ -2021,16 +2111,22 @@ prepare_server <- function(
             identical(record$draft$kind, "preparation"))
         restore_editor <<- if (keep_saved) saved else NULL
         record_key <<- key
+        inspection <<- NULL
         invalidate_preview()
+        impact_snapshot(NULL)
         context(NULL)
         variable_catalog(NULL)
         variable_control_name <<- NULL
         form_base(NULL)
         loading_form(NULL)
+        opening_defaults(FALSE)
         editing_id(NULL)
         editor_error(NULL)
         selection_after_edit <<- NULL
-        shiny::updateCheckboxInput(session, "ack_cost", value = FALSE)
+        if (!identical(acknowledged(), cost_scope(record))) {
+          acknowledged(NULL)
+          shiny::updateCheckboxInput(session, "ack_cost", value = FALSE)
+        }
         recipe_history(list())
         auto_preview(FALSE)
         view_loading(NULL)
@@ -2094,7 +2190,11 @@ prepare_server <- function(
             state
           ),
           shiny::tags$small(
-            if (
+            if (!is.null(count) && nrow(count) && steps[[i]]$type == "annotate") {
+              paste(session_number(count$matched_labels), "selected \u00b7",
+                session_number(count$conflicting_labels), "conflicts \u00b7",
+                session_number(count$written_labels), "labels changed")
+            } else if (
               !is.null(count) &&
                 nrow(count) &&
                 steps[[i]]$type %in%
@@ -2330,6 +2430,10 @@ prepare_server <- function(
           )
         ))
       }
+      if (!isTRUE(is.finite(input$calibration_multiplier)))
+        return("Enter a finite multiplier. Use 1 to keep the current scale.")
+      if (!isTRUE(is.finite(input$calibration_offset)))
+        return("Enter a finite offset. Use 0 for no offset.")
       paste(
         "Preview value =",
         input$measurement_variable %||% "measurement",
@@ -2468,6 +2572,115 @@ prepare_server <- function(
         "participants",
         selected = unname(context()$choices)
       )
+    })
+    # A plot can only supply a scope for its exact applied revision. Protect
+    # both the persisted recipe draft and any unsaved editor fields.
+    annotation_pending <- function(record) {
+      !identical(record$recipe, recipe()) || !is.null(record_input()$draft) ||
+        isTRUE(restore_editor$dirty) || (!is.null(context()) && dirty())
+    }
+    annotation_guard <- function(record, groups, step, binding) {
+      if (!identical(coverage_record_key(record), coverage_record_key(dataset())) ||
+          !identical(record$raw_checksum, dataset()$raw_checksum))
+        annotation_abort("The dataset changed. Select the interval again.")
+      if (!identical(binding, preparation_binding(record, recipe())))
+        annotation_abort("The recipe changed. Review the current recipe before labelling.")
+      if (!is.null(step) && dirty()) annotation_abort("Save or discard the current form first.")
+      if (is.null(step) && annotation_pending(record))
+        annotation_abort("Prepare has pending changes. Apply or discard those edits before adding a plot selection.")
+      if (length(recipe()$steps) + length(groups) - as.integer(!is.null(step)) > 30L)
+        annotation_abort("The recipe allows 30 steps. Each annotation column needs one step.")
+    }
+    save_annotation_recipe <- function(next_recipe, selected) {
+      if (dirty()) annotation_abort("Save or discard the current form first.")
+      validate_preparation_recipe(next_recipe, context())
+      invalidate_preview()
+      recipe_history(utils::tail(c(recipe_history(), list(recipe())), 30L))
+      selection_after_edit <<- selected
+      recipe(next_recipe)
+      chain_changes(character())
+      set_form(new_form_defaults())
+      notice("Step saved. Check the preview before applying the recipe.")
+      auto_preview(TRUE)
+      if (flow) flow_navigation$cleared()
+    }
+    save_annotation_step <- function(step) {
+      save_annotation_recipe(edit_preparation_recipe(recipe(), "save", step), step$id)
+    }
+    shiny::observe({
+      request <- annotation_request()
+      shiny::req(request)
+      if (!identical(request$key, coverage_record_key(dataset()))) {
+        annotation_request(NULL)
+        return()
+      }
+      shiny::req(is_active(), context(), is.null(loading_form()), !busy(), is.null(pending()))
+      annotation_request(NULL)
+      safely({
+        annotation_guard(dataset(), request$groups, request$step, request$binding)
+        next_recipe <- annotation_edit_recipe(recipe(), request$groups, context(), request$step)
+        save_annotation_recipe(next_recipe, request$step %||% utils::tail(next_recipe$steps, 1)[[1]]$id)
+        request$done()
+      })
+    }, priority = 5)
+    open_sections <- function(edit) {
+      if (is.null(on_sections) || dirty() || !identical(edit$key, preparation_binding(dataset(), recipe())))
+        annotation_abort("The recipe changed. Close this dialog and re-open the step.")
+      if (enqueue("sections", view = list(step = edit$step$id))) {
+        annotation_edit(NULL)
+        shiny::removeModal()
+        notice("Preparing the readings before this annotation step.")
+      } else annotation_error("Wait for the Prepare calculation, then try again.")
+    }
+    edit_annotation <- function(id) {
+      step <- Filter(function(s) identical(s$id, id), recipe()$steps)
+      if (!length(step) || step[[1]]$type != "annotate") return(FALSE)
+      annotation_edit(list(step = step[[1]], key = preparation_binding(dataset(), recipe())))
+      annotation_error(NULL)
+      shiny::showModal(annotation_edit_ui(session$ns, step[[1]]$parameters$arguments))
+      TRUE
+    }
+    output$ann_edit_error <- shiny::renderUI({
+      if (!is.null(annotation_error())) shiny::tags$p(role = "alert", annotation_error())
+    })
+    shiny::observeEvent(input$ann_edit_sections, {
+      edit <- shiny::req(annotation_edit())
+      tryCatch(open_sections(edit), llw_error = function(e) annotation_error(llw_public_message(e)))
+    })
+    shiny::observeEvent(input$ann_filter_save, {
+      edit <- shiny::req(annotation_edit())
+      tryCatch({
+        if (!identical(edit$key, preparation_binding(dataset(), recipe())))
+          annotation_abort("The recipe changed. Re-open the label list.")
+        a <- edit$step$parameters$arguments
+        label <- shiny::req(input$ann_filter_label)
+        shiny::req(label %in% annotation_labels(a))
+        save_annotation_step(annotation_filter(a$column, label, context()))
+        annotation_edit(NULL)
+        shiny::removeModal()
+      }, llw_error = function(e) annotation_error(llw_public_message(e)))
+    })
+    shiny::observeEvent(list(input$ann_edit_label, input$ann_edit_operator,
+      input$ann_edit_threshold, input$ann_edit_policy), annotation_error(NULL),
+      ignoreInit = TRUE, priority = 10)
+    shiny::observeEvent(input$ann_edit_save, {
+      edit <- shiny::req(annotation_edit())
+      tryCatch({
+        if (!identical(edit$key, preparation_binding(dataset(), recipe())))
+          annotation_abort("The recipe changed. Close this dialog and re-open the step.")
+        a <- edit$step$parameters$arguments
+        if (!is.null(a$sections)) annotation_abort("Use Edit sections to change this step.")
+        a$label <- trimws(input$ann_edit_label %||% "")
+        if (!nzchar(a$label)) annotation_abort("Enter a label.")
+        if (!a$create) a$policy <- input$ann_edit_policy
+        if (a$operator != "all") {
+          a$operator <- input$ann_edit_operator
+          a$threshold <- suppressWarnings(as.numeric(input$ann_edit_threshold))
+        }
+        save_annotation_step(new_preparation_step("annotate", a, context(), edit$step$enabled, edit$step$id))
+        annotation_edit(NULL)
+        shiny::removeModal()
+      }, llw_error = function(e) annotation_error(llw_public_message(e)))
     })
     edit_step <- function(id) {
       shiny::req(context())
@@ -2655,6 +2868,7 @@ prepare_server <- function(
     shiny::observeEvent(
       input$edit,
       safely({
+        if (edit_annotation(input$selected_step)) return()
         edit_step(input$selected_step)
         notice("Editing the selected step. Save it to update the recipe.")
         if (flow) flow_navigation$edit()
@@ -2666,6 +2880,18 @@ prepare_server <- function(
           shiny::req(context())
           if (!is.null(loading_form()))
             abort_llw("Wait for the step controls to load.", "preparation")
+          if (identical(form_type(), "add_metadata")) {
+            if (!nzchar(form()$metadata_field))
+              abort_llw("Choose a metadata field first so the source and matching IDs are known.", "preparation")
+            if (!nzchar(trimws(form()$metadata_output)))
+              abort_llw("Enter a new variable name for the selected metadata field.", "preparation")
+          }
+          if (identical(form_type(), "calibrate")) {
+            if (!isTRUE(is.finite(form()$calibration_multiplier)))
+              abort_llw("Enter a finite multiplier. Use 1 to keep the current scale.", "preparation")
+            if (!isTRUE(is.finite(form()$calibration_offset)))
+              abort_llw("Enter a finite offset. Use 0 for no offset.", "preparation")
+          }
           id <- if (as_new) new_stable_id("step") else
             editing_id() %||% new_stable_id("step")
           previous <- Filter(function(s) identical(s$id, id), recipe()$steps)
@@ -2868,14 +3094,34 @@ prepare_server <- function(
       }
       for (id in setdiff(ids, names(step_observers))) local({
         step_id <- id
-        step_observers[[step_id]] <<- lapply(c("edit", "up", "down", "toggle", "remove"), function(action) {
+        step_observers[[step_id]] <<- lapply(c("edit", "up", "down", "toggle", "remove", "exclude"), function(action) {
           operation <- action
           input_id <- preparation_step_action_id(step_id, operation)
           shiny::observeEvent(input[[input_id]], {
-            if (operation == "edit") safely({
+            if (operation == "exclude") safely({
+              current <- Filter(function(s) identical(s$id, step_id) && s$enabled &&
+                s$type == "annotate", recipe()$steps)
+              shiny::req(length(current))
+              a <- current[[1]]$parameters$arguments
+              labels <- annotation_labels(a)
+              if (length(labels) == 1L) {
+                save_annotation_step(annotation_filter(a$column, labels, context()))
+              } else {
+                annotation_edit(list(step = current[[1]], key = preparation_binding(dataset(), recipe())))
+                annotation_error(NULL)
+                shiny::showModal(shiny::modalDialog(title = "Exclude a label",
+                  shiny::selectInput(session$ns("ann_filter_label"), a$column,
+                    choices = labels, selectize = FALSE),
+                  shiny::tags$p("Exclude this label across participants. Keep all other and unlabelled readings."),
+                  shiny::uiOutput(session$ns("ann_edit_error")),
+                  footer = shiny::tagList(shiny::modalButton("Cancel"),
+                    shiny::actionButton(session$ns("ann_filter_save"), "Add filter", class = "btn-primary"))))
+              }
+            }) else if (operation == "edit") safely({
               if (dirty()) abort_llw("Save the form or discard its edits before editing another step.", "preparation")
               shiny::updateRadioButtons(session, "selected_step", selected = step_id)
               selection_after_edit <<- step_id
+              if (edit_annotation(step_id)) return()
               edit_step(step_id)
               recipe_render(recipe_render() + 1L)
               notice("Editing this step. Save it to update the recipe.")
@@ -2919,6 +3165,7 @@ prepare_server <- function(
       safely({
         value <- preview()
         if (
+          !displayed() || (flow && !identical(input$apply_preview, value$display_id)) ||
           dirty() ||
             !is.null(loading_form()) ||
             busy() ||
@@ -2954,7 +3201,7 @@ prepare_server <- function(
         value$binding <- preparation_binding(committed, recipe())
         preview(value)
         notice(
-          "Recipe applied from the original source. You can edit this same recipe and Apply again."
+          "Recipe applied. The original source is unchanged."
         )
       })
     )
@@ -2978,7 +3225,9 @@ prepare_server <- function(
           ),
           shiny::tags$strong(record$display_name)
         ),
-        if (!is.null(context()))
+        if (is.null(context()) && (busy() || !is.null(pending())))
+          shiny::tags$span(class = "llw-prepare-dataset-counts", "Checking source rows and recipe\u2026")
+        else if (!is.null(context()))
           shiny::tags$div(
             class = "llw-prepare-dataset-counts",
             shiny::tags$span(
@@ -3061,7 +3310,9 @@ prepare_server <- function(
         )
         update_button(
           "preview",
-          disabled = active || loading || is.null(context()),
+          disabled = active || loading || is.null(context()) ||
+            (flow && !dirty() && preparation_memory_estimate(context()$raw_bytes) >
+              runtime$profile$cache_max_bytes / 2 && !cost_allowed()),
           label = if (active) "Updating preview\u2026" else if (
             is.null(context())
           )
@@ -3070,16 +3321,16 @@ prepare_server <- function(
               "Save step and preview" else if (
             preparation_memory_estimate(context()$raw_bytes) >
               runtime$profile$cache_max_bytes / 2 &&
-              !isTRUE(input$ack_cost)
+              !cost_allowed()
           )
             "Acknowledge before Preview" else "Preview recipe"
         )
         update_button(
           "apply",
-          disabled = !current ||
+          disabled = !current || !displayed() ||
             value$comparison$after$rows == 0L ||
             identical(saved, record$recipe),
-          label = if (has_steps && identical(saved, record$recipe))
+          label = if (has_steps && !dirty() && identical(saved, record$recipe))
             "Applied" else if (active && !view_updating()) "Updating preview\u2026" else "Apply"
         )
         update_button("undo_edit", disabled = !length(recipe_history()))
@@ -3107,7 +3358,14 @@ prepare_server <- function(
       })
     for (name in c("has_steps", "work_active", "preview_ready", "preview_visible"))
       shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
-    output$resource_notice <- shiny::renderUI({
+    over_budget <- shiny::reactive({
+      record <- dataset()
+      !is.null(record) && (preparation_memory_estimate(length(record$raw_payload)) >
+        runtime$profile$cache_max_bytes || as.numeric(utils::object.size(record)) > runtime$profile$cache_max_bytes)
+    })
+    output$over_budget <- shiny::renderText(if (over_budget()) "yes" else "no")
+    shiny::outputOptions(output, "over_budget", suspendWhenHidden = FALSE)
+    memory_notice <- shiny::reactive({
       shiny::req(dataset())
       shiny::tags$p(paste(
         "Estimated working memory:",
@@ -3120,6 +3378,10 @@ prepare_server <- function(
         "MiB."
       ))
     })
+    output$resource_notice <- shiny::renderUI(memory_notice())
+    output$split_reason <- shiny::renderUI(shiny::tagList(
+      shiny::tags$p("The full source or retained record exceeds the preparation budget."), memory_notice()))
+    shiny::outputOptions(output, "split_reason", suspendWhenHidden = FALSE)
     output$large_work <- shiny::renderText({
       record <- dataset()
       if (
@@ -3136,12 +3398,25 @@ prepare_server <- function(
       text <- if (view_updating()) notice() else if (isTRUE(ui_state$pending)) notice() else if (busy()) {
         if (status$state == "cancelled")
           "Cancelled worker is draining. You may queue one retry." else
-          paste(
+          if (flow && identical(running_request$action, "inspect") && status$state == "running")
+            "Checking the source and saved steps. You can cancel or switch datasets." else
+          if (flow && identical(running_request$action, "preview") && status$state == "running")
+            if (!length(recipe()$steps))
+              "Building the original day view. You can add a step now." else
+              "Comparing the saved recipe with the original rows. You may cancel or switch datasets." else paste(
             "Preparation",
             status$state,
             "- you may cancel or switch datasets."
           )
       } else notice()
+      if (!is.null(preview()) && !displayed() && !dirty() && !busy() &&
+          is.null(pending()) && notice_level() == "info") {
+        # The chooser hides the chart. Its display receipt can only arrive
+        # after the user opens a step or returns to the comparison.
+        text <- if (flow && identical(input$flow_view, "choose"))
+          "Comparison ready. Choose an operation or open Review result." else
+          "Comparison calculated. Updating the displayed result."
+      }
       active <- isTRUE(ui_state$active) && !view_updating()
       severity <- if (active) "info" else notice_level()
       recovery <- if (
@@ -3184,6 +3459,7 @@ prepare_server <- function(
     })
     output$status_text <- shiny::renderUI(status_message())
     output$action_status <- shiny::renderUI(status_message())
+    shiny::outputOptions(output, "action_status", suspendWhenHidden = FALSE)
     output$selection_scope <- shiny::renderUI({
       value <- context()
       if (is.null(value)) return(NULL)
@@ -3223,9 +3499,11 @@ prepare_server <- function(
     shiny::observeEvent(
       input$ack_cost,
       {
-        if (isTRUE(input$ack_cost) && !dirty() && !is.null(context()))
+        acknowledged(if (isTRUE(input$ack_cost)) cost_scope(dataset()))
+        if (cost_allowed() && !dirty() && !is.null(context()) && is.null(preview()))
           auto_preview(TRUE)
       },
+      priority = 10,
       ignoreInit = TRUE
     )
     output$recipe_list <- shiny::renderUI({
@@ -3259,8 +3537,8 @@ prepare_server <- function(
               paste0(" \u00b7 ", length(removed), " removal(s) pending")
           )
         ),
-        if (flow && length(steps))
-          if (!is.null(context()) && context()$rows > 0L)
+        if (flow && length(steps) && !is.null(context()))
+          if (context()$rows > 0L)
             preparation_recipe_order_help(session$ns, flow = TRUE) else
             shiny::tags$p(class = "llw-prepare-hint",
               "Saved recipe. Choose a dataset containing observations to edit steps.")
@@ -3306,10 +3584,9 @@ prepare_server <- function(
             "This source has no observations. Choose a dataset containing observations." else if (
             dirty()
           )
-            "Use the button below to save this step and update the preview. Apply is unavailable until the preview is ready." else if (
-            preparation_memory_estimate(context()$raw_bytes) >
-              runtime$profile$cache_max_bytes / 2 &&
-              !isTRUE(input$ack_cost)
+            "To review changes, save this step and update the preview. Apply is unavailable until the preview is ready." else if (
+            !flow && preparation_memory_estimate(context()$raw_bytes) >
+              runtime$profile$cache_max_bytes / 2 && !cost_allowed()
           )
             "Review the memory estimate and select the acknowledgement above before Preview. Apply is unavailable." else
             NULL
@@ -3328,7 +3605,15 @@ prepare_server <- function(
         ) else NULL
     })
     output$impact_summary <- shiny::renderUI({
-      comparison <- impact_snapshot(); shiny::req(comparison)
+      comparison <- impact_snapshot()
+      if (is.null(comparison)) return(NULL)
+      current <- identical(ui_state$preview_visible, "yes") && !is.null(preview()) && !view_updating()
+      header <- if (current) shiny::tags$div(
+        class = "llw-comparison-current", `data-comparison` = preview()$display_id,
+        paste(dataset()$display_name, "\u00b7", paste0("r", dataset()$revision),
+          "\u00b7", if (identical(recipe(), dataset()$recipe)) "Applied recipe" else "Saved recipe"))
+      else shiny::tags$div(class = "llw-comparison-wait", role = "status",
+        "Previous comparison \u00b7 Apply is unavailable")
       number <- function(value)
         format(value, big.mark = ",", scientific = FALSE)
       metric <- function(label, value, detail)
@@ -3338,7 +3623,7 @@ prepare_server <- function(
           shiny::tags$strong(number(value)),
           shiny::tags$small(detail)
         )
-      shiny::tagList(shiny::tags$div(
+      shiny::tagList(header, shiny::tags$div(
         class = "llw-prepare-impact-metrics",
         metric(
           if (isTRUE(comparison$aggregated)) "Rows after aggregation" else if (
@@ -3390,6 +3675,7 @@ prepare_server <- function(
           )
       ), preparation_column_summary_ui(comparison$column_changes))
     })
+    shiny::outputOptions(output, "impact_summary", suspendWhenHidden = FALSE)
     output$view_status <- shiny::renderUI({
       if (!view_updating()) return(NULL)
       shiny::tags$p(class = "llw-prepare-hint", role = "status",
@@ -3785,7 +4071,7 @@ prepare_server <- function(
           if (group_display()) "Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities." else
             "Source in grey and preview values in teal on one participant-day.",
           preparation_axis_label(axis_settings()),
-          group_view()$caption
+          group_view()$caption, if (flow) paste0("Comparison ", preview()$display_id, ".")
         )
       })
     )
@@ -3816,7 +4102,8 @@ prepare_server <- function(
           alt = shiny::reactive(paste(
             which_stage,
             if (group_display()) "values on the selected date in the common preview time zone, aligned with the membership strips." else
-              "values on the selected date in this stage's own time zone."
+              "values on the selected date in this stage's own time zone.",
+            if (flow) paste0("Comparison ", preview()$display_id, ".")
           ))
         )
       })
@@ -3831,7 +4118,17 @@ prepare_server <- function(
         loading_form,
         dirty,
         new_form_defaults,
-        set_form
+        set_form,
+        opening = shiny::reactive({
+          if (!is.null(context())) return(opening_defaults() && is_active())
+          if (!is_active() || !is.null(restore_editor) ||
+              !is.null(open_grouping_request()) || !is.null(annotation_request())) return(FALSE)
+          request <- pending()
+          if (is.null(request) && task$state() %in% c("queued", "running", "finalizing"))
+            request <- running_request
+          identical(request$action, "inspect") && identical(request$record, dataset())
+        }),
+        active_key = shiny::reactive(if (is_active()) current_key(dataset()))
       )
     shiny::observe({
       requested <- open_grouping_request()
@@ -3870,9 +4167,28 @@ prepare_server <- function(
       dirty = dirty,
       active = busy,
       pending = shiny::reactive(!is.null(pending())),
+      waiting = shiny::reactive({
+        request <- pending()
+        if (is.null(request)) return(NULL)
+        list(operation = paste("Prepare", request$action), state = "queued", active = TRUE,
+          source = paste0(request$record$display_name, " \u00b7 r", request$record$revision))
+      }),
       status = task$status,
       notice = shiny::reactive(notice()),
       automatic_day = shiny::reactive(automatic_day()),
+      annotation_pending = annotation_pending,
+      annotation_discarded = function(binding) {
+        if (identical(binding, preparation_binding(dataset(), recipe())))
+          notice("Section edits discarded. The saved recipe is unchanged.")
+      },
+      add_annotation = function(record, groups, step, binding, done) {
+        annotation_guard(record, groups, step, binding)
+        if (!is.null(annotation_request()))
+          annotation_abort("Prepare is waiting for the earlier selection.")
+        if (!is.null(context())) annotation_edit_recipe(recipe(), groups, context(), step)
+        annotation_request(list(key = coverage_record_key(record), groups = groups, step = step,
+          binding = binding, done = done))
+      },
       open_grouping = function() {
         shiny::req(dataset())
         open_grouping_request(dataset()$id)

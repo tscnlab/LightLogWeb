@@ -49,7 +49,7 @@ preset_picker <- function(ns) {
         tags$div(class = "modal-body",
           card_select(ns("preset"), "Start with",
             c("Typical metrics \u00b7 15" = "typical", "Timing and rhythms \u00b7 5" = "timing",
-              "Thresholds and level \u00b7 3" = "starter", "Episodes and smoothed light \u00b7 3" = "episodes")),
+              "Thresholds and M10 \u00b7 3" = "starter", "Episodes and smoothed light \u00b7 3" = "episodes")),
           metric_panel(ns = ns, "input.preset === 'episodes'",
             tags$p("Compare pulses allowing short interruptions with uninterrupted episodes at 250 in the selected unit. See both against the readings and a 90-minute moving average.")),
           metric_panel(ns = ns, "input.preset === 'typical'",
@@ -59,7 +59,7 @@ preset_picker <- function(ns) {
           metric_panel(ns = ns, "input.preset === 'timing'",
             tags$p("Compare half-dose time, light-weighted time and a bright window per day, then stability and variability across days.")),
           metric_panel(ns = ns, "input.preset === 'starter'",
-            tags$p("Compare time at or above 250 and 1,000 in the selected unit with the highest level sustained for 13 hours in total.")),
+            tags$p("Compare time at or above 250 and 1,000 in the selected unit with the mean over the brightest 10 consecutive hours of each day (M10).")),
           tags$p("This replaces your selected cards and restores default grouping by metric. Your shared measurement and Dashboard rule stay the same. Calculate to update saved results.")),
         tags$div(class = "modal-footer",
           tags$button(type = "button", class = "btn btn-outline-secondary", `data-bs-dismiss` = "modal", "Cancel"),
@@ -272,7 +272,7 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
           if (key == "mder") "CIE definition of MDER" else paste0("LightLogR::", def$public, "()")))))
 }
 
-card_spec_from_input <- function(card, input, has_date = FALSE) {
+card_spec_from_input <- function(card, input, has_date = FALSE, shared_variable = input$variable) {
   get_field <- function(field) input[[paste(card$id, field, sep = "_")]]
   type <- card$type
   ready <- function(x) {
@@ -285,7 +285,7 @@ card_spec_from_input <- function(card, input, has_date = FALSE) {
     if (card_types[[type]]$parameter %in% c("duration", "threshold", "decay")) ready(get_field("value")) else card$setting
   card_spec(card$id, key, ready(get_field("label")), setting,
     if (type == "mder") "pair" else ready(get_field("variable")), ready(get_field("group")),
-    input$variable, input$shared_group,
+    shared_variable, input$shared_group,
     if (type == "mder") ready(get_field("numerator")) else "",
     if (type == "mder") ready(get_field("denominator")) else "",
     comparison, if (comparison == "between") ready(get_field("upper")) else NA_real_,
@@ -300,23 +300,27 @@ card_spec_from_input <- function(card, input, has_date = FALSE) {
 }
 
 card_inputs_server <- function(input, output, session, starting = initial_cards, on_focus = function(id) NULL,
-                               has_date, variables, basis) {
+                               has_date, variables, basis, shared = shiny::reactive(input$variable)) {
   ns <- session$ns
   choices <- shiny::reactive(metric_variables(variables()))
   shiny::observeEvent(choices(), {
     vars <- choices()
     keep <- function(value, fallback) if (isTRUE(value %in% vars)) value else fallback
-    shiny::updateSelectInput(session, "variable", choices = vars, selected = keep(input$variable, vars[1]))
+    shiny::updateSelectInput(session, "variable", choices = vars, selected = keep(shared(), vars[1]))
+    # Keep an unavailable explicit choice visible, including both sides
+    # of a ratio. Undo can restore the column without changing the card.
+    refresh <- function(key, placeholder) {
+      selected <- input[[key]] %||% unname(placeholder)
+      options <- c(placeholder, vars)
+      if (!selected %in% options)
+        options <- c(options, stats::setNames(selected, paste("Unavailable", selected)))
+      shiny::updateSelectInput(session, key, choices = options, selected = selected)
+    }
     for (card in cards()) if (card$type == "mder") {
-      for (role in c("numerator", "denominator")) {
-        key <- paste0(card$id, "_", role)
-        shiny::updateSelectInput(session, key, choices = c("Choose input" = "", vars),
-          selected = keep(input[[key]], ""))
-      }
+      for (role in c("numerator", "denominator"))
+        refresh(paste0(card$id, "_", role), c("Choose input" = ""))
     } else {
-      key <- paste0(card$id, "_variable")
-      shiny::updateSelectInput(session, key, choices = c("Use shared measurement" = "shared", vars),
-        selected = keep(input[[key]], "shared"))
+      refresh(paste0(card$id, "_variable"), c("Use shared measurement" = "shared"))
     }
   }, ignoreInit = TRUE)
   # Only the new or removed element changes. Every other input retains its
@@ -345,8 +349,9 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
   output$day_grouped <- shiny::renderText(if (has_date()) "yes" else "no")
   shiny::outputOptions(output, "day_grouped", suspendWhenHidden = FALSE)
   specs <- shiny::reactive({
-    shiny::req(input$variable, input$shared_group)
-    rows <- dplyr::bind_rows(lapply(cards(), card_spec_from_input, input = input, has_date = has_date()))
+    shiny::req(shared(), input$shared_group)
+    rows <- dplyr::bind_rows(lapply(cards(), card_spec_from_input, input = input,
+      has_date = has_date(), shared_variable = shared()))
     name_cards(metric_spec_units(basis(), rows), has_date = has_date(), numbers = unname(numbers()))
   })
   # Names can depend on the other cards. Publish only changed rows, once

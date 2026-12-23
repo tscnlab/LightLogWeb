@@ -188,7 +188,8 @@ test_that("the full app keeps drafts across navigation and applies to the select
     session$setInputs(`prepare-preview` = 1L)
     m8_wait(session, function() !is.null(prepared$preview()))
     expected_rows <- prepared$preview()$comparison$after$rows
-    session$setInputs(`prepare-apply` = 1L)
+    token <- prepared$preview()$display_id
+    session$setInputs(`prepare-displayed_preview` = token, `prepare-apply_preview` = token, `prepare-apply` = 1L)
     session$flushReact()
     expect_identical(store$selected_dataset()$recipe, saved)
     expect_equal(
@@ -307,7 +308,7 @@ test_that("applied derived measurements are selectable and source views use thei
   label <- names(snapshot$focus_variable_choices)[
     snapshot$focus_variable_choices == "LIGHT_scaled"
   ]
-  expect_identical(label, "Photopic illuminance [LIGHT_scaled] \u00b7 lx")
+  expect_identical(label, "LIGHT_scaled \u00d72 \u00b7 Photopic illuminance \u00b7 lx")
   expect_true(
     label %in%
       names(dashboard_metadata_display_table(
@@ -437,7 +438,8 @@ test_that("metadata edits preserve the saved recipe and invalidate an older prev
       prepared$context()$measurement_labels$MEDI,
       "Updated light label"
     )
-    session$setInputs(`prepare-apply` = 1L)
+    token <- prepared$preview()$display_id
+    session$setInputs(`prepare-displayed_preview` = token, `prepare-apply_preview` = token, `prepare-apply` = 1L)
     session$flushReact()
     expect_match(
       preparation_variable_label(store$selected_dataset(), "MEDI"),

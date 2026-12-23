@@ -431,13 +431,49 @@ test_that("a Visualize day request survives late options from another visit", {
     first <- day_choices()$key[1]
     request(route("A","2025-01-02","visit_two")); session$flushReact()
     request(route("B","2025-01-03","visit_three")); session$flushReact()
-    session$setInputs(day = paste0("visit_one/", first), recording = paste0("visit_two/", b$files[1]))
+    session$setInputs(day_pick = paste0("visit_one/", first), recording_pick = paste0("visit_two/", b$files[1]))
     do.call(session$setInputs, stats::setNames(list(character()), controls))
     expect_equal(basis()$people[focus()$file], "B")
     expect_equal(focus()$date, as.Date("2025-01-03"))
-    session$setInputs(day = paste0("visit_three/", first))
+    session$setInputs(day_pick = paste0("visit_three/", first))
     expect_equal(focus()$date, as.Date("2025-01-02"))
     expect_equal(reading_limits(), c(0,1000))
     expect_equal(profile_range(), fixed)
+  })
+})
+
+test_that("a first day after the plot limit waits for the measurement selector", {
+  r <- summary_test_record()
+  b <- visualization_basis(r)
+  testthat::local_mocked_bindings(visualization_row_limit = function() 2000L)
+  request <- shiny::reactiveVal(NULL)
+  shown <- shiny::reactiveVal(TRUE)
+  route <- list(dataset_id = r$id, revision = r$revision,
+    prepared = sha256_raw(r$prepared_payload), participant = "B",
+    file = b$files[match("B", b$people)], date = "2025-01-03",
+    zone = "Europe/Istanbul", variable = "MEDI", visit = "first")
+  shiny::testServer(visualize_server, args = list(
+    dataset = shiny::reactive(r), active = shown, day_request = request,
+    on_prepare = function() NULL, on_group = function() NULL
+  ), {
+    session$flushReact()
+    expect_true(result()$row_limit)
+    shown(FALSE)
+    session$flushReact()
+    request(route)
+    session$flushReact()
+    expect_true(result()$row_limit)
+    shown(TRUE)
+    session$flushReact()
+    expect_true(basis()$day_only)
+    expect_identical(variable(), "MEDI")
+    expect_identical(basis()$people[focus()$file], "B")
+    expect_equal(focus()$date, as.Date("2025-01-03"))
+    shown(FALSE)
+    request(NULL)
+    session$flushReact()
+    shown(TRUE)
+    session$flushReact()
+    expect_true(result()$row_limit)
   })
 })

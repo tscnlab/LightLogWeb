@@ -1431,3 +1431,61 @@ test_that("public offline fixtures keep five participants and the two-device cas
     }
   }
 })
+
+test_that("imported facts bind to exact observed identities without inventing fields", {
+  make <- function(people) {
+    new_dataset_record(
+      data.frame(
+        Id = c("P1", "P2", "P3"),
+        Datetime = as.POSIXct("2026-01-01", tz = "UTC") + 1:3,
+        MEDI = 1:3
+      ),
+      "Local records",
+      new_source_manifest("test", source_timezone = "UTC"),
+      factual_metadata = list(
+        participants = people,
+        site = c("South", "North"),
+        country = "DE",
+        variables = list(MEDI = list(label = "Light", unit = "lx"))
+      )
+    )
+  }
+  people <- data.frame(Id = c("P2", "P1"), sex = c("B", "A"))
+  record <- make(people)
+  context <- metadata_overlay_context(record)
+  rows <- metadata_overlay_editor_targets(context, "participants/sex")
+  missing <- metadata_overlay_missing_targets(context)
+  expect_identical(rows$participant_id, c("P1", "P2", "P3"))
+  expect_identical(unlist(rows$source_value), c("A", "B", NA_character_))
+  expect_identical(rows$target_id %in% missing, c(FALSE, FALSE, TRUE))
+  expect_false(any(context$catalog$field == "site"))
+  expect_false(any(context$catalog$field[context$catalog$target_id %in% missing] %in%
+    c("country", "unit")))
+  expect_true(all(context$catalog$target_id[context$catalog$table == "participants" &
+    context$catalog$field == "label"] %in% missing))
+  index <- record$metadata_bundle$index
+  group <- metadata_index_group(index, index$groups$group_id[index$groups$field == "sex"])
+  selection <- metadata_overlay_explorer_selection(
+    context, list(group = group), record$metadata_bundle$overlay
+  )
+  expect_true(selection$editable)
+  expect_identical(selection$target_id, rows$target_id[[2]])
+  patch <- metadata_overlay_preview(record, context, selection$target_id, "Edited", "single")
+  changed <- apply_metadata_overlay(record, context, patch)
+  view <- metadata_overlay_presentation(context, changed$metadata_bundle$overlay)
+  expect_identical(view$entries$path, rows$source_path[[2]])
+  expect_identical(view$entries$value, "Edited")
+  expect_identical(changed$metadata_bundle$sources, record$metadata_bundle$sources)
+  expect_identical(changed$raw_payload, record$raw_payload)
+  undone <- undo_metadata_overlay(changed, context)
+  expect_equal(nrow(metadata_overlay_presentation(
+    context, undone$metadata_bundle$overlay
+  )$entries), 0L)
+  repeated <- make(rbind(people, data.frame(Id = "P1", sex = "B")))
+  repeated <- metadata_overlay_context(repeated)
+  expect_setequal(metadata_overlay_editor_targets(repeated, "participants/sex")$participant_id,
+                  c("P2", "P3"))
+  unrelated <- metadata_overlay_context(make(data.frame(Id = "P1", gender = "A")))
+  targets <- metadata_overlay_editor_targets(unrelated, "participants/sex")
+  expect_true(all(targets$target_id %in% metadata_overlay_missing_targets(unrelated)))
+})

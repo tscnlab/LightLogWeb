@@ -1181,7 +1181,7 @@ importServer <- function(
       task_type = "raw_import",
       runtime = runtime
     )
-    bslib::bind_task_button(import_task$extended_task, "import")
+    if (presentation != "wizard") bslib::bind_task_button(import_task$extended_task, "import")
     last_request <- reactiveVal(NULL)
     last_dataset_name <- reactiveVal(NULL)
     focus_selection <- reactiveVal(NULL)
@@ -1194,8 +1194,7 @@ importServer <- function(
       )
 
       wizard_source_ready <- reactive({
-        !is.null(input$file) &&
-          nrow(input$file) > 0L &&
+        import_files_available(input$file) && !identical(input$device, "GENEActiv_GGIR") &&
           nzchar(input$device %||% "") &&
           nzchar(input$version %||% "")
       })
@@ -1207,10 +1206,33 @@ importServer <- function(
 
       wizard_details_ready_state <- reactive({
         wizard_source_ready() &&
-          nzchar(input$tz %||% "") &&
+          (input$tz %||% "") %in% OlsonNames() &&
           nzchar(trimws(input$dataset_name %||% "")) &&
           nzchar(input$id %||% "") &&
           wizard_mapping_ready()
+      })
+
+      observe({
+        wizard_check(session, "wizard_next_details", !wizard_source_ready())
+        wizard_check(session, "wizard_next_check", !wizard_details_ready_state())
+        busy <- import_task$state() %in% c("queued", "running", "cancelling", "finalizing")
+        shiny::updateActionButton(session, "import", disabled = busy || !wizard_details_ready_state(),
+          label = if (busy) "Importing..." else "Start import")
+      })
+      output$wizard_fix <- renderUI({
+        if (wizard_details_ready_state()) return(NULL)
+        actionLink(session$ns("fix_setup"),
+          if (!import_files_available(input$file)) "Choose source files"
+          else if (!wizard_source_ready()) "Check the device and export version"
+          else if (!(input$tz %||% "") %in% OlsonNames()) "Choose the source time zone"
+          else "Check the dataset name and IDs")
+      })
+      observeEvent(input$fix_setup, {
+        select_wizard_step(if (wizard_source_ready()) "details" else "source")
+        target <- if (!import_files_available(input$file)) "file" else if (!nzchar(input$device %||% "")) "device"
+          else if (!wizard_source_ready()) "version" else if (!(input$tz %||% "") %in% OlsonNames()) "tz"
+          else if (!nzchar(trimws(input$dataset_name %||% ""))) "dataset_name" else "id"
+        session$onFlushed(function() wizard_check(session, target, focus = TRUE), once = TRUE)
       })
 
       wizard_completed_steps <- reactive({
@@ -1231,7 +1253,7 @@ importServer <- function(
           return(FALSE)
         }
         if (
-          !nzchar(input$tz %||% "") ||
+          !(input$tz %||% "") %in% OlsonNames() ||
             !nzchar(trimws(input$dataset_name %||% "")) ||
             !nzchar(input$id %||% "")
         ) {
@@ -1350,7 +1372,7 @@ importServer <- function(
         bindEvent(input$wizard_step_review, ignoreInit = TRUE)
 
       observe({
-        if (is.null(input$file) || nrow(input$file) == 0L) {
+        if (!import_files_available(input$file)) {
           showNotification(
             "Choose at least one source file before continuing.",
             type = "warning",
@@ -1398,15 +1420,17 @@ importServer <- function(
     }
 
     observe({
+      if (presentation == "wizard")
+        req(wizard_details_ready_state(), !import_task$state() %in% c("queued", "running", "cancelling", "finalizing"))
       attempted <- tryCatch(
         {
           mapping <- mapping_result()
           if (
-            is.null(input$file) ||
+            !import_files_available(input$file) ||
               !nzchar(input$device %||% "") ||
               identical(input$device, "GENEActiv_GGIR") ||
               !nzchar(input$version %||% "") ||
-              !nzchar(input$tz %||% "") ||
+              !(input$tz %||% "") %in% OlsonNames() ||
               !nzchar(trimws(input$dataset_name %||% "")) ||
               !nzchar(input$id %||% "")
           ) {

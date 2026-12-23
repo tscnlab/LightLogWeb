@@ -248,7 +248,7 @@ test_that("Prepare temporal edits remain drafts until Apply and round-trip throu
     expect_equal(returned$recipe()$steps[[1L]]$parameters$arguments$temporal$interval$minutes, 30)
     expect_equal(grouping_evaluate(grouping_source(returned$preview()$candidate), returned$preview()$comparison$grouping)$groups, 4L)
     expect_length(record()$recipe$steps, 0L)
-    session$setInputs(apply = 1L)
+    session$setInputs(displayed_preview = preview()$display_id, apply_preview = preview()$display_id, apply = 1L)
     m8_wait(session, function() record()$revision == 1L && !is.null(returned$context()))
     expect_equal(preparation_recipe_grouping(record()$recipe)$temporal$interval$minutes, 30)
     id <- record()$recipe$steps[[1L]]$id

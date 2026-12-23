@@ -135,3 +135,29 @@ preparation_follow_focus <- function(
   }
   current
 }
+
+# When Dashboard follows the output just applied, the whole-recipe plot
+# can already be showing exactly that variable. Keep its tested values and
+# change only the focus note. Prefix and time comparisons rebuild normally.
+preparation_applied_focus <- function(value, context, record, focus) {
+  if (is.null(context) || is.null(focus) ||
+      !preparation_preview_matches(value, record, record$recipe) ||
+      !identical(value$candidate$prepared_payload, record$prepared_payload) ||
+      !identical(context$requested_source, context$requested_variable)) return(NULL)
+  view <- value$comparison$view
+  if (!identical(view$selection_step, "all") || !identical(view$variable, focus) ||
+      !is.null(view$split_source) || !length(view$transformation_note) ||
+      !endsWith(view$caption, view$transformation_note)) return(NULL)
+  target <- preparation_focus_request(context, record, focus)
+  plot <- preparation_focus_context(target, record$recipe)
+  if (!identical(target$requested_variable, focus) ||
+      !identical(target$requested_source, context$requested_source) ||
+      !identical(plot$variable, focus) ||
+      !identical(plot$source_variable, context$requested_source)) return(NULL)
+  prefix <- substr(view$caption, 1L, nchar(view$caption) - nchar(view$transformation_note))
+  view$caption <- paste0(prefix, plot$transformation_note)
+  view$transformation_note <- plot$transformation_note
+  value$comparison$view <- view
+  value$context <- target
+  value
+}

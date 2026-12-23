@@ -6537,6 +6537,7 @@
   gap: 0.7rem 1.25rem;
 }
 .llw-flow-feedback { grid-area: feedback; min-width: 0; scroll-margin-top: 5rem; }
+.llw-prepare-over-budget.shiny-conditional--shown + .llw-flow-workspace { display: none; }
 .llw-flow-rail { grid-area: rail; min-width: 0; padding: 1rem; background: var(--llw-bg-subtle); border: 1px solid var(--llw-border); border-radius: var(--llw-flow-radius); display: flex; flex-direction: column; gap: 0.85rem; position: sticky; top: 1rem; }
 .llw-flow-panel-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 .llw-flow-panel-heading h3 { font-size: 1.1rem; margin: 0; display: flex; gap: 0.5rem; align-items: center; }
@@ -6574,6 +6575,30 @@
 .llw-flow-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
 .llw-flow-content > .tabbable { min-width: 0; }
 .llw-flow-preview-pane { min-width: 0; }
+.llw-comparison-wait, .llw-comparison-current {
+  font-size: .88rem; font-weight: 600; margin-bottom: .45rem; overflow-wrap: anywhere;
+}
+.llw-comparison-wait { padding: .35rem .65rem; border-inline-start: .22rem solid var(--bs-warning); }
+.llw-comparison-wait + .llw-prepare-impact-metrics { color: var(--bs-secondary-color); }
+.llw-split { max-width: 68rem; margin: 1.25rem auto; overflow-wrap: anywhere; }
+.llw-split fieldset { min-width: 0; }
+.llw-split h2 { font-size: 1.8rem; }
+.llw-split .card-body { gap: .9rem; }
+.llw-split .card-body p { margin-bottom: .35rem; }
+// Align each control with the first line even if its label wraps.
+.llw-app .llw-prepare-flow .checkbox > label:has(input[id$="-ack_cost"]),
+.llw-app .llw-group [id$="-plot_mode"] .radio > label,
+.llw-app .llw-split .shiny-options-group > .radio > label { line-height: 1.25rem; }
+.llw-app .llw-prepare-flow .checkbox > label > input[id$="-ack_cost"],
+.llw-app .llw-group [id$="-plot_mode"] .radio > label > input[type="radio"],
+.llw-app .llw-split .shiny-options-group > .radio > label > input[type="radio"] {
+  width: 1rem; height: 1rem; margin: .125rem 0 0;
+}
+.llw-prepare-flow .llw-prepare-impact-card .form-group:has(input[id$="-ack_cost"]) {
+  width: 100%; max-width: none; margin-bottom: 0;
+}
+.llw-split .form-group { margin: 0; }
+.llw-split .card { overflow: visible; }
 .llw-flow-destination:focus-visible { outline: 2px solid var(--llw-action); outline-offset: 0.3rem; border-radius: 0.2rem; }
 .llw-flow-content > .tabbable > .tab-content > .tab-pane { padding: 0; }
 .llw-flow-stage-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.4rem 0 1.05rem; }
@@ -6648,7 +6673,7 @@
 .llw-flow-recipe-tools .btn { display: block; width: 100%; margin-top: 0.5rem; font-size: 0.85rem; }
 .llw-flow-recipe-tools p { margin: 0.7rem 0 0; color: var(--llw-text-muted); font-size: 0.8rem; }
 .llw-flow-review-link { background: var(--llw-bg-surface); }
-@container flow-main (min-width: 49rem) {
+@container flow-main (min-width: 44rem) {
   .llw-flow-content:has(> .tabbable > .tab-content > .tab-pane.active .llw-flow-editor) {
     grid-template-columns: clamp(19rem, 40%, 40rem) minmax(0, 1fr);
     gap: 1.15rem;

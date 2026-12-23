@@ -111,8 +111,9 @@ metric_workspace_ui <- function(id, b, primary) {
               icon = visualization_icon("calculator"))),
           shiny::uiOutput(ns("quick_results"), class = "mc-quick")),
         tags$div(class = "mc-shared",
-          card_select(ns("variable"), "Shared measurement", variable_choices, primary),
+          measurement_field(ns, card_select(ns("variable"), "Shared measurement", variable_choices, primary)),
           card_select(ns("shared_group"), "Shared grouping", group_options)),
+        shiny::uiOutput(ns("measurement_notice")),
         tags$div(class = "mc-feedback", role = "status",
           shiny::textOutput(ns("notice"), inline = TRUE), shiny::uiOutput(ns("problem"))),
         metric_panel(ns = ns, "output.completed === 'yes'",
@@ -131,6 +132,7 @@ metric_workspace_ui <- function(id, b, primary) {
             metric_panel(ns = ns, "output.has_run === 'yes'",
               card_select(ns("view"), "Show results for", c("All participants" = "all"))))),
         bslib::card_body(
+          shiny::uiOutput(ns("outcomes")),
           metric_panel(ns = ns, "output.completed === 'yes'",
             metric_chart_ui(ns("explore"), table_control = tags$div(class = "mc-chart-options",
               shiny::checkboxInput(ns("flat"), "One table without summaries", FALSE, width = "auto"),
@@ -162,7 +164,7 @@ metric_workspace_ui <- function(id, b, primary) {
 
 metrics_server <- function(id, dataset, active, runtime, revision_lookup, on_day, on_prepare, on_group,
                            on_policy, sources = NULL, on_source = NULL, dashboard_focus = shiny::reactive(NULL),
-                           dark = shiny::reactive(FALSE)) {
+                           dark = shiny::reactive(FALSE), on_unit = NULL, measurements_hub = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     committed <- shiny::reactiveVal(NULL)
@@ -202,11 +204,12 @@ metrics_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         tags$ul(lapply(seq_len(n), function(i) tags$li(b$issues$file[i], " \u00b7 ", b$issues$issue[i]))),
         if (excluded) tags$p("This choice applies only to Metrics for this prepared dataset.") else
           tags$p("Each recording needs evenly spaced timestamps and can have its own interval. Aggregation skips empty bins. In Prepare, use Time & sampling \u2192 Gaps to add missing timestamps with empty readings."),
-        shiny::actionLink(ns("fix_grid"), "Open Prepare"), " ",
-        if (excluded) shiny::actionButton(ns("restore_recordings"), "Undo exclusion", class = "ms-2") else
-          if (kept) shiny::actionButton(ns("exclude_irregular"),
-            paste("Exclude", n, if (n == 1) "recording from Metrics" else "recordings from Metrics"), class = "ms-2")
-          else tags$span("No regular recording is available yet."))
+        tags$div(class = "mc-sampling-actions",
+          shiny::actionLink(ns("fix_grid"), "Open Prepare"),
+          if (excluded) shiny::actionButton(ns("restore_recordings"), "Undo exclusion") else
+            if (kept) shiny::actionButton(ns("exclude_irregular"),
+              paste("Exclude", n, if (n == 1) "recording from Metrics" else "recordings from Metrics"))
+            else tags$span("No regular recording is available yet.")))
     })
     source_options <- shiny::reactiveVal(character())
     if (!is.null(sources)) shiny::observe(source_options(sources()), priority = 100)
@@ -272,18 +275,22 @@ metrics_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         record <- dataset()
         (!visible || active()) && !inherits(latest, "error") && is.null(metric_grid_problem(latest)) && identical(latest$id, b$id) &&
           identical(record$id, b$id) && identical(record$revision, latest$revision) &&
+          identical(basis()$source$binding, latest$source$binding) &&
           identical(summary_coverage_minimum(record), latest$minimum)
       }
       primary <- dashboard_focus()
       if (!isTRUE(primary %in% names(b$variables))) primary <- b$primary
+      if (!is.null(measurements_hub))
+        primary <- measurement_resolve("Metrics", b$units, primary, measurements_hub$dashboard[[b$id]])$key
       panel <- metric_panel(sprintf("output.workspace === '%s'", key), ns = ns,
         metric_workspace_ui(ns(key), b, primary))
       shiny::insertUI(paste0("#", ns("workspaces")), where = "beforeEnd", session = session,
         ui = tags$div(id = ns(paste0("panel_", key)), panel))
-      child <- metrics_workspace_server(key, basis, selected, runtime, revision_lookup, on_day, dark)
+      child <- metrics_workspace_server(key, basis, selected, runtime, revision_lookup, on_day, dark, on_unit,
+        measurements_hub, primary)
       all[[b$id]] <- c(list(id = key, basis = basis), child)
       panels(all)
-    }, priority = 100)
+    }, priority = 175)
     if (!is.null(sources)) shiny::observeEvent(source_options(), {
       all <- panels()
       for (id in setdiff(names(all), source_options())) {
@@ -302,7 +309,8 @@ metrics_server <- function(id, dataset, active, runtime, revision_lookup, on_day
   })
 }
 
-metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup, on_day, dark) {
+metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup, on_day, dark, on_unit = NULL,
+                                     measurements_hub = NULL, initial = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     starting <- starter_cards("starter")
@@ -320,11 +328,20 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
       if ("ema" %in% selected || (charts$mode() == "timeline" && all(selected %in% trace_metrics)))
         charts$show_timeline() else charts$show_table()
     }
-    selected_cards <- card_inputs_server(input, output, session, starting, choose_card,
+    link_measure <- measurement_link(input, output, session, measurements_hub, "Metrics",
+      shiny::reactive({
+        b <- basis()
+        list(id = b$id, primary = if (isTRUE(initial %in% names(b$units))) initial else b$primary, units = b$units)
+      }), active)
+    selected_cards <- card_inputs_server(input, output, session, starting, choose_card, shared = link_measure$key,
       has_date = shiny::reactive(day_grouped(basis()$main)), variables = shiny::reactive(basis()$variables), basis = basis)
     draft <- selected_cards$specs
     numbers <- selected_cards$numbers
-    problem <- shiny::reactive(card_problem(basis(), draft(), unname(numbers())))
+    problem <- shiny::reactive({
+      if (link_measure$confirm() && any(draft()$source == "shared"))
+        return("Confirm the shared measurement before calculating.")
+      card_problem(basis(), draft(), unname(numbers()))
+    })
     # Acknowledge the displayed threshold units on Calculate. A different
     # measurement or a new threshold card needs a fresh check.
     threshold_inputs <- shiny::reactive({
@@ -354,7 +371,16 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
         issue <- input_problem(basis(), specs[i, ])
         if (!is.null(issue)) hints <- c(hints, paste(numbers()[i], issue))
       }
-      if (length(hints)) tags$p(class = "mv-warning", paste(unique(hints), collapse = " "))
+      unknown <- intersect(metric_input_columns(specs), names(basis()$units)[basis()$units == "unit not specified"])
+      if (length(unknown)) hints <- c(hints, paste("Unit not specified for", paste(unknown, collapse = ", ")))
+      if (length(hints)) tags$p(class = "mv-warning", paste(unique(hints), collapse = " "),
+        if (length(unknown) && is.function(on_unit))
+          shiny::actionLink(ns("check_unit"), paste("Review", unknown[1], "unit")))
+    })
+    shiny::observeEvent(input$check_unit, {
+      shiny::req(active(), is.function(on_unit))
+      unknown <- intersect(metric_input_columns(draft()), names(basis()$units)[basis()$units == "unit not specified"])
+      if (length(unknown)) on_unit(basis()$id, unknown[1])
     })
     task <- card_task(input, session, basis, draft, problem, last, error, runtime, revision_lookup, active)
     output$completed <- shiny::renderText(if (is.null(last())) "no" else "yes")
@@ -490,6 +516,9 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
     })
     shiny::outputOptions(output, "has_run", suspendWhenHidden = FALSE)
     settings_changed <- task$settings_changed
+    output$outcomes <- shiny::renderUI({
+      metric_outcomes_ui(shiny::req(shown_run()))
+    })
     # Keep a blocking correction beside Calculate, even before the first
     # run. Results already announces the correction to screen readers.
     output$quick_results <- shiny::renderUI({
@@ -517,7 +546,8 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
         if (!is.null(run)) " The previous results are still visible."))
       if (is.null(run)) return(NULL)
       if (settings_changed()) return(tags$p(class = "mv-warning",
-        "Settings changed. These are the last calculated results.",
+        paste0("Settings changed. Showing calculation ", run$number, " at revision ", run$revision,
+          " with its original measurements and ", run$minimum, "% minimum."),
         if (length(linked()) < nrow(run$specs)) "P numbers mark removed cards.",
         "Calculate again to update them."))
       tags$span(calculation_status(run))
@@ -556,7 +586,7 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
     })
 
     open_day <- function(row, origin) {
-      shiny::req(active(), can_visit(), nrow(row) == 1L, metric_day_ok(row))
+      shiny::req(active(), can_visit(), nrow(row) == 1L, metric_day_ok(row, last()$variables))
       b <- basis()
       on_day(list(origin = "metrics", dataset_id = b$id, revision = b$revision,
         prepared = b$source$binding$prepared_checksum, participant = row$person, file = row$file,
@@ -567,7 +597,7 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
     table_routes <- shiny::reactive({
       rows <- last()$results
       if (is.null(rows)) return(character())
-      at <- which(metric_day_ok(rows))
+      at <- which(metric_day_ok(rows, last()$variables))
       stats::setNames(at, vapply(at, function(i) metric_day_id(rows[i, ]), ""))
     })
     routes <- shiny::reactive({

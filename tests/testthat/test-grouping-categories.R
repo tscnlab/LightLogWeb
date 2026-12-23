@@ -225,7 +225,7 @@ test_that("Prepare preserves an unchanged legacy relative edit and saves multi-c
     expect_identical(result$recipe()$steps[[1L]]$parameters$arguments$other$category,
       list(columns = c("a", "b"), include_unused = TRUE))
     expect_length(record()$recipe$steps, 0L)
-    session$setInputs(apply = 1L)
+    session$setInputs(displayed_preview = preview()$display_id, apply_preview = preview()$display_id, apply = 1L)
     m8_wait(session, function() record()$revision == 1L)
     expect_identical(record()$raw_payload, initial$raw_payload)
     # The last old Remove Category still leaves the original b state scope.

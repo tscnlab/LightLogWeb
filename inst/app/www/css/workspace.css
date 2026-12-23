@@ -1,0 +1,135 @@
+/* The dataset bar and outer layout already provide the page gutters.
+   Use the remaining width for the controls and the result they affect. */
+.llw-app .llw-main-shell {
+  width: 100%;
+  padding-block-start: .5rem;
+}
+.llw-app .llw-main-shell.llw-summary { width: 100%; }
+.llw-app .llw-group { padding: .5rem 0; }
+
+/* Start from a file or open the same session library as the dataset bar. */
+.llw-app .llw-import-wizard { margin-top: 0; }
+.llw-app .llw-import-wizard__hero { padding: .85rem 1rem; }
+.llw-import-wizard__hero :is(h1,h2) { font-size: clamp(1.5rem,2.4vw,2rem); margin: 0; }
+.llw-import-guide summary { cursor: pointer; color: var(--llw-text-muted); }
+.llw-import-guide p { max-width: 62ch; padding-block: .45rem; }
+.llw-app .llw-import-wizard > .tab-content,
+.llw-app .llw-wizard-step-content { padding: .9rem 1rem; }
+.llw-app .llw-wizard-step-heading { margin-bottom: .85rem; }
+.llw-app .llw-wizard-step-heading h3 { font-size: 1.45rem; }
+.llw-app .llw-wizard-field-group { padding: 1rem; }
+.llw-app .llw-import-stepper__copy strong {
+  white-space: normal; overflow-wrap: normal; line-height: 1.23;
+}
+.llw-app .llw-glc-wizard .llw-import-stepper__button { padding-inline: .35rem; }
+@media (max-width: 74rem) {
+  .llw-app .llw-glc-wizard .llw-import-stepper__button > span { grid-template-columns: minmax(0,1fr); }
+  .llw-app .llw-glc-wizard .llw-import-stepper__icon { display: none; }
+}
+@media (max-width: 38rem) {
+  .llw-app .llw-import-wizard__hero { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .llw-app .llw-import-wizard__hero-icon { display: none; }
+  .llw-app .llw-import-wizard__engine-note { white-space: normal; }
+  .llw-app .llw-import-stepper__button > span { grid-template-columns: minmax(0,1fr); }
+  .llw-app .llw-import-stepper__icon { display: none; }
+}
+
+/* Make the active measurement and denominator readable before sharing. */
+.llw-app .llw-dashboard-shell .llw-view-header, .llw-group-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .4rem 1rem; margin-bottom: .75rem; max-width: none;
+}
+.llw-group-head h1, .llw-app .llw-dashboard-shell .llw-view-header h1 {
+  margin: 0; font-size: clamp(1.65rem,2.4vw,2rem); overflow-wrap: anywhere;
+}
+.llw-app .llw-dashboard-value-box--focus .selectize-control.single,
+.llw-app .llw-dashboard-value-box--focus .selectize-input.items { height: auto; }
+.llw-app .llw-dashboard-value-box--focus .selectize-control.single .selectize-input.items > .item {
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+}
+.llw-app .llw-dashboard-value-grid { gap: .55rem; }
+@media (min-width: 62rem) and (max-width: 75rem) {
+  .llw-app .llw-dashboard-value-grid > .bslib-grid-item:has(.llw-dashboard-value-slot--sampling) { flex-basis: 8rem; }
+  .llw-app .llw-dashboard-value-grid > .bslib-grid-item:has(.llw-dashboard-value-slot--date) { flex-basis: 10.75rem; }
+}
+@media (max-height: 850px) {
+  .llw-dashboard-shell:has(.nav-link.active[data-value="quality"]) .llw-preview-guide { display: none; }
+}
+
+.llw-preview-guide { color: var(--llw-text-muted); max-width: 46ch; }
+.llw-preview-help { color: var(--llw-action); cursor: pointer; font-weight: 600; padding-block: .45rem; }
+.llw-preview-guide p { margin: 0; }
+
+/* Table scrolling is local to the named region. */
+.llw-dashboard-variable-inventory table.dataTable :is(th,td) {
+  word-break: normal; overflow-wrap: normal;
+}
+.llw-dashboard-variable-inventory table.dataTable td.dt-right { white-space: nowrap; }
+.cov-anchor .dataTables_scrollBody { scroll-padding-inline-start: var(--cov-identifiers); }
+.llw-app .cov-anchor table.dataTable tr > :nth-child(-n+2) {
+  position: sticky; left: 0; z-index: 1;
+  background-color: var(--llw-bg-surface);
+}
+.llw-app .cov-anchor table.dataTable tr > :nth-child(2) {
+  left: var(--cov-id); border-right: 1px solid var(--llw-border);
+}
+.llw-app .llw-dashboard-coverage-table table.dataTable thead th {
+  white-space: normal; line-height: 1.3;
+}
+.llw-app .llw-dashboard-coverage-table table.dataTable tbody td:last-child {
+  white-space: normal; min-width: 24rem;
+}
+.ann-table table.ann-readings { min-width: 39rem; table-layout: auto; }
+.llw-app .ann-table .ann-readings :is(td,th) { padding: .38rem .5rem; }
+.ann-table .ann-readings td { overflow-wrap: anywhere; }
+.ann-table .ann-readings td:nth-child(-n+2) { white-space: nowrap; }
+.ann-table .ann-readings td:nth-child(3), .ann-table .ann-readings td:nth-child(4) { min-width: 6rem; }
+.llw-app #append-optional_review .checkbox { margin-block: .85rem; }
+.llw-app .llw-append-wizard { margin-top: .75rem; }
+.llw-app .llw-append-wizard .bslib-grid:has(.llw-time-comparison) > * { min-width: 0; }
+@media (min-width: 62rem) {
+  .llw-app .llw-append-wizard .bslib-grid:has(.llw-time-comparison) {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr) !important;
+  }
+}
+.llw-time-comparison { max-width: 100%; overflow-x: auto; }
+.llw-app .llw-time-comparison table :is(th,td) { padding: .5rem; }
+#append-time_plan :is(th,td) { word-break: normal; overflow-wrap: normal; }
+#append-time_plan td:nth-child(3), #append-time_plan td:nth-child(4) { white-space: nowrap; }
+#append-time_plan td:last-child { min-width: 9.5rem; }
+.llw-app :is(.llw-prepare-flow, .llw-import-wizard, .cov-visit, .llw-metadata-shell)
+  :is(.checkbox, .shiny-options-group > .radio) > label > input:is([type="checkbox"],[type="radio"]) {
+  margin-block-start: max(0px, calc((1lh - 1.05rem) / 2));
+}
+
+/* Compare both proposed copies with their source before opening the dialog. */
+.llw-split > h2, .llw-split > #split-source { display: inline-block; max-width: 100%; }
+.llw-split > h2 { margin-inline-end: 1rem; }
+.llw-app .llw-split .card-body { gap: .6rem; }
+.llw-app .llw-split .card-body p { line-height: 1.4; margin: 0; }
+
+/* Leave space above the recipe and keyboard focus below the session bar. */
+.llw-prepare-flow .llw-flow-intro { margin-bottom: .6rem; }
+.llw-app .llw-prepare-flow .llw-prepare-dataset { margin-bottom: .6rem; padding-block: .48rem; }
+.llw-app .llw-flow-rail, .llw-app .llw-flow-content .llw-flow-preview-pane { top: calc(var(--llw-session-height, 3rem) + .75rem); }
+.llw-app .llw-flow-result-heading { align-items: center; }
+.llw-app .llw-flow-result-heading > div { flex: 1 1 11rem; }
+.llw-group-editor .llw-group-muted { margin-top: .75rem; }
+.llw-group-editor :is(input,button,select), .llw-prepare-flow :is(input,button,select) {
+  scroll-margin-block: 1rem;
+}
+
+/* Retain the reason, scope and recovery control when Metrics omits a file. */
+.mc-sampling-actions { display: flex; gap: .5rem 1rem; align-items: center; flex-wrap: wrap; }
+#metrics-sampling :is(p,ul) { margin: 0; line-height: 1.4; }
+#metrics-sampling ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+#metrics-sampling .mv-warning { display: grid; gap: .25rem .8rem; }
+@container summary (min-width: 55rem) {
+  #metrics-sampling .mv-warning { grid-template-columns: minmax(0,1fr) minmax(13rem,27%); }
+  #metrics-sampling .mc-sampling-actions { grid-column: 2; grid-row: 1 / span 3; align-content: center; justify-content: end; }
+}
+@media (min-width: 62rem) and (max-height: 48rem) {
+  .llw-app .cov-visit:has(.ann-nav) { padding-top: 0; }
+  .llw-app .cov-visit:has(.ann-form) #coverage_plot { height: 184px !important; }
+  .llw-app .cov-visit .ann-form { padding-block: .55rem; margin-top: .35rem; }
+}

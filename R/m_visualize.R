@@ -77,7 +77,7 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
       shiny::checkboxInput(ns("raw_labels"), "Use source column names", FALSE)))
   toolbar <- shiny::div(class = "vis-controls",
     shiny::div(class = "vis-toolbar", role = "group", `aria-label` = "Data selection",
-      field(select("variable", "Measurement")),
+      field(measurement_field(ns, select("variable", "Measurement"))),
       shiny::div(class = "vis-cell-field",
         when(paste0("input.view !== 'coverage' && !((", distribution_view, ") && input.range_mode === 'day')"),
           field(select("width", "Time per cell", visualization_widths, "3600")))),
@@ -88,6 +88,7 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
       shiny::div(class = "vis-clock-field",
         when(paste0("output.scope_ok === 'yes' && (input.view === 'day' || input.view === 'patterns') && (!(",
           distribution_view, ") || input.range_mode === 'cell')"), field(select("clock", "Inspect interval"))))),
+    shiny::uiOutput(ns("measurement_notice")),
     when("output.scope_ok === 'yes' && input.view !== 'map'",
       shiny::div(class = "vis-profile-controls", role = "group", `aria-label` = "Navigation and plot controls",
         when(physical, visualization_navigation_ui(ns)),
@@ -129,14 +130,19 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
           field(select("state_column", "State source"))))),
     shiny::div(class = "vis-scope-row",
       shiny::uiOutput(ns("metrics_return"), inline = TRUE, class = "vis-metrics-return"),
-      shiny::uiOutput(ns("scope")),
+      shiny::div(class = "vis-reading-context",
+        shiny::textOutput(ns("measurement_identity"), inline = TRUE),
+        shiny::uiOutput(ns("scope"))),
       shiny::actionLink(ns("restore"), "Restore view defaults", icon = visualization_icon("arrow-counterclockwise"))))
   show_view <- function(...) shiny::conditionalPanel("output.scope_ok === 'yes'", ns = ns, ...)
   shiny::tags$main(class = "llw-main-shell llw-visualize",
     shiny::tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/visualize.css")),
     shiny::tags$script(src = lightlogweb_asset_url("js/visualize-hints.js")),
+    shiny::tags$script(src = lightlogweb_asset_url("js/visualize-navigation.js")),
     shiny::div(class = "vis-page-head", shiny::tags$h1(shiny::textOutput(ns("title"), inline = TRUE)),
-      when("output.ready === 'yes'", appearance)),
+      shiny::div(class = "vis-actions", role = "group", `aria-label` = "Workspace actions",
+        if (dataset_picker) shiny::uiOutput("ann_workspace", inline = TRUE),
+        when("output.ready === 'yes'", appearance))),
     shiny::div(class = "vis-basis",
       if (dataset_picker) shiny::div(class = "vis-source-picker", visualization_icon("database"),
         shiny::selectInput(ns("source"), shiny::span(class = "visually-hidden", "Session dataset"),
@@ -224,7 +230,8 @@ visualization_guides <- function(cells, question) {
 
 # Read-only consumer of a committed session record. Each module instance owns its view and saved specification.
 visualize_server <- function(id, dataset, active, on_prepare, on_group, sources = NULL, on_source = NULL,
-                             dark = shiny::reactive(FALSE), day_request = shiny::reactive(NULL), on_summary = NULL) {
+                             dark = shiny::reactive(FALSE), day_request = shiny::reactive(NULL), on_summary = NULL,
+                             on_metrics = NULL, measurements_hub = NULL) {
   stopifnot(shiny::is.reactive(dataset), shiny::is.reactive(active), is.function(on_prepare), is.function(on_group))
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
@@ -242,12 +249,17 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       })
     }
     committed <- shiny::reactiveVal(NULL)
+    # A results link arrives before the browser activates Visualize. Commit
+    # both together so the measurement and the day tab initialize in order,
+    # including the first day opened after the full plot was declined.
+    active_request <- shiny::reactiveVal(NULL)
     shiny::observe({
       shiny::req(active())
       committed(dataset())
+      active_request(day_request())
     }, priority = 200)
     linked_day <- shiny::reactive({
-      request <- day_request()
+      request <- active_request()
       if (is.null(request)) return(NULL)
       record <- committed()
       if (is.null(record) || !identical(record$id, request$dataset_id) || !identical(record$revision, request$revision) ||
@@ -269,9 +281,10 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     result <- shiny::reactive({
       tryCatch({
-        b <- visualization_basis(committed(), linked_day()$zone, linked_day())
-        list(basis = b, slots = visualization_slots(b))
-      }, error = function(e) list(error = if (inherits(e, "llw_error")) llw_public_message(e) else conditionMessage(e)))
+        visualization_workspace(committed(), linked_day())
+      }, error = function(e) list(
+        row_limit = inherits(e, c("llw_visualization_row_limit", "llw_visualization_span_limit")),
+        error = if (inherits(e, "llw_error")) llw_public_message(e) else conditionMessage(e)))
     })
     basis <- shiny::reactive({ r <- result(); shiny::req(!is.null(r$basis)); r$basis })
     output$ready <- shiny::renderText(if (is.null(result()$basis)) "no" else "yes")
@@ -280,6 +293,8 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     shiny::outputOptions(output, "day_only", suspendWhenHidden = FALSE)
     output$context <- shiny::renderUI({
       r <- result()
+      if (isTRUE(r$row_limit)) return(shiny::div(class = "vis-empty", role = "status", shiny::p(r$error),
+        if (is.function(on_metrics)) shiny::actionLink(ns("open_metrics"), "Open Metrics")))
       if (is.null(r$basis)) return(shiny::div(class = "vis-empty", role = "status", shiny::p(r$error),
         if (!is.null(dataset())) shiny::tagList(shiny::actionLink(ns("open_prepare"), "Open Prepare"), " \u00b7 ",
           shiny::actionLink(ns("open_group"), "Open Group"))))
@@ -299,12 +314,15 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
           else if (identical(linked_day()$origin, "metrics")) shiny::span("Metrics day profile")
           else shiny::tagList(shiny::span("Summary day profile"), divider(),
             shiny::actionLink(ns("back_summary"), "Back to Summary", icon = visualization_icon("arrow-left")))),
-        if (b$day_only) shiny::p(paste("This dataset exceeds 500,000 rows. All views here show only",
+        if (b$day_only) shiny::p(paste("The full dataset exceeds a plotting limit. All views here show only",
           linked_day()$file, "on", linked_day()$date, "during this visit.")),
-        if (!identical(b$zone,b$prepared_zone)) shiny::p(paste("The applied grouping uses",b$zone,"for the clock. Prepared timestamps use",b$prepared_zone)),
+        if (!identical(unname(b$zone), unname(b$prepared_zone))) shiny::p(paste("The applied grouping uses",b$zone,"for the clock. Prepared timestamps use",b$prepared_zone)),
         if (b$excluded) shiny::p(sprintf("%d rows lack a usable participant or timestamp.", b$excluded)))
     })
     shiny::observeEvent(input$open_prepare, on_prepare())
+    shiny::observeEvent(input$open_metrics, {
+      if (is.function(on_metrics) && isTRUE(result()$row_limit)) on_metrics()
+    })
     shiny::observeEvent(input$open_group, on_group())
     state <- shiny::reactiveValues(groups = NULL, day = NULL, peer = NULL, clock = 0L,
       range_from = 21600, range_until = 36000)
@@ -334,11 +352,22 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     shiny::outputOptions(output,"group_control",suspendWhenHidden = FALSE)
     groups <- shiny::reactive(intersect(state$groups, available_groups()))
+    measurements <- shiny::reactive({
+      keys <- basis()$variables
+      details <- lapply(keys, function(key) dashboard_variable_metadata(committed(), key))
+      labels <- if (isTRUE(input$raw_labels)) stats::setNames(keys, keys) else
+        measurement_labels(committed(), keys, details)
+      units <- stats::setNames(vapply(details, function(m) metadata_display_unit(m$unit), character(1)), keys)
+      list(labels = labels, units = units)
+    })
+    link_measure <- measurement_link(input, output, session, measurements_hub, "Visualize",
+      shiny::reactive({
+        b <- basis()
+        list(id = b$id, primary = b$primary, units = measurements()$units)
+      }), active, temporary = linked_day)
+    variable <- link_measure$key
     variable_choices <- function(b, selected) {
-      labels <- vapply(b$variables, function(key) {
-        meta <- dashboard_variable_metadata(committed(), key)
-        paste0(if (isTRUE(input$raw_labels)) key else meta$label, " (", metadata_display_unit(meta$unit), ")")
-      }, character(1))
+      labels <- paste0(measurements()$labels, " (", measurements()$units, ")")
       shiny::updateSelectInput(session, "variable", choices = stats::setNames(b$variables, labels), selected = selected)
     }
     shiny::observeEvent(basis(), {
@@ -347,7 +376,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       state$day <- state$peer <- NULL
       group_widget_ready(NULL)
       request <- linked_day()
-      variable_choices(b, if (is.null(request)) b$primary else request$variable)
+      variable_choices(b, variable())
       if (!is.null(request)) {
         file <- match(request$file, b$files)
         if (!is.na(file) && identical(b$people[file], request$participant)) {
@@ -372,16 +401,20 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
         state$groups <- integer()
       }
     }, ignoreNULL = FALSE, ignoreInit = TRUE)
-    variable <- shiny::reactive({
-      b <- basis()
-      if (length(input$variable) && input$variable %in% b$variables) input$variable else b$primary
-    })
     shiny::observeEvent(input$raw_labels, variable_choices(basis(), variable()), ignoreInit = TRUE)
     measure <- shiny::reactive({
-      info <- dashboard_variable_metadata(shiny::req(committed()), variable())
-      list(label = if (isTRUE(input$raw_labels)) variable() else info$label %||% variable(), unit = metadata_display_unit(info$unit))
+      list(label = measurements()$labels[[variable()]], unit = measurements()$units[[variable()]])
     })
     is_lux <- shiny::reactive(tolower(trimws(measure()$unit)) %in% c("lx", "lux"))
+    output$measurement_identity <- shiny::renderText({
+      key <- variable()
+      branch <- preparation_variable_lineage(committed()$recipe)[[key]]
+      if (is.null(branch) && !grepl("\u00b7", measure()$label, fixed = TRUE)) return("")
+      full <- measurement_labels(committed(), key, list(dashboard_variable_metadata(committed(), key)))
+      label <- if (is.null(branch)) measure()$label else full[[1L]]
+      paste0(label, " (", measure()$unit, ")",
+        if (length(branch$source) && !identical(key, branch$source)) paste0(" from ", branch$source))
+    })
     output$title <- shiny::renderText(if (!is.null(result()$basis) && is_lux()) "Explore light exposure" else "Explore recordings")
     output$map_title <- shiny::renderText(paste(if (is_lux()) "Exposure" else measure()$label, "by date and clock time"))
     shiny::observeEvent(is_lux(), {
@@ -626,7 +659,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
           shiny::actionButton(ns(paste0("pick", i)), class = "vis-rank-row",
             label = shiny::tagList(shiny::tags$strong(visualization_group_label(name)), shiny::span(time),
               shiny::span(value, visualization_icon("chevron-right"))),
-            `aria-label` = paste("Inspect", name, "at", time, "with", if (spread) "range" else "median", value, measure()$unit))
+            `aria-label` = paste("Inspect", measure()$label, name, "at", time, "with", if (spread) "range" else "median", value, measure()$unit))
         }),
         shiny::tags$details(class = "vis-explain", shiny::tags$summary("How intervals are chosen"),
           shiny::p(if (spread) "Each row uses the largest difference between complete date means at the same clock time. The link opens the higher date."
@@ -641,6 +674,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     shiny::observeEvent(input$map_link, go("map"))
     shiny::observeEvent(input$coverage_to_map, go("map"))
     shiny::observeEvent(input$restore, {
+      link_measure$select(basis()$primary)
       state$groups <- utils::head(available_groups(), 4L)
       shiny::updateSelectizeInput(session, group_id(), selected = group_values()[match(state$groups,available_groups())])
       values <- c(variable = basis()$primary, width = "3600", scale = "auto", window = "all", question = "peak",
@@ -797,7 +831,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
         shiny::p(if (outside) "Outside file for this recording." else if (is.finite(own$expected)) sprintf("%d of %d expected readings observed.",own$n,own$expected) else
           sprintf("%d readings observed. The expected count is unavailable.",own$n)),
         shiny::div(class = "vis-table-wrap", shiny::tags$table(class = "vis-stat-table vis-interval-stats",
-          shiny::tags$caption(paste0("Observed readings (", measure()$unit, ")")),
+          shiny::tags$caption(paste0("Observed readings for ", measure()$label, " (", measure()$unit, ")")),
           shiny::tags$thead(shiny::tags$tr(lapply(c("Selection","Min","Median","Max"), shiny::tags$th))),
           shiny::tags$tbody(row(shiny::tagList(basis()$files[focus()$file], shiny::tags$small(format(focus()$date,"%d %b"))), own),
             if (compare() != "none") row(if (!is.null(direct())) shiny::tagList(basis()$files[direct()$file[1L]],
@@ -1127,6 +1161,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
       g <- match(unlist(s$display_groups), b$group_names)
       state$groups <- g; state$clock <- s$start_seconds
       shiny::updateSelectizeInput(session, group_id(), selected = paste0(b$display_reference, "/", g))
+      link_measure$select(s$variable)
       for (key in c("variable","question")) shiny::updateSelectInput(session, key, selected = s[[key]])
       shiny::updateSelectInput(session, "scale", selected = visualization_scale_choice(s$scale_choice %||% s$scale))
       for (key in c("extent","palette","layout","size")) {

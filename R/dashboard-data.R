@@ -44,6 +44,10 @@ dashboard_table_contract <- function() {
   )
 }
 
+dataset_timestamp_requirement <- function() {
+  "Time-series analysis needs a Datetime column with a date, clock time and time zone."
+}
+
 dashboard_assert_canonical_data <- function(data, arg) {
   if (!is.data.frame(data)) {
     abort_llw(
@@ -69,14 +73,13 @@ dashboard_assert_canonical_data <- function(data, arg) {
       )
     )
   }
-  if (!inherits(data$Datetime, "POSIXct") || anyNA(data$Datetime)) {
+  if (!inherits(data$Datetime, "POSIXct") ||
+      !dashboard_valid_timezone(attr(data$Datetime, "tzone")) ||
+      any(!is.finite(data$Datetime))) {
     abort_llw(
       paste0("`", arg, "$Datetime` must contain valid POSIXct instants."),
       type = "validation",
-      public_message = paste(
-        "The selected dataset does not contain valid absolute timestamps.",
-        "No dashboard result was calculated."
-      )
+      public_message = dataset_timestamp_requirement()
     )
   }
   ids <- as.character(data$Id)
@@ -125,6 +128,9 @@ dashboard_display_timezone <- function(record, data) {
 
 dashboard_quality_summary <- function(record, raw_data, timezone) {
   quality <- record$provenance$raw_import_quality
+  if (length(record$provenance$append_merge$source_records) && !isTRUE(quality$channel_scoped))
+    return(list(quality = summarize_raw_import_quality(raw_data, timezone, record),
+      origin = "Rechecked using the retained source mappings"))
   if (inherits(quality, "llw_raw_import_quality")) {
     return(list(
       quality = quality,
@@ -662,9 +668,11 @@ dashboard_variable_role <- function(variable, primary_variable) {
 }
 
 dashboard_variable_inventory <- function(data, record, primary_variable) {
-  rows <- nrow(data)
   inventory <- lapply(names(data), function(variable) {
     value <- data[[variable]]
+    mapped <- channel_mask(record, data, variable)
+    if (!is.null(mapped)) value <- value[mapped]
+    rows <- length(value)
     missing <- sum(is.na(value))
     metadata <- dashboard_variable_metadata(record, variable)
     exact_zero <- if (
@@ -683,6 +691,7 @@ dashboard_variable_inventory <- function(data, record, primary_variable) {
       Unit = metadata$unit,
       Provenance = metadata$provenance,
       Missing = missing,
+      `Without channel` = nrow(data) - rows,
       `Missing (%)` = if (rows == 0L) NA_real_ else 100 * missing / rows,
       `Exact zeros` = exact_zero,
       check.names = FALSE,
@@ -690,6 +699,7 @@ dashboard_variable_inventory <- function(data, record, primary_variable) {
     )
   })
   result <- do.call(rbind, inventory)
+  if (!any(result[["Without channel"]])) result[["Without channel"]] <- NULL
   rownames(result) <- NULL
   result
 }
@@ -706,6 +716,15 @@ dashboard_refresh_variable_inventory <- function(
   inventory$Unit <- vapply(metadata, `[[`, character(1), "unit")
   inventory$Provenance <- vapply(metadata, `[[`, character(1), "provenance")
   inventory
+}
+
+dashboard_plot_only_change <- function(previous, record) {
+  if (identical(previous$analysis_settings$plot_grouping, record$analysis_settings$plot_grouping))
+    return(FALSE)
+  previous$analysis_settings$plot_grouping <- NULL
+  record$analysis_settings$plot_grouping <- NULL
+  previous$draft <- record$draft <- NULL
+  identical(previous, record)
 }
 
 dashboard_refresh_snapshot <- function(snapshot, record) {
@@ -769,6 +788,7 @@ dashboard_numeric_focus_variables <- function(data, eligibility = NULL) {
     },
     logical(1)
   )]
+  if ("llw_source_dataset_id" %in% names(data)) numeric <- setdiff(numeric, append_provenance_columns())
   if (inherits(eligibility, "llw_variable_eligibility")) {
     eligible <- eligibility$variable[eligibility$eligible]
     numeric <- intersect(eligible, numeric)
@@ -889,6 +909,15 @@ dashboard_inferred_gap_epochs <- function(
   )
 }
 
+# Use the operating system's timezone conversion for every instant. Convert
+# only one representative of each local calendar day to a Date. This works
+# with unsorted, repeated and fractional timestamps and non-24-hour days.
+local_calendar_dates <- function(local) {
+  key <- local$year * 366 + local$yday
+  first <- !duplicated(key)
+  as.Date(local[first])[match(key, key[first])]
+}
+
 # Consecutive-time accounting deliberately does not require every timestamp to
 # remain on one globally anchored modulo grid. This keeps ordinary 1 s / 3 s
 # phase shifts in a nominal 2 s series from masquerading as missing epochs.
@@ -896,7 +925,8 @@ dashboard_participant_epoch_accounting <- function(
   datetimes,
   focus_observed,
   epoch_seconds,
-  timezone
+  timezone,
+  local_dates = NULL
 ) {
   instants <- as.numeric(datetimes)
   order_index <- order(instants)
@@ -911,31 +941,13 @@ dashboard_participant_epoch_accounting <- function(
   unique_instants <- instant_runs$values
   unique_focus_observed <- observed_per_instant > 0L
 
-  local_dates <- as.Date(
-    lubridate::with_tz(datetimes, tzone = timezone),
-    tz = timezone
-  )
-  unique_dates <- as.Date(
-    lubridate::with_tz(
-      as.POSIXct(unique_instants, origin = "1970-01-01", tz = "UTC"),
-      tzone = timezone
-    ),
-    tz = timezone
-  )
+  if (is.null(local_dates)) local_dates <- local_calendar_dates(as.POSIXlt(datetimes, tz = timezone))
   dates <- seq(min(local_dates), max(local_dates), by = "day")
-  date_levels <- format(dates, "%Y-%m-%d")
-  row_counts <- as.integer(table(factor(
-    format(local_dates, "%Y-%m-%d"),
-    levels = date_levels
-  )))
-  unique_counts <- as.integer(table(factor(
-    format(unique_dates, "%Y-%m-%d"),
-    levels = date_levels
-  )))
-  focus_counts <- as.integer(table(factor(
-    format(unique_dates[unique_focus_observed], "%Y-%m-%d"),
-    levels = date_levels
-  )))
+  day <- match(as.numeric(local_dates), as.numeric(dates))
+  unique_day <- day[order_index[run_start]]
+  row_counts <- tabulate(day, length(dates))
+  unique_counts <- tabulate(unique_day, length(dates))
+  focus_counts <- tabulate(unique_day[unique_focus_observed], length(dates))
   boundaries <- dashboard_day_boundaries(dates, timezone)
   day_seconds <- as.numeric(boundaries$end) - as.numeric(boundaries$start)
 
@@ -991,10 +1003,7 @@ dashboard_participant_epoch_accounting <- function(
       lag_seconds - nearest_intervals * epoch_seconds
     ) >
       tolerance
-    jitter_counts <- as.integer(table(factor(
-      format(unique_dates[-1L][jitter], "%Y-%m-%d"),
-      levels = date_levels
-    )))
+    jitter_counts <- tabulate(unique_day[-1L][jitter], length(dates))
   }
 
   boundary_gap_counts <- integer(length(dates))
@@ -1041,7 +1050,9 @@ dashboard_daily_coverage <- function(
   data,
   quality,
   timezone,
-  focus_variable = NULL
+  focus_variable = NULL,
+  mapped = NULL,
+  local_dates = NULL
 ) {
   dashboard_assert_canonical_data(data, "data")
   if (!inherits(quality, "llw_raw_import_quality")) {
@@ -1076,13 +1087,15 @@ dashboard_daily_coverage <- function(
     )
   }
 
-  participant_ids <- sort(unique(as.character(data$Id)))
+  ids <- as.character(data$Id)
+  participant_ids <- sort(unique(ids))
   summaries <- vector("list", length(participant_ids))
+  internal <- edges <- vector("list", length(participant_ids))
   for (participant_index in seq_along(participant_ids)) {
     participant_id <- participant_ids[[participant_index]]
-    rows <- which(as.character(data$Id) == participant_id)
+    rows <- which(ids == participant_id)
     datetimes <- data$Datetime[rows]
-    focus_observed <- !is.na(data[[focus_variable]][rows])
+    focus_observed <- coverage_observed(data, focus_variable, rows)
 
     quality_row <- quality$participants[
       as.character(quality$participants$Id) == participant_id,
@@ -1102,7 +1115,8 @@ dashboard_daily_coverage <- function(
       datetimes,
       focus_observed,
       epoch_seconds,
-      timezone
+      timezone,
+      local_dates[rows]
     )
 
     if (is.finite(epoch_seconds)) {
@@ -1138,6 +1152,15 @@ dashboard_daily_coverage <- function(
       )
     }
 
+    if (!is.null(mapped) && !all(mapped[rows])) {
+      # A preserved ID may span two different source clocks. Never infer
+      # gaps across a change in channel availability.
+      available <- unique(as.Date(datetimes[mapped[rows]], tz = timezone))
+      coverage_state[] <- ifelse(accounting$dates %in% available, channel_mixed, channel_absence)
+      observed_focus[] <- explicit_missing_focus[] <- coverage_percent[] <- NA_real_
+      expected[] <- implicit_gap_epochs[] <- irregular[] <- NA_real_
+      accounting$internal_gap_counts <- accounting$boundary_gap_counts <- 0L
+    }
     summaries[[participant_index]] <- data.frame(
       Id = participant_id,
       Date = accounting$dates,
@@ -1156,10 +1179,16 @@ dashboard_daily_coverage <- function(
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
+    internal[[participant_index]] <- accounting$internal_gap_counts
+    edges[[participant_index]] <- accounting$boundary_gap_counts
   }
 
   result <- do.call(rbind, summaries)
   rownames(result) <- NULL
+  # Carry only small totals from the existing clock pass. Do not infer
+  # missingness from the coverage percentage or rescan measurement rows.
+  attr(result, "gap_counts") <- c(internal = sum(unlist(internal)), edges = sum(unlist(edges)))
+  attr(result, "inside") <- vapply(internal, sum, numeric(1))
   structure(result, class = c("llw_dashboard_coverage", "data.frame"))
 }
 
@@ -1178,7 +1207,8 @@ dashboard_focus_missingness <- function(
   quality,
   timezone,
   focus_variable,
-  coverage = NULL
+  coverage = NULL,
+  mapped = NULL
 ) {
   dashboard_assert_canonical_data(data, "data")
   if (!inherits(quality, "llw_raw_import_quality")) {
@@ -1207,7 +1237,7 @@ dashboard_focus_missingness <- function(
       data,
       quality,
       timezone,
-      focus_variable = focus_variable
+      focus_variable = focus_variable, mapped = mapped
     )
   }
   if (!inherits(coverage, "llw_dashboard_coverage")) {
@@ -1229,7 +1259,10 @@ dashboard_focus_missingness <- function(
     )
   }
 
-  participant_ids <- sort(unique(as.character(data$Id)))
+  if (!is.null(mapped)) data <- data[mapped, , drop = FALSE]
+  mixed <- unique(coverage$Id[coverage$Status == channel_mixed])
+  ids <- as.character(data$Id)
+  participant_ids <- sort(unique(ids))
   recorded_expected <- 0
   recorded_observed <- 0
   regular_expected <- 0
@@ -1239,8 +1272,8 @@ dashboard_focus_missingness <- function(
   regular_estimable <- 0L
 
   for (participant_id in participant_ids) {
-    rows <- which(as.character(data$Id) == participant_id)
-    focus_observed <- !is.na(data[[focus_variable]][rows])
+    rows <- which(ids == participant_id)
+    focus_observed <- coverage_observed(data, focus_variable, rows)
     quality_row <- quality$participants[
       as.character(quality$participants$Id) == participant_id,
       ,
@@ -1265,7 +1298,7 @@ dashboard_focus_missingness <- function(
       length(accounting$unique_instants)
     recorded_observed <- recorded_observed +
       sum(accounting$unique_focus_observed)
-    if (!is.finite(epoch_seconds)) next
+    if (!is.finite(epoch_seconds) || participant_id %in% mixed) next
 
     regular_estimable <- regular_estimable + 1L
     regular_expected <- regular_expected + accounting$regular_expected
@@ -1670,17 +1703,12 @@ dashboard_dataset_snapshot <- function(record) {
   } else {
     summarize_raw_import_quality(
       prepared_data,
-      lubridate::tz(prepared_data$Datetime)
+      lubridate::tz(prepared_data$Datetime), record
     )
   }
-  raw_local_dates <- as.Date(
-    lubridate::with_tz(raw_data$Datetime, tzone = timezone),
-    tz = timezone
-  )
-  prepared_local_dates <- as.Date(
-    lubridate::with_tz(prepared_data$Datetime, tzone = timezone),
-    tz = timezone
-  )
+  raw_local_dates <- local_calendar_dates(as.POSIXlt(raw_data$Datetime, tz = timezone))
+  prepared_local_dates <- if (identical(raw_data$Datetime, prepared_data$Datetime)) raw_local_dates else
+    local_calendar_dates(as.POSIXlt(prepared_data$Datetime, tz = timezone))
   eligibility <- record$provenance$primary_variable_eligibility %||%
     quality_info$quality$eligibility
   focus_variables <- dashboard_numeric_focus_variables(
@@ -1719,7 +1747,9 @@ dashboard_dataset_snapshot <- function(record) {
     prepared_data,
     prepared_quality,
     timezone,
-    focus_variable = primary_variable
+    focus_variable = primary_variable,
+    mapped = channel_mask(record, prepared_data, primary_variable),
+    local_dates = prepared_local_dates
   )
   participant_ranges <- dashboard_participant_ranges(
     prepared_data,
@@ -1735,6 +1765,7 @@ dashboard_dataset_snapshot <- function(record) {
     list(
       record = record,
       raw_data = raw_data,
+      metadata_context = record_metadata_context(record, prepared_data),
       prepared_data = prepared_data,
       source_local_date = raw_local_dates,
       preprocessed_local_date = prepared_local_dates,
@@ -1850,7 +1881,10 @@ dashboard_focus_view <- function(
     snapshot$prepared_quality
   }
   metadata <- dashboard_variable_metadata(snapshot$record, focus_variable)
-  missing_count <- sum(is.na(data[[focus_variable]]))
+  mapped <- channel_mask(snapshot$record, data, focus_variable)
+  values <- data[[focus_variable]]
+  if (!is.null(mapped)) values <- values[mapped]
+  missing_count <- sum(is.na(values))
   coverage <- if (
     identical(data_stage, "preprocessed") &&
       identical(focus_variable, snapshot$primary_variable)
@@ -1861,7 +1895,7 @@ dashboard_focus_view <- function(
       data,
       quality,
       snapshot$display_timezone,
-      focus_variable = focus_variable
+      focus_variable = focus_variable, mapped = mapped, local_dates = local_dates
     )
   }
   inventory <- if (identical(data_stage, "preprocessed")) {
@@ -1886,7 +1920,7 @@ dashboard_focus_view <- function(
     quality,
     snapshot$display_timezone,
     focus_variable,
-    coverage = coverage
+    coverage = coverage, mapped = mapped
   )
   structure(
     list(
@@ -1907,10 +1941,10 @@ dashboard_focus_view <- function(
       calibration = metadata$calibration,
       calibration_provenance = metadata$calibration_provenance,
       missing_count = missing_count,
-      missing_percent = if (nrow(data) == 0L) {
+      missing_percent = if (!length(values)) {
         NA_real_
       } else {
-        100 * missing_count / nrow(data)
+        100 * missing_count / length(values)
       },
       missingness = missingness,
       quality = quality,
@@ -4722,11 +4756,12 @@ dashboard_table_options <- function(
   options
 }
 
-dashboard_metadata_display_table <- function(data, record) {
+dashboard_metadata_display_table <- function(data, record, prepared = TRUE) {
   if (!is.data.frame(data)) {
     abort_llw("`data` must be a data frame.", type = "validation")
   }
   original <- names(data)
+  lineage <- if (prepared) preparation_variable_lineage(record$recipe)
   labels <- vapply(
     original,
     function(variable) {
@@ -4739,7 +4774,9 @@ dashboard_metadata_display_table <- function(data, record) {
         !inherits(data[[variable]], c("POSIXct", "Date", "difftime"))
       if (!known && !measurement) return(variable)
       label <- metadata$label
-      if (!identical(label, variable)) {
+      if (length(lineage[[variable]]$history)) {
+        label <- measurement_labels(record, variable, list(metadata))[[1L]]
+      } else if (!identical(label, variable)) {
         label <- paste0(label, " [", variable, "]")
       }
       paste0(label, " \u00b7 ", metadata$unit)
@@ -4832,15 +4869,26 @@ dashboard_datatable <- function(
     function(value) inherits(value, "POSIXct"),
     logical(1)
   )])
-  if (length(datetime_columns) > 0L) {
+  # The display setting applies to the analysis timeline. Diary timestamps
+  # can have their own declared zones, even within the same recording.
+  for (column in datetime_columns) {
+    zone <- if (identical(column, "Datetime")) display_timezone else
+      attr(data[[column]], "tzone")
+    if (!dashboard_valid_timezone(zone)) {
+      abort_llw(
+        paste0("Timestamp column `", column, "` needs an explicit time zone."),
+        type = "validation"
+      )
+    }
     widget <- DT::formatDate(
       widget,
-      columns = datetime_columns,
+      columns = column,
       method = "toLocaleString",
       params = list(
         "en-CA",
         list(
-          timeZone = display_timezone,
+          timeZone = zone,
+          timeZoneName = "short",
           year = "numeric",
           month = "2-digit",
           day = "2-digit",
@@ -5010,15 +5058,7 @@ dashboard_provenance_table <- function(snapshot) {
   if (is.null(metadata)) return(provenance)
   validate_glc_selected_metadata(metadata)
   locations <- snapshot$record$factual_metadata$dataset_metadata %||%
-    metadata$tables$datasets[,
-      c(
-        "dataset_id",
-        "timezone",
-        "latitude",
-        "longitude"
-      ),
-      drop = FALSE
-    ]
+    metadata$tables$datasets
   complete_locations <- if (is.data.frame(locations)) {
     sum(!is.na(locations$latitude) & !is.na(locations$longitude))
   } else {
@@ -5150,5 +5190,11 @@ dashboard_coverage_display <- function(coverage) {
     ),
     drop = FALSE
   ]
+  if (any(result$Status %in% c(channel_absence, channel_mixed))) {
+    result$Mapping <- ifelse(result$Status == channel_absence, "No channel",
+      ifelse(result$Status == channel_mixed, "Mixed sources", "Mapped"))
+    result <- result[c("Id", "Date", "Focus variable", "Mapping",
+      setdiff(names(result), c("Id", "Date", "Focus variable", "Mapping")))]
+  }
   result
 }

@@ -4,6 +4,54 @@
   const pending = new Map();
   const gestures = ["pointerdown", "keydown", "wheel", "touchstart"];
   const register = () => {
+    // A worker finishing does not mean the browser has drawn that comparison.
+    // Only the visible plot(s) must load. Hidden panels may be suspended.
+    const receipt = root => {
+      const marker = root.querySelector("[data-comparison]");
+      if (!marker?.getClientRects().length) return;
+      const prefix = root.id.slice(0, -"flow_root".length);
+      for (const id of ["plot", "plot_source", "plot_preview"]) {
+        const panel = document.getElementById(prefix + id);
+        if (!panel?.getClientRects().length) continue;
+        const img = panel.querySelector("img");
+        if (!img?.complete || !img.naturalWidth || panel.matches(".recalculating") ||
+            !img.alt.endsWith("Comparison " + marker.dataset.comparison + ".")) return;
+      }
+      return marker.dataset.comparison;
+    };
+    let frame;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (document.documentElement.classList.contains("shiny-busy")) return;
+          document.querySelectorAll(".llw-prepare-flow").forEach(root => {
+            const id = receipt(root);
+            if (id && root.dataset.displayed !== id) {
+              root.dataset.displayed = id;
+              Shiny.setInputValue(root.id.replace(/flow_root$/, "displayed_preview"), id);
+            }
+          });
+        });
+      });
+    };
+    window.jQuery(document).on("shiny:idle.llwReceipt shiny:value.llwReceipt shown.bs.tab", check);
+    document.addEventListener("load", e => {
+      if (e.target.closest?.(".llw-prepare-flow .shiny-plot-output")) check();
+    }, true);
+    document.addEventListener("click", e => {
+      const apply = e.target.closest(".llw-prepare-flow button[id$='-apply']");
+      if (!apply) return;
+      const root = apply.closest(".llw-prepare-flow");
+      const id = receipt(root);
+      if (!id || id !== root.dataset.displayed) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        check();
+        return;
+      }
+      Shiny.setInputValue(apply.id + "_preview", id, {priority:"event"});
+    }, true);
     Shiny.addCustomMessageHandler("llw-prepare-flow-navigate", message => {
       if (!message || typeof message.root !== "string" ||
           typeof message.target !== "string") return;

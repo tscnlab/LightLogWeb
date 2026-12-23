@@ -111,12 +111,14 @@ new_dataset_example_loader <- function(
   task <- if (identical(worker, dataset_example_load_task_worker)) {
     new_long_task(
       worker = dataset_example_load_task_worker,
+      operation = "Load example",
       task_type = "preparation",
       runtime = runtime
     )
   } else {
     new_long_task(
       worker = worker,
+      operation = "Load example",
       task_type = "preparation",
       runtime = runtime
     )
@@ -306,6 +308,10 @@ lightlogweb_app <- function(
     header = tagList(
       lightlogweb_head(),
       tags$script(src = lightlogweb_asset_url("js/dataset-selection.js")),
+      tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/coverage.css")),
+      tags$script(src = lightlogweb_asset_url("js/coverage.js")),
+      tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/workspace.css")),
+      session_status_ui(),
       lightlogweb_skip_link(),
       tags$span(
         id = "llw-main-content",
@@ -314,22 +320,14 @@ lightlogweb_app <- function(
         "Main content"
       )
     ),
-    sidebar = datasetSidebarUI("datasets", open = if (initial_panel %in% c("visualize", "summary", "metrics")) "closed" else "desktop"),
+    sidebar = datasetSidebarUI("datasets", open = "desktop"),
     nav_panel(
       "Import",
       tags$main(
         class = "llw-main-shell",
         `aria-label` = "Import light exposure data",
-        llw_view_header(
-          "Start with source evidence",
-          "Import light exposure data",
-          paste(
-            "Choose source files and make device, time zone, participant ID,",
-            "and cleaning decisions explicit before anything is added to",
-            "this session."
-          )
-        ),
-        production_import_ui("import")
+        if (import_presentation == "wizard")
+          production_import_ui("import", entry = TRUE) else production_import_ui("import")
       )
     ),
     nav_panel(
@@ -350,6 +348,7 @@ lightlogweb_app <- function(
       tags$main(
         class = "llw-main-shell llw-dashboard-shell",
         `aria-label` = "Inspect the selected dataset",
+        uiOutput("ann_dashboard_resume"),
         datasetDashboardUI("dashboard")
       )
     ),
@@ -359,12 +358,15 @@ lightlogweb_app <- function(
       tags$main(
         class = "llw-main-shell",
         `aria-label` = "Prepare the selected dataset",
+        uiOutput("ann_prepare_resume"),
         if (prepare_presentation == "flow") prepare_flow_ui("prepare") else
           prepare_ui("prepare")
       )
     ),
     nav_panel("Group", value = "group", grouping_overview_ui("grouping")),
-    nav_panel("Visualize", value = "visualize", visualize_ui("visualize", dataset_picker = TRUE)),
+    nav_panel("Visualize", value = "visualize",
+      conditionalPanel("output.coverage_mode === 'interval'", coverage_visit_ui()),
+      conditionalPanel("output.coverage_mode !== 'interval'", visualize_ui("visualize", dataset_picker = TRUE))),
     nav_panel("Summary", value = "summary", summary_ui("summary")),
     nav_panel("Metrics", value = "metrics", metrics_ui("metrics")),
     nav_panel(
@@ -387,12 +389,14 @@ lightlogweb_app <- function(
       )
     ),
     nav_panel(
-      "Append",
+      "Append & Split",
       value = "append",
       tags$main(
         class = "llw-main-shell",
-        `aria-label` = "Append session datasets",
-        append_merge_ui("append")
+        `aria-label` = "Append or split session datasets",
+        bslib::navset_pill(id = "library_action",
+          nav_panel("Append", value = "append", append_merge_ui("append")),
+          nav_panel("Split or reduce", value = "split", split_ui("split")))
       )
     ),
     nav_spacer(),
@@ -409,6 +413,14 @@ lightlogweb_app <- function(
     session$allowReconnect(TRUE)
     runtime <- new_session_runtime(runtime_profile, session = session)
     store <- new_session_store(runtime$profile$name, initialize_record = grouping_initialize_record)
+    activity <- new_session_activity(store$committed_datasets)
+    runtime$report_task <- activity$report
+    choice_generation <- 0L
+    example_generation <- NULL
+    selection_key <- function() {
+      current <- shiny::isolate(store$selected_committed_dataset())
+      list(choice_generation, current$id, current$revision)
+    }
     for (record in initial_records)
       store$dispatch(new_session_event("add", value = record))
     if (length(initial_records) > 0L)
@@ -434,6 +446,13 @@ lightlogweb_app <- function(
       registry_url = glc_default_registry_url(),
       registry_loader = registry_loader
     )
+    # Show the selected revision or its refusal on arrival. Later manual
+    # selections and registry refreshes must not take over navigation.
+    observeEvent(glc_source$deep_link()$state, {
+      if (glc_source$deep_link()$state %in% c("valid", "matched", "unmatched", "invalid")) {
+        nav_select("main_nav", selected = "glc_import", session = session)
+      }
+    }, ignoreInit = TRUE, once = TRUE)
     glc_import <- glcPreviewServer(
       "glc_preview",
       source_selection = glc_source$selection,
@@ -449,8 +468,19 @@ lightlogweb_app <- function(
       datasets = store$committed_datasets,
       selected_dataset_id = store$selected_dataset_id
     )
+    coverage_interval <- reactiveVal(NULL)
+    open_interval <- coverage_visit_server(input, output, session, coverage_interval,
+      store$selected_committed_dataset, prepared, runtime_profile$cache_max_bytes,
+      reactive(names(store$committed_datasets())),
+      axis_settings = reactive({
+        if (identical(dashboard$ready()$dataset_id, store$selected_dataset_id()))
+          dashboard$review_settings()
+      }),
+      open_day = function() dashboard$open_review())
+    measurements <- measurement_session(reactive(names(store$committed_datasets())))
     dashboard <- datasetDashboardServer(
       "dashboard",
+      measurements = measurements,
       dataset = store$selected_committed_dataset,
       active_panel = reactive(input$main_nav),
       color_mode = color_mode,
@@ -460,7 +490,9 @@ lightlogweb_app <- function(
       ),
       snapshot_cache_max_entries = 3L,
       record_bytes = store$record_bytes,
-      on_daily_coverage = store$set_daily_coverage
+      preparation_budget = runtime_profile$cache_max_bytes,
+      on_daily_coverage = store$set_daily_coverage,
+      on_interval = open_interval
     )
     prepared <- prepare_server(
       "prepare",
@@ -468,13 +500,16 @@ lightlogweb_app <- function(
       runtime = runtime,
       on_commit = store$commit_preparation,
       on_draft = store$stage_preparation,
+      on_sections = function(value) open_interval(value, NULL),
       worker = preparation_worker,
       active = reactive(identical(input$main_nav, "prepare")),
       focus_variable = reactive({
-        if (
-          identical(dashboard$ready()$dataset_id, store$selected_dataset_id())
-        )
-          dashboard$focus_variable() else NULL
+        # Use the known source default until the current Dashboard responds.
+        # A different explicit focus still invalidates the inspection.
+        target <- store$selected_committed_dataset()
+        focus <- if (identical(dashboard$ready()$dataset_id, target$id))
+          dashboard$focus_variable()
+        focus %||% target$analysis_settings$primary_variable
       }),
       plot_settings = reactive({
         if (
@@ -485,6 +520,20 @@ lightlogweb_app <- function(
       color_mode = color_mode,
       flow = identical(prepare_presentation, "flow")
     )
+    session_status_server(session, input, store, dashboard, activity, prepared$waiting)
+    observeEvent(input$ann_coverage, {
+      nav_select("main_nav", selected = "dashboard", session = session)
+      dashboard$open_daily_policy()
+    })
+    observeEvent(input[["prepare-ann_route"]], {
+      r <- req(store$selected_dataset())
+      if (prepared$dirty() || !is.null(r$draft) || !identical(prepared$recipe(), r$recipe)) {
+        showNotification("Apply or discard your pending Prepare changes before labelling the applied readings.", type = "warning")
+        return()
+      }
+      nav_select("main_nav", selected = "dashboard", session = session)
+      dashboard$open_daily_policy()
+    })
     grouping <- grouping_server(
       "grouping", dataset = store$selected_committed_dataset,
       main_grouping = reactive({
@@ -499,13 +548,6 @@ lightlogweb_app <- function(
       }
     )
     summary_day <- reactiveVal(NULL)
-    last_dashboard_measurement <- reactiveVal(NULL)
-    observe({
-      req(identical(input$main_nav, "dashboard"))
-      id <- store$selected_dataset_id()
-      req(identical(dashboard$ready()$dataset_id, id))
-      last_dashboard_measurement(list(dataset_id = id, variable = dashboard$focus_variable()))
-    })
     dataset_choices <- reactive({
       records <- store$committed_datasets()
       stats::setNames(names(records) %||% character(), vapply(records, `[[`, character(1), "display_name"))
@@ -515,9 +557,11 @@ lightlogweb_app <- function(
     })
     visualized <- visualize_server(
       "visualize", dataset = store$selected_committed_dataset,
-      active = reactive(identical(input$main_nav, "visualize")),
+      measurements_hub = measurements,
+      active = reactive(identical(input$main_nav, "visualize") && is.null(coverage_interval())),
       on_prepare = function() nav_select("main_nav", selected = "prepare", session = session),
       on_group = function() nav_select("main_nav", selected = "group", session = session),
+      on_metrics = function() nav_select("main_nav", selected = "metrics", session = session),
       sources = dataset_choices,
       on_source = manager$request_select,
       day_request = summary_day,
@@ -545,17 +589,18 @@ lightlogweb_app <- function(
       module(id, dataset = store$selected_committed_dataset,
         active = reactive(identical(input$main_nav, id)), runtime = runtime, revision_lookup = store$revision,
         on_day = visit_day,
+        on_unit = function(id, variable) {
+          req(identical(id, store$selected_dataset_id()))
+          editor$open_focus(id, variable)
+        },
         on_prepare = function() nav_select("main_nav", "prepare", session = session),
         on_group = function() nav_select("main_nav", "group", session = session),
         on_policy = function() {
           nav_select("main_nav", "dashboard", session = session)
-          dashboard$open_daily_policy()
+          dashboard$open_daily_policy(editor = TRUE)
         },
         sources = dataset_choices, on_source = manager$request_select,
-        dashboard_focus = reactive({
-          shown <- last_dashboard_measurement()
-          if (identical(shown$dataset_id, store$selected_dataset_id())) shown$variable
-        }), dark = reactive(identical(input$color_mode, "dark")))
+        measurements_hub = measurements, dark = reactive(identical(input$color_mode, "dark")))
     }
     summarized <- analysis_panel(summary_server, "summary")
     metrics <- analysis_panel(metrics_server, "metrics")
@@ -579,8 +624,29 @@ lightlogweb_app <- function(
     appended <- append_merge_server(
       "append",
       datasets = store$committed_datasets,
-      selected_dataset_id = store$selected_dataset_id
+      selected_dataset_id = store$selected_dataset_id,
+      budget = runtime$profile$cache_max_bytes
     )
+    split_server("split", store$selected_committed_dataset,
+      reactive(identical(input$main_nav, "append") && identical(input$library_action, "split")),
+      runtime, store$add_split,
+      function() nav_select("main_nav", selected = "prepare", session = session),
+      library_names = reactive(vapply(store$committed_datasets(), function(x) x$display_name, character(1))))
+    open_split <- function() {
+      req(store$selected_dataset_id())
+      nav_select("main_nav", selected = "append")
+      nav_select("library_action", selected = "split")
+      session$sendCustomMessage("llw-split-focus", list())
+    }
+    observeEvent(input$llw_split, {
+      req(identical(input$llw_split$id, store$selected_dataset_id()))
+      open_split()
+    })
+    observeEvent(input[["prepare-open_split"]], open_split())
+    observeEvent(input$ann_split, {
+      req(!is.null(coverage_interval()))
+      open_split()
+    })
     pending_name_retry <- reactiveVal(NULL)
 
     observeEvent(
@@ -598,6 +664,37 @@ lightlogweb_app <- function(
       metrics$resync_source()
       invisible(NULL)
     }
+
+    # All four native selectors send one ordered intent. Typing, keyboard
+    # selection and a rapid return to the same entry use the same path.
+    observeEvent(input$llw_choice, {
+      request <- input$llw_choice
+      id <- request$id
+      req(is.character(id), length(id) == 1L, !is.na(id), is.numeric(request$token))
+      choice_generation <<- choice_generation + 1L
+      ticket <- choice_generation
+      target <- store$committed_datasets()[[id]]
+      finish <- function(ok) {
+        if (ticket != choice_generation) return(invisible(NULL))
+        if (!ok) restore_manager_selection()
+        session$sendCustomMessage("llw-choice-done",
+          list(token = request$token, id = store$selected_dataset_id(), ok = ok))
+      }
+      if (is.null(target)) {
+        finish(FALSE)
+      } else if (identical(id, store$selected_dataset_id())) {
+        finish(TRUE)
+      } else {
+        started <- dashboard$request_switch(target, on_success = function() {
+          live <- store$committed_datasets()[[id]]
+          if (ticket != choice_generation || !identical(live, target)) return(FALSE)
+          store$select_dataset(id)
+          finish(TRUE)
+          TRUE
+        }, on_error = function(condition) finish(FALSE))
+        if (!isTRUE(started)) finish(FALSE)
+      }
+    }, priority = 200, ignoreInit = TRUE)
 
     open_metadata_context <- function(record, request = NULL) {
       if (is.null(record)) return(invisible(FALSE))
@@ -700,6 +797,7 @@ lightlogweb_app <- function(
         )
       },
       on_busy = function(key) {
+        example_generation <<- selection_key()
         update_example_load_button(TRUE)
         showNotification(
           paste(
@@ -716,6 +814,11 @@ lightlogweb_app <- function(
       on_loaded = function(record, key, status) {
         update_example_load_button(FALSE)
         removeNotification(example_notification_id)
+        if (!identical(example_generation, selection_key())) {
+          showNotification("Selection changed while loading. Kept the newer selection. Load the example again to open it.",
+            type = "message", duration = 8)
+          return(invisible(NULL))
+        }
         dispatch_safely(
           new_session_event("add", value = record),
           success = function(event) {
@@ -919,6 +1022,7 @@ lightlogweb_app <- function(
         },
         open_append = {
           nav_select("main_nav", selected = "append")
+          nav_select("library_action", selected = "append")
           if (length(store$datasets()) < 2L) {
             showNotification(
               "Load or import at least two datasets before previewing an append.",
@@ -939,6 +1043,7 @@ lightlogweb_app <- function(
           }
         },
         select = {
+          choice_generation <<- choice_generation + 1L
           target <- store$datasets()[[event$dataset_id]]
           if (is.null(target)) {
             restore_manager_selection()
@@ -981,7 +1086,7 @@ lightlogweb_app <- function(
         ),
         duplicate = {
           source <- session_dataset(store$model(), event$dataset_id)
-          dispatch_safely(
+          tryCatch(dispatch_safely(
             new_session_event(
               "add",
               value = duplicate_dataset_record(source, event$value)
@@ -993,7 +1098,13 @@ lightlogweb_app <- function(
                 "` with a new stable ID."
               )
             }
-          )
+          ), llw_error = function(err) showNotification(llw_public_message(err), type = "error"))
+        },
+        restore_reset = {
+          record <- store$selected_dataset()
+          if (identical(record$id, event$dataset_id) && can_restore_reset(record))
+            dispatch_safely(new_session_event("replace", value = restore_reset(record)),
+              "Restored the preparation from before the reset.")
         },
         reset = dispatch_safely(
           new_session_event("reset", dataset_id = event$dataset_id),

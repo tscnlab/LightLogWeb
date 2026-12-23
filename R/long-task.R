@@ -242,7 +242,8 @@ new_long_task <- function(
   task_type,
   runtime,
   revision_lookup = function(dataset_id) NULL,
-  on_result = function(value, spec) invisible(NULL)
+  on_result = function(value, spec) invisible(NULL),
+  operation = NULL
 ) {
   worker_expression <- substitute(worker)
   if (!is.function(worker)) {
@@ -262,7 +263,18 @@ new_long_task <- function(
     )
   }
 
-  status_value <- shiny::reactiveVal(new_task_status(task_type))
+  state_cell <- shiny::reactiveVal(new_task_status(task_type))
+  status_value <- function(value) {
+    if (missing(value)) return(state_cell())
+    state_cell(value)
+    if (is.function(runtime$report_task)) {
+      spec <- if (identical(current_spec$id, value$task_id)) current_spec
+      runtime$report_task(operation %||% switch(task_type,
+        preparation = "Prepare", raw_import = "Import", metrics = "Metrics",
+        glc_read = "GLC import", glc_discovery = "GLC inspection", task_type), value, spec)
+    }
+    invisible(value)
+  }
   result_value <- shiny::reactiveVal(NULL)
   error_value <- shiny::reactiveVal(NULL)
   current_spec <- NULL
@@ -297,7 +309,7 @@ new_long_task <- function(
       ))
     }
 
-    payload <- spec$payload
+    # The task already contains its input. Pass it once over IPC.
     job <- mirai::mirai(
       {
         resolved_worker <- if (nzchar(worker_name)) {
@@ -310,19 +322,27 @@ new_long_task <- function(
           worker
         }
         warnings <- character()
+        # The asynchronous transport converts thrown conditions to generic
+        # errors. Carry only the app's public schema refusal across it.
         value <- withCallingHandlers(
-          resolved_worker(payload, spec),
+          tryCatch(
+            resolved_worker(spec$payload, spec),
+            llw_glc_schema_error = function(cnd) cnd
+          ),
           warning = function(cnd) {
             warnings <<- c(warnings, conditionMessage(cnd))
             invokeRestart("muffleWarning")
           }
         )
-        list(value = value, warnings = unique(warnings))
+        if (inherits(value, "llw_glc_schema_error")) {
+          list(schema_refusal = value$public_message)
+        } else {
+          list(value = value, warnings = unique(warnings))
+        }
       },
       .args = list(
         worker = worker,
         worker_name = worker_name,
-        payload = spec$payload,
         spec = spec
       ),
       .timeout = runtime$profile$task_timeout_ms,
@@ -445,6 +465,12 @@ new_long_task <- function(
     }
 
     result <- extended_task$result()
+    if (!is.null(result$schema_refusal)) {
+      set_error_status(new_llw_error(
+        result$schema_refusal, type = "validation", subclass = "llw_glc_schema_error"
+      ))
+      return()
+    }
     if (!inherits(result, "llw_task_result")) {
       result <- new_task_result(result$value, result$warnings)
     }

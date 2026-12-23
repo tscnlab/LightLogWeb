@@ -753,8 +753,11 @@ metadata_search_text <- function(field, value) {
 
 metadata_index_buffers <- function() {
   state <- new.env(parent = emptyenv())
-  state$entry_rows <- list()
-  state$node_rows <- list()
+  # Large GLC inventories have many rows per variable. Appending to a list
+  # stored in an environment copies the accumulated rows at every insertion.
+  # Keep the temporary rows by their zero-padded IDs until the index is built.
+  state$entry_rows <- new.env(parent = emptyenv())
+  state$node_rows <- new.env(parent = emptyenv())
   state$entry_count <- 0L
   state$node_count <- 0L
 
@@ -773,7 +776,7 @@ metadata_index_buffers <- function() {
   ) {
     state$node_count <- state$node_count + 1L
     node_id <- paste0("metadata_node_", sprintf("%08d", state$node_count))
-    state$node_rows[[state$node_count]] <- list(
+    state$node_rows[[node_id]] <- list(
       node_id = node_id,
       parent_node_id = parent_node_id,
       namespace_id = namespace_id,
@@ -809,11 +812,9 @@ metadata_index_buffers <- function() {
     value_type
   ) {
     state$entry_count <- state$entry_count + 1L
-    state$entry_rows[[state$entry_count]] <- list(
-      entry_id = paste0(
-        "metadata_entry_",
-        sprintf("%09d", state$entry_count)
-      ),
+    entry_id <- paste0("metadata_entry_", sprintf("%09d", state$entry_count))
+    state$entry_rows[[entry_id]] <- list(
+      entry_id = entry_id,
       node_id = node_id,
       parent_node_id = parent_node_id,
       namespace_id = namespace_id,
@@ -1342,12 +1343,14 @@ new_metadata_index <- function(bundle) {
     "record_identity"
   )
   entries <- metadata_rows_to_data_frame(
-    buffers$entry_rows,
+    unname(as.list(buffers$entry_rows, sorted = TRUE)),
     entry_columns
   )
   entries <- metadata_index_add_sort_ranks(entries)
   groups <- metadata_index_groups(entries)
-  nodes <- metadata_rows_to_data_frame(buffers$node_rows, node_columns)
+  nodes <- metadata_rows_to_data_frame(
+    unname(as.list(buffers$node_rows, sorted = TRUE)), node_columns
+  )
   nodes$direct_value_count <- metadata_index_node_counts(
     entries$node_id,
     nodes$node_id
@@ -2807,13 +2810,16 @@ metadata_variable_choice_labels <- function(
   resolved = NULL
 ) {
   assert_character_vector(variables, "variables")
+  lineage <- preparation_variable_lineage(record$recipe)
   values <- vapply(
     variables,
     function(variable) {
       metadata <- resolved[[variable]] %||%
         metadata_resolve_variable(record, variable)
       label <- metadata$display_label %||% metadata$label
-      if (!identical(label, variable))
+      if (length(lineage[[variable]]$history))
+        label <- measurement_labels(record, variable, list(list(label = label)))[[1L]]
+      else if (!identical(label, variable))
         label <- paste0(label, " [", variable, "]")
       paste0(label, " \u00b7 ", metadata$unit)
     },
@@ -3066,6 +3072,14 @@ new_scoped_glc_source_metadata_snapshot <- function(
   }
   source_namespace <- snapshot$bundle$sources[[1L]]
   records <- source_namespace$records
+  # Keep the original variable-level format, zone and pairing declarations
+  # for the Metadata explorer. The public plan has a separate output schema.
+  if (identical(snapshot$source$schema_version, "4.0.0")) {
+    variables <- metadata_scope_rows_by_id(
+      records$variable_inventory, "file_group_id",
+      selected_metadata$selected_ids$file_group_ids
+    )
+  }
   core <- records$core_metadata %||% list()
   scoped_core <- metadata_scope_glc_core(
     core,

@@ -394,7 +394,7 @@ dashboard_appended_source_metadata_ui <- function(
   )
 }
 
-datasetDashboardUI <- function(id) {
+datasetDashboardUI <- function(id, start = "explore") {
   ns <- NS(id)
   defaults <- dashboard_view_defaults()
   limits <- dashboard_plot_limits()
@@ -402,18 +402,16 @@ datasetDashboardUI <- function(id) {
   tagList(
     tags$header(
       class = "llw-view-header",
-      tags$p(class = "llw-eyebrow", "Selected session dataset"),
       uiOutput(ns("dataset_name")),
-      tags$p(
-        class = "llw-view-lede",
-        paste(
-          "Inspect source or pre-processed measurements without changing the",
-          "stored dataset. Every preview reduction and scale is labelled."
-        )
+      tags$details(class = "llw-preview-guide",
+        tags$summary(class = "llw-preview-help", "About the preview"),
+        tags$p("Explore source or pre-processed measurements without changing the stored dataset.",
+          "The plot identifies its scale and any reduction used for display.")
       )
     ),
     uiOutput(ns("dashboard_error")),
     uiOutput(ns("dashboard_switch_status")),
+    uiOutput(ns("channel_scope")),
     layout_column_wrap(
       fill = FALSE,
       width = "15rem",
@@ -421,7 +419,7 @@ datasetDashboardUI <- function(id) {
       class = "llw-dashboard-value-grid",
       htmltools::tagAppendAttributes(
         dashboard_value_box(
-          "Focus metric",
+          "Measurement",
           selectizeInput(
             ns("focus_variable"),
             label = NULL,
@@ -476,7 +474,7 @@ datasetDashboardUI <- function(id) {
     htmltools::tagAppendAttributes(
       navset_card_pill(
         id = ns("dashboard_tabs"),
-        selected = "explore",
+        selected = start,
         nav_panel(
           title = "Explore",
           value = "explore",
@@ -819,7 +817,17 @@ datasetDashboardUI <- function(id) {
         nav_panel(
           title = "Quality & coverage",
           value = "quality",
-          uiOutput(ns("daily_policy")),
+          tags$div(class = "cov-panel", `data-prefix` = ns(""),
+            uiOutput(ns("coverage_finder")),
+            uiOutput(ns("daily_policy")),
+            tags$details(class = "cov-evidence",
+              tags$summary("How to read these counts"),
+              uiOutput(ns("coverage_counts")),
+              tags$p("Days use the actual hours between local midnights. The percentage counts usable timestamps once, including measured zeros. Expected slots include gaps and both day edges. Timing jitter alone adds no missing slots."),
+              tags$p("The focus menu ranks missing rows. Participants are ranked by internal gap slots, missing values, irregular intervals and duplicate rows, then by edge time. Intervals within each date show larger internal problems first. Counts can overlap."),
+              tags$p("Short interruptions are marked with a minimum visible width. Use the times and counts for precision. A gap does not establish non-wear or sleep."))),
+          tags$details(class = "cov-evidence cov-tables",
+          tags$summary("All checks, variable inventory, related metadata and daily table"),
           layout_column_wrap(
             fill = FALSE,
             width = "15rem",
@@ -937,7 +945,7 @@ datasetDashboardUI <- function(id) {
               tabindex = "0",
               DT::dataTableOutput(ns("coverage_table"), fill = FALSE)
             )
-          )
+          ))
         ),
         nav_panel(
           title = "Pre-processed data",
@@ -1190,7 +1198,9 @@ datasetDashboardUI <- function(id) {
               )
             )
           )
-        )
+        ),
+        bslib::nav_spacer(),
+        bslib::nav_item(uiOutput(ns("sharing"), inline = TRUE))
       ),
       class = "llw-dashboard-tabs"
     ),
@@ -1541,6 +1551,7 @@ new_dashboard_snapshot_cache <- function(
     "primary_label",
     "primary_unit",
     "variable_metadata_provenance",
+    "metadata_context",
     "focus_variable_choices",
     "variable_inventory",
     "recipe",
@@ -1567,7 +1578,15 @@ new_dashboard_snapshot_cache <- function(
     }
     invisible(NULL)
   }
-  get_value <- function(record) {
+  get_value <- function(record, active = NULL, signature = NULL) {
+    # The current screen already owns its snapshot even when it cannot
+    # fit in the switch cache. Only re-resolve metadata on this path.
+    if (!is.null(signature) && inherits(active, "llw_dashboard_snapshot") &&
+        dataset_record_same_data(active$record, record)) {
+      hit_count <<- hit_count + 1L
+      return(list(value = dashboard_refresh_snapshot(active, record),
+        signature = signature, cache_hit = TRUE))
+    }
     for (key in keys()) {
       value <- get(key, envir = values, inherits = FALSE)
       if (
@@ -1652,7 +1671,10 @@ datasetDashboardServer <- function(
   snapshot_cache_max_entries = 2L,
   snapshot_builder = dashboard_dataset_snapshot,
   record_bytes = function(record) as.numeric(utils::object.size(record)),
-  on_daily_coverage = NULL
+  on_daily_coverage = NULL,
+  on_interval = NULL,
+  preparation_budget = 1024^3,
+  measurements = NULL
 ) {
   reactive_inputs <- list(
     dataset = dataset,
@@ -1678,34 +1700,6 @@ datasetDashboardServer <- function(
   }
 
   moduleServer(id, function(input, output, session) {
-    policy_key <- reactive({
-      r <- req(dataset())
-      paste(r$id, r$revision, sep = "_")
-    })
-    output$daily_policy <- renderUI({
-      r <- dataset()
-      if (is.null(r) || is.null(on_daily_coverage)) return(NULL)
-      minimum <- summary_coverage_minimum(r)
-      card(fill = FALSE, class = "llw-dashboard-auto-height-card",
-        card_header(tags$h2(class = "h5 mb-0", "Daily coverage for analysis")),
-        card_body(tags$p(class = "llw-secondary", paste0("Summary and Metrics require at least ",
-          minimum, "% recorded for the selected measurement. Some metrics need a complete day.")),
-          tags$div(class = "d-flex flex-wrap gap-2 align-items-end",
-            numericInput(session$ns(paste0("minimum_", policy_key())), "Minimum recorded coverage (%)",
-              value = minimum, min = 0, max = 100, step = "any", width = "16rem"),
-            actionButton(session$ns(paste0("apply_minimum_", policy_key())), "Apply coverage rule",
-              class = "btn-primary mb-3"))))
-    })
-    observeEvent(input[[paste0("apply_minimum_", policy_key())]], {
-      req(on_daily_coverage)
-      r <- req(dataset())
-      value <- input[[paste0("minimum_", policy_key())]]
-      tryCatch({
-        on_daily_coverage(value, r$id, r$revision)
-        showNotification("Daily coverage rule applied.", type = "message")
-      }, error = function(e) showNotification(if (inherits(e, "llw_error")) llw_public_message(e) else
-        "Enter a coverage percentage between 0 and 100.", type = "error"))
-    }, ignoreInit = TRUE)
     limits <- dashboard_plot_limits()
     table_contract <- dashboard_table_contract()
     event_value <- reactiveVal(NULL)
@@ -1768,7 +1762,7 @@ datasetDashboardServer <- function(
 
     prepare_dashboard_record <- function(record) {
       tryCatch(
-        snapshot_cache$get(record),
+        snapshot_cache$get(record, isolate(active_snapshot_result()), isolate(active_snapshot_signature())),
         llw_error = identity,
         error = function(cnd) normalize_task_error(cnd, "preparation")
       )
@@ -1817,18 +1811,28 @@ datasetDashboardServer <- function(
         ))
         return()
       }
+      # Changing only Group's plot default has no effect on Dashboard. The
+      # active snapshot can be larger than the switch cache. Preserve its
+      # measurement signature while giving consumers the current record.
+      if (inherits(active, "llw_dashboard_snapshot") &&
+          (dashboard_plot_only_change(active$record, record) ||
+           coverage_only_change(active$record, record))) {
+        active$record <- record
+        active_snapshot_result(active)
+        return()
+      }
       prepared <- prepare_dashboard_record(record)
       if (inherits(prepared, "error")) {
-        if (is.null(isolate(active_snapshot_result()))) {
-          activate_dashboard_result(prepared)
-        }
+        # A committed change differs from a rejected switch. Never retain
+        # the previous Dashboard under the new record's identity.
+        activate_dashboard_result(prepared)
         dashboard_switch_state(list(
           active = FALSE,
           state = "error",
           target = record$display_name,
           message = paste(
             llw_public_message(prepared),
-            "The previous dashboard is unchanged. Choose the dataset again to retry."
+            "The current Dashboard is unavailable. Switch datasets to retry."
           )
         ))
         return()
@@ -1886,9 +1890,7 @@ datasetDashboardServer <- function(
         state = "running",
         target = target,
         message = paste0(
-          "Preparing `",
-          target,
-          "` while the current dashboard remains visible."
+          "Opening ", target, ". Checking the prepared recording."
         )
       ))
       session$onFlushed(
@@ -1948,16 +1950,65 @@ datasetDashboardServer <- function(
       invisible(TRUE)
     }
 
+    dashboard_key <- reactiveVal(NULL)
+    remember_measurement <- function(value, key, toggle = FALSE, picked = FALSE) {
+      if (is.null(measurements)) return()
+      id <- value$record$id
+      old <- isolate(measurements$dashboard[[id]])
+      share <- isTRUE(old$share)
+      if (toggle) share <- !share
+      lost <- old$lost
+      if (!is.null(old$key) && !old$key %in% value$focus_variables) lost <- old$key
+      if (identical(lost, key) || (picked && !identical(key, old$key))) lost <- NULL
+      meta <- dashboard_variable_metadata(value$record, key)
+      measurements$dashboard[[id]] <- list(key = key, share = share, lost = lost,
+        conflict = isTRUE(meta$conflict), unit = metadata_display_unit(meta$unit))
+      dashboard_key(key)
+    }
+    observeEvent(input$share_measurement, {
+      req(!is.null(measurements), identical(active_panel(), "dashboard"))
+      remember_measurement(snapshot(), req(dashboard_key()), toggle = TRUE)
+      coverage_focus(session, session$ns("share_measurement"))
+    })
+    output$sharing <- renderUI({
+      req(!is.null(measurements))
+      board <- req(measurements$dashboard[[snapshot()$record$id]])
+      paused <- board$share && (board$conflict || board$unit %in% c("", "unit not specified"))
+      action <- if (board$share) "Stop sharing" else "Share measurement"
+      status <- if (paused) paste0("Sharing ", board$key, " is paused. Check its unit in Metadata.") else
+        if (board$share) paste("Sharing", board$key, "with compatible views. Pinned choices and individual card inputs stay independent.")
+        else "Off for this dataset. Visualize, Summary and Metrics keep their own measurements."
+      hint <- if (board$share) paste(action, status, sep = ". ") else
+        paste("Share", board$key, "with compatible views in Visualize, Summary and Metrics. Pinned choices stay independent.")
+      tags$span(class = "llw-share-measure",
+        actionButton(session$ns("share_measurement"),
+          tags$span(if (board$share && !paused) paste("Sharing", board$key) else action),
+          icon = icon("link"), class = if (board$share) "btn-primary btn-sm" else "btn-outline-secondary btn-sm",
+          title = hint, `aria-label` = hint, `aria-pressed` = if (board$share) "true" else "false"),
+        tags$span(role = "status", class = if (!paused && is.null(board$lost)) "visually-hidden",
+          if (!is.null(board$lost)) paste0(board$lost, " is unavailable. Showing ", board$key, ". "),
+          if (paused || is.null(board$lost)) status))
+    })
     input_snapshot_signature <- NULL
     input_snapshot_recipe <- NULL
+    input_snapshot_choices <- NULL
     observe({
       value <- snapshot()
       signature <- active_snapshot_signature()
+      # Applying just a minimum leaves the two menus unchanged. Rebinding
+      # them would send transient focus selections back to the server.
+      if (identical(signature, input_snapshot_signature) &&
+          identical(input_snapshot_choices, value$focus_variable_choices)) return()
       current_focus <- isolate(input$focus_variable)
+      if (!is.null(measurements)) {
+        board <- isolate(measurements$dashboard[[value$record$id]])
+        current_focus <- if (isTRUE(board$lost %in% value$focus_variables)) board$lost else board$key
+      }
       if (
         !is.null(input_snapshot_recipe) &&
           identical(input_snapshot_recipe$id, value$record$id) &&
-          !identical(input_snapshot_recipe$recipe, value$record$recipe)
+          !identical(input_snapshot_recipe$recipe, value$record$recipe) &&
+          !annotation_only_change(input_snapshot_recipe$recipe, value$record$recipe)
       )
         current_focus <- preparation_follow_focus(
           current_focus,
@@ -1973,10 +2024,11 @@ datasetDashboardServer <- function(
       } else {
         value$primary_variable
       }
+      remember_measurement(value, selected_focus)
       updateSelectizeInput(
         session,
         "focus_variable",
-        choices = value$focus_variable_choices,
+        choices = coverage_choices(value),
         selected = selected_focus,
         server = TRUE
       )
@@ -1997,6 +2049,7 @@ datasetDashboardServer <- function(
         server = TRUE
       )
       input_snapshot_signature <<- signature
+      input_snapshot_choices <<- value$focus_variable_choices
       input_snapshot_recipe <<- list(
         id = value$record$id,
         recipe = value$record$recipe
@@ -2018,9 +2071,15 @@ datasetDashboardServer <- function(
       ignoreInit = FALSE
     )
 
+    observeEvent(input$focus_variable, {
+      req(!is.null(measurements), identical(active_panel(), "dashboard"))
+      value <- snapshot()
+      if (isTRUE(input$focus_variable %in% value$focus_variables))
+        remember_measurement(value, input$focus_variable, picked = TRUE)
+    })
     selected_focus_variable <- reactive({
       value <- data_snapshot()
-      requested <- input$focus_variable
+      requested <- if (is.null(measurements)) input$focus_variable else dashboard_key()
       if (
         is.character(requested) &&
           length(requested) == 1L &&
@@ -2071,6 +2130,17 @@ datasetDashboardServer <- function(
     }
 
     preprocessed_data_view <- reactive(focus_view_for("preprocessed"))
+    # A date alone cannot supply an elapsed timeline. Hide and invalidate
+    # coverage controls until this exact revision has a usable snapshot.
+    coverage_record <- reactive({
+      r <- dataset()
+      shown <- snapshot_result()
+      if (inherits(shown, "llw_dashboard_snapshot") &&
+          identical(shown$record$id, r$id) &&
+          identical(shown$record$revision, r$revision)) r
+    })
+    open_review <- coverage_controller(input, output, session, coverage_record, preprocessed_data_view, snapshot,
+      on_daily_coverage, on_interval)
 
     explore_data_view <- reactive({
       stage <- input$data_stage %||% "preprocessed"
@@ -2203,12 +2273,14 @@ datasetDashboardServer <- function(
         entity_namespace_id,
         "Published source metadata"
       )
+      factual <- metadata_context_target(record, value$metadata_context, selected_participants())
       variable <- preprocessed_focus_view()$metadata_target
       list(
         dataset = dataset,
-        study = study,
+        study = study %||% factual$study,
         variable = variable,
-        participants = entity_items(refs$participants, "participant"),
+        participants = if (nrow(refs$participants)) entity_items(refs$participants, "participant")
+          else factual$participants,
         devices = entity_items(refs$devices, "device")
       )
     })
@@ -2230,7 +2302,7 @@ datasetDashboardServer <- function(
           tags$p(
             class = "llw-secondary small mb-0",
             paste0(
-              "Label and unit provenance: ",
+              metadata_context_label(snapshot()$metadata_context), ". Label and unit \u00b7 ",
               focus$metadata_provenance,
               ". Source metadata stay immutable; settings do not alter it."
             )
@@ -2407,11 +2479,21 @@ datasetDashboardServer <- function(
       )
     })
 
+    axis_snapshot <- NULL
     observeEvent(
       snapshot_signature(),
       {
         value <- snapshot()
         focus <- isolate(selected_focus_variable())
+        # A label edit or an exclusion on that label leaves the measurement
+        # and its units intact. Keep the chosen scale for the return visit.
+        current <- value$record[c("id", "raw_checksum", "recipe")]
+        keep_axis <- !is.null(axis_snapshot) &&
+          identical(axis_snapshot$id, current$id) &&
+          identical(axis_snapshot$raw_checksum, current$raw_checksum) &&
+          !identical(axis_snapshot$recipe, current$recipe) &&
+          annotation_only_change(axis_snapshot$recipe, current$recipe)
+        axis_snapshot <<- current
         recommended_participants_per_page <- dashboard_view_defaults(
           limits
         )$participants_per_page
@@ -2460,25 +2542,15 @@ datasetDashboardServer <- function(
           "days_per_page",
           selected = as.character(recommendation$days_per_page)
         )
-        plot_scale_preference(recommendation$plot_scale)
-        symlog_threshold_preference(recommendation$symlog_threshold)
-        updateSelectInput(
-          session,
-          "plot_scale",
-          selected = recommendation$plot_scale
-        )
-        updateSelectInput(
-          session,
-          "symlog_threshold",
-          selected = as.character(recommendation$symlog_threshold)
-        )
-        updateRadioButtons(
-          session,
-          "y_axis_scope",
-          selected = "shared"
-        )
-        updateTextInput(session, "y_axis_min", value = "")
-        updateTextInput(session, "y_axis_max", value = "")
+        if (!keep_axis) {
+          plot_scale_preference(recommendation$plot_scale)
+          symlog_threshold_preference(recommendation$symlog_threshold)
+          updateSelectInput(session, "plot_scale", selected = recommendation$plot_scale)
+          updateSelectInput(session, "symlog_threshold", selected = as.character(recommendation$symlog_threshold))
+          updateRadioButtons(session, "y_axis_scope", selected = "shared")
+          updateTextInput(session, "y_axis_min", value = "")
+          updateTextInput(session, "y_axis_max", value = "")
+        }
         page_state(c(participant = 1L, time = 1L))
         scope_revision(scope_revision() + 1L)
       },
@@ -3351,6 +3423,7 @@ datasetDashboardServer <- function(
 
     output$dashboard_error <- renderUI({
       value <- snapshot_result()
+      if (is.null(value)) return(tags$p("Choose an example in Session datasets or open Import."))
       if (!inherits(value, "error")) return(NULL)
       llw_status_callout(
         "error",
@@ -3384,27 +3457,8 @@ datasetDashboardServer <- function(
       NULL
     })
 
-    observe({
-      state <- dashboard_switch_state()
-      notification_id <- session$ns("dashboard_ready_notice")
-      if (
-        !is.list(state) ||
-          isTRUE(state$active) ||
-          !identical(state$state, "complete")
-      ) {
-        removeNotification(notification_id)
-        return()
-      }
-      showNotification(
-        paste0("Dashboard ready: ", state$target),
-        id = notification_id,
-        type = "message",
-        duration = 3,
-        closeButton = FALSE
-      )
-    }) |>
-      bindEvent(dashboard_switch_state(), ignoreInit = TRUE)
-
+    # The session indicator announces the matching view after the browser
+    # settles. A success toast here could outlive a removed recording.
     output$dataset_name <- renderUI({
       value <- snapshot()
       tags$h1(value$record$display_name)
@@ -3435,6 +3489,14 @@ datasetDashboardServer <- function(
       big.mark = ",",
       scientific = FALSE
     ))
+    output$channel_scope <- renderUI({
+      record <- snapshot()$record
+      if (!length(record$provenance$append_merge$source_records)) return(NULL)
+      focus <- preprocessed_focus_view()
+      tags$div(class = "small mb-2", role = "status",
+        tags$strong(paste(focus$focus_variable, "\u00b7 All prepared participants.")),
+        dashboard_channel_text(focus$coverage, summary_coverage_minimum(record)))
+    })
     output$summary_participants <- renderUI({
       count <- length(snapshot()$participants)
       dashboard_value_box(
@@ -3476,7 +3538,17 @@ datasetDashboardServer <- function(
         )
       )
     })
+    # The browser echoes the initial focus and basis after the card appears.
+    # Replacing an unchanged card closes its popover during the first click.
+    missingness_selection <- reactiveVal(NULL)
+    observe({
+      signature <- active_snapshot_signature()
+      missingness_selection(if (!is.null(signature)) list(
+        signature = signature, focus = selected_focus_variable(), scope = missingness_scope()
+      ))
+    })
     output$summary_missingness <- renderUI({
+      req(missingness_selection())
       value <- preprocessed_focus_view()
       scope <- missingness_scope()
       missingness <- value$missingness[
@@ -3519,7 +3591,11 @@ datasetDashboardServer <- function(
       }
       dashboard_value_box(
         paste0("Missing ", value$focus_variable),
-        display,
+        tagList(display, tags$span(class = "cov-basis",
+          switch(scope, recorded = "Recorded timestamps", regular = "Recording span", full_days = "Full local days"),
+          if (is.finite(missingness$expected_count[[1L]]))
+            paste0(" \u00b7 ", session_number(missingness$expected_count[[1L]]),
+              if (scope == "recorded") " times" else " slots"))),
         "question-circle",
         paste0(
           missingness$label[[1L]],
@@ -3566,11 +3642,24 @@ datasetDashboardServer <- function(
           class = "llw-dashboard-missingness-scope"
         )
       )
-    })
+    }) |>
+      bindEvent(missingness_selection(), ignoreNULL = FALSE)
 
     output$explore_context <- renderUI({
       value <- explore_focus_view()
       chosen <- selection()
+      page_note <- NULL
+      if (length(snapshot()$record$provenance$append_merge$source_records)) {
+        d <- value$coverage
+        page <- d[dashboard_rows_in_windows(d$Id, d$Date, chosen$participant_windows), , drop = FALSE]
+        if (nrow(page) && any(page$Status == channel_absence)) {
+          ids <- unique(page$Id[page$Status == channel_absence])
+          page_note <- if (all(page$Status == channel_absence))
+            " No channel on this page. Choose another participant or measurement."
+          else paste0(" No channel on this page for ", paste(utils::head(ids, 3L), collapse = ", "),
+            if (length(ids) > 3L) paste0(" and ", length(ids) - 3L, " more"), ".")
+        }
+      }
       resolved <- if (identical(chosen$mode, "detailed")) {
         "Detailed timeline"
       } else {
@@ -3623,20 +3712,29 @@ datasetDashboardServer <- function(
                 "table-list"
               }
             ),
-            resolved_label
+            paste0(resolved_label, ".")
           ),
           resolved_detail,
           placement = "bottom"
         ),
-        ".",
+        page_note,
         if (identical(value$data_stage, "source")) {
           dashboard_source_focus_note(snapshot(), selected_focus_variable())
         }
       )
     })
 
+    # Mount the selectors when the display changes between coverage and
+    # timeline. Rebuilding them on every click can send stale selections
+    # back from the browser while a previous plot is still being drawn.
+    timeline_controls <- reactiveVal(FALSE)
+    observe({
+      req(identical(active_panel(), "dashboard"),
+        identical(input$dashboard_tabs %||% "explore", "explore"))
+      timeline_controls(identical(selection()$mode, "detailed"))
+    })
     output$scale_control <- renderUI({
-      if (!identical(selection()$mode, "detailed")) return(NULL)
+      if (!timeline_controls()) return(NULL)
       selectInput(
         session$ns("plot_scale"),
         "Scale",
@@ -3645,15 +3743,14 @@ datasetDashboardServer <- function(
           "Linear" = "linear",
           "Logarithmic" = "log"
         ),
-        selected = plot_scale_preference() %||%
-          view_recommendation()$plot_scale,
+        selected = isolate(plot_scale_preference() %||% view_recommendation()$plot_scale),
         selectize = FALSE
       )
     })
 
     output$symlog_threshold_control <- renderUI({
       if (
-        !identical(selection()$mode, "detailed") ||
+        !timeline_controls() ||
           !identical(plot_scale(), "symlog")
       ) {
         return(NULL)
@@ -3669,8 +3766,7 @@ datasetDashboardServer <- function(
           "\u00b10.001" = "0.001"
         ),
         selected = as.character(
-          symlog_threshold_preference() %||%
-            view_recommendation()$symlog_threshold
+          isolate(symlog_threshold_preference() %||% view_recommendation()$symlog_threshold)
         ),
         selectize = FALSE
       )
@@ -3728,7 +3824,7 @@ datasetDashboardServer <- function(
     })
 
     output$y_range_control <- renderUI({
-      if (!identical(selection()$mode, "detailed")) return(NULL)
+      if (!timeline_controls()) return(NULL)
       bslib::popover(
         trigger = tags$button(
           type = "button",
@@ -4145,6 +4241,8 @@ datasetDashboardServer <- function(
       } else {
         rep(NA_real_, row_count)
       }
+      mapped <- channel_mask(value$record, data, focus)
+      if (!is.null(mapped)) focus_values <- focus_values[mapped]
       focus_missing <- sum(is.na(focus_values))
       focus_nonfinite <- sum(
         !is.na(focus_values) &
@@ -4236,7 +4334,8 @@ datasetDashboardServer <- function(
             count_label(focus_missing),
             " missing; ",
             count_label(focus_nonfinite),
-            " non-finite."
+            " non-finite.",
+            if (!is.null(mapped)) paste0(" ", count_label(sum(!mapped)), " rows without this channel.")
           ),
           paste(
             "Missing values can be an intentional result of masking. Exact",
@@ -4296,8 +4395,8 @@ datasetDashboardServer <- function(
         coverage_total("Explicit missing focus epochs"),
         "minus-circle",
         paste(
-          "Regular timestamps that exist but have a missing value for the",
-          "selected pre-processed focus metric. Zero is a positive result."
+          "Timestamps without a usable value, including any implicit rows.",
+          "At tied times a usable reading takes precedence."
         )
       )
     })
@@ -4757,7 +4856,8 @@ datasetDashboardServer <- function(
       columns <- intersect(columns, names(data))
       dashboard_metadata_display_table(
         data[, columns, drop = FALSE],
-        value$record
+        value$record,
+        prepared = FALSE
       )
     })
 
@@ -4787,7 +4887,7 @@ datasetDashboardServer <- function(
       dashboard_datatable(
         preprocessed_table_data(),
         paste0(
-          "Active pre-processed data; timestamps displayed in ",
+          "Active pre-processed data with Datetime displayed in ",
           snapshot()$display_timezone
         ),
         column_visibility = FALSE,
@@ -4804,7 +4904,7 @@ datasetDashboardServer <- function(
       dashboard_datatable(
         source_table_data(),
         paste0(
-          "Immutable source data; timestamps displayed in ",
+          "Immutable source data with Datetime displayed in ",
           snapshot()$display_timezone
         ),
         column_visibility = FALSE,
@@ -4817,7 +4917,23 @@ datasetDashboardServer <- function(
     list(
       event = reactive(event_value()),
       focus_variable = selected_focus_variable,
-      open_daily_policy = function() bslib::nav_select("dashboard_tabs", "quality", session = session),
+      session_info = reactive({
+        value <- snapshot_result()
+        if (!inherits(value, "llw_dashboard_snapshot")) return(NULL)
+        focus <- selected_focus_variable()
+        coverage <- if (identical(focus, value$primary_variable)) value$coverage else
+          preprocessed_data_view()$coverage
+        session_record_info(value, focus, coverage, preparation_budget)
+      }),
+      open_review = open_review,
+      review_settings = reactive(list(scale = plot_scale(), symlog_threshold = symlog_threshold(),
+        y_limits = y_axis_limits(), y_scope = y_axis_scope(), variable = selected_focus_variable())),
+      open_daily_policy = function(editor = FALSE) {
+        bslib::nav_select("dashboard_tabs", "quality", session = session)
+        r <- dataset()
+        if (!is.null(r)) coverage_focus(session, session$ns(
+          if (editor) paste0("minimum_", coverage_record_key(r)) else "person"), TRUE)
+      },
       plot_settings = reactive(list(
         scale = plot_scale(),
         symlog_threshold = symlog_threshold(),

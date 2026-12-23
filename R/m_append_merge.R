@@ -174,6 +174,7 @@ append_ui_record_contract <- function(record) {
     source_timezone = record$source_manifest$source_timezone,
     choices = choices,
     datetime_zones = datetime_zones,
+    types = vapply(data[choices$optional], append_column_family, character(1)),
     variable_metadata = variable_metadata
   )
 }
@@ -465,12 +466,7 @@ append_measurement_strategy_ui <- function(ns, selected, candidates) {
   )
 }
 
-append_time_selection <- function(
-  input,
-  records,
-  source_ids,
-  contracts = NULL
-) {
+append_source_zones <- function(input, records, source_ids, contracts = NULL) {
   zones <- vapply(
     source_ids,
     function(dataset_id) {
@@ -487,8 +483,22 @@ append_time_selection <- function(
     !is.na(shared) &&
     nzchar(shared) &&
     shared %in% OlsonNames()
+  list(
+    zones = zones,
+    shared_available = shared_available,
+    shared_timezone = if (shared_available) shared[[1L]] else NA_character_
+  )
+}
+
+append_time_selection <- function(
+  input,
+  records,
+  source_ids,
+  contracts = NULL
+) {
+  source <- append_source_zones(input, records, source_ids, contracts)
   alignment <- input$time_alignment %||% "preserve_clock"
-  if (identical(alignment, "keep_source") && !shared_available) {
+  if (identical(alignment, "keep_source") && !source$shared_available) {
     abort_llw(
       paste(
         "Keeping source times unchanged requires every mapped datetime to use",
@@ -498,20 +508,14 @@ append_time_selection <- function(
     )
   }
   output_timezone <- if (identical(alignment, "keep_source")) {
-    shared[[1L]]
+    source$shared_timezone
   } else {
     trimws(input$output_timezone %||% "UTC")
   }
   if (!output_timezone %in% OlsonNames()) {
     abort_llw("Choose a valid output time zone.", type = "validation")
   }
-  list(
-    alignment = alignment,
-    output_timezone = output_timezone,
-    zones = zones,
-    shared_available = shared_available,
-    shared_timezone = if (shared_available) shared[[1L]] else NA_character_
-  )
+  c(list(alignment = alignment, output_timezone = output_timezone), source)
 }
 
 append_time_plan_from_inputs <- function(
@@ -551,37 +555,16 @@ append_time_controls_ui <- function(
   source_ids,
   contracts = NULL
 ) {
-  selection <- tryCatch(
-    append_time_selection(input, records, source_ids, contracts),
-    error = identity
-  )
-  if (inherits(selection, "error")) {
-    zones <- vapply(
-      source_ids,
-      function(dataset_id) {
-        contract <- append_contract_value(records, dataset_id, contracts)
-        choices <- contract$choices
-        datetime <- input[[append_mapping_input_id(
-          dataset_id,
-          "datetime"
-        )]] %||%
-          choices$datetime[[1L]]
-        contract$datetime_zones[[datetime]]
-      },
-      character(1)
-    )
-    shared <- unique(zones)
-    shared_available <- length(shared) == 1L && shared %in% OlsonNames()
-    alignment <- "preserve_clock"
-    output_timezone <- "UTC"
-  } else {
-    shared_available <- selection$shared_available
-    alignment <- selection$alignment
-    output_timezone <- selection$output_timezone
-  }
+  # Keep both inputs mounted while the user moves between policies. Only
+  # a change of sources or mapped datetime should rebuild these controls.
+  source <- append_source_zones(input, records, source_ids, contracts)
+  shared_available <- source$shared_available
+  alignment <- shiny::isolate(input$time_alignment) %||% "preserve_clock"
+  output_timezone <- trimws(shiny::isolate(input$output_timezone) %||% "UTC")
+  if (!output_timezone %in% OlsonNames()) output_timezone <- ""
   if (!shared_available && identical(alignment, "keep_source")) {
     alignment <- "preserve_clock"
-    output_timezone <- "UTC"
+    output_timezone <- ""
   }
   tagList(
     append_radio_group_ui(
@@ -614,54 +597,59 @@ append_time_controls_ui <- function(
       selected = alignment,
       disabled_values = if (shared_available) character() else "keep_source"
     ),
-    if (identical(alignment, "keep_source")) {
-      llw_status_callout(
-        "complete",
-        paste0(
-          "All mapped main datetimes use `",
-          output_timezone,
-          "`; no time-zone adjustment will be made."
-        ),
-        heading = "Shared source time zone retained",
-        compact = TRUE
+    shiny::conditionalPanel(
+      "input.time_alignment !== 'keep_source'",
+      ns = ns,
+      selectizeInput(
+        ns("output_timezone"),
+        "Output time zone",
+        choices = c("Choose output time zone" = "", stats::setNames(OlsonNames(), OlsonNames())),
+        selected = output_timezone,
+        width = "100%"
       )
-    } else {
-      tagList(
-        selectizeInput(
-          ns("output_timezone"),
-          "Output time zone",
-          choices = stats::setNames(OlsonNames(), OlsonNames()),
-          selected = output_timezone,
-          width = "100%"
-        ),
-        llw_status_callout(
-          if (identical(alignment, "preserve_clock")) "warning" else "complete",
-          if (identical(alignment, "preserve_clock")) {
-            paste(
-              "Clock labels remain fixed; absolute instants may change. The",
-              "preview records this decision and checks DST edge cases."
-            )
-          } else {
-            paste(
-              "Absolute instants remain fixed; clock labels are converted to",
-              "the selected output time zone."
-            )
-          },
-          heading = if (identical(alignment, "preserve_clock")) {
-            "Clock time will be preserved"
-          } else {
-            "Absolute instants will be preserved"
-          },
-          compact = TRUE
-        )
-      )
-    },
+    ),
+    uiOutput(ns("time_explanation")),
     if (!shared_available) {
       tags$p(
         class = "llw-secondary small mb-0",
         "Keeping source time unchanged is unavailable because the selected sources do not share one time zone."
       )
     }
+  )
+}
+
+append_time_explanation <- function(selection) {
+  if (inherits(selection, "error") || !all(selection$zones %in% OlsonNames())) {
+    return(llw_status_callout(
+      "warning", "Check the mapped source clocks and choose an output time zone.",
+      heading = "Resolve time zones before continuing", compact = TRUE
+    ))
+  }
+  if (identical(selection$alignment, "keep_source")) {
+    return(llw_status_callout(
+      "complete",
+      paste0("All mapped main datetimes use `", selection$output_timezone,
+             "`; no time-zone adjustment will be made."),
+      heading = "Shared source time zone retained",
+      compact = TRUE
+    ))
+  }
+  clock <- identical(selection$alignment, "preserve_clock")
+  llw_status_callout(
+    if (clock) "warning" else "complete",
+    if (clock) {
+      paste(
+        "Clock labels remain fixed; absolute instants may change. The",
+        "preview records this decision and checks DST edge cases."
+      )
+    } else {
+      paste(
+        "Absolute instants remain fixed; clock labels are converted to",
+        "the selected output time zone."
+      )
+    },
+    heading = if (clock) "Clock time will be preserved" else "Absolute instants will be preserved",
+    compact = TRUE
   )
 }
 
@@ -804,13 +792,31 @@ append_selected_optional_columns <- function(selected, eligible) {
   intersect(selected, eligible)
 }
 
+# Reserve existing prefixes before proposing any for newly selected sources.
+# Blanks and duplicates entered by the user stay visible for validation.
+append_source_prefixes <- function(input, source_ids) {
+  values <- lapply(source_ids, function(id) input[[append_mapping_input_id(id, "prefix")]])
+  new <- which(lengths(values) == 0L)
+  if (length(new)) {
+    defaults <- paste0("S", seq_along(source_ids))
+    free <- setdiff(defaults, trimws(unlist(values, use.names = FALSE)))
+    for (i in new) {
+      choice <- if (defaults[i] %in% free) defaults[i] else free[1L]
+      values[[i]] <- choice
+      free <- setdiff(free, choice)
+    }
+  }
+  vapply(values, identity, character(1), USE.NAMES = FALSE)
+}
+
 append_identity_card_ui <- function(
   record,
   index,
   input,
   session,
   participant_policy,
-  choices = NULL
+  choices = NULL,
+  prefix = NULL
 ) {
   choices <- choices %||% append_record_column_choices(record)
   if (length(choices$participant) == 0L) {
@@ -853,9 +859,8 @@ append_identity_card_ui <- function(
           textInput(
             session$ns(prefix_id),
             "Source prefix",
-            value = isolate(input[[prefix_id]]) %||% paste0("S", index),
-            width = "100%",
-            updateOn = "blur"
+            value = prefix %||% isolate(input[[prefix_id]]) %||% paste0("S", index),
+            width = "100%"
           ),
           tags$p(
             class = "llw-secondary small mb-0",
@@ -865,6 +870,60 @@ append_identity_card_ui <- function(
       }
     )
   )
+}
+
+append_advanced_mapping_ui <- function(dataset_id, input, session, eligible_optional) {
+  selected_optional_input <- input[[append_mapping_input_id(dataset_id, "optional")]]
+  selected_optional <- append_selected_optional_columns(
+    selected_optional_input,
+    eligible_optional
+  )
+  optional_controls <- lapply(selected_optional, function(column) {
+    target_id <- append_mapping_input_id(dataset_id, "optional_target", column)
+    coercion_id <- append_mapping_input_id(
+      dataset_id,
+      "optional_coercion",
+      column
+    )
+    layout_columns(
+      col_widths = c(7, 5),
+      textInput(
+        session$ns(target_id),
+        paste0("Output name for `", column, "`"),
+        value = isolate(input[[target_id]]) %||% column,
+        width = "100%",
+        updateOn = "blur"
+      ),
+      selectInput(
+        session$ns(coercion_id),
+        paste0("Type handling for `", column, "`"),
+        choices = c(
+          "Keep source type" = "none",
+          "Explicitly convert to text" = "character"
+        ),
+        selected = isolate(input[[coercion_id]]) %||% "none",
+        width = "100%"
+      )
+    )
+  })
+  if (length(optional_controls) > 0L) {
+    accordion(
+      id = session$ns(append_mapping_input_id(
+        dataset_id,
+        "optional_advanced"
+      )),
+      open = FALSE,
+      class = "llw-append-advanced-mapping",
+      accordion_panel(
+        paste0(
+          "Advanced names and type handling (",
+          length(optional_controls),
+          ")"
+        ),
+        optional_controls
+      )
+    )
+  }
 }
 
 append_mapping_card_ui <- function(
@@ -923,38 +982,6 @@ append_mapping_card_ui <- function(
     c(selected_participant, selected_datetime, selected_measurement)
   )
   selected_optional_input <- isolate(input[[optional_id]]) %||% character()
-  selected_optional <- append_selected_optional_columns(
-    selected_optional_input,
-    eligible_optional
-  )
-  optional_controls <- lapply(selected_optional, function(column) {
-    target_id <- append_mapping_input_id(record$id, "optional_target", column)
-    coercion_id <- append_mapping_input_id(
-      record$id,
-      "optional_coercion",
-      column
-    )
-    layout_columns(
-      col_widths = c(7, 5),
-      textInput(
-        session$ns(target_id),
-        paste0("Output name for `", column, "`"),
-        value = isolate(input[[target_id]]) %||% column,
-        width = "100%",
-        updateOn = "blur"
-      ),
-      selectInput(
-        session$ns(coercion_id),
-        paste0("Type handling for `", column, "`"),
-        choices = c(
-          "Keep source type" = "none",
-          "Explicitly convert to text" = "character"
-        ),
-        selected = isolate(input[[coercion_id]]) %||% "none",
-        width = "100%"
-      )
-    )
-  })
   card(
     class = "llw-append-source-card",
     card_header(
@@ -1029,24 +1056,8 @@ append_mapping_card_ui <- function(
         "No additional columns are available after the required mappings."
       )
     },
-    if (length(optional_controls) > 0L) {
-      accordion(
-        id = session$ns(append_mapping_input_id(
-          record$id,
-          "optional_advanced"
-        )),
-        open = FALSE,
-        class = "llw-append-advanced-mapping",
-        accordion_panel(
-          paste0(
-            "Advanced names and type handling (",
-            length(optional_controls),
-            ")"
-          ),
-          optional_controls
-        )
-      )
-    }
+    uiOutput(session$ns(append_mapping_input_id(record$id, "settings")),
+      class = "llw-append-advanced-mapping")
   )
 }
 
@@ -1201,6 +1212,7 @@ append_mapping_step_ui <- function(ns) {
         class = "llw-append-source-grid",
         uiOutput(ns("mapping_controls"))
       ),
+      uiOutput(ns("optional_review")),
       import_wizard_navigation(
         actionButton(
           ns("wizard_back_sources"),
@@ -1254,7 +1266,9 @@ append_time_step_ui <- function(ns) {
               "The same rule also applies to retained POSIXct columns."
             )
           ),
-          tableOutput(ns("time_plan"))
+          tags$div(class = "llw-time-comparison", role = "region", tabindex = "0",
+            `aria-label` = "Time zone adjustments by source",
+            tableOutput(ns("time_plan")))
         )
       ),
       import_wizard_navigation(
@@ -1306,8 +1320,7 @@ append_review_step_ui <- function(ns) {
           ns("display_name"),
           "New dataset name",
           value = "Appended dataset",
-          width = "100%",
-          updateOn = "blur"
+          width = "100%"
         ),
         uiOutput(ns("preview_actions"))
       ),
@@ -1361,7 +1374,8 @@ append_preview_actions_ui <- function(
   preview_exists,
   current,
   can_apply,
-  busy_action = NULL
+  busy_action = NULL,
+  valid = TRUE
 ) {
   busy <- identical(busy_action, "preview") ||
     identical(busy_action, "create")
@@ -1386,14 +1400,14 @@ append_preview_actions_ui <- function(
       "btn-outline-primary"
     }
   )
-  if (busy) {
+  if (busy || !valid) {
     preview_button <- htmltools::tagAppendAttributes(
       preview_button,
       disabled = "disabled",
       `aria-disabled` = "true"
     )
   }
-  apply_ready <- isTRUE(current) && isTRUE(can_apply) && !busy
+  apply_ready <- isTRUE(current) && isTRUE(can_apply) && !busy && valid
   apply_button <- actionButton(
     ns("apply"),
     if (identical(busy_action, "create")) {
@@ -1566,6 +1580,7 @@ append_merge_ui <- function(id) {
         " Immutable sources"
       )
     ),
+    wizard_controls(),
     uiOutput(ns("wizard_stepper")),
     navset_hidden(
       id = ns("wizard_steps"),
@@ -1583,7 +1598,10 @@ append_input_value <- function(input, id, default = NULL) {
   if (is.null(value) || length(value) == 0L) default else value
 }
 
-append_spec_from_inputs <- function(input, records, contracts = NULL) {
+append_spec_from_inputs <- function(
+  input, records, contracts = NULL, review_only = FALSE,
+  confirmation_id = function(review) review$id
+) {
   source_ids <- input$source_ids %||% character()
   if (length(source_ids) < 2L) {
     abort_llw(
@@ -1639,6 +1657,9 @@ append_spec_from_inputs <- function(input, records, contracts = NULL) {
     ]
   } else {
     trimws(input$output_unit %||% "")
+  }
+  if (identical(participant_policy, "prefix_source")) {
+    prefixes <- append_source_prefixes(input, source_ids)
   }
   mappings <- lapply(seq_along(source_ids), function(index) {
     dataset_id <- source_ids[[index]]
@@ -1730,11 +1751,7 @@ append_spec_from_inputs <- function(input, records, contracts = NULL) {
       measurement_column = measurement,
       measurement_target = measurement_target,
       participant_prefix = if (identical(participant_policy, "prefix_source")) {
-        trimws(append_input_value(
-          input,
-          append_mapping_input_id(dataset_id, "prefix"),
-          paste0("S", index)
-        ))
+        trimws(prefixes[[index]])
       } else {
         NULL
       },
@@ -1743,6 +1760,14 @@ append_spec_from_inputs <- function(input, records, contracts = NULL) {
       optional_coercions = optional_coercions
     )
   })
+  review <- append_optional_review(records, mappings, contracts)
+  if (review_only) return(review)
+  if (!is.null(review)) {
+    if (length(review$errors)) abort_llw(paste(review$errors, collapse = " "), "validation")
+    if (!isTRUE(input[[confirmation_id(review)]])) abort_llw(
+      "Review the shared optional columns. Confirm the matches, change the output names or omit columns.",
+      "validation")
+  }
   time_selection <- append_time_selection(
     input,
     records,
@@ -1769,15 +1794,31 @@ append_spec_from_inputs <- function(input, records, contracts = NULL) {
     confirm_quantity = isTRUE(input$confirm_quantity),
     acknowledge_unit_difference = isTRUE(input$acknowledge_unit_difference),
     acknowledge_unknown_units = isTRUE(input$acknowledge_unknown_units),
-    acknowledge_device_difference = isTRUE(input$acknowledge_device_difference)
+    acknowledge_device_difference = isTRUE(input$acknowledge_device_difference),
+    optional_confirmation = review$id
   )
+}
+
+append_limit_warning <- function(preview, budget) {
+  if (!isTRUE(preview$can_apply) || is.null(preview$merged_payload)) return(NULL)
+  rows <- preview$diagnostics$result_rows
+  estimate <- preparation_memory_estimate(length(preview$merged_payload))
+  limit <- visualization_row_limit()
+  issues <- c(
+    if (rows > limit) paste(session_number(rows), "rows exceed the Visualize full-plot limit of", session_number(limit)),
+    if (estimate > budget) paste("Prepare needs an estimated", session_number(ceiling(estimate / 1024^2)),
+      "MiB against a budget of", session_number(round(budget / 1024^2)), "MiB"))
+  if (length(issues)) paste0(paste(issues, collapse = ". "),
+    ". Consider splitting the sources before appending.",
+    if (estimate > budget) " Fewer optional columns may also reduce memory use.")
 }
 
 append_merge_server <- function(
   id,
   datasets,
   selected_dataset_id,
-  action_scheduler = NULL
+  action_scheduler = NULL,
+  budget = 1024^3
 ) {
   if (
     !shiny::is.reactive(datasets) || !shiny::is.reactive(selected_dataset_id)
@@ -1872,12 +1913,39 @@ append_merge_server <- function(
       )
     }
 
+    # A removed checkbox can leave its last value in Shiny. Restoring the
+    # same name after separating outputs needs a fresh, unchecked control.
+    previous_review <- NULL
+    review_number <- 0L
+    optional_review <- reactive({
+      records <- datasets()
+      review <- tryCatch(
+        append_spec_from_inputs(input, records,
+          contracts_for(records, selected_source_ids()), review_only = TRUE),
+        llw_error = function(e) NULL
+      )
+      if (!identical(previous_review, review$id)) {
+        review_number <<- review_number + 1L
+        previous_review <<- review$id
+      }
+      if (!is.null(review)) review$control <- paste0(review$id, "_", review_number)
+      review
+    })
+    confirmation_id <- function(review) {
+      current <- optional_review()
+      if (!identical(review$id, current$id)) {
+        abort_llw("Review the current optional mappings before continuing.", "validation")
+      }
+      current$control
+    }
+
     cached_spec_from_inputs <- function(records = datasets()) {
       source_ids <- intersect(input$source_ids %||% character(), names(records))
       append_spec_from_inputs(
         input,
         records,
-        contracts = contracts_for(records, source_ids)
+        contracts = contracts_for(records, source_ids),
+        confirmation_id = confirmation_id
       )
     }
 
@@ -1927,15 +1995,8 @@ append_merge_server <- function(
       )
       if (!all(mapped)) return(FALSE)
       if (identical(policy, "prefix_source")) {
-        prefixes <- vapply(
-          seq_along(source_ids),
-          function(index) {
-            input[[append_mapping_input_id(source_ids[[index]], "prefix")]] %||%
-              paste0("S", index)
-          },
-          character(1)
-        )
-        return(all(nzchar(trimws(prefixes))) && !anyDuplicated(prefixes))
+        prefixes <- append_source_prefixes(input, source_ids)
+        return(!length(invalid_append_prefixes(prefixes)))
       }
       (input$overlap_policy %||% "error") %in% c("error", "keep_marked")
     })
@@ -2013,13 +2074,47 @@ append_merge_server <- function(
       bslib::nav_select("wizard_steps", selected = value, session = session)
     }
 
-    notify_append <- function(message, type = "warning") {
+    notify_append <- function(message, type = "warning", id = NULL) {
       showNotification(
         message,
         type = type,
+        id = id,
         duration = if (identical(type, "error")) 8 else 6
       )
     }
+
+    # Close a mapping error as soon as it is resolved. On a short screen
+    # a lingering notification can cover the Continue button.
+    mapping_notice <- reactiveVal(NULL)
+    mapping_error <- function(message) {
+      mapping_notice(notify_append(message, type = "error",
+        id = session$ns("mapping_issue")))
+      focus_optional()
+    }
+    observe({
+      id <- mapping_notice()
+      if (!is.null(id) && mapping_ready()) {
+        shiny::removeNotification(id)
+        mapping_notice(NULL)
+      }
+    })
+
+    # A change on blur may arrive just after the navigation event. Bring
+    # the decision back into view instead of stranding the user on Output time.
+    focus_optional <- function() {
+      review <- optional_review()
+      if (!is.null(review) && !length(review$errors) && !isTRUE(input[[review$control]])) {
+        wizard_check(session, review$control, focus = TRUE)
+      }
+    }
+    observe({
+      if (!wizard_step() %in% c("time", "review")) return()
+      review <- optional_review()
+      if (is.null(review) || isTRUE(input[[review$control]])) return()
+      select_wizard_step("mapping")
+      mapping_error(if (length(review$errors)) paste(review$errors, collapse = " ") else
+        "Review the shared optional columns before continuing.")
+    })
 
     open_mapping_step <- function() {
       withProgress(
@@ -2054,7 +2149,7 @@ append_merge_server <- function(
             error = identity
           )
           if (inherits(spec, "error")) {
-            notify_append(llw_public_message(spec), type = "error")
+            mapping_error(llw_public_message(spec))
             return()
           }
           incProgress(0.65, detail = "Opening output-time controls")
@@ -2186,6 +2281,13 @@ append_merge_server <- function(
     })
 
     output$id_policy_detail <- renderUI({
+      if (identical(input$participant_policy %||% "prefix_source", "prefix_source") && !identity_ready()) {
+        if (length(selected_source_ids()) < 2L) return(NULL)
+        return(llw_status_callout("warning",
+          "Choose an ID column for each source. Use a different prefix for each, with letters, numbers or hyphens.",
+          heading = "Check source prefixes", compact = TRUE, live = TRUE,
+          action = actionLink(session$ns("fix_prefix"), "Go to the first issue")))
+      }
       append_id_policy_detail_ui(
         session$ns,
         input$participant_policy %||% "prefix_source",
@@ -2193,12 +2295,23 @@ append_merge_server <- function(
       )
     })
 
+    observeEvent(input$fix_prefix, {
+      ids <- selected_source_ids()
+      controls <- vapply(ids, append_mapping_input_id, "", field = "prefix")
+      bad <- invalid_append_prefixes(vapply(controls, function(key) input[[key]] %||% "", ""))
+      if (length(bad)) wizard_check(session, controls[bad[1]], focus = TRUE)
+    })
+    observe({
+      wizard_check(session, "wizard_next_mapping", !identity_ready())
+      wizard_check(session, "wizard_next_review", !time_ready())
+    })
     output$identity_controls <- renderUI({
       records <- control_records()
       source_ids <- selected_source_ids()
       if (length(source_ids) < 2L) return(NULL)
       policy <- input$participant_policy %||% "prefix_source"
       contracts <- contracts_for(records, source_ids)
+      prefixes <- isolate(append_source_prefixes(input, source_ids))
       tagList(lapply(seq_along(source_ids), function(index) {
         dataset_id <- source_ids[[index]]
         append_identity_card_ui(
@@ -2207,7 +2320,8 @@ append_merge_server <- function(
           input,
           session,
           policy,
-          choices = contracts[[dataset_id]]$choices
+          choices = contracts[[dataset_id]]$choices,
+          prefix = prefixes[[index]]
         )
       }))
     })
@@ -2222,11 +2336,38 @@ append_merge_server <- function(
       )
       append_measurement_strategy_ui(
         session$ns,
-        input$measurement_strategy %||% "separate",
+        isolate(input$measurement_strategy) %||% "separate",
         candidates
       )
     })
 
+    # Replacing the whole mapping grid after each optional edit can replay
+    # a stale selection from a neighbour. Update just that card's settings.
+    bound_settings <- character()
+    observe({
+      ids <- selected_source_ids()
+      for (id in setdiff(bound_settings, ids)) {
+        output[[append_mapping_input_id(id, "settings")]] <- NULL
+      }
+      lapply(setdiff(ids, bound_settings), function(id) {
+        force(id)
+        output[[append_mapping_input_id(id, "settings")]] <- renderUI({
+          choices <- contract_for(req(control_records()[[id]]))$choices
+          selected <- function(field) {
+            input[[append_mapping_input_id(id, field)]] %||% choices[[field]][[1L]]
+          }
+          measurement <- if (identical(input$measurement_strategy, "identical")) {
+            input$identical_measurement
+          } else {
+            selected("measurement")
+          }
+          eligible <- setdiff(choices$optional,
+            c(selected("participant"), selected("datetime"), measurement))
+          append_advanced_mapping_ui(id, input, session, eligible)
+        })
+      })
+      bound_settings <<- ids
+    })
     output$mapping_controls <- renderUI({
       records <- control_records()
       source_ids <- selected_source_ids()
@@ -2250,7 +2391,6 @@ append_merge_server <- function(
         input[[append_mapping_input_id(dataset_id, "participant")]]
         input[[append_mapping_input_id(dataset_id, "datetime")]]
         input[[append_mapping_input_id(dataset_id, "measurement")]]
-        input[[append_mapping_input_id(dataset_id, "optional")]]
         input$identical_measurement
         append_mapping_card_ui(
           records[[dataset_id]],
@@ -2262,6 +2402,31 @@ append_merge_server <- function(
           choices = contracts[[dataset_id]]$choices
         )
       }))
+    })
+
+    output$optional_review <- renderUI({
+      review <- optional_review()
+      if (is.null(review)) return(NULL)
+      rows <- review$rows
+      columns <- c("dataset", "source_column", "meaning", "unit", "source_type", "coercion", "target_column")
+      heading <- c("Dataset", "Source column", "Meaning", "Unit", "Type", "Convert to", "Shared output")
+      tags$section(class = "llw-wizard-field-group",
+        tags$h4("Shared optional columns"),
+        tags$p("These columns would share an output. To keep them separate, change the output names under Advanced names and type handling. You can also remove a column from the selection."),
+        tags$div(class = "table-responsive", role = "region", tabindex = "0",
+          `aria-label` = "Optional columns by source", tags$table(class = "table table-sm",
+          tags$thead(tags$tr(lapply(heading, function(h) tags$th(scope = "col", h)))),
+          tags$tbody(lapply(seq_len(nrow(rows)), function(i) {
+            tags$tr(lapply(columns, function(k) {
+              value <- rows[[k]][i]
+              tags$td(if (is.na(value) || !nzchar(value)) "Unknown" else value)
+            }))
+          })))),
+        if (length(review$errors)) llw_status_callout("error", paste(review$errors, collapse = " "),
+          heading = "Change the optional mappings", compact = TRUE) else
+          checkboxInput(session$ns(review$control),
+            "I confirm that each shared output has the same meaning across its sources. No units will be converted.",
+            value = isTRUE(isolate(input[[review$control]])), width = "100%"))
     })
 
     output$combined_measurement_controls <- renderUI({
@@ -2424,6 +2589,16 @@ append_merge_server <- function(
       )
     })
 
+    output$time_explanation <- renderUI({
+      ids <- selected_source_ids()
+      if (length(ids) < 2L) return(NULL)
+      selection <- tryCatch(
+        append_time_selection(input, datasets(), ids, contracts_for(datasets(), ids)),
+        error = identity
+      )
+      append_time_explanation(selection)
+    })
+
     output$time_plan <- renderTable(
       {
         source_ids <- selected_source_ids()
@@ -2451,15 +2626,25 @@ append_merge_server <- function(
       spacing = "s"
     )
 
-    output$preview_actions <- renderUI({
+    # Editing a valid name must not remount the button just as Tab reaches it.
+    action_state <- reactiveVal(NULL)
+    observe({
       preview <- preview_value()
-      append_preview_actions_ui(
-        session$ns,
+      action_state(list(
         preview_exists = !is.null(preview),
         current = preview_is_current(),
         can_apply = !is.null(preview) && isTRUE(preview$can_apply),
-        busy_action = append_action_state()
-      )
+        valid = time_ready(),
+        busy_action = append_action_state(),
+        limits = if (preview_is_current()) append_limit_warning(preview, budget)
+      ))
+    })
+    output$preview_actions <- renderUI({
+      state <- req(action_state())
+      warning <- state$limits
+      state$limits <- NULL
+      tagList(if (length(warning)) llw_status_callout("warning", warning, heading = "Large appended dataset"),
+        do.call(append_preview_actions_ui, c(list(ns = session$ns), state)))
     })
 
     output$diagnostic_summary <- renderUI({
@@ -2467,7 +2652,7 @@ append_merge_server <- function(
     })
 
     observe({
-      req(input$preview > 0)
+      req(input$preview > 0, time_ready())
       start_append_action("preview", function() {
         preview_error(NULL)
         result <- withProgress(
@@ -2477,7 +2662,7 @@ append_merge_server <- function(
             incProgress(0.2, detail = "Validating mappings and time settings")
             result <- tryCatch(
               {
-                spec <- append_spec_from_inputs(input, datasets())
+                spec <- append_spec_from_inputs(input, datasets(), confirmation_id = confirmation_id)
                 incProgress(0.35, detail = "Preparing source records")
                 result <- preview_append_merge(datasets(), spec)
                 incProgress(0.45, detail = "Finalizing the bounded preview")
@@ -2500,7 +2685,7 @@ append_merge_server <- function(
       bindEvent(input$preview, ignoreInit = TRUE)
 
     observe({
-      req(input$apply > 0)
+      req(input$apply > 0, time_ready(), preview_is_current(), isTRUE(preview_value()$can_apply))
       start_append_action("create", function() {
         preview <- preview_value()
         if (is.null(preview)) {
@@ -2512,7 +2697,7 @@ append_merge_server <- function(
           return()
         }
         current_spec <- tryCatch(
-          append_spec_from_inputs(input, datasets()),
+          append_spec_from_inputs(input, datasets(), confirmation_id = confirmation_id),
           error = identity
         )
         if (inherits(current_spec, "error")) {
@@ -2590,6 +2775,10 @@ append_merge_server <- function(
           live = TRUE
         ))
       }
+      if (!nzchar(trimws(input$display_name %||% ""))) return(llw_status_callout(
+        "warning", "Enter a dataset name to preview the current choices.", heading = "Name required"))
+      if (!time_ready()) return(llw_status_callout("warning",
+        "Review the source mappings and output time zone before previewing.", heading = "Setup needs attention"))
       error <- preview_error()
       if (inherits(error, "error")) {
         return(llw_status_callout(

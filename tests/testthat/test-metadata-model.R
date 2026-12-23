@@ -18,7 +18,7 @@ test_that("immutable metadata indexes nested and unknown source fields", {
       )
     ),
     state = "complete",
-    source_schema_version = "3.0.2"
+    source_schema_version = "4.0.0"
   )
   bundle <- new_metadata_bundle(stats::setNames(list(source), "source-a"))
   result <- metadata_index_query(bundle$index, "retained-unknown-value")

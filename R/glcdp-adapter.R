@@ -14,6 +14,7 @@ glcdp_export_contract <- function() {
     "extract_metadata",
     "add_metadata",
     "glc_collection_plan",
+    "glc_collection_read_columns",
     "glc_collection_refine",
     "glc_read",
     "glc_collect",
@@ -41,6 +42,27 @@ assert_glc_repository <- function(repository, arg = "repository") {
     )
   }
   invisible(repository)
+}
+
+check_glc_package_schema <- function(schema_version) {
+  if (!is.character(schema_version) || length(schema_version) != 1L ||
+      is.na(schema_version) ||
+      !grepl("^[0-9]+[.][0-9]+[.][0-9]+$", schema_version)) {
+    abort_llw(
+      "Cannot verify the GLC package schema. Choose a revision declaring 4.0.0 or later.",
+      type = "validation", subclass = "llw_glc_schema_error"
+    )
+  }
+  if (as.numeric(sub("[.].*", "", schema_version)) < 4) {
+    abort_llw(
+      paste0(
+        "This revision declares GLC package schema ", schema_version,
+        ". LightLogWeb requires 4.0.0 or later. Select another supported revision."
+      ),
+      type = "validation", subclass = "llw_glc_schema_error"
+    )
+  }
+  invisible(schema_version)
 }
 
 new_glc_source_spec <- function(
@@ -75,7 +97,7 @@ new_glc_source_spec <- function(
       type = "validation"
     )
   }
-  assert_scalar_string(schema_version, "schema_version")
+  check_glc_package_schema(schema_version)
   assert_scalar_string(glcdp_version, "glcdp_version")
   assert_scalar_string(cache_dir, "cache_dir")
   if (
@@ -309,6 +331,13 @@ glcdp_api <- function(api = NULL) {
         parent = namespace
       )
     }
+    if (!"glc_collection_read_columns" %in% getNamespaceExports(namespace)) {
+      abort_llw(
+        "The installed glcdp lacks glc_collection_read_columns().",
+        type = "unavailable_feature",
+        public_message = "GLC import requires the glcdp revision in renv.lock."
+      )
+    }
     api <- stats::setNames(
       lapply(exports, function(name) getExportedValue(package, name)),
       exports
@@ -349,7 +378,6 @@ glcdp_relationship_field_contract <- function() {
   list(
     file_group = c(
       "dataset_internal_id",
-      "dataset_timezone",
       "participant_internal_id",
       "participant_age",
       "participant_sex",
@@ -375,7 +403,6 @@ glcdp_relationship_field_contract <- function() {
     ),
     dataset = c(
       "dataset_internal_id",
-      "dataset_timezone",
       "participant_internal_id",
       "participant_age",
       "participant_sex",
@@ -410,7 +437,7 @@ glcdp_extract_relationship_table <- function(
     abort_llw("Relationship extraction keys are invalid.", type = "validation")
   }
   keys <- keys[!duplicated(as.character(keys[[by]])), , drop = FALSE]
-  if (length(fields) == 0L) {
+  if (length(fields) == 0L || nrow(keys) == 0L) {
     return(list(table = keys[, by, drop = FALSE], warnings = character()))
   }
   warnings <- character()
@@ -482,7 +509,8 @@ glcdp_extract_relationship_context <- function(
   handle,
   files,
   metadata,
-  api = NULL
+  api = NULL,
+  datasets = NULL
 ) {
   api <- glcdp_api(api)
   if (
@@ -499,7 +527,11 @@ glcdp_extract_relationship_context <- function(
     file_group_id = as.character(files$file_group_id),
     stringsAsFactors = FALSE
   ))
-  dataset_keys <- unique(file_keys["Id"])
+  # A dataset may have no files. Its own relationships are still available.
+  dataset_keys <- data.frame(
+    Id = unique(as.character(c(file_keys$Id, datasets$dataset_id))),
+    stringsAsFactors = FALSE
+  )
   available <- glcdp_metadata_field_names(metadata)
   contract <- glcdp_relationship_field_contract()
   file_fields <- intersect(contract$file_group, available)
@@ -586,13 +618,22 @@ glcdp_extract_relationship_context <- function(
 glcdp_reopen_source <- function(source, api = NULL) {
   source <- validate_glc_source_spec(source)
   api <- glcdp_api(api)
-  api$glc_open(
+  handle <- api$glc_open(
     source = source$repository,
     ref = source$resolved_revision,
     cache_dir = source$cache_dir,
     registry = source$registry_url,
     quiet = TRUE
   )
+  summary <- api$glc_summary(handle)
+  glcdp_schema_inspection_warnings(summary, api)
+  if (!identical(as.character(summary$schema_version[[1L]]), source$schema_version)) {
+    abort_llw(
+      "The reopened revision has a different GLC package schema. Reinspect this revision.",
+      type = "validation", subclass = "llw_glc_schema_error"
+    )
+  }
+  handle
 }
 
 glcdp_inventory_preview <- function(handle, selection, api) {
@@ -624,7 +665,7 @@ glcdp_inventory_preview <- function(handle, selection, api) {
   } else {
     api$glc_metadata(handle, resources = selection$resources)
   }
-  expected_bytes <- if ("expected_bytes" %in% names(files)) {
+  expected_bytes <- if (!identical(handle$source_type, "local") && "expected_bytes" %in% names(files)) {
     as.numeric(files$expected_bytes)
   } else {
     numeric()
@@ -712,10 +753,6 @@ new_glc_preview_allocation <- function(total_budget, file_ids) {
 }
 
 glcdp_preview_file_ids <- function(handle, selection, api) {
-  if (length(selection$files) > 0L) {
-    return(unique(selection$files))
-  }
-
   files <- api$glc_files(
     handle,
     dataset_id = if (length(selection$dataset_ids) == 0L) {
@@ -736,6 +773,13 @@ glcdp_preview_file_ids <- function(handle, selection, api) {
     )
   }
   file_ids <- as.character(files$path)
+  if (!length(file_ids)) {
+    abort_llw(
+      "This selection declares no recordings. Only metadata can be searched.",
+      type = "validation"
+    )
+  }
+  if (length(selection$files) > 0L) return(unique(selection$files))
   assert_character_vector(file_ids, "glcdp file paths", allow_empty = FALSE)
   unique(file_ids)
 }
@@ -789,6 +833,8 @@ glcdp_download_selection <- function(
   api
 ) {
   assert_scalar_string(destination, "destination")
+  # In particular, never create a metadata-only subset as a data download.
+  glcdp_preview_file_ids(handle, selection, api)
   created <- dir.create(destination, recursive = TRUE, showWarnings = FALSE)
   if (!created && !dir.exists(destination)) {
     abort_llw(
@@ -900,6 +946,10 @@ glcdp_task_worker <- function(payload, spec) {
   )
 }
 
+glc_temporal_fields <- function() {
+  c("format", "timezone", "time_standalone", "date_column")
+}
+
 glc_inspection_required_columns <- function() {
   list(
     summary = c(
@@ -913,7 +963,6 @@ glc_inspection_required_columns <- function() {
       "schema_version",
       "study_id",
       "participant_id",
-      "timezone",
       "file_group_count",
       "file_count",
       "modalities",
@@ -1175,7 +1224,7 @@ validate_glc_inspection_request <- function(request) {
 
 new_glc_inspection_source <- function(request, schema_version) {
   request <- validate_glc_inspection_request(request)
-  assert_scalar_string(schema_version, "schema_version")
+  check_glc_package_schema(schema_version)
   source <- structure(
     list(
       registry_url = request$registry_url,
@@ -1259,6 +1308,7 @@ new_glc_inspection <- function(
 ) {
   source <- validate_glc_inspection_source(source)
   required <- glc_inspection_required_columns()
+  required$variables <- c(required$variables, glc_temporal_fields())
   values <- list(
     summary = summary,
     datasets = datasets,
@@ -1403,6 +1453,7 @@ glcdp_schema_inspection_warnings <- function(summary, api) {
     "summary",
     glc_inspection_required_columns()$summary
   )
+  check_glc_package_schema(summary$schema_version)
   versions <- api$glc_schema_versions()
   validate_glc_inspection_table(
     versions,
@@ -1418,7 +1469,7 @@ glcdp_schema_inspection_warnings <- function(summary, api) {
         schema_version,
         " is not uniquely supported by this glcdp runtime."
       ),
-      type = "validation"
+      type = "validation", subclass = "llw_glc_schema_error"
     )
   }
   status <- as.character(versions$status[[matches]])
@@ -1662,6 +1713,19 @@ assert_glc_worker_result_safe <- function(value, cache_dir) {
   invisible(value)
 }
 
+glc_inspection_phases <- function() {
+  c(
+    open = "Opening exact revision",
+    description = "Reading package description",
+    inventory = "Loading public inventories",
+    metadata = "Loading validated metadata",
+    metadata_relationships = "Resolving metadata relationships",
+    metadata_index = "Indexing retained metadata",
+    terms = "Building semantic-term catalogue",
+    validation = "Validating inspection result"
+  )
+}
+
 glcdp_inspect_source <- function(
   request,
   progress_path = NULL,
@@ -1670,11 +1734,12 @@ glcdp_inspect_source <- function(
   request <- validate_glc_inspection_request(request)
   api <- glcdp_api(api)
   progress <- new_glc_phase_log(progress_path)
+  phases <- glc_inspection_phases()
+  begin <- function(id, detail) progress$begin(id, phases[[id]], detail)
   tryCatch(
     {
-      progress$begin(
+      begin(
         "open",
-        "Opening exact revision",
         paste(
           "Opening",
           request$repository,
@@ -1692,18 +1757,16 @@ glcdp_inspect_source <- function(
       )
       progress$complete("The exact passing revision was opened.")
 
-      progress$begin(
+      begin(
         "description",
-        "Reading package description",
         "Reading the validated package summary and schema information."
       )
       summary <- api$glc_summary(handle)
       schema_warnings <- glcdp_schema_inspection_warnings(summary, api)
       progress$complete("The package description and schema were validated.")
 
-      progress$begin(
+      begin(
         "inventory",
-        "Loading public inventories",
         paste(
           "Reading package datasets, file groups, files, variables,",
           "and metadata resources. Measurement contents are not read."
@@ -1711,13 +1774,15 @@ glcdp_inspect_source <- function(
       )
       datasets <- api$glc_datasets(handle)
       files <- api$glc_files(handle)
+      # A local inventory can report file-system sizes even when the
+      # manifest declares no bytes. Preserve the origin, never a local path.
+      attr(files, "local_inventory") <- identical(handle$source_type, "local")
       variables <- api$glc_variables(handle)
       resources <- api$glc_resources(handle)
       progress$complete("The public inventory tables were loaded.")
 
-      progress$begin(
+      begin(
         "metadata",
-        "Loading validated metadata",
         paste(
           "Reading the package's public core metadata.",
           "Measurement files remain unopened."
@@ -1726,9 +1791,8 @@ glcdp_inspect_source <- function(
       metadata <- api$glc_metadata(handle, resources = NULL)
       progress$complete("The public core metadata were loaded.")
 
-      progress$begin(
+      begin(
         "metadata_relationships",
-        "Resolving metadata relationships",
         paste(
           "Using exported glcdp metadata traversal once while the exact",
           "package is already open. Measurement files remain unopened."
@@ -1738,15 +1802,15 @@ glcdp_inspect_source <- function(
         handle = handle,
         files = files,
         metadata = metadata,
-        api = api
+        api = api,
+        datasets = datasets
       )
       progress$complete(
         "File-group and explicit dataset-level relationships were retained."
       )
 
-      progress$begin(
+      begin(
         "metadata_index",
-        "Indexing retained metadata",
         paste(
           "Building the versioned immutable-source contract and its",
           "in-memory search index. The package remains metadata-only."
@@ -1767,9 +1831,8 @@ glcdp_inspect_source <- function(
         "The retained metadata and in-memory search index are ready."
       )
 
-      progress$begin(
+      begin(
         "terms",
-        "Building semantic-term catalogue",
         paste(
           "Deduplicating canonical term identifiers and calculating",
           "dataset and file-group coverage."
@@ -1800,9 +1863,8 @@ glcdp_inspect_source <- function(
       }
       progress$complete("Canonical terms and their coverage were indexed.")
 
-      progress$begin(
+      begin(
         "validation",
-        "Validating inspection result",
         paste(
           "Removing the live package boundary and validating the",
           "metadata-only inspection result."
@@ -1904,7 +1966,6 @@ glc_collection_plan_required_tables <- function() {
       "description",
       "instructions",
       "instrument_declared",
-      "dataset_timezone",
       "dataset_latitude",
       "dataset_longitude",
       "format",
@@ -2146,7 +2207,6 @@ glc_collection_plan_metadata_tables <- function() {
       "participant_id",
       "participant_associated",
       "participant_link_status",
-      "timezone",
       "latitude",
       "longitude",
       "file_group_count",
@@ -2306,7 +2366,6 @@ new_glc_selected_metadata <- function(parent_plan, selected_groups) {
     "datasheet_id",
     "device_location",
     "device_location_type",
-    "dataset_timezone",
     "dataset_latitude",
     "dataset_longitude"
   )
@@ -2370,13 +2429,16 @@ new_glc_selected_metadata <- function(parent_plan, selected_groups) {
     datasheet_ids,
     contributor_ids
   ))
-  extension_rows <- metadata$extensions[
-    as.character(metadata$extensions$entity_id) %in%
-      selected_entity_ids |
-      as.character(metadata$extensions$parent_id) %in% selected_entity_ids,
-    ,
-    drop = FALSE
-  ]
+  extensions <- metadata$extensions
+  keep <- extensions$entity_id %in% selected_entity_ids |
+    extensions$parent_id %in% selected_entity_ids
+  # Participant age bands belong only to selected participants. A dataset
+  # or device using the same identifier must not pull them into the subset.
+  participant_rows <- extensions$resource %in% "participants" &
+    extensions$entity_type %in% "participant"
+  keep[participant_rows] <- extensions$entity_id[participant_rows] %in%
+    participant_ids
+  extension_rows <- extensions[keep, , drop = FALSE]
   study_contributors <- glc_metadata_rows(
     metadata$study_contributors,
     "study_id",
@@ -2510,7 +2572,6 @@ validate_glc_selected_metadata <- function(metadata) {
     "datasheet_id",
     "device_location",
     "device_location_type",
-    "dataset_timezone",
     "dataset_latitude",
     "dataset_longitude"
   )
@@ -2776,6 +2837,7 @@ validate_glc_collection_plan <- function(plan, source, request) {
   provenance_required <- c(
     "repository",
     "source_revision",
+    "package_schema_version",
     "verification",
     "metadata_fingerprint",
     "planner_schema",
@@ -2792,6 +2854,7 @@ validate_glc_collection_plan <- function(plan, source, request) {
   }
   if (
     !identical(plan$provenance$repository, source$repository) ||
+      !identical(plan$provenance$package_schema_version, source$schema_version) ||
       !identical(
         tolower(plan$provenance$source_revision),
         source$resolved_revision
@@ -3116,7 +3179,8 @@ new_glc_projection_review <- function(
   parent_compatibility_id,
   parent_refinement,
   metadata_filters = list(),
-  source_metadata_snapshot = NULL
+  source_metadata_snapshot = NULL,
+  collection_read_columns = glcdp::glc_collection_read_columns
 ) {
   source <- validate_glc_source_spec(source)
   parent <- glc_scope_parent_identity(
@@ -3227,21 +3291,22 @@ new_glc_projection_review <- function(
     )
   }
   files$unit_id <- unit_map$groups$refined_unit_id[file_unit_rows]
-  read_columns <- parent_plan$read_columns[
-    parent_plan$read_columns$file_group_id %in%
-      group_ids &
-      (parent_plan$read_columns$name %in%
-        source_variables |
-        parent_plan$read_columns$automatic %in% TRUE),
-    ,
-    drop = FALSE
-  ]
+  selected_metadata <- new_glc_selected_metadata(parent_plan, groups)
+  # One offline query for the entire refined selection. glcdp returns
+  # parent unit IDs, which we check before assigning the refined IDs.
+  read_columns <- tryCatch(
+    collection_read_columns(
+      plan = parent_plan, variables = source_variables, file_group = group_ids
+    ),
+    error = function(cnd) stop(map_glcdp_condition(cnd))
+  )
   read_unit_rows <- match(
     read_columns$file_group_id,
     unit_map$groups$file_group_id
   )
   if (
-    anyNA(read_unit_rows) ||
+    !setequal(read_columns$file_group_id, group_ids) ||
+      anyNA(read_unit_rows) ||
       any(
         read_columns$unit_id != unit_map$groups$parent_unit_id[read_unit_rows]
       )
@@ -3270,7 +3335,25 @@ new_glc_projection_review <- function(
         ,
         drop = FALSE
       ]
+      # An unselected source column can still be supplied by LightLogR
+      # standardization. In that case there is no source collision to check.
+      automatic_only <- rows$automatic %in% TRUE & !rows$name %in% source_variables
+      restore <- automatic_only & rows$collision_validation_required %in% TRUE
+      if (any(restore)) {
+        rows$source_declared_type[restore] <- NA_character_
+        rows$origin[restore] <- "lightlogr_standard"
+        rows$runtime_validation_required[restore] <- FALSE
+        rows$collision_validation_required[restore] <- FALSE
+        rows$message[restore] <- "Produced automatically after the source data are read."
+        # Preserve explicitly selected declarations in source order. The
+        # remaining fields follow the glcdp 1.3.0 standard output order.
+        standard <- c("Id", "file_group_id", "participant_Id", "Datetime", "file.name")
+        tail_rows <- which(automatic_only)
+        tail_rows <- tail_rows[order(match(rows$name[tail_rows], standard))]
+        rows <- rows[c(which(!automatic_only), tail_rows), , drop = FALSE]
+      }
       rows$unit_id <- unit_id
+      rows$position <- seq_len(nrow(rows))
       rows
     })
   )
@@ -3305,7 +3388,6 @@ new_glc_projection_review <- function(
   bytes_complete <- nrow(files) > 0L &&
     all(!is.na(files$bytes_known)) &&
     all(files$bytes_known)
-  selected_metadata <- new_glc_selected_metadata(parent_plan, groups)
   if (is.null(source_metadata_snapshot)) {
     source_metadata_snapshot <- new_selected_glc_source_metadata_snapshot(
       source = source,
@@ -3329,10 +3411,14 @@ new_glc_projection_review <- function(
       !identical(
         source_metadata_snapshot$source$resolved_revision,
         source$resolved_revision
-      )
+      ) ||
+      !identical(source_metadata_snapshot$source$schema_version, source$schema_version)
   ) {
     abort_llw(
-      "The output projection metadata snapshot identifies another source.",
+      paste(
+        "The output projection metadata snapshot identifies another source.",
+        "Reinspect this revision."
+      ),
       type = "validation"
     )
   }
@@ -5947,13 +6033,7 @@ glcdp_plan_source <- function(payload, api = NULL) {
           "for metadata-only structural planning."
         )
       )
-      handle <- api$glc_open(
-        source = source$repository,
-        ref = source$resolved_revision,
-        cache_dir = source$cache_dir,
-        registry = source$registry_url,
-        quiet = TRUE
-      )
+      handle <- glcdp_reopen_source(source, api)
       progress$complete("The exact inspected revision was reopened.")
 
       progress$begin(

@@ -3,10 +3,16 @@
 # timestamp on the selected participant-day, not inferred time intervals.
 preparation_group_stage <- function(data, spec, context) {
   if (!is.null(spec)) {
-    result <- grouping_evaluate(preparation_grouping_source(data, context), spec)
-    index <- result$group_index
-    keys <- result$group_keys
-    sizes <- result$sizes
+    # The strip needs group assignments, not marginal counts or a second
+    # inventory. Use the same canonical ordering as grouping_evaluate().
+    migrated <- grouping_migrate_spec(spec)
+    source <- preparation_group_input(data, context)
+    frame <- grouping_partition_frame(source, migrated)
+    canonical <- intersect(names(grouping_keys()), migrated$keys)
+    partition <- grouping_partition(frame, canonical)
+    index <- partition$index
+    keys <- if (length(canonical)) partition$keys[migrated$keys] else partition$keys
+    sizes <- lengths(partition$rows)
     path <- grouping_path(spec)
   } else {
     columns <- dplyr::group_vars(data)
@@ -44,8 +50,7 @@ preparation_group_stage <- function(data, spec, context) {
 
 preparation_group_day <- function(stage, id, day, zone) {
   points <- stage$points
-  points <- points[which(!is.na(points$Id) & points$Id == id &
-    format(points$Datetime, "%Y-%m-%d", tz = zone) == day), , drop = FALSE]
+  points <- points[preparation_day_rows(points, id, day, zone), , drop = FALSE]
   groups <- sort(unique(points$Group))
   stage$points <- points
   stage$details <- data.frame(Group = groups, Label = stage$labels[groups],

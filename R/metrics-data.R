@@ -17,9 +17,7 @@ metrics_basis <- function(record) {
   if (!length(vars)) abort_llw("No numeric measurements. Select another dataset.", "validation")
   units[vapply(meta, function(m) isTRUE(m$conflict), logical(1))] <- "unit not specified"
   units <- stats::setNames(units, vars)
-  labels <- vapply(meta, function(m) m$label, character(1))
-  shared <- duplicated(labels) | duplicated(labels, fromLast = TRUE)
-  labels[shared] <- paste(labels[shared], vars[shared], sep = " \u00b7 ")
+  labels <- measurement_labels(record, vars, meta)
   variables <- stats::setNames(paste0(labels, " (", units, ")"), vars)
   recordings <- visualization_files(data)
   file <- character(nrow(data))
@@ -38,7 +36,10 @@ metrics_basis <- function(record) {
   source$data <- data[vars]
   source$data$Datetime <- lubridate::with_tz(data$Datetime, zone)
   source$data$is.implicit <- data[["is.implicit"]] %||% FALSE
+  masks <- lapply(stats::setNames(vars, vars), function(v) channel_mask(record, data, v))
   list(id = record$id, name = record$display_name, source = source, main = main,
+       appended = length(record$provenance$append_merge$source_records) > 0L,
+       masks = masks[lengths(masks) > 0L],
        # This package example also contains an environmental monitor.
        # A user-supplied ID or a display name cannot establish that fact.
        environment_sample = identical(record$source_manifest$source_type, "package_sample") &&
@@ -71,6 +72,7 @@ metrics_payload <- function(basis, specs, changed) {
   selected <- specs[specs$instance %in% changed, , drop = FALSE]
   columns <- c("Datetime", "is.implicit", metric_input_columns(selected))
   basis$source$data <- basis$source$data[intersect(columns, names(basis$source$data))]
+  basis$masks <- basis$masks[intersect(columns, names(basis$masks))]
   list(basis = basis, cards = specs, calculate = changed)
 }
 
@@ -103,15 +105,28 @@ capture_metric <- function(expr) {
   list(value = value, notes = paste(unique(trimws(notes)), collapse = "\n"))
 }
 
-metric_coverage <- function(basis, variable, value = NULL) {
+metric_coverage <- function(basis, variable, value = NULL, partner = NULL) {
   data <- basis$source$data
   value <- value %||% data[[variable]] %||% rep(NA_real_, nrow(data))
   value[is.na(data$is.implicit) | data$is.implicit | !is.finite(value)] <- NA_real_
   observations <- data.frame(Id = basis$frame$participant, date = basis$frame$local_date,
                              Datetime = data$Datetime, epoch = unname(basis$intervals[basis$file]),
                              reading = value, file = basis$file, index = basis$index)
+  mapped <- rep(TRUE, nrow(observations))
+  for (v in c(variable, partner)) {
+    if (!is.null(basis$masks[[v]])) mapped <- mapped & basis$masks[[v]]
+  }
+  if (isTRUE(basis$appended)) observations$mapped <- mapped
+  observations$reading[!mapped] <- NA_real_
+  if (!any(mapped)) {
+    # No calendar to assess, e.g. two inputs mapped to disjoint sources.
+    observations$measured <- observations$expected <- rep(0, nrow(observations))
+    observations$invalid <- observations$pass <- observations$coverage_failed <- rep(FALSE, nrow(observations))
+    observations$diagnostic <- rep("", nrow(observations))
+    return(observations)
+  }
   # Coverage is always checked on the local participant-day, before splitting into subgroups.
-  days <- observations |>
+  days <- (if (all(mapped)) observations else observations[mapped, , drop = FALSE]) |>
     dplyr::summarise(
       invalid = anyNA(.data$Id) || anyNA(.data$Datetime) || anyDuplicated(.data$Datetime) > 0 ||
         anyNA(.data$epoch) || length(unique(.data$epoch)) != 1L || length(unique(.data$file)) != 1L,
@@ -131,7 +146,14 @@ metric_coverage <- function(basis, variable, value = NULL) {
   days$coverage_failed <- FALSE
   days$first <- NULL
   days$interval <- NULL
-  dplyr::left_join(observations, days, by = c("Id", "date"), relationship = "many-to-one")
+  result <- dplyr::left_join(observations, days, by = c("Id", "date"), relationship = "many-to-one")
+  if (any(!mapped)) {
+    result$pass[!mapped] <- FALSE
+    result$measured[!mapped] <- result$expected[!mapped] <- 0
+    result$invalid[!mapped] <- result$coverage_failed[!mapped] <- FALSE
+    result$diagnostic[!mapped] <- ""
+  }
+  result
 }
 
 format_minutes <- function(minutes) {
