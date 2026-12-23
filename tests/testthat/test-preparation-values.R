@@ -900,7 +900,7 @@ test_that("transform and duration coverage forms save edit and apply through rea
       expect_equal(coverage$parameters$mapping_version, 3L)
       expect_match(
         output$coverage_basis_help,
-        "entire current group is removed"
+        "This step checks each group as a whole[.] Groups that fail the threshold are removed[.]"
       )
       session$setInputs(selected_step = coverage$id, edit = 2L)
       expect_equal(form_base()$coverage_mode, "available_duration")

@@ -6651,8 +6651,11 @@
 .llw-prepare-flow .llw-prepare-editor-footer { margin: 0; padding-top: 0.5rem; }
 .llw-flow-editor-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.8rem; margin-top: 0.65rem; position: sticky; bottom: 0.75rem; background: var(--llw-bg-surface); border: 1px solid var(--llw-border); border-radius: 0.65rem; box-shadow: 0 0.2rem 0.75rem rgba(16,42,51,0.08); z-index: 2; }
 .llw-flow-editor-actions .btn { white-space: normal; }
-.llw-flow-editor-actions > .btn-primary { background: var(--llw-bg-surface); color: var(--llw-action); border-color: var(--llw-action); }
-.llw-flow-editor-actions:has(> .shiny-panel-conditional[style*="display: none"]) > .btn-primary { background: var(--llw-action); color: var(--llw-on-action, white); }
+/* Only "Save as another step" is secondary when editing a saved step. */
+.llw-flow-editor-actions > .shiny-conditional--shown + .btn-primary {
+  --bs-btn-bg: var(--llw-bg-surface);
+  --bs-btn-color: var(--llw-action);
+}
 .llw-flow-draft-note { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0.8rem; background: var(--llw-action-surface); border-radius: 0.6rem; font-size: 0.9rem; }
 .llw-prepare-flow .llw-prepare-recipe-choices .radio { background: var(--llw-bg-surface); padding: 0.75rem 0.6rem; margin-bottom: 0.55rem; border-color: transparent; border-left: 3px solid var(--llw-border); border-radius: 0 0.6rem 0.6rem 0; }
 .llw-prepare-flow .llw-flow-sequence .radio:last-child { margin-bottom: 0; }

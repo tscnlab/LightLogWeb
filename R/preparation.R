@@ -99,7 +99,7 @@ preparation_call_map <- function() {
         "Expand missing timestamps",
         "Aggregate observations"
       ),
-      version = c(1L, 1L, 1L, 2L),
+      version = c(1L, 1L, 2L, 2L),
       public_call = c(
         "lubridate::with_tz / force_tz",
         "UTC-offset difference from recording start",
@@ -348,6 +348,7 @@ preparation_arguments <- function(type, args) {
 }
 
 preparation_mapping_version <- function(type, args) {
+  if (type == "gaps") return(2L)
   if (type == "aggregate" && !identical(args$alignment %||% "floor", "floor")) return(2L)
   if (type == "grouping" && !is.null(args$other$category$columns)) return(4L)
   if (type == "grouping" && "other" %in% names(args)) return(3L)
@@ -433,6 +434,7 @@ validate_preparation_recipe <- function(recipe, context) {
               "grouping"
             ) &&
             identical(p$mapping_version, 2L)) ||
+            (step$type == "gaps" && identical(p$mapping_version, 2L)) ||
           (step$type %in%
             c("coverage", "variability", "invalidate", "transform", "grouping") &&
             identical(p$mapping_version, 3L)) ||
@@ -698,7 +700,7 @@ evaluate_preparation <- function(
         logical(1)
       ))
   )
-    variability_reference <- preparation_variability_reference(raw_data)
+    variability_reference <- preparation_variability_reference(raw_data, if (identical(context$timeline, "participant")) "Id")
   for (i in seq_along(recipe$steps)) {
     step <- recipe$steps[[i]]
     before <- nrow(data)
@@ -711,6 +713,12 @@ evaluate_preparation <- function(
       step$type %in% c("dates", "clock") && identical(args$timezone, "native")
     )
       args$timezone <- context$timezone
+    if (identical(context$timeline, "participant") && step$enabled &&
+        step$type %in% c("aggregate","variability") && is.null(variability_reference$windows)) {
+      columns <- series_keys(raw_data, group_spec, context$timeline)
+      if (!identical(columns, variability_reference$columns))
+        variability_reference <- preparation_variability_reference(raw_data, columns)
+    }
     time_note <- NULL
     labels <- c(selected = 0L, existing = 0L, conflicts = 0L, written = 0L)
     variability_diagnostics <- NULL
@@ -760,9 +768,12 @@ evaluate_preparation <- function(
           grouped$data
         },
         timezone = preparation_change_timezone(data, args),
-        dst = preparation_correct_dst(data),
+        dst = preparation_correct_dst(data, series_keys(data, group_spec, context$timeline)),
         gaps = {
-          expanded <- preparation_expand_gaps(data, args, budget)
+          fields <- gap_categories(group_spec, step$parameters$mapping_version)
+          if (length(fields)) data <- dplyr::group_by(data,
+            dplyr::across(dplyr::all_of(fields)), .add = TRUE, .drop = TRUE)
+          expanded <- preparation_expand_gaps(data, args, budget, series_keys(data, group_spec, context$timeline))
           time_note <- expanded$plan
           working_bytes <- max(working_bytes, time_note$working_bytes)
           expanded$data
@@ -778,7 +789,8 @@ evaluate_preparation <- function(
             args,
             variability_reference,
             focus,
-            budget
+            budget,
+            shared_timeline = identical(context$timeline, "participant")
           )
           time_note <- result$note
           time_note$step <- i
@@ -795,7 +807,7 @@ evaluate_preparation <- function(
           }
           aggregated <- TRUE
           variability_reference <- preparation_variability_reference(
-            result$data
+            result$data, if (identical(context$timeline, "participant")) series_keys(result$data, group_spec, context$timeline)
           )
           variability_reference$keys$.llw_variability_epoch <- rep(
             args$length *
@@ -1303,7 +1315,7 @@ preparation_task_worker <- function(payload, spec = NULL) {
         comparison$table$Measure == "Intended-window coverage"
       ] <-
         "See aggregation input coverage below"
-    comparison$time_diagnostics <- preparation_time_diagnostics(after)
+    comparison$time_diagnostics <- preparation_time_diagnostics(after, series_keys(after, context$grouping, context$timeline))
     comparison$table <- rbind(
       comparison$table,
       data.frame(

@@ -153,11 +153,28 @@ visualization_map_plot <- function(cells, basis, width, scale, bands, signature,
 
 visualization_profile_runs <- function(day) {
   day <- day[order(day$instant), , drop = FALSE]
-  day$run <- seq_len(nrow(day))
-  if (nrow(day) && all(day$regular)) {
-    gap <- c(TRUE, diff(as.numeric(day$instant)) > day$epoch[1L] * 1.000001 | diff(day$second) <= 0)
-    day$run <- cumsum(gap | !is.finite(day$value) | !is.finite(dplyr::lag(day$value, default = NA_real_)))
-  }
+  n <- nrow(day)
+  day$run <- seq_len(n)
+  if (n < 2L) return(day[is.finite(day$value), , drop = FALSE])
+  time <- as.numeric(day$instant)
+  duplicate <- duplicated(time) | duplicated(time, fromLast = TRUE)
+  valid <- is.finite(time) & is.finite(day$value) & !duplicate
+  step <- day$epoch[-1L]
+  tolerance <- pmax(1e-06, step * 1e-07)
+  linked <- valid[-1L] &
+    valid[-n] &
+    is.finite(step) &
+    step > 0 &
+    day$epoch[-n] == step &
+    abs(
+      diff(time) -
+        step
+    ) <=
+      tolerance &
+    abs(diff(day$second) - step) <= tolerance
+  for (key in intersect(c("file", "date"), names(day)))
+    linked <- linked & day[[key]][-n] == day[[key]][-1L]
+  day$run <- cumsum(c(TRUE, !(linked %in% TRUE)))
   day[is.finite(day$value), , drop = FALSE]
 }
 
@@ -189,32 +206,81 @@ visualization_profile_plot <- function(day, ref, start, width, style, scale, lab
     good <- visualization_profile_runs(day)
     if (nrow(good)) {
     # Unknown cadence and isolated observations can only be represented by points.
-    if (style %in% c("area", "line") && all(good$regular)) {
+    if (style %in% c("area", "line")) {
       sizes <- table(good$run)
       linked <- good[sizes[as.character(good$run)] > 1L, , drop = FALSE]
       singles <- good[sizes[as.character(good$run)] == 1L, , drop = FALSE]
-      if (nrow(linked) && style == "area") p <- p + ggplot2::geom_ribbon(data = linked,
-        ggplot2::aes(ymin = pmin(.data$value, 0), ymax = pmax(.data$value, 0), group = .data$run), fill = teal, alpha = .35)
-      if (nrow(linked)) p <- p + ggplot2::geom_line(data = linked, ggplot2::aes(group = .data$run), colour = teal, linewidth = .45)
-      if (nrow(singles)) p <- p + ggplot2::geom_point(data = singles, colour = teal, size = .85)
+      if (nrow(linked) && style == "area")
+        p <- p +
+          ggplot2::geom_ribbon(
+            data = linked,
+            ggplot2::aes(
+              ymin = pmin(.data$value, 0),
+              ymax = pmax(.data$value, 0),
+              group = .data$run
+            ),
+            fill = teal,
+            alpha = 0.35
+          )
+      if (nrow(linked))
+        p <- p +
+          ggplot2::geom_line(
+            data = linked,
+            ggplot2::aes(group = .data$run),
+            colour = teal,
+            linewidth = 0.45
+          )
+      if (nrow(singles))
+        p <- p + ggplot2::geom_point(data = singles, colour = teal, size = 0.85)
     } else if (style == "box") {
       good$bin <- floor(good$second / width) * width
-      boxes <- dplyr::summarise(good, s = list(grDevices::boxplot.stats(.data$value)), .by = "bin")
+      boxes <- dplyr::summarise(
+        good,
+        s = list(grDevices::boxplot.stats(.data$value)),
+        .by = "bin"
+      )
       stats <- t(vapply(boxes$s, function(s) as.numeric(s$stats), numeric(5)))
       boxes$second <- boxes$bin + width / 2
-      boxes[c("ymin","lower","middle","upper","ymax")] <- as.data.frame(stats)
-      p <- p + ggplot2::geom_boxplot(data = boxes, inherit.aes = FALSE, stat = "identity",
-        ggplot2::aes(x = .data$second, ymin = .data$ymin, lower = .data$lower, middle = .data$middle,
-          upper = .data$upper, ymax = .data$ymax, group = .data$bin), width = width * .7, colour = teal, fill = if (dark) "#234147" else "#e2efea")
+      boxes[c("ymin", "lower", "middle", "upper", "ymax")] <- as.data.frame(stats)
+      p <- p +
+        ggplot2::geom_boxplot(
+          data = boxes,
+          inherit.aes = FALSE,
+          stat = "identity",
+          ggplot2::aes(
+            x = .data$second,
+            ymin = .data$ymin,
+            lower = .data$lower,
+            middle = .data$middle,
+            upper = .data$upper,
+            ymax = .data$ymax,
+            group = .data$bin
+          ),
+          width = width * 0.7,
+          colour = teal,
+          fill = if (dark) "#234147" else "#e2efea"
+        )
       out <- dplyr::bind_rows(lapply(seq_len(nrow(boxes)), function(i) {
         v <- boxes$s[[i]]$out
         data.frame(second = rep(boxes$second[i], length(v)), value = v)
       }))
-      if (nrow(out)) p <- p + ggplot2::geom_point(data = out, colour = teal, size = .65)
-    } else if (style == "tile" && length(unique(good$value)) > 1L && length(unique(good$second)) > 1L) {
-      p <- p + ggplot2::geom_bin_2d(data = good, bins = c(86400 / width, 24)) +
-        ggplot2::scale_fill_gradient("Readings per tile", low = "#a4dbcf", high = "#00565e")
-    } else p <- p + ggplot2::geom_point(data = good, size = .75, alpha = .75, colour = teal)
+      if (nrow(out))
+        p <- p + ggplot2::geom_point(data = out, colour = teal, size = 0.65)
+    } else if (
+      style == "tile" &&
+        length(unique(good$value)) > 1L &&
+        length(unique(good$second)) > 1L
+    ) {
+      p <- p +
+        ggplot2::geom_bin_2d(data = good, bins = c(86400 / width, 24)) +
+        ggplot2::scale_fill_gradient(
+          "Readings per tile",
+          low = "#a4dbcf",
+          high = "#00565e"
+        )
+    } else
+      p <- p +
+        ggplot2::geom_point(data = good, size = 0.75, alpha = 0.75, colour = teal)
     }
   }
   if (!compact && !is.null(direct)) {

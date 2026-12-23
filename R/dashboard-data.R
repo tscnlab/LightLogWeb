@@ -662,7 +662,7 @@ dashboard_variable_role <- function(variable, primary_variable) {
   if (identical(variable, "Id")) return("Participant identity")
   if (identical(variable, "Datetime")) return("Absolute timestamp")
   if (identical(variable, primary_variable)) return("Primary measurement")
-  if (identical(variable, "is.implicit")) return("Implicit-gap flag")
+  if (identical(variable, "is.implicit")) return("Added timestamp flag")
   if (startsWith(variable, "llw_source_")) return("Source provenance")
   "Available variable"
 }

@@ -7,7 +7,13 @@ grouping_initialize_record <- function(record) {
       !any(c("active_grouping", "grouping") %in% names(record$analysis_settings)) &&
       identical(record$revision, 0L) && !length(record$recipe$steps) &&
       !length(record$history) && is.null(record$draft))
-    record$analysis_settings$initial_grouping <- new_grouping_spec()
+    {
+      record$analysis_settings$initial_grouping <- new_grouping_spec("participant")
+      record$analysis_settings$timeline <- "participant"
+    }
+  # Share the raw bytes until a preparation step changes them.
+  if (is.raw(record$raw_payload) && identical(record$prepared_payload, record$raw_payload))
+    record$prepared_payload <- record$raw_payload
   record
 }
 

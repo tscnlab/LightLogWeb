@@ -13,7 +13,7 @@ summary_coverage_minimum <- function(record) {
   summary_validate_coverage(record$analysis_settings$daily_coverage_percent %||% 80)
 }
 summary_basis <- function(record) {
-  if (is.null(record)) abort_llw("Select a dataset in the session library to summarize its prepared recordings.", "validation")
+  if (is.null(record)) abort_llw("Select a dataset in the session library to summarize its prepared readings.", "validation")
   source <- grouping_source(record)
   prepared <- source$data
   spec <- grouping_applied_spec(record)
@@ -50,7 +50,7 @@ summary_basis <- function(record) {
   vars <- vars[lux]
   if (!length(vars)) abort_llw("No prepared measurement has a confirmed lux unit. Check the source before adding a unit.", "validation", subclass = "llw_summary_unit")
   labels <- measurement_labels(record, vars, infos[lux])
-  by_file <- dplyr::group_by(d, dplyr::across(dplyr::all_of(preparation_identity_columns(d))))
+  by_file <- dplyr::group_by(d, dplyr::across(dplyr::all_of(analysis_keys(record, d))))
   files <- dplyr::group_keys(by_file)
   file_names <- make.unique(do.call(paste, c(lapply(files, as.character), sep = " \u00b7 ")))
   zone <- if (spec$timezone == "prepared") source$timezone else spec$timezone
@@ -132,7 +132,7 @@ summary_one_day <- function(d, minimum, label) {
     result$files <- list(sort(unique(d$file)))
   }
   if (anyDuplicated(d$Datetime)) {
-    result$note <- "Overlapping timestamps. Review this participant\u2019s recordings in Prepare."
+    result$note <- "Overlapping timestamps. Check this participant\u2019s files in Prepare. Group by file identifier to separate devices."
     return(result)
   }
   missing <- (100 - minimum) / 100

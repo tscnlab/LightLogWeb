@@ -49,7 +49,7 @@ session_coverage <- function(record, focus, coverage) {
   }
   percent <- coverage[["Focus coverage (%)"]]
   known <- is.finite(percent)
-  pass <- sum(known & percent >= rule & percent > 0)
+  pass <- sum(coverage_day_status(coverage, rule) == "Meets")
   total <- length(percent)
   meta <- dashboard_variable_metadata(record, focus)
   unit <- metadata_display_unit(meta$unit)
@@ -61,9 +61,9 @@ session_coverage <- function(record, focus, coverage) {
   gaps <- count("Implicit gap epochs")
   missing <- count("Explicit missing focus epochs")
   jitter <- count("Irregular timestamps")
-  issues <- c(gaps, missing, jitter)
-  review <- anyNA(issues) || any(issues > 0) || pass < total || isTRUE(meta$conflict) ||
-    identical(unit, "unit not specified")
+  # The session icon represents the daily rule in its label. Missing
+  # readings, timing and metadata warnings stay in the detail panel.
+  review <- !total || pass != total
   text <- function(n) if (is.na(n)) "unknown" else session_number(n)
   info <- measurement_labels(record, focus, list(meta))[[1L]]
   if (!identical(info, focus) && !startsWith(info, paste0(focus, " ")))
@@ -121,11 +121,13 @@ session_status_ui <- function() {
       tags$div(class = "llw-detail-text"), ...)
   }
   tagList(tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/session.css")),
+    tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/export.css")),
     tags$section(id = "llw-session", `aria-label` = "Session status",
       control("library", "database", "Opening session", "Show session datasets"),
       control("activity", "circle", "Starting", "Activity and recent work"),
       control("size", "table", "Checking size", "Prepared data and limits"),
       control("quality", "chart-line", "Checking coverage", "Dashboard coverage"),
+      vision_trigger("m13"),
       tags$span(id = "llw-live", class = "visually-hidden", role = "status", `aria-atomic` = "true")),
     detail("activity", "Session activity",
       tags$p(class = "small", "Open the relevant tab for details, cancellation or retry.")),

@@ -43,7 +43,7 @@ grouping_key_help <- function(key) {
     recording_day = "Moves the daily boundary to your chosen clock time. The group is labelled by its start date. With a 06:00 start, 02:00 belongs to the previous recording day. Start is included; the next start is excluded.",
     clock_window = "Separates Inside and Outside for each dated window. A window can cross midnight. Start is included; end is excluded. Outside belongs to the preceding window-start date. Both groups retain their observations.",
     photoperiod = "Combines solar Day observations and solar Night observations within the other keys. Day includes dawn and excludes dusk. Unavailable boundaries remain Unknown solar period; missing timestamps remain missing. Uses the shared solar location.",
-    photoperiod_counter = "Keeps each consecutive physical day or night separate within each participant and recording, even without a Participant key. Nights stay together across midnight. Day includes dawn and excludes dusk. Unknown solar periods remain explicit and split the sequence; missing identities must be resolved. Uses the shared solar location.",
+    photoperiod_counter = "Keeps each consecutive physical day or night separate within each participant, even without a Participant key. Add a file identifier under Categories to keep files separate. Nights stay together across midnight. Day includes dawn and excludes dusk. Unknown solar periods remain explicit and split the sequence; missing identities must be resolved. Uses the shared solar location.",
     grouping_key_descriptor(key)$help)
 }
 

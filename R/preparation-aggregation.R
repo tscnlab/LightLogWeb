@@ -192,12 +192,13 @@ preparation_aggregate <- function(
   args,
   reference,
   variable = NULL,
-  budget = 1024^3
+  budget = 1024^3,
+  shared_timeline = FALSE
 ) {
   args <- preparation_aggregation_arguments(args)
   preparation_assert_times(data)
   original_groups <- dplyr::group_vars(data)
-  grouped <- preparation_time_groups(data)
+  grouped <- preparation_time_groups(data, reference$columns)
   groups <- dplyr::group_vars(grouped)
   reserved <- intersect(c("Datetime.rounded", "group.indices2"), names(data))
   if (length(reserved))
@@ -277,7 +278,7 @@ preparation_aggregate <- function(
     switch(args$unit, seconds = 1, minutes = 60, hours = 3600, days = 86400)
   if (any(is.finite(epochs) & epochs > width + 1e-8))
     abort_llw(
-      "Choose an aggregation interval at least as long as every recording's sampling interval entering this step. Aggregation does not upsample readings.",
+      "Choose an aggregation interval at least as long as each group's sampling interval entering this step. Aggregation does not upsample readings.",
       "preparation"
     )
   missing_summary <- function(x) {
@@ -347,6 +348,7 @@ preparation_aggregate <- function(
     as.numeric(result$Datetime),
     as.numeric(keys$Datetime.rounded)
   ))
+  if (shared_timeline) result <- bin_origin(result, data, rows)
   membership <- integer(nrow(data))
   for (i in seq_along(rows)) membership[rows[[i]]] <- i
   if ("is.implicit" %in% names(data))

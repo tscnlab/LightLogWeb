@@ -103,7 +103,7 @@ preparation_form_defaults <- function(context) {
       as.Date(end, tz = context$timezone)
   )
     end <- next_end
-  group_spec <- grouping_migrate_spec(context[["grouping"]] %||% new_grouping_spec())
+  group_spec <- grouping_migrate_spec(context[["grouping"]] %||% context[["initial_grouping"]] %||% new_grouping_spec("participant"))
   group_defaults <- preparation_grouping_form_defaults(group_spec, context$grouping_coordinates)
   list(
     columns_mode = "drop", columns_selected = character(),
@@ -806,7 +806,7 @@ prepare_server <- function(
       preparation_axis_label(axis_settings())
     ))
 
-    group_keys <- shiny::reactiveVal(new_grouping_spec()$keys)
+    group_keys <- shiny::reactiveVal("participant")
     form_type <- shiny::reactive(
       if (identical(input$preparation_category, "grouping"))
         "grouping" else if (identical(input$preparation_category, "values")) {
@@ -1602,7 +1602,7 @@ prepare_server <- function(
         paste(
           "Source diagnostics:",
           sum(diag$Offset_changes > 0),
-          "recordings span an offset change;",
+          "time series span an offset change,",
           sum(diag$Duplicate_instants),
           "duplicate instants;",
           sum(diag$Repeated_clocks),
@@ -1632,20 +1632,24 @@ prepare_server <- function(
           "No grouping is set; all rows form one group, so this is the same as Overall."
       )
     })
+    output$gap_scope <- shiny::renderText({
+      shiny::req(context())
+      gap_scope_text(editor_context()[["grouping"]], context()$timeline)
+    })
     output$coverage_basis_help <- shiny::renderText({
       shiny::req(context())
       groups <- context()$group_columns
       paste(
         if (!is.null(editor_context()[["grouping"]]))
-          paste("Current grouping:", grouping_path(editor_context()[["grouping"]]), ".") else if (length(groups))
+          paste0("Current groups \u00b7 ", grouping_path(editor_context()[["grouping"]]), ".") else if (length(groups))
           paste0("Current groups: ", paste(groups, collapse = " + "), ".") else
           "No grouping is set; all rows form one group.",
         if (
           (input$coverage_basis %||% "full_day") %in%
             c("full_day", "observed_span")
         )
-          "Each group's entire local day is removed if it fails the threshold." else
-          "The entire current group is removed if it fails the threshold."
+          "This step checks each local day separately. Days below the threshold are removed. Later steps keep the current grouping." else
+          "This step checks each group as a whole. Groups that fail the threshold are removed."
       )
     })
     invalidate_preview <- function(cancel_pending = TRUE) {
@@ -3718,7 +3722,7 @@ prepare_server <- function(
             round(note$working_bytes / 1024^2, 1),
             "MiB working memory;",
             note$singletons,
-            "single-observation recordings kept without expansion."
+            "groups with one observation kept without expansion."
           ))
         })
       )

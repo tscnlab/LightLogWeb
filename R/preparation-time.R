@@ -51,8 +51,8 @@ preparation_time_arguments <- function(type, args) {
   args
 }
 
-preparation_time_groups <- function(data) {
-  columns <- union(dplyr::group_vars(data), preparation_identity_columns(data))
+preparation_time_groups <- function(data, identity = NULL) {
+  columns <- union(dplyr::group_vars(data), identity %||% preparation_identity_columns(data))
   dplyr::group_by(data, dplyr::across(dplyr::all_of(columns)))
 }
 
@@ -80,9 +80,9 @@ preparation_utc_offset <- function(time) {
   round(as.numeric(wall) - as.numeric(time))
 }
 
-preparation_time_diagnostics <- function(data) {
+preparation_time_diagnostics <- function(data, identity = NULL) {
   preparation_assert_times(data)
-  grouped <- preparation_time_groups(data)
+  grouped <- preparation_time_groups(data, identity)
   rows <- dplyr::group_rows(grouped)
   if (!nrow(data))
     return(data.frame(
@@ -145,9 +145,9 @@ preparation_change_timezone <- function(data, args) {
   data
 }
 
-preparation_correct_dst <- function(data) {
+preparation_correct_dst <- function(data, identity = NULL) {
   preparation_assert_times(data)
-  for (rows in dplyr::group_rows(preparation_time_groups(data))) {
+  for (rows in dplyr::group_rows(preparation_time_groups(data, identity))) {
     if (!length(rows)) next
     time <- data$Datetime[rows]
     offset <- preparation_utc_offset(time)
@@ -159,9 +159,9 @@ preparation_correct_dst <- function(data) {
 
 # Plan without constructing a sequence. Complete days include the date of a
 # final midnight observation, unlike ceiling_date's unchanged-midnight default.
-preparation_gap_plan <- function(data, args, budget = 1024^3) {
+preparation_gap_plan <- function(data, args, budget = 1024^3, identity = NULL) {
   preparation_assert_times(data)
-  grouped <- preparation_time_groups(data)
+  grouped <- preparation_time_groups(data, identity)
   rows <- dplyr::group_rows(grouped)
   plans <- lapply(seq_along(rows), function(i) {
     time <- data$Datetime[rows[[i]]]
@@ -178,7 +178,7 @@ preparation_gap_plan <- function(data, args, budget = 1024^3) {
       ))
     if (!is.finite(epoch) || epoch <= 0)
       abort_llw(
-        "A recording has no estimable interval. Choose a custom interval.",
+        "A group has no estimable interval. Choose a custom interval.",
         "preparation"
       )
     first <- min(time)
@@ -199,7 +199,7 @@ preparation_gap_plan <- function(data, args, budget = 1024^3) {
       ) else last
     if (!is.finite(as.numeric(end)) || !is.finite(before))
       abort_llw(
-        "A local-day boundary is unavailable in this time zone. Expand within the recording instead.",
+        "A local-day boundary is unavailable in this time zone. Use first to last timestamp instead.",
         "preparation"
       )
     span <- as.numeric(difftime(end, first, units = "secs")) / epoch
@@ -254,10 +254,10 @@ preparation_gap_plan <- function(data, args, budget = 1024^3) {
   )
 }
 
-preparation_expand_gaps <- function(data, args, budget = 1024^3) {
-  plan <- preparation_gap_plan(data, args, budget)
+preparation_expand_gaps <- function(data, args, budget = 1024^3, identity = NULL) {
+  plan <- preparation_gap_plan(data, args, budget, identity)
   groups <- dplyr::group_vars(data)
-  grouped <- preparation_time_groups(data)
+  grouped <- preparation_time_groups(data, identity)
   rows <- dplyr::group_rows(grouped)
   marker <- utils::tail(make.unique(c(names(data), ".llw_gap_row")), 1L)
   data[[marker]] <- seq_len(nrow(data))
@@ -268,7 +268,7 @@ preparation_expand_gaps <- function(data, args, budget = 1024^3) {
       "preparation"
     )
   pieces <- lapply(seq_along(rows), function(i) {
-    part <- preparation_time_groups(data[rows[[i]], , drop = FALSE])
+    part <- preparation_time_groups(data[rows[[i]], , drop = FALSE], identity)
     if (nrow(part) < 2L) {
       part$is.implicit <- FALSE
       return(part)

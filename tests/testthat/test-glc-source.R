@@ -42,7 +42,7 @@ test_that("GLC registry defaults to the official endpoint and preserves override
     {
       expect_identical(
         glc_default_registry_url(),
-        "https://registry.globallightcommons.org/registry.json"
+        "https://globallightcommons.github.io/glc-framework/registry/registry.json"
       )
       options(
         LightLogWeb.glc_registry_url = "https://example.org/registry.json"
@@ -70,7 +70,7 @@ test_that("registry loading forwards the exact endpoint and refresh request", {
     },
     .package = "glcdp"
   )
-  endpoint <- "https://registry.globallightcommons.org/registry.json"
+  endpoint <- "https://globallightcommons.github.io/glc-framework/registry/registry.json"
   expect_identical(glcdp_registry_load(endpoint), glc_source_test_registry())
   expect_identical(
     glcdp_registry_load("https://example.org/registry.json", refresh = TRUE),

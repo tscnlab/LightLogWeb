@@ -98,7 +98,7 @@ test_that("a recording must be regular before selecting groups or counting measu
   expect_match(check(c(0, NA, 10)), "Missing timestamp")
   expect_match(check(0), "Only one")
   expect_error(calculate_cards(metrics_exclude_irregular(metrics_basis(grid_record(30, 1))),
-    grid_card("minutes", "TEMP")), "No eligible recording")
+    grid_card("minutes", "TEMP")), "No eligible time series")
 })
 
 test_that("implicit gaps block analysis until the user excludes a recording or applies Prepare", {

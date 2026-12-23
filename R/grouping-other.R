@@ -305,7 +305,7 @@ grouping_key_descriptor <- function(key, spec = NULL, source = NULL) {
     recording_day = "Labels each recording day by the local date of its chosen start clock.",
     clock_window = "Keeps Inside and Outside observations in separate dated groups, including windows across midnight.",
     photoperiod = "Groups observations by solar Day or Night. Unavailable boundaries remain Unknown solar period.",
-    photoperiod_counter = "Separates consecutive physical solar periods for each known participant and recording.",
+    photoperiod_counter = "Separates consecutive physical solar periods for each participant. Add a file identifier under Categories to keep files separate.",
     "Keeps observations with the same key together. Every key is optional.")
   x <- spec$other[[key]]
   summary <- switch(key,

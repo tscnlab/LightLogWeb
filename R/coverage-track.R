@@ -43,7 +43,7 @@ coverage_people <- function(table, by_name = FALSE) {
     description <- if (all(part$Status == channel_absence)) "no channel" else
       if (any(part$Status == channel_mixed)) "mixed sources" else
       if (all(!is.finite(part[["Epoch (s)"]]))) "unknown interval" else {
-        labels <- c("inside", "missing", "irregular", "duplicates", "at edges")
+        labels <- c("without timestamps inside span", "without values", "irregular", "duplicates", "at edges")
         counts <- c(issues, edge)
         if (!any(counts > 0)) "complete" else
           paste(paste(session_number(counts), labels)[counts > 0], collapse = ", ")
@@ -87,7 +87,11 @@ coverage_track <- function(view, id) {
   track$readings <- data.frame(time = time, row = rows, file = file,
     value = value, generated = generated, observed = observed)
   track$files <- files$files
+  for (j in unique(file[generated])) {
+    if (all(generated[file == j])) track$files[j] <- paste(id, "\u00b7 added timestamp")
+  }
   track$has_files <- length(identity) > 1L
+  track$identity <- identity
   runs <- rle(time)
   t <- runs$values
   last <- cumsum(runs$lengths)
@@ -95,7 +99,7 @@ coverage_track <- function(view, id) {
   n <- length(t)
   total <- function(flag) diff(c(0, cumsum(flag)[last]))
   good <- total(observed) > 0
-  masked <- total(generated) > 0
+  masked <- total((data[["is.implicit"]] %||% rep(FALSE, nrow(data)))[rows] %in% TRUE) > 0
   epoch <- track$epoch
   known <- is.finite(epoch) && epoch > 0
   tolerance <- if (known) max(1e-6, epoch * 1e-7) else 0
@@ -154,8 +158,8 @@ coverage_day_events <- function(track, index) {
 }
 
 coverage_event_title <- function(kind) {
-  unname(c(gap = "Gap in recording", between = "Gap between recordings",
-    missing = "Missing values", generated = "Implicit or unverified readings",
+  unname(c(gap = "Implicit gap", between = "Gap between recordings",
+    missing = "Missing values", generated = "Explicit gap \u00b7 added timestamps",
     jitter = "Irregular interval", duplicate = "Duplicate timestamp",
     before = "Before recording starts", after = "After recording ends",
     day = "Whole local day")[kind])
@@ -186,9 +190,9 @@ coverage_event_note <- function(event) {
   number <- session_number(event$count)
   switch(event$kind,
     gap = paste(number, "expected slots without timestamps inside this recording."),
-    between = paste(number, "expected slots between files. No line connects the recordings."),
+    between = paste(number, "slots without timestamps between source files for this participant."),
     missing = paste(number, "timestamps without a usable value. The measurement may have been masked in Prepare."),
-    generated = paste(number, "timestamps flagged by is.implicit or missing that flag. They receive no coverage credit."),
+    generated = paste(number, "added timestamps without measured values. The is.implicit flag identifies their origin."),
     jitter = paste0("Readings are ", format(event$to - event$from, digits = 8), " s apart. Timing alone does not remove a reading."),
     duplicate = paste(number, "extra rows. A timestamp counts once if any row has a usable value."),
     before = paste(number, "slots before the first timestamp. This is outside the recording."),

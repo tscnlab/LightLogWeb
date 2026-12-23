@@ -1,7 +1,7 @@
 test_that("production defaults apply only to fresh records", {
   record <- grouping_example_record()
   fresh <- grouping_initialize_record(record)
-  expect_identical(fresh$analysis_settings$initial_grouping, new_grouping_spec())
+  expect_identical(fresh$analysis_settings$initial_grouping, new_grouping_spec("participant"))
   expect_identical(fresh$raw_payload, record$raw_payload)
   expect_identical(fresh$prepared_payload, record$prepared_payload)
   expect_identical(fresh$recipe, record$recipe)
@@ -20,7 +20,7 @@ test_that("production defaults apply only to fresh records", {
     legacy$analysis_settings[[key]] <- character()
     expect_identical(grouping_initialize_record(legacy), legacy)
   }
-  expect_identical(preparation_recipe_context(m8_context(fresh), new_recipe())[["grouping"]], new_grouping_spec())
+  expect_identical(preparation_recipe_context(m8_context(fresh), new_recipe())[["grouping"]], new_grouping_spec("participant"))
   expect_null(preparation_recipe_context(m8_context(record), new_recipe())[["grouping"]])
 })
 
@@ -83,7 +83,7 @@ test_that("the production Group uses only committed state and its own Apply", {
   shiny::testServer(app, {
     session$setInputs(main_nav = "group")
     session$flushReact()
-    expect_identical(grouping$main()$keys, c("participant", "local_date"))
+    expect_identical(grouping$main()$keys, "participant")
     expect_identical(grouping$plot()$mode, "participant")
     session$setInputs(`grouping-g1_-plot_mode` = "inherit")
     expect_identical(grouping$state()$plot_draft$mode, "inherit")
@@ -95,7 +95,7 @@ test_that("the production Group uses only committed state and its own Apply", {
     recipe <- new_recipe(list(step))
     store$stage_preparation(recipe, preparation_binding(before))
     session$flushReact()
-    expect_identical(grouping$main()$keys, c("participant", "local_date"))
+    expect_identical(grouping$main()$keys, "participant")
     preview <- m8_preview(store$selected_dataset(), recipe)
     store$commit_preparation(preview$candidate, preview$binding)
     session$flushReact()

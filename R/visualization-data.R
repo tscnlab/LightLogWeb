@@ -1,6 +1,6 @@
 # Use the same physical file identity before and after a limited day visit.
-visualization_files <- function(data) {
-  grouped <- dplyr::group_by(data, dplyr::across(dplyr::all_of(preparation_identity_columns(data))))
+visualization_files <- function(data, keys = preparation_identity_columns(data)) {
+  grouped <- dplyr::group_by(data, dplyr::across(dplyr::all_of(keys)))
   files <- dplyr::group_keys(grouped)
   labels <- do.call(paste, c(lapply(files, as.character), sep = " \u00b7 "))
   list(files = make.unique(labels), people = as.character(files$Id), rows = dplyr::group_rows(grouped))
@@ -20,7 +20,7 @@ visualization_basis <- function(record, day_timezone = NULL, day_request = NULL,
   # and bind saved views to this exact subset of the committed data.
   day_only <- !is.null(day_request) && (narrow || nrow(data) > visualization_row_limit())
   if (day_only) {
-    all_files <- visualization_files(data)
+    all_files <- visualization_files(data, analysis_keys(record, data))
     file <- match(day_request$file, all_files$files)
     if (length(file) != 1L || is.na(file) || !identical(all_files$people[file], day_request$participant))
       abort_llw("This recording is unavailable. Return to the results and recalculate.", "validation")
@@ -72,7 +72,7 @@ visualization_basis <- function(record, day_timezone = NULL, day_request = NULL,
   membership <- membership[valid]
   if (length(unique(membership)) > 2000L)
     abort_llw("The applied grouping has more than 2,000 display groups. Choose a coarser plot rule in Group.", "validation")
-  recordings <- visualization_files(data)
+  recordings <- visualization_files(data, analysis_keys(record, data))
   if (day_only) {
     recordings$files <- day_request$file
     reference <- grouping_hash(list(reference, day_request$file, day_request$date, day_timezone))

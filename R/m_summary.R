@@ -10,7 +10,7 @@ summary_method_panel <- function(ns) {
           popovertargetaction = "hide", `aria-label` = "Close calculation details")),
       shiny::tags$h3(shiny::textOutput(ns("table_basis"), inline = TRUE)),
       shiny::p(shiny::textOutput(ns("method"), inline = TRUE)),
-      shiny::tags$h3("Recording coverage"),
+      shiny::tags$h3("Daily coverage"),
       shiny::p(shiny::textOutput(ns("coverage_note"), inline = TRUE),
         " A measured zero counts. Partial days contribute their recorded exposure. Excluded days fall below the rule. An unavailable value could not be calculated."),
       shiny::tags$h3("Inspect a day"),
@@ -47,7 +47,7 @@ summary_ui <- function(id) {
           bslib::card_body(
             shiny::uiOutput(ns("group_note")),
             shiny::div(id = ns("table_start"), class = "sum-tree", tabindex = "-1",
-              role = "region", `aria-label` = "Means and recording coverage", shiny::uiOutput(ns("tree"))),
+              role = "region", `aria-label` = "Means and daily coverage", shiny::uiOutput(ns("tree"))),
             shiny::uiOutput(ns("pages")),
             shiny::p(class = "sum-explainer", shiny::textOutput(ns("weight_note"), inline = TRUE)),
             shiny::div(class = "sum-rule sum-coverage-rule",
@@ -215,7 +215,7 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
       if (task$state() == "error" && identical(last_request()$key,key()))
         return(llw_status_callout("error", llw_public_message(task$error()), heading = "Summary could not be calculated",
           action = shiny::actionButton(ns("retry"), "Try again", class = "btn-outline-secondary"), compact = TRUE))
-      llw_status_callout("running", paste("Calculating participant-days for", b$variables[[variable()]], "from the prepared recordings."),
+      llw_status_callout("running", paste("Calculating participant-days for", b$variables[[variable()]], "from the prepared readings."),
         heading = "Calculating summary", compact = TRUE)
     })
     shiny::observeEvent(input$repair, on_prepare())
@@ -443,7 +443,7 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
       routes <- unique(routes)
       if (nrow(routes) > 1L) {
         choice(list(key = scope_key(), routes = routes, origin = origin))
-        shiny::showModal(shiny::modalDialog(title = "Choose a recording and date",
+        shiny::showModal(shiny::modalDialog(title = "Choose a participant and date",
           shiny::selectInput(ns("route"), "Day profile", choices = stats::setNames(seq_len(nrow(routes)),
             paste(routes$label, format(routes$date,"%d %b %Y"), sep = " \u00b7 ")), selectize = FALSE),
           footer = shiny::tagList(shiny::modalButton("Cancel"), shiny::actionButton(ns("open_route"), "Open day profile", class = "btn-primary"))))
@@ -511,6 +511,35 @@ summary_server <- function(id, dataset, active, runtime, revision_lookup, on_day
         bin_reference = if (chart() != "dots") "prepared dataset, measurement, focus metric and applied coverage",
         bin_edges = if (chart() != "dots") v$bin_edges)
     })
-    list(settings = settings, resync_source = sync_source)
+    list(
+      settings = settings,
+      resync_source = sync_source,
+      shown = view,
+      plotted = plot_view,
+      snapshot = shiny::reactive({
+        if (inherits(context(), "error"))
+          return(list(issue = "Check the measurement and its unit in Summary."))
+        if (is.null(calculated()))
+          return(list(
+            issue = "Return to Summary and wait for the calculation to finish."
+          ))
+        s <- settings()
+        s$label <- view()$label
+        s$category <- basis()$category
+        s$hierarchy <- !is.null(basis()$hierarchy)
+        s$node <- current_node()
+        s$table_page <- group_page()
+        s$page <- plot_page()
+        s$dark <- isTRUE(dark())
+        s$pixels <- session$clientData[[paste0(
+          "output_",
+          ns("distribution"),
+          "_width"
+        )]] %||%
+          800
+        list(settings = s, reference = summary_evidence(view(), plot_view(), s))
+      }),
+      file_names = shiny::reactive(basis()$file_names)
+    )
   })
 }

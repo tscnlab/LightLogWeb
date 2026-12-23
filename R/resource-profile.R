@@ -98,7 +98,7 @@ resolve_runtime_profile <- function(
       } else {
         max(1L, resolved_workers)
       },
-      cache_max_bytes = if (hosted) 256 * 1024^2 else 1024 * 1024^2,
+      cache_max_bytes = if (hosted) 256 * 1024^2 else 2048 * 1024^2,
       session_temp_max_bytes = if (hosted) 1024 * 1024^2 else 4096 * 1024^2,
       task_timeout_ms = if (hosted) 15 * 60 * 1000L else 60 * 60 * 1000L,
       synchronous = identical(resolved_workers, 0L)

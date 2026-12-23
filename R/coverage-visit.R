@@ -30,12 +30,13 @@ coverage_visit <- function(track, state, record) {
   evidence$position <- ifelse(evidence$time < e$from, "Before", ifelse(within[edges], "Inside", "After"))
   # This detail plot draws raw points and supports selecting individual readings.
   too_many <- length(selected) > 500000L
-  list(key = coverage_record_key(record), name = record$display_name, revision = record$revision,
+  list(bands = coverage_bands(track, e), key = coverage_record_key(record), name = record$display_name, revision = record$revision,
     id = track$id, zone = track$zone, variable = track$variable, epoch = track$epoch, event = e,
     day = c(track$start[state$index], track$end[state$index]),
     unit = metadata_display_unit(dashboard_variable_metadata(record, track$variable)$unit),
     date = track$days$Date[state$index], inside = sum(within), usable = sum(within & d$observed),
     zeros = sum(d$value[within & d$observed] == 0), generated = sum(within & d$generated),
+    split_files = length(analysis_keys(record, stats::setNames(vector("list", length(track$identity)), track$identity))) > 1L,
     files = track$files, xlim = c(left, right), edges = evidence, limited = too_many,
     shown = if (!too_many) d[selected, , drop = FALSE])
 }
@@ -112,7 +113,9 @@ coverage_plot <- function(v, dark, width, selected = integer(), axis = annotatio
   graphics::plot.window(xlim = v$xlim, ylim = y, xaxs = "i")
   limits <- graphics::par("usr")
   event <- v$event
-  graphics::rect(event$from, limits[3], event$to, limits[4], col = shade, border = NA)
+  if (event$kind == "day" && !is.null(v$bands)) {
+    draw_coverage_bands(v$bands, limits, width, dark)
+  } else graphics::rect(event$from, limits[3], event$to, limits[4], col = shade, border = NA)
   if (length(clock$midnight)) {
     graphics::abline(v = clock$midnight, col = axis_colour, lwd = 1.65)
   }
@@ -129,7 +132,7 @@ coverage_plot <- function(v, dark, width, selected = integer(), axis = annotatio
     n <- nrow(data)
     if (is.finite(v$epoch) && n > 1L) {
       connected <- which(data$observed[-n] & data$observed[-1L] &
-        data$file[-n] == data$file[-1L] &
+        (!isTRUE(v$split_files) | data$file[-n] == data$file[-1L]) &
         abs(diff(data$time) - v$epoch) <= max(1e-6, v$epoch * 1e-7))
       graphics::segments(data$time[connected], data$value[connected],
         data$time[connected + 1L], data$value[connected + 1L], col = teal, lwd = 1.1)
@@ -183,11 +186,12 @@ coverage_visit_heading <- function(v, axis = annotation_axis(v)) {
       tags$span(if (!is.null(v$step)) "Before this step" else "Prepared readings",
         " \u00b7 ", axis$label, " \u00b7 local time")),
     if (!is.null(axis$note)) tags$p(class = "cov-times", axis$note),
+    if (!v$limited && !is.null(v$bands)) coverage_band_key(v$bands),
     if (v$limited) tags$p("This interval exceeds the 500,000-row plot limit. Review the edges below or split the dataset.") else
       tags$p(class = "cov-guide", if (!is.null(v$span)) "Selected time window." else
-        if (v$event$kind == "day" && v$inside > 0) "Whole selected date." else
+        if (v$event$kind == "day") "Whole selected date." else
         "Amber marks the interval.",
-        " Solid vertical lines mark midnight. Traces stop at missing values, file changes and irregular intervals."))
+        " Solid vertical lines mark midnight. Traces stop at missing values, changes of time series and irregular intervals."))
 }
 
 coverage_evidence <- function(v) {
@@ -196,11 +200,11 @@ coverage_evidence <- function(v) {
   tags$section(
     tags$p(class = "cov-tally", tags$strong("Within selection"), " \u00b7 ",
       paste(session_number(v$inside), "rows \u00b7", session_number(v$usable), "usable \u00b7",
-        session_number(v$zeros), "measured zeros \u00b7", session_number(v$generated), "implicit or unverified")),
+        session_number(v$zeros), "measured zeros \u00b7", session_number(v$generated), "added or unverified")),
     tags$h2("Readings at the edges"),
     tags$div(class = "cov-readings", lapply(seq_len(nrow(edges)), function(i) {
       x <- edges[i, ]
-      value <- if (x$generated) "Implicit or unverified" else if (!x$observed) "Missing value" else
+      value <- if (x$generated) "Added or unverified" else if (!x$observed) "Missing value" else
         paste(format(x$value, digits = 10), v$unit)
       tags$div(tags$strong(x$position), tags$span(times[i]), tags$span(value),
         tags$span(paste0(v$files[x$file], " \u00b7 prepared row ", session_number(x$row))))
@@ -240,7 +244,7 @@ coverage_visit_server <- function(input, output, session, visit, dataset, prepar
   }, alt = reactive({
     v <- req(visit())
     paste(v$variable, v$id, v$zone, coverage_interval_text(v$event, v$zone), coverage_event_note(v$event),
-      "See Readings at the edges for values and files.")
+      coverage_band_alt(v$bands), "See Readings at the edges for values and files.")
   }), bg = "transparent", res = 100, execOnResize = TRUE)
   observeEvent(input$coverage_back, {
     v <- req(visit())

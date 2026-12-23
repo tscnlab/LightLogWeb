@@ -349,7 +349,13 @@ new_long_task <- function(
       .compute = runtime$compute_profile
     )
     active_job <<- job
-    job
+    if (!identical(task_type, "glc_read")) return(job)
+    promises::catch(job, function(cnd) {
+      if (spec$id %in% cancelled_ids &&
+          grepl("20 | Operation canceled", conditionMessage(cnd), fixed = TRUE))
+        return(NULL)
+      stop(cnd)
+    })
   })
 
   set_error_status <- function(condition, mark_handled = TRUE) {

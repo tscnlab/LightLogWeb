@@ -1,8 +1,8 @@
 # Rolling variability is calculated in elapsed time, separately within each
 # current group and retained participant/file identity. Sampling is estimated
 # from the immutable source, so a preceding filter cannot redefine a gap.
-preparation_variability_reference <- function(raw) {
-  columns <- union(dplyr::group_vars(raw), preparation_identity_columns(raw))
+preparation_variability_reference <- function(raw, identity = NULL) {
+  columns <- if (is.null(identity)) union(dplyr::group_vars(raw), preparation_identity_columns(raw)) else identity
   grouped <- dplyr::group_by(raw, dplyr::across(dplyr::all_of(columns)))
   keys <- dplyr::group_keys(grouped)
   keys$.llw_variability_epoch <- vapply(
@@ -254,7 +254,7 @@ preparation_mask_variability <- function(data, args, reference) {
     )
   grouped <- dplyr::group_by(
     data,
-    dplyr::across(dplyr::all_of(reference$columns))
+    dplyr::across(dplyr::all_of(union(dplyr::group_vars(data), reference$columns)))
   )
   keys <- dplyr::left_join(
     dplyr::group_keys(grouped),

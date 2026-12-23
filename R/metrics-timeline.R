@@ -873,6 +873,26 @@ timeline_server <- function(id, run, filter, focus, linked, dark, mode, card_ns,
           if (any(x$continuous)) " Across-day calculations use the entire eligible recording."), trace_examples(x))
     })
     # Saved rows and plotted samples, plus the selected local hour for detail.
-    list(model = model, hour = hour, open_card = open_card)
+    list(
+      model = model,
+      hour = hour,
+      open_card = open_card,
+      file_layers = shiny::reactive({
+        if (!NROW(model()$samples)) return(NULL)
+        list(
+          kind = "timeline",
+          view = view(),
+          zoom = zoom(),
+          log = isTRUE(input$log),
+          dark = isTRUE(dark()),
+          pixels = session$clientData[[paste0(
+            "output_",
+            session$ns("plot"),
+            "_width"
+          )]] %||%
+            650
+        )
+      })
+    )
   })
 }

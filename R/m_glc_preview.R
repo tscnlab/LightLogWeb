@@ -413,16 +413,30 @@ glc_task_progress_ui <- function(
     paste(complete_count, "of", total_phases, "phases complete")
   }
   if (
-    complete_count == total_phases &&
+    !active && complete_count == total_phases &&
       !failed &&
       !running &&
       !cancelled
   ) {
-    return(llw_status_callout(
-      "complete",
-      paste("All", total_phases, "phases completed successfully."),
-      heading = paste(heading, "ready"),
-      compact = TRUE
+    return(tags$div(
+      llw_status_callout(
+        "complete",
+        paste("All", total_phases, "phases completed successfully."),
+        heading = paste(heading, "ready"),
+        compact = TRUE
+      ),
+      tags$details(
+        class = "s7-phases",
+        tags$summary(paste("View", total_phases, "phases")),
+        tags$ol(lapply(seq_len(nrow(progress)), function(i) {
+          elapsed <- glc_format_phase_elapsed(progress$elapsed_seconds[[i]])
+          tags$li(
+            tags$strong(progress$label[[i]]),
+            if (length(elapsed)) tags$span(" \u00b7 ", elapsed),
+            tags$div(progress$detail[[i]])
+          )
+        }))
+      )
     ))
   }
   tags$div(
@@ -622,8 +636,8 @@ glc_modality_file_groups <- function(files, modality) {
   glc_nonempty_unique(files$file_group_id[keep])
 }
 
-glc_terms_for_modality <- function(inspection, modality = NULL) {
-  inspection <- validate_glc_inspection(inspection)
+glc_terms_for_modality <- function(inspection, modality = NULL, validated = FALSE) {
+  if (!validated) inspection <- validate_glc_inspection(inspection)
   if (is.null(modality)) return(inspection$terms)
   assert_scalar_string(modality, "modality")
   group_ids <- glc_modality_file_groups(inspection$files, modality)
@@ -658,8 +672,8 @@ glc_inventory_size <- function(files) {
     if (any(!known)) paste0(" + ", sum(!known), " unknown"))
 }
 
-glc_inventory_metrics_ui <- function(inspection) {
-  inspection <- validate_glc_inspection(inspection)
+glc_inventory_metrics_ui <- function(inspection, validated = FALSE) {
+  if (!validated) inspection <- validate_glc_inspection(inspection)
   file_groups <- unique(as.character(inspection$files$file_group_id))
   modalities <- glc_modality_catalogue(inspection$files)
   variable_keys <- unique(data.frame(
@@ -795,8 +809,8 @@ glc_metadata_browse_ui <- function(inspection, ns) {
   )
 }
 
-glc_inventory_detail_ui <- function(inspection) {
-  inspection <- validate_glc_inspection(inspection)
+glc_inventory_detail_ui <- function(inspection, validated = FALSE) {
+  if (!validated) inspection <- validate_glc_inspection(inspection)
   source <- tags$span(
     class = "small llw-secondary",
     tags$strong("Exact source: "),
@@ -988,8 +1002,8 @@ glc_variable_display_values <- function(variables) {
     glc_nonempty_unique()
 }
 
-glc_scope_variable_catalogue <- function(inspection, file_group_ids) {
-  inspection <- validate_glc_inspection(inspection)
+glc_scope_variable_catalogue <- function(inspection, file_group_ids, validated = FALSE) {
+  if (!validated) inspection <- validate_glc_inspection(inspection)
   file_group_ids <- glc_nonempty_unique(file_group_ids)
   if (length(file_group_ids) == 0L) {
     return(data.frame(
@@ -1141,9 +1155,8 @@ glc_scope_review_ui <- function(review) {
     llw_status_callout(
       "complete",
       paste(
-        "The output projection keeps the exact validated Slice 2A structure,",
-        "unit, and file groups. No package was reopened and compatibility was",
-        "not replanned."
+        "The selected columns come from the file groups confirmed in Filtering.",
+        "Changing columns keeps that selection."
       ),
       heading = "Output variables are ready for review",
       compact = TRUE
@@ -1158,7 +1171,7 @@ glc_scope_review_ui <- function(review) {
           "folder-check",
           "File groups",
           format(nrow(groups), big.mark = ","),
-          "Fixed by Slice 2A",
+          "After filtering",
           "Stable file groups retained by the selected public planner structure."
         ),
         glc_metric_with_help(
@@ -1338,7 +1351,7 @@ glc_transfer_review_ui <- function(review) {
           "File groups",
           format(length(review$fixed$file_group_ids), big.mark = ","),
           "Fixed membership",
-          "Exact stable file groups accepted in Slice 2A."
+          "File groups retained after filtering."
         ),
         glc_metric_with_help(
           "database",
@@ -1531,8 +1544,8 @@ glc_transfer_review_ui <- function(review) {
   )
 }
 
-glc_transfer_review_size_labels <- function(review) {
-  validate_glc_transfer_review(review)
+glc_transfer_review_size_labels <- function(review, validated = FALSE) {
+  if (!validated) validate_glc_transfer_review(review)
   bytes <- review$byte_evidence
   selected_known <- as.integer(bytes$selected_known_file_count)
   selected_unknown <- as.integer(bytes$selected_unknown_file_count)
@@ -1666,10 +1679,10 @@ glc_import_review_ui <- function(review) {
   )
 }
 
-glc_preview_review_ui <- function(review) {
-  validate_glc_transfer_review(review)
+glc_preview_review_ui <- function(review, validated = FALSE) {
+  if (!validated) validate_glc_transfer_review(review)
   allocation <- review$allocation
-  sizes <- glc_transfer_review_size_labels(review)
+  sizes <- glc_transfer_review_size_labels(review, validated = TRUE)
   preview_blocked <- isTRUE(review$resource$blocked)
   tags$div(
     class = "llw-glc-preview-review",
@@ -1915,17 +1928,16 @@ glc_full_import_result_ui <- function(
         )
       } else {
         paste(
-          "Every selected runtime input was freshly read and collected from",
-          "the exact revision. Preview rows were not used. The complete",
-          "handoff is ephemeral and remains only in this session."
+          "LightLogWeb read all selected files at the recorded revision.",
+          "After adding the data to your library, use Save & export to keep a copy."
         )
       },
       heading = if (fixture) {
         "Development fixture full import ready"
       } else if (length(warnings) > 0L) {
-        "Complete collected import handoff ready with warnings"
+        "Full import ready with warnings"
       } else {
-        "Complete collected import handoff ready"
+        "Full import ready"
       },
       compact = TRUE
     ),
@@ -1942,15 +1954,15 @@ glc_full_import_result_ui <- function(
           "folder-check",
           "File groups",
           result$actual$file_group_count,
-          "Complete handoff",
-          "Stable file groups represented by the fresh full read."
+          "Full import",
+          "File groups represented in the full import."
         ),
         glc_metric_with_help(
           "database",
           "Datasets",
           result$actual$dataset_count,
-          "Complete handoff",
-          "Datasets represented by the complete collected handoff."
+          "Full import",
+          "Datasets represented in the full import."
         ),
         glc_metric_with_help(
           "files",
@@ -1971,7 +1983,7 @@ glc_full_import_result_ui <- function(
           "Collected rows",
           result$actual$row_count,
           "Full in-session table",
-          "Rows in the complete ephemeral collected handoff."
+          "Rows imported from all selected files."
         )
       )
     ),
@@ -1980,27 +1992,22 @@ glc_full_import_result_ui <- function(
         "llw-wizard-field-group",
         "llw-glc-full-import-panel"
       ),
-      tags$h4("Complete collected handoff, not yet a dataset"),
+      tags$h4(if (fixture) "Complete collected handoff, not yet a dataset" else "Sample of the full import"),
       tags$p(
         class = "llw-secondary",
         paste(
-          "The in-session handoff contains",
+          "The full import contains",
           glc_pluralized_count(result$actual$row_count, "row"),
           "and",
           glc_pluralized_count(result$actual$column_count, "column"),
-          "from a fresh full read. The table below displays at most",
+          "in total. This table shows up to",
           glc_transfer_display_row_limit(),
-          "rows",
-          "from that complete handoff. It is not a bounded preview result."
+          "rows."
         )
       ),
       glc_transfer_preview_table(
         result$data,
-        caption = paste(
-          "Display sample from the complete in-session handoff.",
-          "The complete collected table remains in memory and was not",
-          "persisted or promoted."
-        )
+        caption = "Sample rows from the full import."
       ),
       tags$details(
         class = "llw-glc-card-disclosure mt-3",
@@ -2018,7 +2025,7 @@ glc_full_import_result_ui <- function(
         if (nrow(factor_rows) == 0L) {
           tags$p(
             class = "mb-0",
-            "No factor columns are present in the collected handoff."
+            "The imported data have no factor columns."
           )
         } else {
           tags$ul(
@@ -2119,10 +2126,10 @@ glc_full_import_result_ui <- function(
           ),
           tags$dt(class = "col-sm-4", "Preview rows used"),
           tags$dd(class = "col-sm-8", "No. Apply performed a fresh full read."),
-          tags$dt(class = "col-sm-4", "Persistence and promotion"),
+          tags$dt(class = "col-sm-4", "Keeping the data"),
           tags$dd(
             class = "col-sm-8",
-            "None. The complete handoff remains ephemeral in this session."
+            "Save a project from your dataset library to reopen these readings later."
           )
         )
       )
@@ -2233,9 +2240,8 @@ glc_transfer_preview_result_ui <- function(result) {
         )
       } else {
         paste(
-          "Only the canonical preview subset was read and collected.",
-          "Unread files were not runtime-validated, and this ephemeral sample",
-          "was not imported, persisted, or promoted."
+          "This sample covers only the preview selection.",
+          "Apply reads every selected file afresh."
         )
       },
       heading = if (fixture) {
@@ -3961,7 +3967,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
   ns <- NS(id)
   tags$section(
     class = "llw-import-wizard llw-glc-wizard mt-4",
-    "aria-labelledby" = ns("wizard_title"),
+    `aria-labelledby` = ns("wizard_title"),
     tags$style(HTML(paste(
       ".llw-glc-wizard .llw-glc-metrics .llw-wizard-metric {",
       "height: 100%; min-height: 4.25rem; padding: .45rem .7rem;}",
@@ -4185,7 +4191,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
       class = "llw-import-wizard__hero",
       tags$span(
         class = "llw-import-wizard__hero-icon",
-        "aria-hidden" = "true",
+        `aria-hidden` = "true",
         bsicons::bs_icon("boxes")
       ),
       tags$div(
@@ -4194,14 +4200,12 @@ glcPreviewUI <- function(id, source_ui = NULL) {
           id = ns("wizard_title"),
           "Choose and prepare a compatible GLC package subset"
         ),
-        tags$p(
-          paste(
-            "Choose one live registry source, inspect its validated package",
-            "information, collect structurally compatible file groups, then",
-            "narrow them with metadata and choose output variables. An optional",
-            "bounded preview or a fresh full Apply import is always explicit."
-          )
-        )
+        tags$p(paste(
+          "Choose one live registry source, inspect its validated package",
+          "information, collect structurally compatible file groups, then",
+          "narrow them with metadata and choose output variables. An optional",
+          "bounded preview or a fresh full Apply import is always explicit."
+        ))
       ),
       tags$span(
         class = "llw-import-wizard__engine-note",
@@ -4265,10 +4269,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
           card(
             class = "llw-wizard-import-progress",
             card_header(
-              tags$span(
-                bsicons::bs_icon("list-check"),
-                " Inspection progress"
-              ),
+              tags$span(bsicons::bs_icon("list-check"), " Inspection progress"),
               container = h3
             ),
             uiOutput(ns("inspection_progress"))
@@ -4308,16 +4309,17 @@ glcPreviewUI <- function(id, source_ui = NULL) {
             tags$div(
               class = "llw-glc-discovery-grid",
               tags$div(uiOutput(ns("modality_selector"))),
-              tags$div(uiOutput(ns("term_selector"))),
-              tags$div(
-                textInput(
-                  ns("term_search"),
-                  "Optional filter for canonical terms",
-                  value = "",
-                  placeholder = "For example: melanopic, illuminance, activity",
-                  width = "100%"
-                )
-              ),
+              tags$div(tagList(
+                uiOutput(ns("term_selector")),
+                tags$script(src = lightlogweb_asset_url("js/term-filter.js"))
+              )),
+              tags$div(textInput(
+                ns("term_search"),
+                "Optional filter for canonical terms",
+                value = "",
+                placeholder = "For example: melanopic, illuminance, activity",
+                width = "100%"
+              )),
               tags$div(uiOutput(ns("term_detail")))
             ),
             uiOutput(ns("discovery_feedback"))
@@ -4336,10 +4338,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
           card(
             class = "llw-wizard-import-progress",
             card_header(
-              tags$span(
-                bsicons::bs_icon("diagram-3"),
-                " Planning progress"
-              ),
+              tags$span(bsicons::bs_icon("diagram-3"), " Planning progress"),
               container = h3
             ),
             uiOutput(ns("plan_progress"))
@@ -4424,9 +4423,8 @@ glcPreviewUI <- function(id, source_ui = NULL) {
           tags$p(
             class = "small llw-secondary mt-3",
             paste(
-              "Measurement access remains closed until an explicit preview or",
-              "Apply action in Step 7. Persistence and dataset-library",
-              "promotion remain closed."
+              "In Step 7, preview a sample or apply the import.",
+              "After Apply, you can add the full data to your library."
             )
           ),
           import_wizard_navigation(
@@ -4451,9 +4449,8 @@ glcPreviewUI <- function(id, source_ui = NULL) {
             "Project the output columns",
             "Choose which variables the later result should retain",
             paste(
-              "The compatible structure, final units, and file groups were",
-              "already fixed in Slice 2A. This step only chooses output columns",
-              "and never reruns compatibility planning."
+              "Choose columns from the file groups you selected.",
+              "Changing columns keeps those file groups and their compatibility checks."
             )
           ),
           card(
@@ -4480,10 +4477,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
             ),
             split = TRUE
           ),
-          uiOutput(
-            ns("scope_review"),
-            class = "llw-glc-scope-review-output"
-          ),
+          uiOutput(ns("scope_review"), class = "llw-glc-scope-review-output"),
           tags$p(
             class = "small llw-secondary mt-3",
             paste(
@@ -4537,8 +4531,8 @@ glcPreviewUI <- function(id, source_ui = NULL) {
                   ns("transfer_problems"),
                   "Parsing problems",
                   choices = c(
-                    "Stop with a recoverable error (recommended)" = "error",
-                    "Return the preview with warnings (advanced)" = "warn"
+                    `Stop with a recoverable error (recommended)` = "error",
+                    `Return the preview with warnings (advanced)` = "warn"
                   ),
                   selected = "error",
                   width = "100%"
@@ -4596,12 +4590,7 @@ glcPreviewUI <- function(id, source_ui = NULL) {
           ),
           tags$p(
             class = "small llw-secondary mb-0",
-            paste(
-              "Preview rows remain samples. A successful Apply result is a",
-              "complete collected import handoff held only in this session.",
-              "Neither result is persisted, promoted, downloaded, or added to",
-              "the dataset library."
-            )
+            "Preview shows a sample. After Apply, choose Add to dataset library to open the full selection in Dashboard."
           ),
           import_wizard_navigation(
             actionButton(
@@ -4807,6 +4796,21 @@ glcPreviewServer <- function(
   }
 
   moduleServer(id, function(input, output, session) {
+    inspected_source <- reactive({
+      inspection <- inspection_value()
+      req(!is.null(inspection))
+      glc_inspection_source_spec(inspection, cache_dir)
+    })
+    full_review <- reactive({
+      review <- transfer_review_value()
+      req(!is.null(review))
+      new_glc_transfer_review(
+        review$projection,
+        total_preview_rows = 1L,
+        problems = "error",
+        available_session_bytes = review$resource$available_session_bytes
+      )
+    })
     context_revision <- reactiveVal(0L)
     active_source_key <- reactiveVal(NULL)
     active_arrival_mode <- reactiveVal(NULL)
@@ -4903,7 +4907,10 @@ glcPreviewServer <- function(
       transfer_preview_value(NULL)
       transfer_attempted(FALSE)
       transfer_progress_path(NULL)
-      transfer_revision(isolate(transfer_revision()) + 1L)
+      {
+        transfer_revision(isolate(transfer_revision()) + 1L)
+        if (!is.null(transfer_task)) transfer_task$cancel()
+      }
       if (needs_reset && !is.null(transfer_task)) {
         replace_transfer_task()
       }
@@ -4920,7 +4927,10 @@ glcPreviewServer <- function(
         library_add_status(NULL)
         apply_attempted(FALSE)
         apply_progress_path(NULL)
-        apply_revision(isolate(apply_revision()) + 1L)
+        {
+          apply_revision(isolate(apply_revision()) + 1L)
+          if (!is.null(apply_task)) apply_task$cancel()
+        }
         if (apply_needs_reset && !is.null(apply_task)) {
           replace_apply_task()
         }
@@ -5032,7 +5042,7 @@ glcPreviewServer <- function(
         on_result = function(value, spec) {
           inspection <- inspection_value()
           req(inspection)
-          source <- glc_inspection_source_spec(inspection, cache_dir)
+          source <- isolate(inspected_source())
           request <- validate_glc_planning_request(spec$payload$request)
           validate_glc_collection_plan(value, source, request)
           active_planning_attempt(NULL)
@@ -5287,7 +5297,7 @@ glcPreviewServer <- function(
           type = "validation"
         )
       }
-      source <- glc_inspection_source_spec(inspection, cache_dir)
+      source <- isolate(inspected_source())
       new_glc_projection_review(
         source = source,
         source_variables = source_variables,
@@ -5350,7 +5360,7 @@ glcPreviewServer <- function(
           type = "validation"
         )
       }
-      validate_glc_projection_review(projection)
+      NULL
       available <- as.numeric(runtime$assert_capacity(0))
       new_glc_transfer_review(
         projection_review = projection,
@@ -5670,7 +5680,10 @@ glcPreviewServer <- function(
         available_terms <- if (is.null(inspection)) {
           character()
         } else {
-          glc_terms_for_modality(inspection, modality)$term
+          glc_filter_terms(
+            glc_terms_for_modality(inspection, modality, validated = TRUE),
+            input$term_search %||% ""
+          )$term
         }
         if (
           is.null(inspection) ||
@@ -5712,7 +5725,10 @@ glcPreviewServer <- function(
           available_terms <- if (is.null(inspection)) {
             character()
           } else {
-            glc_terms_for_modality(inspection, modality)$term
+            glc_filter_terms(
+              glc_terms_for_modality(inspection, modality, validated = TRUE),
+              input$term_search %||% ""
+            )$term
           }
           if (
             !is.null(selected_term_value()) &&
@@ -5732,13 +5748,28 @@ glcPreviewServer <- function(
       {
         inspection <- isolate(inspection_value())
         if (is.null(inspection)) return(invisible(NULL))
-        available <- glc_filter_terms(
-          glc_terms_for_modality(
-            inspection,
-            isolate(selected_modality_value())
-          ),
-          input$term_search %||% ""
-        )$term
+        {
+          query <- input$term_search %||% ""
+          modality <- isolate(selected_modality_value())
+          matches <- glc_filter_terms(
+            glc_terms_for_modality(inspection, modality, validated = TRUE),
+            query
+          )
+          available <- matches$term
+          choices <- glc_term_choice_labels(matches)
+          session$sendCustomMessage(
+            "llw-glc-terms",
+            list(
+              id = session$ns("term_id"),
+              search = session$ns("term_search"),
+              modality = session$ns("modality_id"),
+              query = query,
+              scope = modality %||% "",
+              values = as.list(unname(choices)),
+              labels = as.list(names(choices))
+            )
+          )
+        }
         term <- isolate(selected_term_value())
         if (!is.null(term) && !term %in% available) {
           selected_term_value(NULL)
@@ -5840,7 +5871,8 @@ glcPreviewServer <- function(
           modality <- isolate(selected_modality_value())
           available_terms <- glc_terms_for_modality(
             inspection,
-            modality
+            modality,
+            validated = TRUE
           )$term
           if (
             !is.null(term) &&
@@ -5869,7 +5901,7 @@ glcPreviewServer <- function(
             file_group_ids = modality_groups,
             variable_scope = "all"
           )
-          source <- glc_inspection_source_spec(inspection, cache_dir)
+          source <- isolate(inspected_source())
           progress_path <- file.path(
             runtime$paths$tasks,
             paste0(new_stable_id("glc_plan_progress"), ".rds")
@@ -6090,7 +6122,7 @@ glcPreviewServer <- function(
               type = "validation"
             )
           }
-          validate_glc_transfer_review(review)
+          NULL
           if (isTRUE(review$resource$blocked)) {
             abort_llw(
               paste(
@@ -6119,7 +6151,7 @@ glcPreviewServer <- function(
               )
             )
           }
-          source <- glc_inspection_source_spec(inspection, cache_dir)
+          source <- isolate(inspected_source())
           pending_transfer_attempt(list(
             payload = new_glc_transfer_task_payload(
               source,
@@ -6194,7 +6226,10 @@ glcPreviewServer <- function(
       ) {
         active_transfer_attempt(NULL)
         transfer_controller_reset_required(TRUE)
-        transfer_revision(isolate(transfer_revision()) + 1L)
+        {
+          transfer_revision(isolate(transfer_revision()) + 1L)
+          if (!is.null(transfer_task)) transfer_task$cancel()
+        }
         replace_transfer_task()
         transfer_pending_error(new_llw_error(
           message = paste(
@@ -6233,7 +6268,10 @@ glcPreviewServer <- function(
           # late preview from applying. The worker retains its runtime slot
           # until its public API call stops naturally or reaches its absolute
           # timeout, after which an immediate retry can start on a fresh task.
-          transfer_revision(isolate(transfer_revision()) + 1L)
+          {
+            transfer_revision(isolate(transfer_revision()) + 1L)
+            if (!is.null(transfer_task)) transfer_task$cancel()
+          }
           transfer_controller_reset_required(TRUE)
           replace_transfer_task()
           transfer_terminal_override(new_task_status(
@@ -6250,11 +6288,7 @@ glcPreviewServer <- function(
       attempt <- isolate(pending_apply_attempt())
       if (is.null(attempt)) return(invisible(FALSE))
       review <- isolate(transfer_review_value())
-      contract_fingerprint <- if (is.null(review)) {
-        NULL
-      } else {
-        glc_full_import_contract_fingerprint(review)
-      }
+      contract_fingerprint <- review$projection_fingerprint
       if (
         !glc_full_import_attempt_is_current(
           attempt,
@@ -6333,8 +6367,8 @@ glcPreviewServer <- function(
               type = "validation"
             )
           }
-          validate_glc_transfer_review(review)
-          review <- glc_full_import_contract_review(review)
+          NULL
+          review <- isolate(full_review())
           if (isTRUE(review$resource$full_import_blocked)) {
             abort_llw(
               paste(
@@ -6364,7 +6398,7 @@ glcPreviewServer <- function(
               )
             )
           }
-          source <- glc_inspection_source_spec(inspection, cache_dir)
+          source <- isolate(inspected_source())
           pending_apply_attempt(list(
             payload = new_glc_full_import_task_payload(
               source,
@@ -6374,7 +6408,7 @@ glcPreviewServer <- function(
             progress_path = progress_path,
             apply_revision = isolate(apply_revision()),
             source_key = glc_source_selection_key(isolate(source_selection())),
-            contract_fingerprint = glc_full_import_contract_fingerprint(review),
+            contract_fingerprint = review$projection_fingerprint,
             requested_at = Sys.time()
           ))
           submit_pending_apply()
@@ -6407,11 +6441,7 @@ glcPreviewServer <- function(
       attempt <- isolate(active_apply_attempt())
       if (is.null(attempt)) return(invisible(NULL))
       review <- isolate(transfer_review_value())
-      contract_fingerprint <- if (is.null(review)) {
-        NULL
-      } else {
-        glc_full_import_contract_fingerprint(review)
-      }
+      contract_fingerprint <- review$projection_fingerprint
       if (
         !glc_full_import_attempt_is_current(
           attempt,
@@ -6443,7 +6473,10 @@ glcPreviewServer <- function(
       ) {
         active_apply_attempt(NULL)
         apply_controller_reset_required(TRUE)
-        apply_revision(isolate(apply_revision()) + 1L)
+        {
+          apply_revision(isolate(apply_revision()) + 1L)
+          if (!is.null(apply_task)) apply_task$cancel()
+        }
         replace_apply_task()
         apply_pending_error(new_llw_error(
           message = paste(
@@ -6478,7 +6511,10 @@ glcPreviewServer <- function(
         active_apply_attempt(NULL)
         apply_pending_error(NULL)
         if (had_attempt) {
-          apply_revision(isolate(apply_revision()) + 1L)
+          {
+            apply_revision(isolate(apply_revision()) + 1L)
+            if (!is.null(apply_task)) apply_task$cancel()
+          }
           apply_controller_reset_required(TRUE)
           replace_apply_task()
           apply_terminal_override(new_task_status(
@@ -6571,7 +6607,11 @@ glcPreviewServer <- function(
           stringsAsFactors = FALSE
         ))
       }
-      catalogue <- glc_scope_variable_catalogue(inspection, group_ids)
+      catalogue <- glc_scope_variable_catalogue(
+        inspection,
+        group_ids,
+        validated = TRUE
+      )
       catalogue[
         catalogue$group_count == length(group_ids),
         ,
@@ -7092,9 +7132,9 @@ glcPreviewServer <- function(
         class = "mt-3",
         card_header("Package overview", container = h3),
         tagList(
-          glc_inventory_metrics_ui(inspection),
+          glc_inventory_metrics_ui(inspection, validated = TRUE),
           glc_metadata_browse_ui(inspection, session$ns),
-          glc_inventory_detail_ui(inspection)
+          glc_inventory_detail_ui(inspection, validated = TRUE)
         )
       )
     })
@@ -7104,12 +7144,10 @@ glcPreviewServer <- function(
       if (is.null(inspection)) return(NULL)
       scoped_terms <- glc_terms_for_modality(
         inspection,
-        selected_modality_value()
+        selected_modality_value(),
+        validated = TRUE
       )
-      filtered <- glc_filter_terms(
-        scoped_terms,
-        input$term_search %||% ""
-      )
+      filtered <- glc_filter_terms(scoped_terms, isolate(input$term_search) %||% "")
       current <- isolate(selected_term_value())
       if (is.null(current) || !current %in% filtered$term) {
         current <- ""
@@ -7159,7 +7197,7 @@ glcPreviewServer <- function(
       if (is.null(inspection)) return(NULL)
       term <- selected_term_value()
       modality <- selected_modality_value()
-      scoped_terms <- glc_terms_for_modality(inspection, modality)
+      scoped_terms <- glc_terms_for_modality(inspection, modality, validated = TRUE)
       filtered_count <- nrow(glc_filter_terms(
         scoped_terms,
         input$term_search %||% ""
@@ -7225,7 +7263,7 @@ glcPreviewServer <- function(
       scoped_terms <- if (is.null(inspection)) {
         NULL
       } else {
-        glc_terms_for_modality(inspection, selected_modality_value())
+        glc_terms_for_modality(inspection, selected_modality_value(), validated = TRUE)
       }
       if (
         is.null(inspection) || is.null(term) || !term %in% scoped_terms$term
@@ -7750,7 +7788,7 @@ glcPreviewServer <- function(
           compact = TRUE
         ))
       }
-      glc_import_review_ui(review)
+      import_details(review, apply_attempted() || transfer_attempted())
     })
 
     output$transfer_review <- renderUI({
@@ -7777,7 +7815,7 @@ glcPreviewServer <- function(
                 heading = "Last valid preview retained",
                 compact = TRUE
               ),
-              glc_preview_review_ui(review)
+              glc_preview_review_ui(review, validated = TRUE)
             )
           }
         ))
@@ -7794,7 +7832,7 @@ glcPreviewServer <- function(
           compact = TRUE
         ))
       }
-      glc_preview_review_ui(review)
+      glc_preview_review_ui(review, validated = TRUE)
     })
 
     output$transfer_preview_button <- renderUI({
@@ -8348,4 +8386,111 @@ glcPreviewServer <- function(
       apply_active = reactive(!is.null(active_apply_attempt()))
     )
   })
+}
+
+# The wizard already holds the reviewed projection for this request.
+import_details <- function(review, attempted = FALSE) {
+  sizes <- glc_transfer_review_size_labels(review, validated = TRUE)
+  apply_blocked <- isTRUE(review$resource$full_import_blocked)
+  file_group_count <- length(review$fixed$file_group_ids)
+  dataset_count <- length(glc_nonempty_unique(
+    review$selected_groups$dataset_id
+  ))
+  file_count <- nrow(review$files)
+  known_size_count <- file_count - sizes$selected_unknown
+  tagList(
+    tags$div(
+      class = "llw-glc-import-summary",
+      tags$p(
+        class = "mb-1",
+        tags$strong(
+          if (apply_blocked) "Import is blocked" else if (attempted)
+            "Import selection" else "Ready to import"
+        ),
+        " \u00b7 ",
+        paste(
+          glc_pluralized_count(file_count, "selected file"),
+          "from",
+          glc_pluralized_count(dataset_count, "dataset"),
+          "in",
+          glc_pluralized_count(file_group_count, "file group"),
+          "for the full import."
+        )
+      ),
+      if (known_size_count > 0L) {
+        tags$p(
+          class = "small llw-secondary mb-0",
+          paste("Package-listed size:", sizes$selected_size)
+        )
+      } else {
+        tags$p(
+          class = "small llw-secondary mb-0",
+          paste(
+            "Transfer time depends on the actual size of all selected files;",
+            "the package does not list their size."
+          )
+        )
+      }
+    ),
+    if (apply_blocked) {
+      llw_status_callout(
+        "error",
+        paste(
+          "The known sizes of the complete selected file set exceed the",
+          "active session resource budget. Narrow the selection before",
+          "importing."
+        ),
+        heading = "Full import is blocked by the session resource limit",
+        compact = TRUE
+      )
+    },
+    tags$details(
+      class = "llw-glc-card-disclosure llw-glc-import-details",
+      tags$summary("Import columns and exact selection"),
+      tags$div(
+        class = "llw-glc-import-details__body",
+        tags$h4("Selected output variables"),
+        glc_full_variable_list_tag(
+          review$selected_source_variables,
+          summary_items = 12L
+        ),
+        tags$h4("Automatic read inputs"),
+        glc_transfer_column_list(
+          review$automatic_read_inputs,
+          "No additional identity, time, or key columns are required."
+        ),
+        tags$h4("Automatic result columns"),
+        glc_transfer_column_list(
+          review$automatic_result_columns,
+          "No automatic result columns are required."
+        ),
+        tags$dl(
+          class = "row mb-0",
+          tags$dt(class = "col-sm-4", "Exact source"),
+          tags$dd(
+            class = "col-sm-8",
+            paste0(
+              review$source$repository,
+              "@",
+              review$source$resolved_revision
+            )
+          ),
+          tags$dt(class = "col-sm-4", "Compatibility ID"),
+          tags$dd(class = "col-sm-8", review$fixed$compatibility_id),
+          tags$dt(class = "col-sm-4", "Final unit ID"),
+          tags$dd(class = "col-sm-8", review$fixed$unit_id),
+          tags$dt(class = "col-sm-4", "Complete selected files"),
+          tags$dd(
+            class = "col-sm-8",
+            tags$ul(
+              class = "llw-glc-selection-files",
+              lapply(review$files$declared_path, function(path) tags$li(path))
+            )
+          ),
+          tags$dt(class = "col-sm-4", "Complete listed size"),
+          tags$dd(class = "col-sm-8", sizes$selected_size)
+        )
+      )
+    )
+  )
 }

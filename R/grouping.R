@@ -137,7 +137,7 @@ grouping_source_data <- function(record, data) {
     recipe = recipe_fingerprint(record$recipe))
   context <- grouping_record_context(record, data)
   binding$grouping_context <- grouping_hash(context)
-  c(list(data = data, timezone = zone, binding = binding,
+  c(list(data = data, timezone = zone, binding = binding, timeline = record$analysis_settings$timeline,
        reference = grouping_hash(binding), label = record$display_name), context)
 }
 

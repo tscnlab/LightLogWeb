@@ -87,7 +87,7 @@ preparation_time_day_view <- function(
     rows <- preparation_day_rows(data, selected$Id, selected$Day, frame_zone)
     data <- data[rows, , drop = FALSE]
     values <- values[rows]
-    group <- dplyr::group_indices(preparation_time_groups(data))
+    group <- dplyr::group_indices(preparation_time_groups(data, series_keys(data, context$grouping, context$timeline)))
     order <- order(group, data$Datetime)
     times <- data$Datetime[order]
     values <- values[order]
@@ -140,7 +140,8 @@ preparation_time_day_view <- function(
       context$variable,
       selected$Id,
       selected$Day,
-      zone
+      zone,
+      series_keys(raw, context$grouping, context$timeline)
     ),
     split_source = frame(
       raw,

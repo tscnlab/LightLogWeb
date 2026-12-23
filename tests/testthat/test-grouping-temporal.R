@@ -285,7 +285,7 @@ test_that("solar prefills reuse effective metadata and respect coordinate overri
   defaults <- preparation_form_defaults(preparation_context(record, src$data))
   expect_equal(defaults$grouping_latitude, 50)
   expect_equal(defaults$grouping_longitude, 8)
-  expect_identical(defaults$grouping_keys, c("participant", "local_date"))
+  expect_identical(defaults$grouping_keys, "participant")
   expect_identical(defaults$grouping_timezone, "prepared")
   # Existing saved values remain explicit, independent of later metadata edits.
   spec <- s4_spec('photoperiod', solar = list(latitude = 48.1, longitude = 11.5, depression = 6))

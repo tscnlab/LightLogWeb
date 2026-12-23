@@ -140,13 +140,13 @@ card_palette_css <- function() {
   tags$style(htmltools::HTML(paste(c(rules, shelves), collapse = "\n")))
 }
 
-midnight_control <- function(id, key, ns, number) {
+midnight_control <- function(id, key, ns, number, across = FALSE) {
   # Resolve the shared and per-card menus before offering the extra date rule.
   group <- sprintf("(input.%s_group === 'shared' ? input.shared_group : input.%s_group)", id, id)
   tags$div(class = "mc-midnight",
     metric_panel(ns = ns, paste0(group, " === 'default' && output.day_grouped === 'no'"),
       shiny::checkboxInput(ns(paste0(id, "_across")),
-        tags$span("\u21e5 Continue across days", tags$span(class = "visually-hidden", "for ", card_number_tag(number))), FALSE),
+        tags$span("\u21e5 Continue across days", tags$span(class = "visually-hidden", "for ", card_number_tag(number))), isTRUE(across)),
       tags$p(switch(key, ema = "Carry the moving average through midnight.",
         cross = "Count changes between the last reading of one day and the first reading of the next.",
         "Allow an interval to continue through midnight."),
@@ -161,6 +161,8 @@ midnight_control <- function(id, key, ns, number) {
 
 card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$id) {
   id <- card$id
+  number <- card$number %||% number
+  values <- card$values
   key <- card$type
   def <- card_types[[key]]
   field <- function(name) ns(paste(id, name, sep = "_"))
@@ -210,9 +212,9 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
                visualization_icon("x-lg")))),
     if (key == "mder") tags$div(class = "mc-roles",
       card_select(field("numerator"), control_label("Numerator"),
-        c("Choose input" = "", variable_choices), if ("MEDI" %in% variable_choices) "MEDI" else ""),
+        c("Choose input" = "", variable_choices), values$numerator %||% if ("MEDI" %in% variable_choices) "MEDI" else ""),
       card_select(field("denominator"), control_label("Denominator"),
-        c("Choose input" = "", variable_choices), if ("LIGHT" %in% variable_choices) "LIGHT" else ""),
+        c("Choose input" = "", variable_choices), values$denominator %||% if ("LIGHT" %in% variable_choices) "LIGHT" else ""),
       tags$p("For melanopic DER, divide melanopic EDI by photopic illuminance, both in lux. A zero denominator gives no ratio.")),
     tags$details(class = "mc-settings",
       tags$summary(tags$span(class = "mc-settings-name", visualization_icon("sliders"), "Settings",
@@ -226,15 +228,15 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
           metric_panel(ns = ns, between, tags$p(class = "mc-range", "Includes the lower level and excludes the upper level.")),
         if (key %in% c("pulse", "episode")) shiny::tagList(
           tags$div(class = "mc-event-settings",
-            shiny::numericInput(field("minimum"), control_label("Min length (min)"), ceiling(120 / epoch) * epoch / 60,
+            shiny::numericInput(field("minimum"), control_label("Min length (min)"), values$minimum %||% (ceiling(120 / epoch) * epoch / 60),
               min = 0, max = 1440, step = "any", updateOn = "blur"),
             shiny::numericInput(field("interrupt"), control_label("Max break (min)"),
-              if (key == "pulse") ceiling(480 / epoch) * epoch / 60 else 0, min = 0, max = 1440, step = "any", updateOn = "blur")),
+              values$interrupt %||% (if (key == "pulse") ceiling(480 / epoch) * epoch / 60 else 0), min = 0, max = 1440, step = "any", updateOn = "blur")),
           if (key == "pulse") shiny::numericInput(field("percent"), control_label("Max interruption (%)"),
-            25, min = 0, max = 100, step = 1, updateOn = "blur"),
+            values$percent %||% 25, min = 0, max = 100, step = 1, updateOn = "blur"),
           tags$p("A break is a measured spell outside the chosen levels. Set Max break to 0 for uninterrupted runs.")),
         if (key == "centroid") card_select(field("bin"), control_label("Average before weighting"),
-          c("Use each reading" = "1", "15 minutes" = "15", "30 minutes" = "30", "1 hour" = "60")),
+          c("Use each reading" = "1", "15 minutes" = "15", "30 minutes" = "30", "1 hour" = "60"), values$bin),
         if (key == "window") shiny::tagList(
           card_select(field("period"), control_label("Window"),
             c("Brightest" = "brightest", "Darkest" = "darkest"), card$period),
@@ -242,13 +244,13 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
             c("Original scale" = "raw", "Log scale \u00b7 back to original units" = "log"), card$scale),
           shiny::checkboxInput(field("wrap"), control_label("Wrap to the start of the same day"), isTRUE(card$wrap))),
         if (length(def$outputs)) card_select(field("field"), control_label("Result to compare"), def$outputs, card$field),
-        shiny::textInput(field("label"), control_label("Result name"), "", updateOn = "blur"),
+        shiny::textInput(field("label"), control_label("Result name"), values$label %||% "", updateOn = "blur"),
         tags$p("Clear the field to follow the settings automatically."),
         if (key != "mder") card_select(field("variable"), control_label("Measurement"),
-          c("Use shared measurement" = "shared", variable_choices)),
+          c("Use shared measurement" = "shared", variable_choices), values$variable),
         card_select(field("group"), control_label("Grouping"),
-          c("Use shared grouping" = "shared", group_options)),
-        if (key %in% trace_metrics) midnight_control(id, key, ns, number),
+          c("Use shared grouping" = "shared", group_options), values$group),
+        if (key %in% trace_metrics) midnight_control(id, key, ns, number, card$values$across),
         tags$p(switch(key,
           minutes = "TAT counts minutes at or above a level. TBT counts minutes at or below it. Between includes the lower limit only.",
           level = "Find the highest level reached or exceeded, or the lowest level stayed at or below, for the total time. The minutes can be spread out.",
@@ -328,7 +330,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
   cards <- shiny::reactiveVal(starting)
   ids <- shiny::reactive(vapply(cards(), function(card) card$id, character(1)))
   numbers <- shiny::reactive(card_numbers(ids()))
-  next_id <- shiny::reactiveVal(length(starting) + 1L)
+  next_id <- shiny::reactiveVal(project_next(starting))
   # Only the next keyboard focus target changes on Add. Render the library
   # and its icons once per workspace, keeping the HTML dependencies intact.
   menu <- function(shelf) {
@@ -409,7 +411,9 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
       measure <- if (s$metric == "mder") {
         if (s$numerator == "" || s$denominator == "") "Inputs needed" else paste(s$numerator, "/", s$denominator)
       } else if (s$source == "shared") "Shared" else s$variable
-      group <- if (s$group_mode == "default" && !card_type(s$metric)$daily) "Per person" else
+      group <- if (s$group_mode == "default") {
+          if (card_type(s$metric)$daily) "Daily" else "Multi-day"
+        } else
         if (s$group_source == "shared") "Shared groups" else
         switch(s$group_mode, default = "Default", main = "Strict", pool = "Pooled")
       if (s$metric %in% trace_metrics) {

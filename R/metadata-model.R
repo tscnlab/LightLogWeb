@@ -2893,7 +2893,14 @@ new_glc_source_metadata_snapshot <- function(
   }
   namespace_id <- glc_metadata_namespace_id(source)
   records <- list(
-    core_metadata = metadata,
+    core_metadata = lapply(metadata, function(table) {
+    if (inherits(table, "spec_tbl_df")) {
+      attr(table, "spec") <- NULL
+      attr(table, "problems") <- NULL
+      class(table) <- setdiff(class(table), "spec_tbl_df")
+    }
+    table
+  }),
     dataset_inventory = datasets,
     variable_inventory = variables
   )

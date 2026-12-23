@@ -505,7 +505,7 @@ new_raw_import_request <- function(
   request
 }
 
-raw_import_manifest_arguments <- function(request) {
+raw_import_manifest_arguments <- function(request, result = NULL) {
   if (!inherits(request, "llw_raw_import_request")) {
     abort_llw(
       "`request` must be created by `new_raw_import_request()`.",
@@ -519,6 +519,10 @@ raw_import_manifest_arguments <- function(request) {
     "original_name",
     "proposed_id"
   )])
+  if (!is.null(result)) {
+    arguments$id_origin <- result$structure$files$id_source
+    if (identical(request$id_mode, "extract")) arguments$filename_pattern <- arguments$auto.id
+  }
   arguments$manual.id <- NULL
   arguments$auto.id <- NULL
   arguments

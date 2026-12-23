@@ -498,7 +498,7 @@ preparation_recipe_view <- function(
     preceding <- new_recipe(recipe$steps[seq_len(index - 1L)], recipe$version)
     step <- recipe$steps[[index]]
     reference <- if (step$type %in% c("variability", "aggregate"))
-      preparation_variability_reference(raw) else NULL
+      preparation_variability_reference(raw, if (identical(context$timeline, "participant")) "Id") else NULL
     before <- evaluate_preparation(
       raw,
       preceding,

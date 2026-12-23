@@ -18,8 +18,8 @@ visualization_navigation_ui <- function(ns) {
         shiny::selectInput(ns(id), NULL, character(), selectize = FALSE, width = "100%"),
         arrow(after, paste("Next", tolower(label)), "chevron-right")))
   }
-  shiny::tags$nav(class = "vis-navigator", `aria-label` = "Recording and date navigation",
-    axis("recording", "Recording", "previous_record", "next_record"),
+  shiny::tags$nav(class = "vis-navigator", `aria-label` = "Participant and date navigation",
+    axis("recording", "Participant", "previous_record", "next_record"),
     axis("day", "Local date", "previous_date", "next_date"))
 }
 

@@ -1,4 +1,30 @@
 preparation_identity_columns <- function(data) {
+  if (
+    all(
+      c("Id", "file_group_id", "file.name", "is.implicit") %in% names(data)
+    ) &&
+      anyNA(data$file.name) &&
+      all(data$is.implicit[is.na(data$file.name)] %in% TRUE) &&
+      !anyNA(data$file_group_id) &&
+      all(nzchar(data$file_group_id))
+  ) {
+    keys <- intersect(
+      c("Id", "llw_source_dataset_id", "file_group_id"),
+      names(data)
+    )
+    index <- dplyr::group_indices(dplyr::group_by(
+      data,
+      dplyr::across(dplyr::all_of(keys)),
+      .drop = TRUE
+    ))
+    known <- !is.na(data$file.name)
+    first <- match(index, index[known])
+    if (
+      !anyNA(first) &&
+        all(data$file.name[known] == data$file.name[known][first[known]])
+    )
+      return(keys)
+  }
   intersect(
     c("Id", "llw_source_dataset_id", "file_group_id", "file.name"),
     names(data)
@@ -102,7 +128,9 @@ preparation_context <- function(record, raw) {
     dataset_id = record$id,
     initial_grouping = if (!is.null(record$analysis_settings$initial_grouping))
       validate_grouping_spec(record$analysis_settings$initial_grouping) else NULL,
-    time_diagnostics = preparation_time_diagnostics(raw),
+    timeline = record$analysis_settings$timeline,
+    time_diagnostics = preparation_time_diagnostics(raw,
+      analysis_keys(record, raw, record$analysis_settings$initial_grouping)),
     raw_checksum = record$raw_checksum,
     identity_columns = columns,
     group_columns = dplyr::group_vars(raw),

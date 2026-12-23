@@ -30,10 +30,11 @@ metric_clock_format <- function(epoch) {
     if (epoch %% 1 == 0) "%H:%M:%S" else "%H:%M:%OS6"
 }
 
-metric_grid <- function(data, files) {
+metric_grid <- function(data, files, chronological = FALSE) {
   time <- as.numeric(data$Datetime)
   by_file <- split(seq_along(files), files)
   dplyr::bind_rows(lapply(by_file, function(i) {
+    if (chronological) i <- i[order(time[i], na.last = TRUE)]
     t <- time[i]
     step <- diff(t)
     span <- t[length(t)] - t[1]
@@ -72,8 +73,8 @@ metric_grid <- function(data, files) {
 
 metric_grid_problem <- function(basis) {
   if (nrow(basis$issues) > 0L && !length(basis$excluded_files))
-    return("Check sampling in Prepare or exclude the affected recordings before calculating.")
-  if (!nrow(basis$frame)) return("No eligible recording remains. Check sampling in Prepare.")
+    return("Check sampling in Prepare or exclude the affected time series before calculating.")
+  if (!nrow(basis$frame)) return("No eligible time series remains. Check sampling in Prepare.")
   NULL
 }
 

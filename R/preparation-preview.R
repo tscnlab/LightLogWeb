@@ -22,9 +22,10 @@ preparation_gap_marks <- function(
   variable,
   id,
   day,
-  timezone
+  timezone,
+  keys = NULL
 ) {
-  columns <- union(preparation_identity_columns(raw), dplyr::group_vars(raw))
+  columns <- union(keys %||% preparation_identity_columns(raw), dplyr::group_vars(raw))
   columns <- union(columns, "Datetime")
   absent_rows <- if (any(removed)) preparation_day_rows(raw, id, day, timezone) else integer()
   before <- as.data.frame(raw[absent_rows[removed[absent_rows]], columns, drop = FALSE])
@@ -219,7 +220,8 @@ preparation_day_view <- function(
       context$variable,
       selected$Id,
       selected$Day,
-      context$timezone
+      context$timezone,
+      series_keys(raw, context$grouping, context$timeline)
     ),
     source_gaps = preparation_gap_marks(
       raw,
@@ -228,7 +230,8 @@ preparation_day_view <- function(
       context$source_variable %||% context$variable,
       selected$Id,
       selected$Day,
-      context$timezone
+      context$timezone,
+      series_keys(raw, context$grouping, context$timeline)
     ),
     source_timezone = context$timezone,
     days = as.data.frame(catalog),

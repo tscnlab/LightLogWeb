@@ -56,7 +56,7 @@ preparation_time_ui <- function(ns) {
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Aggregation skips bins with no rows. To include empty bins in the output, add Gaps afterwards using the output interval."
+        "Aggregation follows the active groups for each participant. Empty bins are skipped. Add Gaps afterwards to include missing timestamps."
       ),
       shiny::conditionalPanel(
         "input.aggregate_missing === 'threshold'",
@@ -108,7 +108,7 @@ preparation_time_ui <- function(ns) {
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Each group and recording is aggregated separately. Choose an interval at least as long as the incoming sampling interval. Nearest and Ceiling can move late readings to the next date."
+        "Bin readings within each participant and the active groups. Choose an interval at least as long as the incoming sampling interval. Nearest and Ceiling can move late readings to the next date."
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
@@ -123,7 +123,7 @@ preparation_time_ui <- function(ns) {
           "The denominator is the full bin, including partial first and last bins. Local days have 23 or 25 hours at daylight-saving changes. Coverage is descriptive; means and medians are calculated from readings, without duration weighting."
         ),
         shiny::tags$p(
-          "Duration columns follow the selected numeric summary and missing-value policy, retaining their duration type. Other datetime and time columns use their default means. Current grouping and recording identifiers remain unchanged. Unsupported column types stop the preview. The is.implicit marker is TRUE only when every contributing row was a synthetic gap row."
+          "Duration columns follow the selected numeric summary and missing-value policy, retaining their duration type. Other datetime and time columns use their default means. Files only split bins if grouped explicitly. A bin can include several files. Unsupported column types stop the preview. The is.implicit marker is TRUE only when every contributing row was a synthetic gap row."
         ),
         shiny::tags$p(
           "Each aggregation uses the rows entering that step. After an earlier aggregation, coverage uses the actual duration of available input bins, not the original readings within them. If a time correction shifts those bins, coverage is unavailable. Sequential means give each input bin equal weight. Every preview starts from the original source."
@@ -211,7 +211,7 @@ preparation_time_ui <- function(ns) {
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Use only when the device did not adjust for daylight saving. The first timestamp in each current group and participant/file recording is assumed correct. Each later timestamp is shifted by its change in UTC offset."
+        "Use only when the device did not adjust for daylight saving. The first timestamp in each participant and active group is assumed correct. Each later timestamp is shifted by its change in UTC offset."
       ),
       shiny::uiOutput(ns("time_diagnostics")),
       preparation_help(
@@ -228,7 +228,7 @@ preparation_time_ui <- function(ns) {
         ns("gap_epoch"),
         "Sampling interval",
         c(
-          "Dominant interval in each recording" = "dominant",
+          "Dominant interval in each group" = "dominant",
           "Choose an interval" = "custom"
         ),
         width = "100%"
@@ -248,19 +248,19 @@ preparation_time_ui <- function(ns) {
         ns("gap_bounds"),
         "Expand within",
         c(
-          "First to last timestamp in each recording" = "recording",
+          "First to last timestamp in each group" = "recording",
           "Complete local days" = "days"
         ),
         width = "100%"
       ),
       shiny::tags$p(
         class = "llw-prepare-hint",
-        "Add missing timestamps separately within current groups and participant/file recordings. Added rows have missing measurements and is.implicit = TRUE. Existing readings, including off-grid and duplicate timestamps, remain unchanged."
+        shiny::textOutput(ns("gap_scope"), inline = TRUE)
       ),
       preparation_help(
         "Expansion and resource limits",
         shiny::tags$p(
-          "The grid is anchored to the first timestamp, at the chosen interval. Complete days extend that grid towards the local day boundaries. Single-observation recordings are kept without expansion. Row and working-memory estimates are checked before allocation; previews exceeding the session budget or 5 million rows stop."
+          "The grid is anchored to the first timestamp, at the chosen interval. Complete days extend that grid towards the local day boundaries. Groups with one observation are kept without expansion. Row and working-memory estimates are checked before allocation; previews exceeding the session budget or 5 million rows stop."
         )
       )
     )

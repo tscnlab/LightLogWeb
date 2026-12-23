@@ -23,7 +23,7 @@ preparation_group_stage <- function(data, spec, context) {
     sizes <- lengths(partition$.rows)
     path <- if (length(columns)) paste(columns, collapse = " \u2192 ") else "All observations pooled"
   }
-  identity <- preparation_identity_columns(data)
+  identity <- series_keys(data, spec, context$timeline)
   recording <- if (length(identity)) dplyr::group_indices(dplyr::group_by(
     dplyr::ungroup(data)[identity], dplyr::across(dplyr::everything()))) else rep(1L, nrow(data))
   run <- integer(nrow(data))

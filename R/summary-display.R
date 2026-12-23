@@ -37,7 +37,7 @@ summary_metric_cell <- function(x, view) {
 }
 
 summary_coverage_cell <- function(x, grouped = FALSE) {
-  if (!x$days) return(shiny::span("No recordings"))
+  if (!x$days) return(shiny::span("No readings"))
   absent <- x[["unmapped"]] %||% 0L
   if (absent == x$days) return(shiny::span(paste(absent, "days without channel")))
   shiny::tagList(shiny::span(paste0(x$included, "/", x$days - absent, " days")),
@@ -93,7 +93,7 @@ summary_tree_ui <- function(ns, members, grouped) {
       participant_table(data))
   }) else if (nrow(members) > 12L) shiny::tags$tr(shiny::tags$td(colspan = 3, participant_table(members))) else person_rows(members)
   summary_table_tag(c(if (grouped) "Group or participant" else "Participant", "Mean per day", "Coverage"),
-    shiny::tagList(row("overall", "Overall"), branches), "Means and recording coverage", TRUE)
+    shiny::tagList(row("overall", "Overall"), branches), "Means and daily coverage", TRUE)
 }
 
 summary_days_ui <- function(ns, days, view, action_ids) {
@@ -120,7 +120,7 @@ summary_days_ui <- function(ns, days, view, action_ids) {
   diagnostics <- unique(days$diagnostic[nzchar(days$diagnostic)])
   shiny::tagList(shiny::p(class = "sum-day-caption", shiny::strong(days$Id[1]),
     paste("\u00b7", view$label, "(lx)", "\u00b7", view$metric, "\u00b7", view$zone)),
-    summary_table_tag(headings, rows, paste("Daily values and recording coverage for", days$Id[1])),
+    summary_table_tag(headings, rows, paste("Daily values and daily coverage for", days$Id[1])),
     if (length(diagnostics)) shiny::tags$details(class = "sum-notes", shiny::tags$summary("LightLogR calculation notes"),
       lapply(diagnostics, function(note) shiny::tags$p(if (grepl("first_timing_above_250", note, fixed = TRUE))
         "The 250 lx threshold was not reached on at least one included day." else note))))
@@ -161,13 +161,13 @@ summary_browse_table <- function(ns, v, action, page = 1L, per_page = 12L) {
       lapply(seq_len(nrow(path)), function(i) shiny::tagList(shiny::span(`aria-hidden` = "true", "/"),
         if (i == nrow(path)) shiny::strong(`aria-current` = "location", path$label[i]) else navigate(path$node[i],path$label[i])))),
     shiny::div(class = if (nrow(children) > per_page) "sum-rows",
-      summary_table_tag(c(if (nrow(children)) v$category else "Group", "Mean per day", "Recording coverage"),
+      summary_table_tag(c(if (nrow(children)) v$category else "Group", "Mean per day", "Daily coverage"),
       shiny::tagList(row(v$overall, shiny::span(id = ns("browse_location"), current), overall = TRUE),
         lapply(visible, function(i) {
           x <- children[i,]
           row(x, navigate(x$node, shiny::tagList(shiny::span(class="sum-chevron", `aria-hidden`="true"), x$label)),
             if (v$category != "Participant") paste(x$people, if (x$people == 1) "participant" else "participants"))
-        })), "Group means and recording coverage", TRUE)),
+        })), "Group means and daily coverage", TRUE)),
     if (!nrow(children) && nrow(v$days)) summary_days_ui(ns, v$days, v, v$days$action),
     if (!v$overall$days) shiny::p(class = "sum-notes", "This declared group contains no participant-days for this selection."))
 }

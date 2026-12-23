@@ -403,10 +403,13 @@ datasetDashboardUI <- function(id, start = "explore") {
     tags$header(
       class = "llw-view-header",
       uiOutput(ns("dataset_name")),
-      tags$details(class = "llw-preview-guide",
+      tags$details(
+        class = "llw-preview-guide",
         tags$summary(class = "llw-preview-help", "About the preview"),
-        tags$p("Explore source or pre-processed measurements without changing the stored dataset.",
-          "The plot identifies its scale and any reduction used for display.")
+        tags$p(
+          "Explore source or pre-processed measurements without changing the stored dataset.",
+          "The plot identifies its scale and any reduction used for display."
+        )
       )
     ),
     uiOutput(ns("dashboard_error")),
@@ -425,9 +428,7 @@ datasetDashboardUI <- function(id, start = "explore") {
             label = NULL,
             choices = NULL,
             multiple = FALSE,
-            options = list(
-              placeholder = "Choose a numeric measurement"
-            )
+            options = list(placeholder = "Choose a numeric measurement")
           ),
           "bullseye",
           paste(
@@ -557,8 +558,8 @@ datasetDashboardUI <- function(id, start = "explore") {
                       ns("data_stage"),
                       "Data stage",
                       choices = c(
-                        "Pre-processed" = "preprocessed",
-                        "Source" = "source"
+                        `Pre-processed` = "preprocessed",
+                        Source = "source"
                       ),
                       selected = "preprocessed",
                       selectize = FALSE
@@ -603,10 +604,10 @@ datasetDashboardUI <- function(id, start = "explore") {
                         ns("time_basis"),
                         "Time reference",
                         choices = c(
-                          "Own recording dates" = "participant",
-                          "Shared calendar dates" = "calendar",
-                          "Days from first measurement" = "elapsed",
-                          "Day of week (calendar weeks)" = "week"
+                          `Own recording dates` = "participant",
+                          `Shared calendar dates` = "calendar",
+                          `Days from first measurement` = "elapsed",
+                          `Day of week (calendar weeks)` = "week"
                         ),
                         selected = defaults$time_basis,
                         selectize = FALSE
@@ -627,13 +628,13 @@ datasetDashboardUI <- function(id, start = "explore") {
                         ns("days_per_page"),
                         NULL,
                         choices = c(
-                          "1 day" = "1",
-                          "3 days" = "3",
-                          "7 days" = "7",
-                          "14 days" = "14",
-                          "30 days" = "30",
-                          "90 days" = "90",
-                          "1 year" = "365"
+                          `1 day` = "1",
+                          `3 days` = "3",
+                          `7 days` = "7",
+                          `14 days` = "14",
+                          `30 days` = "30",
+                          `90 days` = "90",
+                          `1 year` = "365"
                         ),
                         selected = as.character(defaults$days_per_page),
                         selectize = FALSE
@@ -721,12 +722,12 @@ datasetDashboardUI <- function(id, start = "explore") {
                             ns("participants_per_page"),
                             label = NULL,
                             choices = c(
-                              "1 participant" = "1",
-                              "2 participants" = "2",
-                              "4 participants" = "4",
-                              "6 participants" = "6",
-                              "8 participants" = "8",
-                              "12 participants" = "12"
+                              `1 participant` = "1",
+                              `2 participants` = "2",
+                              `4 participants` = "4",
+                              `6 participants` = "6",
+                              `8 participants` = "8",
+                              `12 participants` = "12"
                             ),
                             selected = as.character(limits$facets_per_page),
                             selectize = FALSE
@@ -817,42 +818,52 @@ datasetDashboardUI <- function(id, start = "explore") {
         nav_panel(
           title = "Quality & coverage",
           value = "quality",
-          tags$div(class = "cov-panel", `data-prefix` = ns(""),
-            uiOutput(ns("coverage_finder")),
+          tags$div(
+            class = "cov-panel",
+            `data-prefix` = ns(""),
+            tagList(uiOutput(ns("rank_panel")), uiOutput(ns("coverage_finder"))),
             uiOutput(ns("daily_policy")),
-            tags$details(class = "cov-evidence",
+            tags$details(
+              class = "cov-evidence",
               tags$summary("How to read these counts"),
               uiOutput(ns("coverage_counts")),
-              tags$p("Days use the actual hours between local midnights. The percentage counts usable timestamps once, including measured zeros. Expected slots include gaps and both day edges. Timing jitter alone adds no missing slots."),
-              tags$p("The focus menu ranks missing rows. Participants are ranked by internal gap slots, missing values, irregular intervals and duplicate rows, then by edge time. Intervals within each date show larger internal problems first. Counts can overlap."),
-              tags$p("Short interruptions are marked with a minimum visible width. Use the times and counts for precision. A gap does not establish non-wear or sleep."))),
-          tags$details(class = "cov-evidence cov-tables",
-          tags$summary("All checks, variable inventory, related metadata and daily table"),
-          layout_column_wrap(
-            fill = FALSE,
-            width = "15rem",
-            gap = "0.75rem",
-            class = "llw-dashboard-value-grid",
-            uiOutput(ns("quality_explicit_missing")),
-            uiOutput(ns("quality_implicit_gaps")),
-            uiOutput(ns("quality_irregular")),
-            uiOutput(ns("quality_dst"))
+              tags$p(
+                "Days use the actual hours between local midnights. The percentage counts usable timestamps once, including measured zeros. Expected slots include gaps and both day edges. Timing jitter alone adds no missing slots."
+              ),
+              tags$p(
+                "The focus menu ranks missing values. Participants are ranked by internal gap slots, missing values, irregular intervals and duplicate rows, then by edge time. Intervals within each date show larger internal problems first. Counts can overlap."
+              ),
+              tags$p(
+                "Short interruptions are marked with a minimum visible width. Use the times and counts for precision. A gap does not establish non-wear or sleep."
+              )
+            )
           ),
-          uiOutput(ns("quality_note")),
-          card(
-            class = paste(
-              "llw-dashboard-inventory-card",
-              "llw-dashboard-auto-height-card"
+          tags$details(
+            class = "cov-evidence cov-tables",
+            tags$summary(
+              "All checks, variable inventory, related metadata and daily table"
             ),
-            fill = FALSE,
-            full_screen = TRUE,
-            card_header(
-              tags$div(
+            layout_column_wrap(
+              fill = FALSE,
+              width = "15rem",
+              gap = "0.75rem",
+              class = "llw-dashboard-value-grid",
+              uiOutput(ns("quality_explicit_missing")),
+              uiOutput(ns("quality_implicit_gaps")),
+              uiOutput(ns("quality_irregular")),
+              uiOutput(ns("quality_dst"))
+            ),
+            uiOutput(ns("quality_note")),
+            card(
+              class = paste(
+                "llw-dashboard-inventory-card",
+                "llw-dashboard-auto-height-card"
+              ),
+              fill = FALSE,
+              full_screen = TRUE,
+              card_header(tags$div(
                 class = "llw-dashboard-heading-group",
-                tags$h2(
-                  class = "h5 mb-1",
-                  "Pre-processed variable inventory"
-                ),
+                tags$h2(class = "h5 mb-1", "Pre-processed variable inventory"),
                 tags$p(
                   class = "llw-secondary small mb-0",
                   paste(
@@ -860,30 +871,28 @@ datasetDashboardUI <- function(id, start = "explore") {
                     "Units remain explicit when they were not supplied."
                   )
                 )
-              )
-            ),
-            tags$div(
-              class = paste(
-                "llw-dashboard-flat-table-region",
-                "llw-dashboard-variable-inventory",
-                "llw-dashboard-auto-height-table"
-              ),
-              role = "region",
-              `aria-label` = "Pre-processed variable inventory and missingness",
-              tabindex = "0",
-              DT::dataTableOutput(ns("variable_inventory"), fill = FALSE)
-            ),
-            uiOutput(ns("variable_inventory_metadata_action"))
-          ),
-          card(
-            class = paste(
-              "llw-dashboard-relationship-card",
-              "llw-dashboard-auto-height-card"
-            ),
-            fill = FALSE,
-            full_screen = TRUE,
-            card_header(
+              )),
               tags$div(
+                class = paste(
+                  "llw-dashboard-flat-table-region",
+                  "llw-dashboard-variable-inventory",
+                  "llw-dashboard-auto-height-table"
+                ),
+                role = "region",
+                `aria-label` = "Pre-processed variable inventory and missingness",
+                tabindex = "0",
+                DT::dataTableOutput(ns("variable_inventory"), fill = FALSE)
+              ),
+              uiOutput(ns("variable_inventory_metadata_action"))
+            ),
+            card(
+              class = paste(
+                "llw-dashboard-relationship-card",
+                "llw-dashboard-auto-height-card"
+              ),
+              fill = FALSE,
+              full_screen = TRUE,
+              card_header(tags$div(
                 class = "llw-dashboard-heading-group",
                 tags$h2(class = "h5 mb-1", "Related metadata by file group"),
                 tags$p(
@@ -894,33 +903,31 @@ datasetDashboardUI <- function(id, start = "explore") {
                     "or pre-processed measurements."
                   )
                 )
-              )
-            ),
-            uiOutput(ns("relationship_context_note")),
-            tags$div(
-              class = paste(
-                "llw-dashboard-flat-table-region",
-                "llw-dashboard-relationship-table",
-                "llw-dashboard-auto-height-table"
-              ),
-              role = "region",
-              `aria-label` = "Related metadata by file group",
-              tabindex = "0",
-              DT::dataTableOutput(
-                ns("relationship_context_table"),
-                fill = FALSE
-              )
-            )
-          ),
-          card(
-            class = paste(
-              "llw-dashboard-coverage-card",
-              "llw-dashboard-auto-height-card"
-            ),
-            fill = FALSE,
-            full_screen = TRUE,
-            card_header(
+              )),
+              uiOutput(ns("relationship_context_note")),
               tags$div(
+                class = paste(
+                  "llw-dashboard-flat-table-region",
+                  "llw-dashboard-relationship-table",
+                  "llw-dashboard-auto-height-table"
+                ),
+                role = "region",
+                `aria-label` = "Related metadata by file group",
+                tabindex = "0",
+                DT::dataTableOutput(
+                  ns("relationship_context_table"),
+                  fill = FALSE
+                )
+              )
+            ),
+            card(
+              class = paste(
+                "llw-dashboard-coverage-card",
+                "llw-dashboard-auto-height-card"
+              ),
+              fill = FALSE,
+              full_screen = TRUE,
+              card_header(tags$div(
                 class = "llw-dashboard-heading-group",
                 tags$h2(class = "h5 mb-1", "Participant-day coverage"),
                 tags$p(
@@ -932,20 +939,20 @@ datasetDashboardUI <- function(id, start = "explore") {
                     "remains a separate diagnostic."
                   )
                 )
+              )),
+              tags$div(
+                class = paste(
+                  "llw-dashboard-flat-table-region",
+                  "llw-dashboard-coverage-table",
+                  "llw-dashboard-auto-height-table"
+                ),
+                role = "region",
+                `aria-label` = "Participant-day coverage table",
+                tabindex = "0",
+                DT::dataTableOutput(ns("coverage_table"), fill = FALSE)
               )
-            ),
-            tags$div(
-              class = paste(
-                "llw-dashboard-flat-table-region",
-                "llw-dashboard-coverage-table",
-                "llw-dashboard-auto-height-table"
-              ),
-              role = "region",
-              `aria-label` = "Participant-day coverage table",
-              tabindex = "0",
-              DT::dataTableOutput(ns("coverage_table"), fill = FALSE)
             )
-          ))
+          )
         ),
         nav_panel(
           title = "Pre-processed data",
@@ -1023,13 +1030,11 @@ datasetDashboardUI <- function(id, start = "explore") {
               card(
                 class = "llw-dashboard-preprocessed-state",
                 full_screen = TRUE,
-                card_header(
-                  tags$h2(
-                    id = ns("preprocessed_state_heading"),
-                    class = "h5 mb-0",
-                    "Recipe & grouping state"
-                  )
-                ),
+                card_header(tags$h2(
+                  id = ns("preprocessed_state_heading"),
+                  class = "h5 mb-0",
+                  "Recipe & grouping state"
+                )),
                 tags$div(
                   class = paste(
                     "llw-dashboard-support-region",
@@ -1044,23 +1049,21 @@ datasetDashboardUI <- function(id, start = "explore") {
               card(
                 class = "llw-dashboard-preprocessed-integrity",
                 full_screen = TRUE,
-                card_header(
-                  tags$div(
-                    class = "llw-dashboard-heading-group",
-                    tags$h2(
-                      id = ns("preprocessed_integrity_heading"),
-                      class = "h5 mb-1",
-                      "Pre-processed integrity"
-                    ),
-                    tags$p(
-                      class = "llw-secondary small mb-0",
-                      paste(
-                        "Checks the active result after recipe application.",
-                        "These are not source import diagnostics."
-                      )
+                card_header(tags$div(
+                  class = "llw-dashboard-heading-group",
+                  tags$h2(
+                    id = ns("preprocessed_integrity_heading"),
+                    class = "h5 mb-1",
+                    "Pre-processed integrity"
+                  ),
+                  tags$p(
+                    class = "llw-secondary small mb-0",
+                    paste(
+                      "Checks the active result after recipe application.",
+                      "These are not source import diagnostics."
                     )
                   )
-                ),
+                )),
                 tags$div(
                   class = paste(
                     "llw-dashboard-support-region",
@@ -1085,11 +1088,7 @@ datasetDashboardUI <- function(id, start = "explore") {
               class = "llw-dashboard-data-view__header",
               tags$div(
                 tags$p(class = "llw-eyebrow", "Immutable imported source"),
-                tags$h2(
-                  id = ns("raw_heading"),
-                  class = "h4 mb-1",
-                  "Source data"
-                ),
+                tags$h2(id = ns("raw_heading"), class = "h4 mb-1", "Source data"),
                 tags$p(
                   class = "llw-secondary mb-0",
                   paste(
@@ -1147,13 +1146,11 @@ datasetDashboardUI <- function(id, start = "explore") {
               card(
                 class = "llw-dashboard-source-provenance",
                 full_screen = TRUE,
-                card_header(
-                  tags$h2(
-                    id = ns("source_provenance_heading"),
-                    class = "h5 mb-0",
-                    "Source provenance"
-                  )
-                ),
+                card_header(tags$h2(
+                  id = ns("source_provenance_heading"),
+                  class = "h5 mb-0",
+                  "Source provenance"
+                )),
                 tags$div(
                   class = paste(
                     "llw-dashboard-support-region",
@@ -4395,7 +4392,7 @@ datasetDashboardServer <- function(
         coverage_total("Explicit missing focus epochs"),
         "minus-circle",
         paste(
-          "Timestamps without a usable value, including any implicit rows.",
+          "Timestamps without a usable value, including rows added for previously implicit gaps.",
           "At tied times a usable reading takes precedence."
         )
       )
@@ -4921,18 +4918,29 @@ datasetDashboardServer <- function(
         value <- snapshot_result()
         if (!inherits(value, "llw_dashboard_snapshot")) return(NULL)
         focus <- selected_focus_variable()
-        coverage <- if (identical(focus, value$primary_variable)) value$coverage else
-          preprocessed_data_view()$coverage
+        coverage <- if (identical(focus, value$primary_variable))
+          value$coverage else preprocessed_data_view()$coverage
         session_record_info(value, focus, coverage, preparation_budget)
       }),
       open_review = open_review,
-      review_settings = reactive(list(scale = plot_scale(), symlog_threshold = symlog_threshold(),
-        y_limits = y_axis_limits(), y_scope = y_axis_scope(), variable = selected_focus_variable())),
+      review_settings = reactive(list(
+        scale = plot_scale(),
+        symlog_threshold = symlog_threshold(),
+        y_limits = y_axis_limits(),
+        y_scope = y_axis_scope(),
+        variable = selected_focus_variable()
+      )),
       open_daily_policy = function(editor = FALSE) {
         bslib::nav_select("dashboard_tabs", "quality", session = session)
         r <- dataset()
-        if (!is.null(r)) coverage_focus(session, session$ns(
-          if (editor) paste0("minimum_", coverage_record_key(r)) else "person"), TRUE)
+        if (!is.null(r))
+          coverage_focus(
+            session,
+            session$ns(
+              if (editor) paste0("minimum_", coverage_record_key(r)) else "person"
+            ),
+            TRUE
+          )
       },
       plot_settings = reactive(list(
         scale = plot_scale(),
@@ -4951,9 +4959,7 @@ datasetDashboardServer <- function(
       ready = reactive(list(
         revision = dashboard_ready_revision(),
         signature = active_snapshot_signature(),
-        dataset_id = if (
-          inherits(snapshot_result(), "llw_dashboard_snapshot")
-        ) {
+        dataset_id = if (inherits(snapshot_result(), "llw_dashboard_snapshot")) {
           snapshot_result()$record$id
         } else {
           NULL
@@ -4990,16 +4996,14 @@ datasetDashboardServer <- function(
             "not_applicable"
           },
           symlog_threshold = if (
-            identical(chosen$mode, "detailed") &&
-              identical(plot_scale(), "symlog")
+            identical(chosen$mode, "detailed") && identical(plot_scale(), "symlog")
           ) {
             symlog_threshold()
           } else {
             NA_real_
           },
           y_axis_limits = if (
-            identical(chosen$mode, "detailed") &&
-              isTRUE(y_axis_limits()$active)
+            identical(chosen$mode, "detailed") && isTRUE(y_axis_limits()$active)
           ) {
             y_axis_limits()$limits
           } else {
@@ -5029,6 +5033,14 @@ datasetDashboardServer <- function(
           recipe_state = value$recipe$state,
           grouping_state = value$grouping$state
         )
+      }),
+      file_snapshot = snapshot_result,
+      report_view = shiny::reactive({
+        a <- snapshot()
+        focus <- selected_focus_variable()
+        coverage <- if (identical(focus, a$primary_variable)) a$coverage else
+          preprocessed_data_view()$coverage
+        list(snapshot = a, focus = focus, coverage = coverage)
       })
     )
   })

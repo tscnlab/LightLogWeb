@@ -1783,7 +1783,7 @@ importServer <- function(
         tz = request$import_arguments$tz,
         variable = variable,
         source_files = request$source_files,
-        import_arguments = raw_import_manifest_arguments(request),
+        import_arguments = raw_import_manifest_arguments(request, result),
         quality = result$quality,
         eligibility = result$eligibility,
         preflight = result$preflight

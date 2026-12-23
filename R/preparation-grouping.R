@@ -62,7 +62,7 @@ preparation_recipe_grouping <- function(recipe, initial = new_grouping_spec()) {
 
 # Only persistent references need a fingerprint of all the measurements.
 preparation_group_input <- function(data, context) {
-  list(data = data, timezone = lubridate::tz(data$Datetime), binding = list(),
+  list(data = data, timezone = lubridate::tz(data$Datetime), binding = list(), timeline = context$timeline,
     grouping_units = grouping_stage_units(data, context$grouping_units),
     grouping_source_id = context$grouping_source_id)
 }

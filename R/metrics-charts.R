@@ -508,8 +508,36 @@ metric_chart_server <- function(id, run, filter, dark, card_ns, can_visit) {
       })
     })
     output$values <- shiny::renderUI(chart_table(model(), if (isTRUE(colour()$extra)) colour()))
-    list(mode = mode, model = model, fit = fit, line = line, days = days,
-      show_timeline = function() shiny::updateRadioButtons(session, "mode", selected = "timeline"),
-      show_table = function() shiny::updateRadioButtons(session, "mode", selected = "table"))
+    list(
+      mode = mode,
+      model = model,
+      fit = fit,
+      line = line,
+      days = days,
+      show_timeline = function()
+        shiny::updateRadioButtons(session, "mode", selected = "timeline"),
+      show_table = function()
+        shiny::updateRadioButtons(session, "mode", selected = "table"),
+      file_layers = shiny::reactive({
+        view <- model()
+        if (!NROW(view$points)) return(NULL)
+        list(
+          kind = "chart",
+          model = view,
+          style = style(),
+          dark = isTRUE(dark()),
+          line = line(),
+          colour = colour(),
+          filter = filter(),
+          keys = selected()$group_key,
+          pixels = session$clientData[[paste0(
+            "output_",
+            session$ns("plot"),
+            "_width"
+          )]] %||%
+            680
+        )
+      })
+    )
   })
 }

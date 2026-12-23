@@ -656,7 +656,7 @@ metric_comparison <- function(data, scale, heading, minimum, key = "table", fold
       if (any(data$unit == "local time") && (daily || !single))
         tags$p(class = "mv-scale", "Clock times use a circular mean. For example, 23:55 and 00:05 average to midnight."),
       if (any(data$metric %in% c("stability", "variability")))
-        tags$p(class = "mv-scale", "Rhythm indices use at least two consecutive complete days per recording. Both are unitless."),
+        tags$p(class = "mv-scale", "Rhythm indices use at least two consecutive complete days per series. Both are unitless."),
       if (daily && !single) shiny::tagList(
         tags$p(class = "mv-scale", if (sample) "Open a recording to see the dates behind its daily mean."
           else "Each person\u2019s row shows their daily mean. Open a person to see the dates."),
@@ -681,7 +681,7 @@ metric_comparison <- function(data, scale, heading, minimum, key = "table", fold
 }
 metric_example_note <- paste("Each example uses one saved group.",
   "Row numbers refer to the prepared data in its original order.",
-  "Sampling intervals can differ between recordings.")
+  "Sampling intervals can differ between participant series.")
 
 metric_example_sampling <- function(row) {
   epoch <- metric_epoch(row)

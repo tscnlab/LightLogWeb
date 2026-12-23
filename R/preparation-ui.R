@@ -315,7 +315,7 @@ preparation_new_filters_ui <- function(ns) {
       ),
       shiny::selectInput(
         ns("coverage_basis"),
-        "Coverage basis",
+        "Check coverage for",
         c(
           "Complete local day, including gaps" = "full_day",
           "Observed span within each day" = "observed_span",
@@ -722,7 +722,7 @@ preparation_measurements_ui <- function(ns) {
           "At least two finite source readings, sufficient coverage, unique timestamps and a known sampling interval are required. Once these checks pass, an explicit no-change choice also applies to all-zero readings, even for CV. A varying source with a zero mean still has undefined CV."
         ),
         shiny::tags$p(
-          "Windows use elapsed time within each current group and participant/file recording. Coverage measures observed time across the full window using the recording's sampling interval. Gaps, missing readings and recording edges can lower coverage. The check source stays fixed when the target changes. If it becomes unavailable, the recipe uses its recorded source and shows the change."
+          "Windows use elapsed time within the active groups of each participant. Coverage uses the sampling interval at the start of this stage. Gaps, missing readings and recording edges can lower coverage. The check source stays fixed when the target changes. If it becomes unavailable, the recipe uses its recorded source and shows the change."
         )
       ),
       shiny::conditionalPanel(

@@ -121,7 +121,7 @@ grouping_solar_frame <- function(source, zone, settings, counter = FALSE) {
   state[evaluable] <- periods$state[at[evaluable]]
   result$photoperiod <- state
   if (!counter) return(result)
-  identity <- grouping_recording_identity(source$data)
+  identity <- grouping_recording_identity(if (identical(source$timeline, "participant")) data.frame(Id = source$data$Id) else source$data)
   # Only adjacent valid solar dates define a night. Unknown spans split
   # numbering, including wholly unobserved spans between retained observations.
   rows <- which(evaluable)
@@ -193,7 +193,7 @@ grouping_temporal_description <- function(spec) {
     if ("clock_window" %in% spec$keys) paste("Clock window", x$clock_window$start, "to", x$clock_window$end, "; both Inside and Outside are retained and use the preceding start date."),
     if (any(c("photoperiod", "photoperiod_counter") %in% spec$keys)) paste("Solar coordinates:", x$solar$latitude, ",", x$solar$longitude,
       "\u00b7 depression", x$solar$depression, "degrees below the horizon. One location applies to all rows."),
-    if ("photoperiod_counter" %in% spec$keys) "Consecutive solar periods stay separate by participant/recording. Unknown dates have no ordinal and split numbering sections.")
+    if ("photoperiod_counter" %in% spec$keys) "Consecutive solar periods are numbered by participant in new analyses. Unknown dates have no ordinal and split numbering sections.")
 }
 
 # Reuse M7's source-qualified effective values. Only a complete, uniform pair

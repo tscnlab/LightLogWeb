@@ -122,8 +122,19 @@ test_that("irregular records, repeated clock hours and full missing dates keep h
   expect_false(any(o$regular))
   expect_equal(nrow(o),6L)
   expect_true(all(is.na(visualization_bins(o,300)$expected)))
-  expect_equal(nrow(visualization_profile_runs(o)),6L)
-  expect_equal(length(unique(visualization_profile_runs(o)$run)),6L)
+  # A break in cadence makes the denominator unknown, but adjacent readings
+  # at the dominant interval can still form a line on either side of it.
+  runs <- visualization_profile_runs(o)
+  expect_equal(runs$value, 1:6)
+  expect_equal(runs$run, c(1L, 1L, 1L, 2L, 3L, 3L))
+  for (style in c("area", "line")) {
+    plot <- visualization_profile_plot(o, data.frame(), 46800, 300, style, "symlog", "MEDI", "test")
+    layers <- function(geom) Filter(function(layer) inherits(layer$geom, geom), plot$layers)
+    expect_equal(layers("GeomLine")[[1L]]$data$value, c(1, 2, 3, 5, 6))
+    expect_equal(layers("GeomPoint")[[1L]]$data$value, 4)
+    expect_length(layers("GeomRibbon"), as.integer(style == "area"))
+  }
+  expect_equal(visualization_profile_runs(transform(o, epoch = NA_real_))$run, 1:6)
   expect_equal(nrow(visualization_profile_runs(o[FALSE,])),0L)
   changed <- visual_test_record(c(seq(0,100,10),130,160,190,220),1:15)
   changing_slots <- visualization_slots(visualization_basis(changed))

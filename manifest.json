@@ -6230,6 +6230,76 @@
         "RemoteSha": "2.3.12"
       }
     },
+    "svglite": {
+      "Source": "CRAN",
+      "Repository": null,
+      "description": {
+        "Package": "svglite",
+        "Title": "An 'SVG' Graphics Device",
+        "Version": "2.2.2",
+        "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\"),\n    person(\"Lionel\", \"Henry\", , \"lionel@posit.co\", role = \"aut\"),\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"cre\", \"aut\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"T Jake\", \"Luciani\", , \"jake@apache.org\", role = \"aut\"),\n    person(\"Matthieu\", \"Decorde\", , \"matthieu.decorde@ens-lyon.fr\", role = \"aut\"),\n    person(\"Vaudor\", \"Lise\", , \"lise.vaudor@ens-lyon.fr\", role = \"aut\"),\n    person(\"Tony\", \"Plate\", role = \"ctb\",\n           comment = \"Early line dashing code\"),\n    person(\"David\", \"Gohel\", role = \"ctb\",\n           comment = \"Line dashing code and early raster code\"),\n    person(\"Yixuan\", \"Qiu\", role = \"ctb\",\n           comment = \"Improved styles; polypath implementation\"),\n    person(\"Håkon\", \"Malmedal\", role = \"ctb\",\n           comment = \"Opacity code\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
+        "Description": "A graphics device for R that produces 'Scalable Vector\n    Graphics'. 'svglite' is a fork of the older 'RSvgDevice' package.",
+        "License": "GPL (>= 2)",
+        "URL": "https://svglite.r-lib.org, https://github.com/r-lib/svglite",
+        "BugReports": "https://github.com/r-lib/svglite/issues",
+        "Depends": "R (>= 4.1)",
+        "Imports": "base64enc, cli, lifecycle, rlang (>= 1.1.0), systemfonts (>=\n1.3.0), textshaping (>= 0.3.0)",
+        "Suggests": "covr, fontquiver (>= 0.2.0), htmltools, knitr, rmarkdown,\ntestthat (>= 3.0.0), xml2 (>= 1.0.0)",
+        "LinkingTo": "cpp11, systemfonts, textshaping",
+        "VignetteBuilder": "knitr",
+        "Config/build/compilation-database": "true",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/testthat/edition": "3",
+        "Config/usethis/last-upkeep": "2025-04-25",
+        "Encoding": "UTF-8",
+        "RoxygenNote": "7.3.2",
+        "SystemRequirements": "libpng",
+        "NeedsCompilation": "yes",
+        "Packaged": "2025-10-20 15:57:25 UTC; thomas",
+        "Author": "Hadley Wickham [aut],\n  Lionel Henry [aut],\n  Thomas Lin Pedersen [cre, aut] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  T Jake Luciani [aut],\n  Matthieu Decorde [aut],\n  Vaudor Lise [aut],\n  Tony Plate [ctb] (Early line dashing code),\n  David Gohel [ctb] (Line dashing code and early raster code),\n  Yixuan Qiu [ctb] (Improved styles; polypath implementation),\n  Håkon Malmedal [ctb] (Opacity code),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
+        "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
+        "Repository": "CRAN",
+        "Date/Publication": "2025-10-21 16:10:02 UTC",
+        "Built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-26 02:23:12 UTC; unix",
+        "Archs": "svglite.so.dSYM",
+        "RemoteType": "standard",
+        "RemotePkgRef": "svglite",
+        "RemoteRef": "svglite",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteSha.Version": "2.2.2"
+      }
+    },
+    "writexl": {
+      "Source": "CRAN",
+      "Repository": null,
+      "description": {
+        "Package": "writexl",
+        "Type": "Package",
+        "Title": "Export Data Frames to Excel 'xlsx' Format",
+        "Version": "2.0.1",
+        "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = \"aut\", comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Bill\", \"Denney\", ,\"wdenney@humanpredictions.com\", role = c(\"aut\", \"cre\"),\n      comment = c(ORCID=\"0000-0002-5759-428X\")),\n    person(\"John McNamara\", role = \"cph\",\n      comment = \"Author of libxlsxwriter (see AUTHORS and COPYRIGHT files for details)\"))",
+        "Description": "Zero-dependency data frame to xlsx exporter based on 'libxlsxwriter'\n    <https://libxlsxwriter.github.io>. Fast and no Java or Excel required.",
+        "License": "BSD_2_clause + file LICENSE",
+        "Copyright": "Jeroen Ooms. For copyright notices of bundled third-party\ncode (libxlsxwriter and dependencies), see COPYRIGHT.",
+        "Encoding": "UTF-8",
+        "URL": "https://ropensci.r-universe.dev/writexl\nhttps://docs.ropensci.org/writexl/",
+        "BugReports": "https://github.com/ropensci/writexl/issues",
+        "Suggests": "grDevices, graphics, spelling, readxl, nycflights13, testthat\n(>= 3.2.0), xml2, bit64, knitr, rmarkdown",
+        "VignetteBuilder": "knitr",
+        "Language": "en-US",
+        "SystemRequirements": "zlib",
+        "Config/testthat/edition": "3",
+        "Config/roxygen2/version": "8.1.0",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-08-20 23:16:54 UTC; bill",
+        "Author": "Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Bill Denney [aut, cre] (ORCID: <https://orcid.org/0000-0002-5759-428X>),\n  John McNamara [cph] (Author of libxlsxwriter (see AUTHORS and COPYRIGHT\n    files for details))",
+        "Maintainer": "Bill Denney <wdenney@humanpredictions.com>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-08-21 13:10:02 UTC",
+        "Built": "R 4.6.1; aarch64-apple-darwin23; 2026-08-21 14:31:27 UTC; unix",
+        "Archs": "writexl.so.dSYM"
+      }
+    },
     "zip": {
       "Source": "CRAN",
       "Repository": "https://cloud.r-project.org",
@@ -6276,7 +6346,7 @@
       "checksum": "57f9047cb06fdbef821b61f49e21406e"
     },
     "DESCRIPTION": {
-      "checksum": "5ac0dd59175fb77a5651057589c90f2b"
+      "checksum": "33929ea9a5c05e7796aba0c480381df4"
     },
     "LICENSE": {
       "checksum": "322a2e326823cf579ab6b36e62c62c01"
@@ -6285,13 +6355,13 @@
       "checksum": "a3beace08ff7d6f5a6d348225a625768"
     },
     "NAMESPACE": {
-      "checksum": "4a3720ccae0892ddd2e430654577139c"
+      "checksum": "7ac3b4a8dd4884f9a5d7d400686c53d7"
     },
     "R/LightLogWeb-app.R": {
-      "checksum": "f7db4b5f5244ad441e80d1297c7d45bf"
+      "checksum": "5cd33eee9a5534c11758ff1884a7cc63"
     },
     "R/LightLogWeb-package.R": {
-      "checksum": "0bc9a1573a5671e182f7708e61df8695"
+      "checksum": "f4e2e9948c8a65c27f7f8f573bffd76d"
     },
     "R/aaa.R": {
       "checksum": "1f09f4b55017d0a7b3e34273c855f90c"
@@ -6306,7 +6376,7 @@
       "checksum": "7e98256a383f65a3a5de08fea6cb2941"
     },
     "R/dashboard-data.R": {
-      "checksum": "ec3732ffd4dca5400da0e25465ae0b98"
+      "checksum": "d23a3fc3041fdcb54baedf9bfd3b407e"
     },
     "R/dataset-record-builders.R": {
       "checksum": "a34d6c716ccdf556225ca0ea18099994"
@@ -6324,13 +6394,13 @@
       "checksum": "539ec6f3da6793428739a8cf58da6349"
     },
     "R/import_data.R": {
-      "checksum": "8c4ec30af0aa3ba1c2d0fa6d6b7079db"
+      "checksum": "63b8f8bc8c5fa65224199e45415c2709"
     },
     "R/import_modal.R": {
       "checksum": "0369c4e448c6a4dbc8e4738602d8bcbe"
     },
     "R/long-task.R": {
-      "checksum": "9479d4affc0dd7aa74cbef1a4692a306"
+      "checksum": "a67287829cc779d89270278cf786a3c8"
     },
     "R/m_append_merge.R": {
       "checksum": "fe01da98750c3d688b3bc05556c9ab2f"
@@ -6339,19 +6409,19 @@
       "checksum": "052d2ea2ed20afa0d7c2ffab65181661"
     },
     "R/m_dataset_dashboard.R": {
-      "checksum": "2b18bdb82fc60cde3ce63d20db43fea1"
+      "checksum": "9251512bf127a24d4fcf1094f82b4df8"
     },
     "R/m_dataset_manager.R": {
       "checksum": "b39637bf1e8ba2f82775307aa1906c3e"
     },
     "R/m_glc_preview.R": {
-      "checksum": "ff4ca7e5adbc3a21e793e64ea97bac5a"
+      "checksum": "b25b435e9dd7e1795ae8b246ed0a0eb5"
     },
     "R/m_glc_source.R": {
-      "checksum": "3d7e5648d2f020c638c0761f6835b70f"
+      "checksum": "bc63e55b99207a5fd68cc7b583669a18"
     },
     "R/m_import.R": {
-      "checksum": "70fee96a8d41780d802b64eeaba2d9bd"
+      "checksum": "ecafae77e235e3f07f9049f834bfed89"
     },
     "R/m_import_wizard.R": {
       "checksum": "1447ff60b54daeb2c1b548c294b6703b"
@@ -6363,10 +6433,10 @@
       "checksum": "55b352a247039ff05793bf739f5423ae"
     },
     "R/m_prepare.R": {
-      "checksum": "73f8cc9ee5b372593c4d91d9889894a9"
+      "checksum": "58cc90b22fb00f3d43c9df1bd87fdf6a"
     },
     "R/metadata-model.R": {
-      "checksum": "9e8d6ba945c783a9b5bf71797aff1e62"
+      "checksum": "85246eb91698570e5dfe1c7c33b0563d"
     },
     "R/metadata-overlay.R": {
       "checksum": "15fd17182a7f5029d71b2fde6c17baac"
@@ -6375,19 +6445,19 @@
       "checksum": "a6f8b71447ab2c9c1eeb0f12270ca682"
     },
     "R/preparation-preview.R": {
-      "checksum": "90705d34aeea3a6d336ef58d97e0c401"
+      "checksum": "9f9d21991f97c61920bcd8add4d1ba33"
     },
     "R/preparation-summary.R": {
-      "checksum": "db69bb1a9e51a3d694ccd3f22ec2b007"
+      "checksum": "e18b1f25e3c3bb99b907a9daa800a22c"
     },
     "R/preparation-ui.R": {
-      "checksum": "6e5a5b6f06cb2934fd889939e94bc763"
+      "checksum": "5d54dcfb17b9d1005b8766f3d1733870"
     },
     "R/preparation-values.R": {
-      "checksum": "4e8bd0037601beff2ea73fdca907ca17"
+      "checksum": "1f994a8c0eb437b6aed017b6f91a2ed0"
     },
     "R/preparation.R": {
-      "checksum": "c73fd16d0e8921b6e588ccbb1718ff5d"
+      "checksum": "b980cbf8e0f792fbe2e41b152f6fb8cc"
     },
     "R/raw-import-preflight.R": {
       "checksum": "3c6369e9c5aa4cbaeaa571149a9e32c0"
@@ -6396,7 +6466,7 @@
       "checksum": "d46d52e2e4edea944dd0e8cdb4ca934f"
     },
     "R/resource-profile.R": {
-      "checksum": "072690d59136dea774e79a899b781fb4"
+      "checksum": "b92ab1e64ab81c9ad3e14cb9e5ac365f"
     },
     "R/session-model.R": {
       "checksum": "7ce28a588f0658610de0e3e92c34dd11"
@@ -7302,7 +7372,7 @@
       "checksum": "d4615ae7d3924bd5cc48dc2f3f3f66d0"
     },
     "inst/app/scss/lightlogweb.scss": {
-      "checksum": "e8cc197f78bd0aba28a261987d63513e"
+      "checksum": "c0e4f47874c50d423fb779d01064435f"
     },
     "inst/app/www/brand/apple-touch-icon.png": {
       "checksum": "4f38b00ff91d95b2bef3f64e5360c9b9"
@@ -7425,7 +7495,7 @@
       "checksum": "4da28d1b7391792cdd16848fdb82c3bb"
     },
     "renv.lock": {
-      "checksum": "5543a731f900b7465aeed31015b7c32d"
+      "checksum": "2d09c27eab5fb2d23157c636a5e7beea"
     },
     "testdevices/ActLumus/4023.txt": {
       "checksum": "f0d787e0e177b8a7231f40dd47ed1365"
@@ -7566,7 +7636,7 @@
       "checksum": "18335a82dd3ece3a931cbb37f0edaddc"
     },
     "tests/testthat/test-glc-source.R": {
-      "checksum": "dce76f86d392ffbd871bb6eef25924a7"
+      "checksum": "c44b21ddc4ca9dbd64a19719c0da10f0"
     },
     "tests/testthat/test-glcdp-adapter.R": {
       "checksum": "166da5dc7304b5d4e0b84de544ec67bf"
@@ -7599,19 +7669,19 @@
       "checksum": "d403e660daa8b37648432e9d8cf5738b"
     },
     "R/preparation-variability.R": {
-      "checksum": "1834624d872a12928a5033ad85341a29"
+      "checksum": "e0b51fa43ed611e1e6521d559c00e280"
     },
     "R/preparation-time.R": {
-      "checksum": "050366702d7900ee8db0ab92ffaa23fb"
+      "checksum": "c9de150882e947eb2d77bdc96e819e61"
     },
     "R/preparation-time-ui.R": {
-      "checksum": "0409d07432fd6e0859a7374aaab10440"
+      "checksum": "7829e6ec2e3d57f7062c025ac480f0e8"
     },
     "R/preparation-time-preview.R": {
-      "checksum": "36f13891077bdb583184d1b84a03a810"
+      "checksum": "69993e15a726dd89aac89e3179c114df"
     },
     "R/preparation-aggregation.R": {
-      "checksum": "a33bc2ed918cc017603a977572628bbf"
+      "checksum": "73748464bda98b4ab5c2ffd05d8c8c06"
     },
     "tests/testthat/test-preparation-aggregation.R": {
       "checksum": "f78b870867ef093226b84c794ef6f09c"
@@ -7656,22 +7726,22 @@
       "checksum": "26aa82be9d870d88a2d996d5deb3364c"
     },
     "R/grouping-editor-ui.R": {
-      "checksum": "7e4b3fec695af92dae4ea33e39ac312c"
+      "checksum": "1b3ed1dc254a545b83a8b4bb973a4bca"
     },
     "R/grouping-other.R": {
-      "checksum": "ef68feb620f2467b917dd6d537332199"
+      "checksum": "62474f1cae1990f1b3cdd4f6471ffd74"
     },
     "R/grouping-state.R": {
-      "checksum": "f85a3cf8708659f1393cb2abd760ec68"
+      "checksum": "73afaf50aa4fdb62e20547a8de2a91ec"
     },
     "R/grouping-temporal.R": {
-      "checksum": "b40785293c8370e5069c06f3260c4daa"
+      "checksum": "a0d1325f2c969c47973ed3fffe84ad93"
     },
     "R/grouping-ui.R": {
       "checksum": "65db200c12485dfbdb2ad5e7a1985bd7"
     },
     "R/grouping.R": {
-      "checksum": "5cf073e5f7f87d0929d9a0a50d4780ed"
+      "checksum": "89d12c0421691eed2bee98d121770571"
     },
     "R/m_grouping.R": {
       "checksum": "e776cf705628f7f80e402ce29d941e3c"
@@ -7686,13 +7756,13 @@
       "checksum": "4498d8d17c628f85c4c40caebf0939c0"
     },
     "R/preparation-group-preview.R": {
-      "checksum": "ca9376f503704d61ff7701a57f29d29e"
+      "checksum": "4b9d43787b317278129d71d47c2e721a"
     },
     "R/preparation-grouping-ui.R": {
       "checksum": "29f5ecf0de270b06844f20b07e229c81"
     },
     "R/preparation-grouping.R": {
-      "checksum": "937048b9bd5ab18d4aa138089d5e9aa2"
+      "checksum": "c45cc9b771d6076071fd718becfd4360"
     },
     "inst/app/www/css/grouping.css": {
       "checksum": "f07ff9647a95965f12848ec43ff82818"
@@ -7701,31 +7771,31 @@
       "checksum": "7adcda2ad20ca2fddcef4cb9b26d0660"
     },
     "R/m_visualize.R": {
-      "checksum": "cb47cdee958a03cdc17a760688adf4bb"
+      "checksum": "31a62886234cb39199c78a55bb5fe6b6"
     },
     "R/visualization-data.R": {
-      "checksum": "c762b5b1d26af750bc9255f2c16593a2"
+      "checksum": "01c1fc077a69ae67a2774cd42db3cdb3"
     },
     "R/visualization-navigation.R": {
-      "checksum": "f72df373db146d9ef3dbd0d144c2fde0"
+      "checksum": "39d66b29f3648134375a7cbf9bce2d4b"
     },
     "R/visualization-patterns.R": {
       "checksum": "090ac0de9915ba62c4279efb22bbd751"
     },
     "R/visualization-plots.R": {
-      "checksum": "0c39f40c460dcb864e9647c0c0a7c1a1"
+      "checksum": "cce3f5a00e27dd837fc7d77a9c1155fc"
     },
     "inst/app/www/css/visualize.css": {
       "checksum": "808ee967e7f559c2dedf9b0ab0b57a4a"
     },
     "R/m_summary.R": {
-      "checksum": "4c33e6bf417e29cc904ed59e8e9c501c"
+      "checksum": "a931c47c1a70e71b78ff51dd68118ea4"
     },
     "R/summary-data.R": {
-      "checksum": "5fc5a89d06193a3956d574f5796aa2c2"
+      "checksum": "78e87d62a4644ad37157013fe861c5c3"
     },
     "R/summary-display.R": {
-      "checksum": "0cfc810d41fd3eaaa5bc66a17cf11519"
+      "checksum": "c08a6fe542f305f15c6e47bfe6787c10"
     },
     "R/summary-hierarchy.R": {
       "checksum": "afbbcb0d58025d6c5e301b2072cad7e5"
@@ -7734,43 +7804,43 @@
       "checksum": "13653583a7c5f00bb18f4ac630adbea1"
     },
     "R/m_metrics.R": {
-      "checksum": "5ab1580b045a8744b93f353e00d787cb"
+      "checksum": "685f38d685e34ef1a58de0ea5c594933"
     },
     "R/metrics-calculation.R": {
       "checksum": "b2470305e43f8aea7bd54798a16c7a8e"
     },
     "R/metrics-cards.R": {
-      "checksum": "478146b4587221f74bfe0704a8aa5303"
+      "checksum": "da64fa798ea60b65b906d149f53302d9"
     },
     "R/metrics-charts.R": {
-      "checksum": "207c1b1366c1b488624614e94b260975"
+      "checksum": "71b9a5604ed660d15886cd9906e67809"
     },
     "R/metrics-data.R": {
-      "checksum": "c218b83802be3c9f3570c8e5ddfdefd6"
+      "checksum": "0adddb52f5aa638f6747e18a0866a368"
     },
     "R/metrics-events.R": {
       "checksum": "e1b475801ea5b1987a75ef26b36efb28"
     },
     "R/metrics-intervals.R": {
-      "checksum": "62f04c36e4fe30e8780374694daf9ad6"
+      "checksum": "63431cb236606f5fd3dbae16aa297596"
     },
     "R/metrics-registry.R": {
       "checksum": "171d120a04562f148af5c67dc1f1c5e4"
     },
     "R/metrics-results.R": {
-      "checksum": "90a7a5b14ce4feb8b1d5d9ac5318a0da"
+      "checksum": "9b2ad5cf0e333b2799e1ae5859831a11"
     },
     "R/metrics-tasks.R": {
       "checksum": "123855ca2dd1fe3af4b375ff6a07654f"
     },
     "R/metrics-timeline.R": {
-      "checksum": "0eceb01409b65b5ea48b2cc227c9f7be"
+      "checksum": "0f69e1844aaec8137cd12b9e9882773d"
     },
     "inst/app/www/css/metrics.css": {
       "checksum": "6b72b3485dfdb446f3671da8c2d7a2cf"
     },
     "inst/app/www/js/dataset-selection.js": {
-      "checksum": "f49d3eeb0f3d3101ece1bea258de9df7"
+      "checksum": "a9516081c72555adf155fec25d0ade6a"
     },
     "inst/app/www/js/metrics-order.js": {
       "checksum": "de924403adcb5d21eb4b0bbee67db115"
@@ -7812,16 +7882,16 @@
       "checksum": "b0ea556d044a32b5f4342020e483ca0b"
     },
     "R/coverage-controller.R": {
-      "checksum": "928a8ae7caf9c83e0e37311755614dbf"
+      "checksum": "ceaf748d66a4208242bbf1fc507bc0f8"
     },
     "R/coverage-finder.R": {
-      "checksum": "16e575f09d10497fc30ad86d5cb2d9d3"
+      "checksum": "ec7f05efc20d7ce1cf056c7bea8971b7"
     },
     "R/coverage-track.R": {
-      "checksum": "46c5cc253a2689f8d1ac1ce498125ed4"
+      "checksum": "fc939af77e06e45065d98921bfb36249"
     },
     "R/coverage-visit.R": {
-      "checksum": "419aac2c6a3337405d59a0ea73a3c1f6"
+      "checksum": "49391a240e94326787bfd8010424aa16"
     },
     "R/m_split.R": {
       "checksum": "6bf2c0cfbbca5684349766ed733e92fb"
@@ -7842,7 +7912,7 @@
       "checksum": "cc929612f485474b715ffb255b73f07c"
     },
     "R/session-status.R": {
-      "checksum": "68906939be005673c5174aea63245cd3"
+      "checksum": "7f75224907220c341fca4ed27a1b0514"
     },
     "R/split.R": {
       "checksum": "fe907f9a9811352a9e54622953e05f60"
@@ -7864,6 +7934,90 @@
     },
     "inst/app/www/js/visualize-navigation.js": {
       "checksum": "07bd845a42c6affeee9dccea49ffbd95"
+    },
+    "R/bin-origin.R": {
+      "checksum": "b93b812e02d612177089793b8f1c0529"
+    },
+    "R/coverage-bands.R": {
+      "checksum": "899583d1f85823b602cae8b2799b417f"
+    },
+    "R/export-analysis.R": {
+      "checksum": "5ec4c9bc691ce88946b5da49b5d35ec2"
+    },
+    "R/export-coverage.R": {
+      "checksum": "5b373d982bf82d0004ded47c53ab85d0"
+    },
+    "R/export-dialog.R": {
+      "checksum": "05de3f746e8e5c7382b88ac24df4aa0e"
+    },
+    "R/export-files-ui.R": {
+      "checksum": "ce47345551aadc17d9aaea1583e48b79"
+    },
+    "R/export-glc.R": {
+      "checksum": "9586495979a5174e103cfa1a2b19f2be"
+    },
+    "R/export-methods.R": {
+      "checksum": "df2f240bd8130692b4e41ec9d1888cda"
+    },
+    "R/export-plots.R": {
+      "checksum": "8313aca3f726fb0abcafb3698e140ba5"
+    },
+    "R/export-project-archive.R": {
+      "checksum": "9bf1839cdd516194f5151f726b1b2b73"
+    },
+    "R/export-project-ui.R": {
+      "checksum": "7f7cbb1fa888eb22bc70ff76e5826ee8"
+    },
+    "R/export-project.R": {
+      "checksum": "f6a600d5ca82b8c7a905ec30e4ea2bb9"
+    },
+    "R/export-replay.R": {
+      "checksum": "3eac124fef3ed01f5b73d1c55bd81760"
+    },
+    "R/export-reports.R": {
+      "checksum": "fb4aacccbd4b1df448ad09b14a5e016f"
+    },
+    "R/export-results.R": {
+      "checksum": "4f8f0a473bc48418ee1309254372f4ad"
+    },
+    "R/export-tables.R": {
+      "checksum": "ffa526412466ee9c50a5e5adb666c6f5"
+    },
+    "R/gap-fields.R": {
+      "checksum": "9c90bbaa03debc0f704842b9191fed59"
+    },
+    "R/recording-scope.R": {
+      "checksum": "0a58eaac922a90c90bb00ce6ae8faff1"
+    },
+    "inst/app/www/css/export.css": {
+      "checksum": "c8161f8b4e6494a00e1718933182d234"
+    },
+    "inst/app/www/js/term-filter.js": {
+      "checksum": "ababed142e9cd52e88d9cd556db33c92"
+    },
+    "inst/export/editable.R": {
+      "checksum": "5656e04de994696e2f5eca57452d2ef2"
+    },
+    "inst/export/file.R": {
+      "checksum": "69937a1f9a7d82eba917d615124a31a2"
+    },
+    "inst/export/present.R": {
+      "checksum": "69cc800fbb25a8bce7ceb03ca3f90e3d"
+    },
+    "inst/export/project.R": {
+      "checksum": "b20bc302cd75749d7da1ccd0e3cd07f4"
+    },
+    "inst/export/report.R": {
+      "checksum": "6aaa8df54d606763c22e88c9d1f0de2b"
+    },
+    "inst/export/report.css": {
+      "checksum": "dd7357c8a12b417e6410f8a9215eadb7"
+    },
+    "inst/export/report.qmd": {
+      "checksum": "1e5e6903bef86b9adfa406d7853290ce"
+    },
+    "inst/export/worker.R": {
+      "checksum": "3f32badbcfbf18be8701b66d48c06e76"
     }
   },
   "users": null

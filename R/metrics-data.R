@@ -19,10 +19,10 @@ metrics_basis <- function(record) {
   units <- stats::setNames(units, vars)
   labels <- measurement_labels(record, vars, meta)
   variables <- stats::setNames(paste0(labels, " (", units, ")"), vars)
-  recordings <- visualization_files(data)
+  recordings <- visualization_files(data, analysis_keys(record, data))
   file <- character(nrow(data))
   for (i in seq_along(recordings$rows)) file[recordings$rows[[i]]] <- recordings$files[i]
-  grid <- metric_grid(data, file)
+  grid <- metric_grid(data, file, chronological = identical(record$analysis_settings$timeline, "participant"))
   good <- !nzchar(grid$issue)
   frame <- grouping_key_frame(source, spec = main)
   index <- which(valid)

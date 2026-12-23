@@ -172,5 +172,17 @@ coverage_controller <- function(input, output, session, dataset, view, snapshot,
     }
     coverage_focus(session, session$ns(target))
   })
+  coverage_rank_server(
+    input,
+    output,
+    session,
+    view,
+    policy,
+    context,
+    current,
+    track,
+    person,
+    detail
+  )
   open_day
 }

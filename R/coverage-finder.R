@@ -6,7 +6,7 @@ coverage_choices <- function(snapshot) {
   absent <- inventory[["Without channel"]][ix]
   labels <- names(choices) %||% unname(choices)
   if (length(absent)) labels[absent > 0] <- paste(labels[absent > 0], "\u00b7 check mapping")
-  labels[missing > 0] <- paste0(labels[missing > 0], " \u00b7 ", session_number(missing[missing > 0]), " missing rows")
+  labels[missing > 0] <- paste0(labels[missing > 0], " \u00b7 ", session_number(missing[missing > 0]), " missing values")
   stats::setNames(unname(choices), labels)[order(-missing, unname(choices))]
 }
 
@@ -112,7 +112,7 @@ coverage_day_button <- function(ns, track, i, index, minimum) {
   percent <- d[["Focus coverage (%)"]]
   status <- coverage_day_status(d, minimum)
   label <- if (is.finite(percent)) paste0(format(round(percent, 2), trim = TRUE), "%") else "?"
-  info <- c("gap or edge slots" = d[["Implicit gap epochs"]], "missing values" = d[["Explicit missing focus epochs"]],
+  info <- c("without timestamps" = d[["Implicit gap epochs"]], "missing values" = d[["Explicit missing focus epochs"]],
     "irregular intervals" = d[["Irregular timestamps"]], "extra rows" = d[["Duplicate rows"]])
   issues <- which(info > 0)
   note <- paste(paste(info, names(info))[issues], collapse = ", ")
@@ -153,8 +153,8 @@ coverage_finder_ui <- function(ns, view, state, track, minimum, token) {
     sorted <- candidates[order(-inventory$Missing[candidates], inventory$Variable[candidates])]
     top <- sorted[1]
     variable <- inventory$Variable[top]
-    msg <- paste0(variable, " \u00b7 ", session_number(inventory$Missing[top]), " missing rows")
-    tags$div(class = "cov-hint", paste(length(candidates), if (length(candidates) == 1) "measurement has missing rows." else "measurements have missing rows."),
+    msg <- paste0(variable, " \u00b7 ", session_number(inventory$Missing[top]), " missing values")
+    tags$div(class = "cov-hint", paste(length(candidates), if (length(candidates) == 1) "measurement has missing values." else "measurements have missing values."),
       if (variable == track$variable) tags$strong(msg) else
         coverage_control(ns, "suggest", paste("Check", msg), variable, class = "btn btn-link"))
   }
@@ -162,7 +162,7 @@ coverage_finder_ui <- function(ns, view, state, track, minimum, token) {
     coverage_menu(ns, "person", "Participant \u00b7 slot counts", people$label, people$id, track$id),
     coverage_menu(ns, "sort", "Order by", c("Issues first", "Participant ID"), c("risk", "id"), state$sort))
   header <- tags$div(class = "cov-head",
-    tags$h2("Inspect a recording"),
+    tags$h2("Inspect a participant"),
     tags$span(paste(track$variable, "\u00b7", track$zone,
       if (is.finite(track$epoch)) paste0("\u00b7 ", track$epoch, " s"))))
   wrap <- function(...) tags$section(class = "cov-finder", `data-token` = token, header, hint, choices, ...)
@@ -205,8 +205,8 @@ coverage_finder_ui <- function(ns, view, state, track, minimum, token) {
       lapply(page$shown, function(i) coverage_day_button(ns, track, i, index, minimum)),
       if (paged) coverage_week_arrow(ns, "later", page, dates)),
     tags$div(class = "cov-key",
-      key("present", "Observed"), key("gap", "Gap"), key("edge", "Outside span"),
-      key("missing", "Missing value"), if (any(track$readings$generated)) key("masked", "Implicit"),
+      key("present", "Observed"), key("gap", "Implicit gap \u00b7 no timestamp"), key("edge", "Outside span"),
+      key("missing", "Missing value"), if (any(track$readings$generated)) key("masked", "Explicit gap \u00b7 added row"),
       tags$span("* Check details")),
     tags$div(role = "status", coverage_day_detail(track, index, minimum)),
     tags$div(class = "cov-focus",
@@ -223,7 +223,7 @@ coverage_finder_ui <- function(ns, view, state, track, minimum, token) {
         if (track$has_files) tags$div(class = "cov-file", paste(files, collapse = " \u2192 ")),
         if (any(track$events$kind %in% c("gap", "duplicate", "jitter")) ||
             track$days[["Day length (h)"]][index] != 24)
-          tags$div(class = "cov-caution", "Metrics checks file spacing and 24-hour days separately. Review sampling there before calculating."))))
+          tags$div(class = "cov-caution", "Metrics checks the spacing in each time series and the length of local days separately. Review sampling there before calculating."))))
 }
 
 coverage_rule_ui <- function(ns, record, key) {

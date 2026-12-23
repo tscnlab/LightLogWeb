@@ -1,0 +1,38 @@
+---
+title: "Light exposure report"
+engine: knitr
+params:
+  sections: "dashboard"
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+format:
+  html:
+    theme: none
+    css: report.css
+    embed-resources: true
+    toc: true
+    toc-title: "In this report"
+    toc-depth: 2
+    anchor-sections: false
+    html-math-method: plain
+    minimal: true
+  typst:
+    papersize: a4
+    margin:
+      x: 19mm
+      y: 18mm
+    fontsize: 10pt
+    mainfont: "Libertinus Serif"
+  docx:
+    toc: false
+---
+
+```{r}
+#| label: selected-results
+#| output: asis
+source("present.R", local = TRUE)
+emit_report(readRDS("display.rds"), unlist(params$sections, use.names = FALSE))
+```

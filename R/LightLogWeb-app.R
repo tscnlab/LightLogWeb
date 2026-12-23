@@ -917,7 +917,7 @@ lightlogweb_app <- function(
         }
       )
     }) |>
-      bindEvent(imported$add_dataset(), ignoreInit = TRUE)
+      bindEvent(imported$add_dataset(), ignoreInit = FALSE)
 
     observe({
       request <- glc_import$library_add_request()
@@ -1153,6 +1153,19 @@ lightlogweb_app <- function(
       }
     }) |>
       bindEvent(dashboard$event(), ignoreInit = TRUE)
+    mount_exports(
+      store,
+      prepared,
+      metrics,
+      reactive(input$main_nav),
+      session,
+      dashboard,
+      visualized,
+      coverage_interval,
+      output,
+      activity,
+      summarized
+    )
   }
 
   on_start <- shiny_upload_limit_on_start(runtime_profile)

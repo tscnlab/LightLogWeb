@@ -324,8 +324,14 @@
         Math.ceil(bar.getBoundingClientRect().height) + "px");
     }).observe(bar, {box: "border-box"});
     let returnTarget;
-    $(document).on("show.bs.modal", () => { returnTarget = document.activeElement; })
+    $(document).on("show.bs.modal", event => {
+      if (!event.target.matches?.(".modal")) return;
+      // A pointer click in WebKit may leave focus outside the launcher.
+      returnTarget = event.target.querySelector("#m13-route") ?
+        byId("m13-show") : document.activeElement;
+    })
       .on("shown.bs.modal", event => {
+        if (!event.target.matches?.(".modal")) return;
         const confirm = event.target.querySelector("#datasets-delete_dataset_real,#datasets-reset_dataset_real");
         if (confirm) {
           // A click can focus a tooltip inside the trigger. Escape should
@@ -335,7 +341,8 @@
             trigger : byId("llw-library");
           event.target.querySelector(".modal-footer button")?.focus();
         }
-      }).on("hidden.bs.modal", () => {
+      }).on("hidden.bs.modal", event => {
+        if (!event.target.matches?.(".modal")) return;
         const target = returnTarget;
         requestAnimationFrame(() => {
           if (target?.isConnected &&
