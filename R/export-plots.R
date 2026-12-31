@@ -24,8 +24,10 @@ plot_basis <- function(prepared, s) {
       data = data,
       zone = s$timezone,
       variables = names(data),
+      match_clocks = if (isTRUE(s$aligned_slots))
+        stats::setNames(list(s$match_clock), s$variable),
       constant = s$constant,
-      group_names = g$names,
+      group_names = g$names, group_keys = g$keys,
       groups = g$index[valid],
       day_only = s$day_only
     )
@@ -565,6 +567,7 @@ visual_caption <- function(s, overlays = NULL) {
   title <- switch(
     kind,
     map = "Exposure map",
+    typical = "Typical day",
     day = "Day profile",
     coverage = "Recording coverage",
     patterns = switch(
@@ -583,14 +586,14 @@ visual_caption <- function(s, overlays = NULL) {
     groups <- unlist(s$display_groups)
     if (length(groups) > 3) paste(length(groups), "display groups") else
       paste(groups, collapse = ", ")
-  } else s$file
+  } else if (kind == "typical") typical_label(s$typical) else s$file
   times <- function(a, b)
     paste0(visualization_clock(a), "\u2013", visualization_clock(b))
   details <- switch(
     kind,
     day = status_text(
       s$date,
-      paste(
+      if (isTRUE(s$whole_day)) "Whole day" else paste(
         "Highlighted",
         times(
           s$start_seconds,
@@ -601,6 +604,10 @@ visual_caption <- function(s, overlays = NULL) {
     ),
     coverage = paste("Selected date", s$date),
     map = paste(s$bin_seconds / 60, "min per cell"),
+    typical = status_text(typical_weight(s$typical),
+      paste(s$bin_seconds / 60, "min"),
+      if (isTRUE(s$whole_day)) "Whole day" else times(s$start_seconds, s$start_seconds + s$bin_seconds),
+      s$contributors),
     patterns = if (s$pattern == "distribution")
       do.call(times, unname(as.list(s$distribution_clock))) else
       status_text(
@@ -630,8 +637,13 @@ visual_caption <- function(s, overlays = NULL) {
             )],
             "\u00b7 Complete intervals only"
           ),
+      if (kind == "typical")
+        status_text(typical_spread(s$typical), typical_rule(s$typical),
+          switch(s$date_window, first = "First three dates", last = "Last three dates", "All dates"),
+          "Grey marks intervals without contributions"),
       if (kind == "map")
-        "Grey shows incomplete cells. + marks uncertain timing.",
+        if (isTRUE(s$aligned_slots)) "Mean of filled slots. Grey shows no value. White dots mark partial cells. + marks uncertain timing."
+        else "Grey shows incomplete cells. + marks uncertain timing.",
       overlays
     )
   )

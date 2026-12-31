@@ -22,16 +22,24 @@ visualization_temporal_window <- function(observations, file, date, days, min_da
   list(data = x, shortened = count < days)
 }
 
-visualization_overlay_choices <- function(data) {
-  solar <- grep("photoperiod\\.state$", names(data), ignore.case = TRUE, value = TRUE)
-  state <- setdiff(grep("(^|[._])(state|sleep|wear|nonwear)$", names(data), ignore.case = TRUE, value = TRUE), solar)
+visualization_overlay_choices <- function(data, attached = character()) {
+  columns <- names(data)[!startsWith(names(data), ".llw_")]
+  solar <- grep("photoperiod\\.state$", columns, ignore.case = TRUE, value = TRUE)
+  # Accept all category types available in Group. Keep numeric state codes
+  # previously recognised by name, and put the latest attached state first.
+  legacy <- grep("(^|[._])(state|sleep|wear|nonwear)$", columns, ignore.case = TRUE, value = TRUE)
   eligible <- function(key) {
     x <- data[[key]]
-    is.atomic(x) && length(unique(x[!is.na(x)])) <= 8L
+    if (is.character(x) || is.factor(x) || is.logical(x)) return(TRUE)
+    if (!is.numeric(x) || inherits(x, c("POSIXt", "Date", "difftime"))) return(FALSE)
+    (key %in% legacy && length(unique(x[!is.na(x)])) <= 8L) ||
+      (any(!is.na(x)) && all(is.na(x) | x %in% c(0, 1)))
   }
-  solar <- Filter(eligible, solar)
-  state <- Filter(eligible, state)
-  list(solar = solar, state = state)
+  categories <- Filter(eligible, columns)
+  first <- c(rev(attached), setdiff(legacy, solar))
+  last <- c("Id", "file.name", "is.implicit")
+  ordered <- unique(c(first, setdiff(categories, last), last))
+  list(solar = setdiff(solar, attached), state = intersect(ordered, categories))
 }
 
 visualization_pattern_panels <- function(x, double, key) {
@@ -50,23 +58,32 @@ visualization_pattern_panels <- function(x, double, key) {
   }))
 }
 
-visualization_pattern_runs <- function(x) {
+visualization_pattern_runs <- function(x, span = diff(range(x$x))) {
   if (!nrow(x)) return(x)
   ordered <- dplyr::arrange(x, .data$panel, .data$instant)
-  ordered <- dplyr::mutate(ordered, run = cumsum(!.data$regular | !is.finite(.data$value) |
-      !is.finite(dplyr::lag(.data$value)) |
+  ordered$usable <- is.finite(ordered$value)
+  if ("between" %in% names(ordered)) ordered$usable <- ordered$usable | ordered$between
+  ordered <- dplyr::mutate(ordered, run = cumsum(!.data$regular | !.data$usable |
+      !dplyr::lag(.data$usable, default = FALSE) |
       abs(dplyr::coalesce(.data$x - dplyr::lag(.data$x), 0) - .data$epoch) >
         dplyr::coalesce(.data$epoch * 1e-7, 0)), .by = "panel")
   ordered <- dplyr::filter(ordered, is.finite(.data$value))
-  dplyr::mutate(ordered, linked = dplyr::n() > 1L && all(.data$regular), .by = c("panel", "run"))
+  dplyr::mutate(ordered, linked = all(.data$regular) &&
+    visualization_trace_line(.data$x, .data$value, span), .by = c("panel", "run"))
 }
 
-visualization_pattern_overlay <- function(x, data, column) {
+visualization_pattern_overlay <- function(x, data, column, solar = FALSE, value = NULL, combine = FALSE) {
   if (!nrow(x) || !length(column) || !column %in% names(data)) return(NULL)
-  implicit <- if ("is.implicit" %in% names(data)) data$is.implicit[x$row] else rep(FALSE, nrow(x))
+  # An explicit gap row can have a category. A display slot without a
+  # prepared row cannot. Neither provides a light reading.
   x$level <- as.character(data[[column]][x$row])
-  x$level[is.na(x$row) | is.na(implicit) | implicit] <- NA_character_
-  solar <- grepl("photoperiod\\.state$", column, ignore.case = TRUE)
+  x$level[is.na(x$row)] <- NA_character_
+  if (solar && "is.implicit" %in% names(data)) {
+    implicit <- data$is.implicit[x$row]
+    x$level[is.na(implicit) | implicit] <- NA_character_
+  }
+  if (length(value)) x$level[!x$level %in% value] <- NA_character_
+  if (combine) x$level[!is.na(x$level)] <- "Any known value"
   if (solar) x$level[!tolower(x$level) %in% c("day","night")] <- NA_character_
   x <- x[!is.na(x$level), , drop = FALSE]
   if (!nrow(x)) return(NULL)
@@ -86,7 +103,7 @@ visualization_night_spans <- function(x, basis, column, clock_axis) {
   prefix <- sub("photoperiod\\.state$", "", column, ignore.case = TRUE)
   events <- paste0(prefix, c("dawn","dusk"))
   if (!all(events %in% names(basis$data)) || !all(vapply(basis$data[events], inherits, logical(1), "POSIXct"))) {
-    spans <- visualization_pattern_overlay(x, basis$data, column)
+    spans <- visualization_pattern_overlay(x, basis$data, column, solar = TRUE)
     return(spans[spans$level == "Night", , drop = FALSE])
   }
   source_zone <- basis$prepared_zone
@@ -115,14 +132,27 @@ visualization_night_spans <- function(x, basis, column, clock_axis) {
   spans[c("panel","left","right")]
 }
 
-visualization_plot_overlays <- function(x, basis, solar, state, clock_axis) {
+visualization_plot_overlays <- function(x, basis, solar, state, clock_axis, state_value = NULL) {
   night <- visualization_night_spans(x, basis, solar, clock_axis)
-  spans <- visualization_pattern_overlay(x, basis$data, state)
-  palette <- if (NROW(spans)) {
-    levels <- sort(unique(as.character(basis$data[[state]])), na.last = NA)
-    stats::setNames(grDevices::hcl.colors(length(levels), "Dark 3"), levels)
+  levels <- if (length(state)) unique(as.character(basis$data[[state]]))
+  levels <- levels[!is.na(levels)]
+  # Use a compact key. A wide category column can be inspected one value
+  # at a time without excluding any light readings or changing the recipe.
+  combined <- FALSE
+  if (length(levels) > 8L) {
+    # Choose colours before highlighting so the selected band keeps its colour.
+    levels <- unique(as.character(basis$data[[state]][x$row]))
+    levels <- levels[!is.na(levels)]
+    if (length(levels) > 8L) {
+      combined <- !length(state_value)
+      levels <- if (combined) "Any known value" else state_value
+    }
   }
-  list(night = night, states = spans, palette = palette)
+  spans <- visualization_pattern_overlay(x, basis$data, state, value = state_value, combine = combined)
+  palette <- if (NROW(spans)) {
+    stats::setNames(grDevices::hcl.colors(length(levels), "Dark 3"), sort(levels))
+  }
+  list(night = night, states = spans, palette = palette, combined = combined)
 }
 
 visualization_overlay_layers <- function(overlays, dark) {
@@ -138,11 +168,12 @@ visualization_overlay_layers <- function(overlays, dark) {
     if (nrow(points)) layers <- c(layers, list(ggplot2::geom_rug(data = points, inherit.aes = FALSE,
       ggplot2::aes(x = .data$left), sides = "t", colour = ink)))
   }
-  for (level in names(overlays$palette)) {
+  for (i in seq_along(overlays$palette)) {
+    level <- names(overlays$palette)[i]
     spans <- overlays$states[overlays$states$level == level, , drop = FALSE]
     bands <- spans[spans$right > spans$left, , drop = FALSE]
     singles <- spans[spans$right == spans$left, , drop = FALSE]
-    ink <- overlays$palette[[level]]
+    ink <- overlays$palette[[i]]
     if (nrow(bands)) layers <- c(layers, list(ggplot2::geom_rect(data = bands, inherit.aes = FALSE,
       ggplot2::aes(xmin = .data$left, xmax = .data$right), ymin = -Inf, ymax = -.1, fill = ink, alpha = .65)))
     if (nrow(singles)) layers <- c(layers, list(ggplot2::geom_point(data = singles, inherit.aes = FALSE,
@@ -228,7 +259,8 @@ visualization_pattern_axis <- function(x, double, zone, pixels) {
     breaks <- if (pixels < 470) c(0, 24, 48) else c(0, 12, 24, 36, 48)
     labels <- c("00:00", "12:00", "00:00\nnext day", "12:00", "24:00")
     return(ggplot2::scale_x_continuous("Local clock time", breaks = breaks * 3600,
-      labels = labels[match(breaks, c(0,12,24,36,48))], limits = c(0, 172800), expand = c(0, 0)))
+      labels = labels[match(breaks, c(0,12,24,36,48))], limits = c(0, 172800), expand = c(0, 0),
+      oob = function(x, range) x))
   }
   dates <- seq(min(x$date), max(x$date), by = "day")
   bounds <- dashboard_day_boundaries(dates, zone)
@@ -289,13 +321,13 @@ visualization_temporal_plot <- function(x, basis, overlays, focus_date, start, w
       ymin = -Inf, ymax = Inf, inherit.aes = FALSE, fill = "#ecd7ab", alpha = .55)
   }
   if (double) p <- p + ggplot2::geom_vline(xintercept = 86400, linetype = "dashed", colour = if (dark) "#c6a9f3" else "#6941a5")
-  runs <- visualization_pattern_runs(x)
+  runs <- visualization_pattern_runs(x, if (double) 2 * 86400 else diff(range(x$x)))
   if (style == "points") runs$linked <- rep(FALSE, nrow(runs))
   lines <- runs[runs$linked, , drop = FALSE]
   if (nrow(lines) && style == "area") p <- p + ggplot2::geom_ribbon(data = lines, ggplot2::aes(
     ymin = pmin(.data$value, 0), ymax = pmax(.data$value, 0), group = .data$run), stat = "identity",
     fill = ink, alpha = .20)
-  if (nrow(lines)) p <- p + ggplot2::geom_line(data = lines, ggplot2::aes(group = .data$run), colour = ink, linewidth = .38)
+  if (nrow(lines)) p <- p + ggplot2::geom_line(data = lines, ggplot2::aes(group = .data$run), colour = ink, linewidth = .38, lineend = "round")
   points <- runs[!runs$linked, , drop = FALSE]
   if (nrow(points)) p <- p + ggplot2::geom_point(data = points, colour = ink, size = .85)
   p

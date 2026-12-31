@@ -358,6 +358,7 @@ lightlogweb_app <- function(
       tags$main(
         class = "llw-main-shell",
         `aria-label` = "Prepare the selected dataset",
+        if (nzchar(Sys.getenv("LLW_TRIAL_ID"))) tags$small(class = "text-muted", paste("Local trial \u00b7", Sys.getenv("LLW_TRIAL_ID"))),
         uiOutput("ann_prepare_resume"),
         if (prepare_presentation == "flow") prepare_flow_ui("prepare") else
           prepare_ui("prepare")
@@ -463,6 +464,18 @@ lightlogweb_app <- function(
       ),
       enable_library_integration = TRUE
     )
+    # Reuse the inspected metadata for Prepare. Only an explicit Read in
+    # the editor may transfer the second group. Cache failure must leave
+    # the primary import and its other matching options available.
+    observeEvent(glc_import$inspection(), {
+      tryCatch(
+        match_glc_cache_inspection(glc_import$inspection(), runtime$cache),
+        error = function(e) showNotification(
+          "Could not keep the group inventory. You can still import the recording and match a local table.",
+          type = "warning"
+        )
+      )
+    })
     manager <- datasetManagerServer(
       "datasets",
       datasets = store$committed_datasets,

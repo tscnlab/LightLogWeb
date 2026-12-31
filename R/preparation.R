@@ -83,11 +83,12 @@ preparation_call_map <- function() {
       public_call = "base::match / [<- / numeric comparison",
       boundary = "Recording and exact instants or scoped threshold. Retain all rows and source columns."),
     data.frame(type = preparation_column_types(),
-      label = c("Choose variables", "Add photoperiod", "Add metadata"), version = 1L,
-      public_call = c("base::[; protected current columns", "LightLogR::add_photoperiod", "glcdp::add_metadata"),
+      label = c("Choose variables", "Add photoperiod", "Add metadata", "Add matching columns"), version = 1L,
+      public_call = c("base::[; protected current columns", "LightLogR::add_photoperiod", "glcdp::add_metadata", "dplyr::left_join / LightLogR::add_states / LightLogR::sc2interval"),
       boundary = c("Keep required columns at this recipe position; retain rows",
         "Source-qualified coordinates or explicit location; retain rows",
-        "Exact source-qualified identity match; retain rows and unmatched NA")),
+        "Exact source-qualified identity match; retain rows and unmatched NA",
+        "Exact mapped groups. States include the start and exclude the end. Keep every row and leave unmatched values missing.")),
     data.frame(type = "grouping", label = "Group observations", version = 4L,
       public_call = "dplyr::group_by / ungroup; semantic calendar keys",
       boundary = "Set, add or remove keys at this recipe position; retain rows"),
@@ -744,6 +745,18 @@ evaluate_preparation <- function(
           labels <- tagged$counts
           tagged$data
         },
+        match_table = {
+          match_glc_bind(args, context)
+          result <- tryCatch(
+            match_join(data, args, group_spec, group_columns),
+            llw_match_empty_error = function(e) {
+              e$diagnostics$match_step <- i
+              stop(e)
+            }
+          )
+          column_notes[[length(column_notes) + 1L]] <- list(step = i, text = result$note, match = result$match)
+          result$data
+        },
         select_variables = {
           stage_context <- context
           stage_context$grouping <- group_spec
@@ -1225,15 +1238,19 @@ preparation_task_worker <- function(payload, spec = NULL) {
     context$prepared_columns <- length(setdiff(names(prepared),
       setdiff(dplyr::group_vars(prepared), names(raw))))
     inspected_recipe <- payload$recipe %||% preparation_saved_recipe(record)
-    catalogs <- if (length(inspected_recipe$steps)) {
-      evaluated <- evaluate_preparation(
+    # A draft can be waiting for corrected keys when its recording reopens.
+    # Return the original context so the user can edit it. Preview still
+    # requires a complete, verified match before producing any candidate.
+    catalogs <- if (length(inspected_recipe$steps) &&
+        is.null(match_pending_step(context, inspected_recipe))) {
+      evaluated <- tryCatch(evaluate_preparation(
         raw,
         inspected_recipe,
         context,
         details = TRUE,
         budget = budget
-      )
-      preparation_catalog_snapshot(
+      ), llw_match_empty_error = function(e) NULL)
+      if (!is.null(evaluated)) preparation_catalog_snapshot(
         context,
         inspected_recipe,
         evaluated$variables_after,

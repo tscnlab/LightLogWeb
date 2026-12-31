@@ -13,7 +13,7 @@ metric_day_ok <- function(row, variables) {
   # A date can still be inspected when coverage is low. Incomplete inputs
   # have no reliable target, even if Dashboard has a compatible channel.
   choices <- names(variables)
-  available <- ifelse(row$metric == "mder",
+  available <- ifelse(row$metric %in% c("mder", response_metrics),
     row$numerator %in% choices & row$denominator %in% choices,
     row$variable %in% choices)
   available & !is.na(row$date) & !is.na(row$file) & row$n_people == 1L & row$by_person
@@ -37,6 +37,7 @@ metric_setting <- function(row) {
   condition <- switch(row$comparison, above = paste("\u2265", x, unit), below = paste("\u2264", x, unit),
     between = paste0("\u2265", x, " to <", number_label(row$upper), " ", unit), "")
   description <- switch(row$metric,
+    nvrd = , nvrc = response_setting(row),
     pulse = , episode = paste(condition, "\u00b7", row$min_length, "min minimum \u00b7",
       if (row$max_break == 0) "no breaks" else paste("breaks \u2264", row$max_break, "min"),
       if (row$metric == "pulse") paste0("\u00b7 ", row$break_percent, "% limit") else ""),
@@ -473,6 +474,9 @@ daily_coverage_note <- function(dates, minimum) {
   partial <- dates$partial_input
   if (!any(partial)) return(NULL)
   days <- function(n, kind) paste(n, kind, if (n == 1) "day" else "days")
+  if (length(dates$metric) && all(dates$metric %in% response_metrics))
+    return(tags$p(class = "mv-scale", tags$strong(days(sum(!partial), "complete")),
+      " \u00b7 ", days(sum(partial), "incomplete"), " skipped. Both measurements are required at every scheduled time."))
   met <- sum(partial & dates$included > 0)
   below <- sum(partial & dates$status == "Excluded")
   unknown <- sum(partial) - met - below
@@ -554,7 +558,12 @@ participant_rows <- function(data, columns, means, complete, scale, key, fold) {
 }
 
 mean_time_note <- "Within a group LightLogR averages qualifying timestamps, including their dates. The result can fall between readings."
-coverage_rule <- function(minimum) paste0("Minimum daily coverage ", minimum, "%")
+coverage_rule <- function(minimum, metrics = character()) {
+  responses <- metrics %in% response_metrics
+  if (!any(responses)) return(paste0("Minimum daily coverage ", minimum, "%"))
+  paste0("Responses require complete 24-hour days of paired readings",
+    if (!all(responses)) paste0(" \u00b7 Other metrics start with the ", minimum, "% Dashboard minimum"))
+}
 default_fold <- function(key, initial) initial
 
 # Both the summary cells and their display order use these same results.
@@ -700,7 +709,7 @@ metric_sample_code <- function(row) {
     "x$Datetime <- lubridate::with_tz(x$Datetime, ", quote_string(row$zone), ")\n",
     if (length(epochs)) paste0("intervals <- setNames(c(", paste(epochs, collapse = ", "), "), c(",
       paste(quote_string(names(epochs)), collapse = ", "), "))\nx$step_seconds <- intervals[as.character(x$Id)]\n"),
-    if (row$metric != "mder") paste0("x$reading <- x[[", quote_string(row$variable), "]]\n") else
+    if (!row$metric %in% c("mder", response_metrics)) paste0("x$reading <- x[[", quote_string(row$variable), "]]\n") else
       paste0("numerator <- x[[", quote_string(row$numerator), "]]\n",
         "denominator <- x[[", quote_string(row$denominator), "]]\n"))
 }
@@ -769,7 +778,7 @@ card_example <- function(run, data) {
 card_detail <- function(run, data) {
   tags$div(
     tags$p("LightLogR ", run$version, " \u00b7 ", run$zone,
-      " \u00b7 revision ", run$revision, " \u00b7 ", run$minimum, "% daily minimum."),
+      " \u00b7 revision ", run$revision, " \u00b7 ", coverage_rule(run$minimum, data$metric), "."),
     tags$p("Registry ", run$registry, " \u00b7 Prepared data fingerprint ", tags$code(run$binding$prepared_checksum)),
     tags$div(class = "mv-detail-scroll", role = "region", tabindex = "0",
       `aria-label` = "One row per metric and group, scroll for details",
@@ -778,7 +787,7 @@ card_detail <- function(run, data) {
           "Setting", "Grouping choice", "Grouping", "Interval", "Readings used", "Value", "Unit", "Status", "Reason or condition"), tags$th))),
         tags$tbody(lapply(seq_len(nrow(data)), function(i) {
           row <- data[i, ]
-          variables <- if (row$metric == "mder")
+          variables <- if (row$metric %in% response_metrics) response_measurement(row) else if (row$metric == "mder")
             paste(if (nzchar(row$numerator)) row$numerator else "Unassigned", "/",
                   if (nzchar(row$denominator)) row$denominator else "Unassigned") else row$variable
           tags$tr(lapply(c(row$person, metric_period_label(row), metric_number(row), row$label, variables, row$function_name,
@@ -866,7 +875,8 @@ comparison_pages <- function(data) {
 
 table_group <- function(data) {
   paste(data$variable, data$grouping,
-    ifelse(data$metric == "mder", paste(data$numerator, data$denominator), ""))
+    data$metric %in% response_metrics,
+    ifelse(data$metric %in% c("mder",response_metrics), paste(data$numerator, data$denominator), ""))
 }
 
 # The shared left column describes the same observations for every metric.
@@ -960,7 +970,7 @@ card_results <- function(run, filter, fold = default_fold,
     if (nrow(data) && !flat) weight_note(data),
     metric_channel_notes(data),
     tags$p(class = "mv-basis", paste(run$zone, paste("revision", run$revision),
-      paste(metric_interval_label(sort(unique(run$intervals))), collapse = ", "), coverage_rule(run$minimum), sep = " \u00b7 ")),
+      paste(metric_interval_label(sort(unique(run$intervals))), collapse = ", "), coverage_rule(run$minimum, all_rows$metric), sep = " \u00b7 ")),
     if (length(run$excluded_files)) tags$p(class = "mv-scale", "Recordings excluded from this calculation \u00b7 ",
       paste(run$excluded_files, collapse = ", ")),
     if (filter != "all" && any(!all_rows$by_person)) tags$p(class = "mv-warning", "Groups without a participant key keep all their participants."),
@@ -1007,8 +1017,11 @@ card_results <- function(run, filter, fold = default_fold,
     if (any(data$metric == "mder")) pair_detail(run, data),
     tags$details(tags$summary("R calculations for example groups"),
       tags$p(metric_example_note),
-      lapply(sections, function(x) if (any(!x$metric %in% trace_metrics))
-        card_example(run, x[!x$metric %in% trace_metrics, ])),
+      lapply(sections, function(x) {
+        keep <- !x$metric %in% c(trace_metrics, response_metrics)
+        if (any(keep)) card_example(run, x[keep, ])
+      }),
+      response_example(all_rows),
       trace_examples(all_rows)),
     tags$details(tags$summary("Tidy results and calculation details"),
       if (length(reused)) tags$p("Reused from the previous calculation \u00b7 ",

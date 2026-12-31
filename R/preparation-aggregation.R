@@ -325,6 +325,16 @@ preparation_aggregate <- function(
   # Coverage and provenance below still use the original input row indices.
   summary_input <- if (args$categorical == "mode") grouped else
     grouped[order(grouped$Datetime, method = "radix"), , drop = FALSE]
+  # Complete labels that are constant within each recording group have
+  # the same first, last and modal value in every bin. Keep their original
+  # types without constructing a frequency table for every clock interval.
+  group_rows <- dplyr::group_rows(grouped)
+  stable <- setdiff(names(data)[vapply(data, function(x) {
+    (is.character(x) || is.factor(x)) && !anyNA(x) &&
+      all(vapply(group_rows, function(i) length(unique(x[i])) == 1L, logical(1)))
+  }, logical(1))], groups)
+  if (length(stable))
+    summary_input <- dplyr::select(summary_input, -dplyr::all_of(stable))
   result <- LightLogR::aggregate_Datetime(
     summary_input,
     unit = preparation_aggregation_unit(args),
@@ -348,7 +358,12 @@ preparation_aggregate <- function(
     as.numeric(result$Datetime),
     as.numeric(keys$Datetime.rounded)
   ))
-  if (shared_timeline) result <- bin_origin(result, data, rows)
+  if (length(stable)) {
+    first <- vapply(rows, function(i) i[[1L]], integer(1))
+    for (field in stable) result[[field]] <- data[[field]][first]
+  }
+  if (shared_timeline)
+    result <- bin_origin(result, data, rows, constant = c(groups, stable))
   membership <- integer(nrow(data))
   for (i in seq_along(rows)) membership[rows[[i]]] <- i
   if ("is.implicit" %in% names(data))
@@ -380,7 +395,6 @@ preparation_aggregate <- function(
     length(measured),
     dimnames = list(NULL, measured)
   )
-  group_rows <- dplyr::group_rows(grouped)
   intended_seconds <- 0
   for (g in seq_along(group_rows)) {
     input <- group_rows[[g]]

@@ -19,5 +19,7 @@ utils::globalVariables(c(
   ".day", "bin", "category", "comparison_known", "coverage", "dates", "day",
   "expected", "group", "high", "instant", "is.implicit", "level", "low", "met",
   "midpoint", "observed", "q1", "q3", "regular", "second", "state", "value",
-  "metric_context", "ink_dark", "ink_light"
+  "metric_context", "ink_dark", "ink_light",
+  # Rolling join operator interpreted only by dplyr::join_by().
+  "closest"
 ))

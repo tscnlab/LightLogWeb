@@ -335,6 +335,7 @@ annotation_server <- function(input, output, session, visit, dataset, prepare, b
     tagList(actionButton("ann_workspace_return", tagList(visualization_icon("tags"), text), class = "btn-outline-primary"),
       actionButton("ann_coverage", tagList(visualization_icon("calendar3"), "Dashboard coverage"), class = "btn-outline-secondary"))
   })
+  shiny::outputOptions(output, "ann_workspace", suspendWhenHidden = FALSE)
   observeEvent(input$ann_workspace_return, {
     req(identical(input$main_nav, "visualize"), is.null(visit()))
     v <- saved_view()

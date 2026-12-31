@@ -83,7 +83,13 @@ preparation_focus_request <- function(context, record, variable = NULL) {
     abort_llw("Choose one dashboard focus variable.", "preparation")
   lineage <- preparation_variable_lineage(record$recipe)[[variable]]
   source <- lineage$source %||% variable
-  if (!source %in% context$measurements) return(context)
+  if (!source %in% context$measurements) {
+    # A matched measurement exists only in prepared data. It can guide a
+    # comparison, but cannot change the variables available to the recipe.
+    if (!is.null(lineage) && source %in% preparation_output_names(record$recipe))
+      context$added_focus <- variable
+    return(context)
+  }
   context$requested_variable <- variable
   context$requested_source <- source
   context$variable <- source

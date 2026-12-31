@@ -38,6 +38,7 @@ metrics_basis <- function(record) {
   source$data$is.implicit <- data[["is.implicit"]] %||% FALSE
   masks <- lapply(stats::setNames(vars, vars), function(v) channel_mask(record, data, v))
   list(id = record$id, name = record$display_name, source = source, main = main,
+       response_channels = response_channels(record, vars, meta),
        appended = length(record$provenance$append_merge$source_records) > 0L,
        masks = masks[lengths(masks) > 0L],
        # This package example also contains an environmental monitor.
@@ -59,12 +60,13 @@ metric_groups <- function(main, s) {
   if (s$group_mode != "default") return(groups)
   keys <- union(groups$keys, "participant")
   if (!card_type(s$metric)$daily) keys <- setdiff(keys, "local_date")
+  else if (s$metric %in% response_metrics) keys <- union(keys, "local_date")
   else if (!s$across_days && !day_grouped(groups)) keys <- union(keys, "local_date")
   new_grouping_spec(keys, groups$timezone, temporal = groups$temporal, other = groups$other)
 }
 
 metric_input_columns <- function(specs) {
-  pair <- specs$metric == "mder"
+  pair <- specs$metric %in% c("mder", response_metrics)
   unique(c(specs$variable[!pair], specs$numerator[pair], specs$denominator[pair]))
 }
 

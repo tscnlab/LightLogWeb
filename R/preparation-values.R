@@ -361,6 +361,11 @@ preparation_value_impact <- function(raw, prepared, source_rows, recipe) {
   dplyr::bind_rows(lapply(columns, function(variable) {
     before <- raw[[lineage[[variable]]$source %||% variable]][source_rows]
     after <- prepared[[variable]]
+    # New cells have no raw counterpart. Changes within the recipe are
+    # counted separately in the individual step comparisons.
+    if (is.null(before)) return(data.frame(
+      variable = variable, changed = 0L, invalidated = 0L, created = length(after)
+    ))
     data.frame(
       variable = variable,
       changed = sum(preparation_values_differ(before, after)),
@@ -370,17 +375,41 @@ preparation_value_impact <- function(raw, prepared, source_rows, recipe) {
   }))
 }
 
+# An added number has no raw series. Keep its actual name and declared unit
+# for a preview-only comparison, never a different recording channel.
+preparation_added_focus <- function(context, variable, lineage) {
+  context$variable <- variable
+  context$source_variable <- lineage$source
+  first <- lineage$history[[1L]]
+  unit <- if (first$type == "match_table")
+    match_glc_number_unit(first$arguments, lineage$source)
+  transformed <- any(vapply(lineage$history, function(x) x$type == "transform", logical(1)))
+  context$variable_label <- if (transformed) paste(variable, "(transformed)") else if (
+    !is.null(unit)
+  ) paste0(variable, " (", unit, ")") else variable
+  context$transformation_note <- paste(
+    "Preview only.", lineage$source, "was added in Prepare and has no original series."
+  )
+  context
+}
+
 # A step comparison shows its recipe prefix. The last measurement step in
 # that prefix determines the plotted variable; filtering keeps the usual focus.
 preparation_focus_context <- function(context, recipe) {
   # In the full app the dashboard owns the focus. A prefix before a derived
   # variable's creator shows its available source, with an explicit caption.
+  if (!is.null(context$added_focus)) {
+    context$requested_variable <- context$added_focus
+    context$requested_source <- context$variable
+  }
   if (!is.null(context$requested_variable)) {
     available <- preparation_recipe_context(context, recipe)$measurements
     variable <- if (context$requested_variable %in% available)
       preparation_follow_focus(context$requested_variable, recipe) else
       context$requested_source
     lineage <- preparation_variable_lineage(recipe)[[variable]]
+    if (!is.null(lineage) && !lineage$source %in% context$columns)
+      return(preparation_added_focus(context, variable, lineage))
     context$variable <- variable
     context$source_variable <- lineage$source %||% context$requested_source
     context$variable_label <- context$measurement_labels[[
@@ -426,6 +455,8 @@ preparation_focus_context <- function(context, recipe) {
     args <- utils::tail(values, 1L)[[1L]]$parameters$arguments
     context$variable <- args$output %||% args$variable
     lineage <- preparation_variable_lineage(recipe)[[context$variable]]
+    if (!lineage$source %in% context$columns)
+      return(preparation_added_focus(context, context$variable, lineage))
     context$source_variable <- lineage$source
     context$variable_label <- context$measurement_labels[[lineage$source]]
     transformed <- any(vapply(
@@ -534,9 +565,20 @@ preparation_recipe_view <- function(
     args <- step$parameters$arguments
     plot_context$source_variable <- if (plot_context$variable %in% names(raw))
       plot_context$variable else args$variable %||% plot_context$source_variable
+    # The incoming measurement of a calculation can itself be a lookup
+    # column. Use its own name and unit before this step creates a copy.
+    incoming <- plot_context$source_variable
+    if (length(incoming) && incoming %in% names(raw) && !identical(incoming, plot_context$variable)) {
+      parent <- preparation_variable_lineage(preceding)[[incoming]]
+      if (!is.null(parent) && identical(parent$history[[1L]]$type, "match_table"))
+        plot_context$incoming_label <- preparation_added_focus(context, incoming, parent)$variable_label
+    }
     plot_context$timezone <- context$timezone
     comparison_label <- paste("Only step", index)
-    plot_context$transformation_note <- paste(
+    plot_context$transformation_note <- if (length(plot_context$source_variable) &&
+        !plot_context$source_variable %in% names(raw)) {
+      paste(comparison_label, "\u00b7 Preview only.", plot_context$variable, "is added in this step.")
+    } else paste(
       comparison_label,
       "\u00b7 Grey: before this step. Teal: after this step.",
       "Earlier steps still supply the data and variables. Recipe totals describe the whole recipe."
@@ -588,18 +630,23 @@ preparation_recipe_view <- function(
     )
   view$selection_step <- through
   view$comparison_label <- comparison_label
-  view$before_label <- if (only) paste("Before step", index) else "Source"
+  before_variable <- plot_context$source_variable %||% plot_context$variable
+  has_source <- is.null(before_variable) || before_variable %in% names(raw)
+  view$has_source <- has_source
+  view$before_label <- if (!has_source) "Column added in Prepare" else if (only)
+    paste("Before step", index) else "Source"
   view$after_label <- if (only) paste("After step", index) else if (through != "all")
     paste("Through step", index) else "After recipe"
   after_context <- preparation_recipe_context(context, recipe)
   view$source_variable_label <- preparation_stage_plot_label(raw,
-    plot_context$source_variable %||% plot_context$variable, source_context, view$variable_label)
+    plot_context$source_variable %||% plot_context$variable, source_context,
+    plot_context$incoming_label %||% view$variable_label)
   view$preview_variable_label <- preparation_stage_plot_label(evaluated$data,
     plot_context$variable, after_context, view$variable_label)
   view$group_source_gaps <- preparation_gap_marks(raw, raw, rep(FALSE, nrow(raw)),
     plot_context$source_variable %||% plot_context$variable, view$id, view$day,
     view$timezone %||% context$timezone)
-  view$variable_label <- if (identical(view$source_variable_label, view$preview_variable_label))
+  view$variable_label <- if (!has_source || identical(view$source_variable_label, view$preview_variable_label))
     view$preview_variable_label else paste("Source:", view$source_variable_label,
       " / Preview:", view$preview_variable_label)
   source_variable <- plot_context$source_variable %||% plot_context$variable

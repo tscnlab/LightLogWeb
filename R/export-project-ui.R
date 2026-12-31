@@ -14,7 +14,7 @@ project_shared <- function(saved, primary) {
 
 project_starting <- function(saved) {
   specs <- saved$cards
-  if (is.null(specs)) return(starter_cards("starter"))
+  if (is.null(specs)) return(starter_cards(if (isTRUE(getOption("llw.response_trial"))) "response" else "starter"))
   lapply(seq_len(nrow(specs)), function(i) {
     s <- specs[i, , drop = FALSE]
     list(
@@ -60,7 +60,8 @@ project_control_values <- function(s) {
     across = s$across_days,
     bin = as.character(s$setting),
     numerator = s$numerator,
-    denominator = s$denominator
+    denominator = s$denominator,
+    sleep_onset = s$sleep_onset, reference_day = s$reference_day
   )
 }
 
@@ -209,6 +210,14 @@ project_server <- function(
       start("save")
     })
     observeEvent(input$file, start("open", input$file))
+    examples <- getOption("llw.trial_projects")
+    lapply(seq_along(examples), function(i) {
+      id <- paste0("example_", i)
+      observeEvent(input[[id]], {
+        req(is.null(busy()))
+        start("open", examples[[i]])
+      })
+    })
     observeEvent(input$cancel, {
       req(busy())
       finish(
@@ -358,8 +367,9 @@ project_server <- function(
         `data-m13-visit` = as.integer(req(original$visit())),
         if (original$available())
           tagList(
-            tags$strong("Project settings"),
-            tags$span(" \u00b7 ", project_description(choices()))
+            tags$strong("Current dataset \u00b7 ", record()$display_name),
+            tags$span(" \u00b7 ", project_description(choices())),
+            project_matches(record(), saving = TRUE)
           )
       )
     })
@@ -370,6 +380,7 @@ project_server <- function(
         if (!is.null(busy()))
           tags$div(
             class = "m13-line m13-box",
+            tags$progress(class = "llw-group-progress", `aria-label` = "Checking project"),
             tags$strong(textOutput(ns("stage"), inline = TRUE)),
             actionButton(ns("cancel"), "Cancel")
           ) else project_result(ns, result(), stamp, proposed)
@@ -397,6 +408,9 @@ project_context <- function(store, metrics, tab, visualized, interval) {
   observe(
     {
       req(identical(tab(), "visualize"), is.null(interval()))
+      # A visit from Metrics or Summary temporarily groups by participant in
+      # the result's time zone. Keep the last view of the applied grouping.
+      if (!is.null(visualized$linked_day())) return()
       x <- req(record())
       view <- tryCatch(visualized$settings(), error = function(e) NULL)
       if (identical(view$dataset, x$id) && identical(view$revision, x$revision))
@@ -407,6 +421,7 @@ project_context <- function(store, metrics, tab, visualized, interval) {
   observeEvent(
     visualized$basis(),
     {
+      if (!is.null(visualized$linked_day())) return()
       b <- visualized$basis()
       restored <- metrics$restored[[b$id]]
       v <- restored$analysis$view

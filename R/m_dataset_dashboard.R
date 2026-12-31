@@ -3486,13 +3486,45 @@ datasetDashboardServer <- function(
       big.mark = ",",
       scientific = FALSE
     ))
+    # A matched value can be present at a timestamp created for a gap.
+    # Row counts describe the column. Coverage still needs recorded samples.
+    matched_focus <- reactive({
+      record <- snapshot()$record
+      if (!length(record$recipe$steps)) return(NULL)
+      variable <- selected_focus_variable()
+      if (is.null(variable)) return(NULL)
+      lineage <- preparation_variable_lineage(record$recipe)[[variable]]
+      if (is.null(lineage) || !identical(lineage$history[[1L]]$type, "match_table"))
+        return(NULL)
+      view <- preprocessed_focus_view()
+      values <- view$data[[variable]]
+      gaps <- coverage_generated(view$data, seq_along(values))
+      list(variable = variable, rows = length(values), missing = sum(is.na(values)),
+        clock = point_clock_note(record$recipe, lineage),
+        filled = sum(gaps & is.finite(values)))
+    })
     output$channel_scope <- renderUI({
       record <- snapshot()$record
-      if (!length(record$provenance$append_merge$source_records)) return(NULL)
+      matched <- matched_focus()
+      appended <- length(record$provenance$append_merge$source_records) > 0L
+      if (is.null(matched) && !appended) return(NULL)
       focus <- preprocessed_focus_view()
-      tags$div(class = "small mb-2", role = "status",
-        tags$strong(paste(focus$focus_variable, "\u00b7 All prepared participants.")),
-        dashboard_channel_text(focus$coverage, summary_coverage_minimum(record)))
+      tags$div(class = "small mb-2 text-break", role = "status",
+        if (!is.null(matched)) tags$div(
+          tags$strong(paste(matched$variable, "\u00b7", session_number(matched$rows),
+            "prepared rows \u00b7", session_number(matched$missing),
+            if (matched$missing == 1) "missing value." else "missing values.")),
+          if (matched$filled > 0L)
+            paste("Coverage excludes", session_number(matched$filled),
+              if (matched$filled == 1L) "gap row with a value." else "gap rows with values.")
+          else if (!is.null(matched$clock)) "Coverage uses the recording clock. Unmatched times count as gaps."
+          else "Coverage counts recorded timestamps with a value.",
+          matched$clock
+        ),
+        if (appended) tags$div(
+          tags$strong(paste(focus$focus_variable, "\u00b7 All prepared participants.")),
+          dashboard_channel_text(focus$coverage, summary_coverage_minimum(record)))
+      )
     })
     output$summary_participants <- renderUI({
       count <- length(snapshot()$participants)
@@ -3586,10 +3618,12 @@ datasetDashboardServer <- function(
       } else {
         ""
       }
+      matched <- !is.null(matched_focus())
       dashboard_value_box(
-        paste0("Missing ", value$focus_variable),
+        if (matched) "Coverage gaps" else paste0("Missing ", value$focus_variable),
         tagList(display, tags$span(class = "cov-basis",
-          switch(scope, recorded = "Recorded timestamps", regular = "Recording span", full_days = "Full local days"),
+          switch(scope, recorded = if (matched) "Prepared timestamps" else "Recorded timestamps",
+            regular = "Recording span", full_days = "Full local days"),
           if (is.finite(missingness$expected_count[[1L]]))
             paste0(" \u00b7 ", session_number(missingness$expected_count[[1L]]),
               if (scope == "recorded") " times" else " slots"))),
@@ -3597,8 +3631,11 @@ datasetDashboardServer <- function(
         paste0(
           missingness$label[[1L]],
           ". ",
-          missingness$denominator[[1L]],
-          " Missingness concerns the selected pre-processed focus metric only.",
+          if (matched && scope == "recorded") "Each distinct timestamp in the prepared recording counts once." else
+            missingness$denominator[[1L]],
+          if (matched) paste0(" A time is covered when a recorded row has a finite value for ",
+            value$focus_variable, ". A match on a gap row adds no observation.") else
+            " Missingness concerns the selected pre-processed focus metric only.",
           diagnostic
         ),
         control = htmltools::tagAppendAttributes(
@@ -3610,17 +3647,17 @@ datasetDashboardServer <- function(
                 "llw-dashboard-missingness-trigger"
               ),
               title = paste0(
-                "Change missingness denominator (current: ",
+                if (matched) "Change coverage denominator (current: " else "Change missingness denominator (current: ",
                 missingness$label[[1L]],
                 ")"
               ),
               `aria-label` = paste0(
-                "Change missingness denominator; current selection: ",
+                if (matched) "Change coverage denominator, current selection: " else "Change missingness denominator; current selection: ",
                 missingness$label[[1L]]
               ),
               icon("chevron-down")
             ),
-            title = "Missingness denominator",
+            title = if (matched) "Coverage denominator" else "Missingness denominator",
             placement = "bottom",
             tags$div(
               class = "llw-dashboard-missingness-popover",
@@ -3628,7 +3665,7 @@ datasetDashboardServer <- function(
                 session$ns("missingness_scope"),
                 label = NULL,
                 choices = c(
-                  "Based on observations" = "recorded",
+                  stats::setNames("recorded", if (matched) "Based on prepared timestamps" else "Based on observations"),
                   "Based on observed time span" = "regular",
                   "Based on full observed days" = "full_days"
                 ),

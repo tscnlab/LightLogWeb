@@ -55,6 +55,7 @@ visual_evidence <- function(x, s) {
     switch(
       s$view,
       map = c("palette", "bands", "layout", "size"),
+      typical = c("typical", "size"),
       day = c("geometry", "comparison", "day_resolution", "overlays"),
       patterns = c(
         "pattern",
@@ -64,6 +65,8 @@ visual_evidence <- function(x, s) {
       )
     )
   )
+  if (isTRUE(s$whole_day)) fields <- c(fields, "whole_day")
+  if (length(s$state_value) && s$view %in% c("day", "patterns")) fields <- c(fields, "state_value")
   result_signature(list(
     standardize(x),
     lapply(fields, function(key) s[[key]]),
@@ -648,10 +651,14 @@ export_options <- function(ns, plan, formats, inputs) {
     tags$div(
       class = "s3-inputs",
       plan_description(plan),
+      if (isTRUE(plan$has_matches)) tags$p(class = "s3-private",
+        if (plan$kind=="glc_local") "Include inputs for the selected lookup columns as CSV. Otherwise supply the exact local package and any matching tables listed in the ZIP." else
+        if (plan$includes) "Including inputs adds the selected lookup columns as CSV. Otherwise supply the original tables as listed in the ZIP." else
+          "Supply the original matching tables at the paths listed in the ZIP."),
       if (plan$includes)
         (function(...) source_options(..., live = plan$live))(
           ns("inputs"),
-          if (plan$kind == "glc") source_label(plan$manifest) else
+          if (plan$kind == "glc") source_label(plan$manifest) else if (plan$kind=="glc_local") "Include the original recording and package metadata" else
             paste0(
               "Include example input files (",
               format(round(plan$bytes / 1024^2, 1), trim = TRUE),
@@ -767,7 +774,7 @@ result_scope <- function(views) {
       if (m$restored) "Saved project settings" else "Last calculation",
       if (n == 1) "1 card" else paste(n, "cards"),
       focus,
-      paste0(s$minimum, "% daily minimum"),
+      coverage_rule(s$minimum, s$cards$metric),
       if (excluded) paste(excluded, "time series excluded")
     ),
     collapse = " \u00b7 "
@@ -811,7 +818,7 @@ result_scope <- function(views) {
               )
             rule <- if (card$metric == "level") paste(card$setting, "h") else
               metric_setting(card)
-            input <- if (card$metric == "mder")
+            input <- if (card$metric %in% response_metrics) response_measurement(card) else if (card$metric == "mder")
               paste(card$numerator, card$denominator, sep = " / ") else
               card$variable
             tags$div(
@@ -1344,7 +1351,9 @@ format_replay <- function(b, formats, title, objects) {
             day_view &&
               "analysis.R" %in% formats
           )
-            "R returns the inspected interval and comparison. Choose Quarto for the day profile plot."
+            if (isTRUE(b$visual$whole_day))
+              "R returns the whole-day summary and comparison. Choose Quarto for the day profile plot." else
+              "R returns the inspected interval and comparison. Choose Quarto for the day profile plot."
         ),
       "Named Metrics cards are separate from Summary.",
       "",
@@ -1367,6 +1376,7 @@ replay_title <- function(origin, raw, revision) {
         if (ids == 1) "participant ID" else "participant IDs"
       )
     },
+    glc_local = ,
     glc = paste(
       "GLC",
       origin$manifest$details$schema_version,
@@ -1449,6 +1459,7 @@ prior_scope <- function(views) {
         switch(
           s$view,
           map = "Exposure map",
+          typical = "Typical day",
           day = "Day profile (plot in Quarto)",
           coverage = "Recording coverage",
           patterns = s$pattern
@@ -1457,10 +1468,13 @@ prior_scope <- function(views) {
         if (
           s$view == "map" || s$view == "patterns" && s$pattern == "distribution"
         )
-          unlist(s$display_groups) else c(s$file, s$date),
+          unlist(s$display_groups) else if (s$view == "typical")
+          c(typical_label(s$typical), typical_text(s$typical), paste(s$bin_seconds / 60, "min"),
+            if (isTRUE(s$whole_day)) "Whole day")
+        else c(s$file, s$date),
         if (s$view == "day")
           c(
-            paste(
+            if (isTRUE(s$whole_day)) "Whole day" else paste(
               visualization_clock(s$start_seconds),
               visualization_clock(s$start_seconds + s$bin_seconds),
               sep = " to "
@@ -1512,12 +1526,13 @@ prepare_book <- function(b, x, raw, data) {
     any(vapply(
       active,
       function(step)
-        step$type %in% c("select_variables", "add_metadata", "add_photoperiod"),
+        step$type %in% c("select_variables", "add_metadata", "add_photoperiod", "match_table"),
       logical(1)
     ))
   )
     ctx <- preparation_context(x, raw)
-  public <- new_grouping_spec("participant", spec$timezone)
+  public <- if (any(vapply(active, function(s) s$type == "match_table", logical(1)))) spec else
+    new_grouping_spec("participant", spec$timezone)
   internal <- needs_partitions(active) &&
     !is.null(x$analysis_settings$initial_grouping)
   first_group <- length(active) && active[[1L]]$type == "grouping"
@@ -1610,6 +1625,7 @@ prepare_book <- function(b, x, raw, data) {
       if (
         type %in%
           c(
+            "match_table",
             "add_metadata",
             "add_photoperiod",
             "gaps",
@@ -1654,6 +1670,7 @@ prepare_book <- function(b, x, raw, data) {
       if (
         type %in%
           c(
+            "match_table",
             "add_metadata",
             "add_photoperiod",
             "select_variables",
@@ -1711,6 +1728,9 @@ prepare_book <- function(b, x, raw, data) {
         add_photoperiod = if (a$method == "manual")
           "Use the entered latitude and longitude for every recording. Keep the chosen column names." else
           "Calculate dawn, dusk, day length and day or night at each recording\u2019s location.",
+        match_table = if (!is.null(a$point)) point_description(a) else if (!is.null(a$state))
+          paste("Keep each timestamp. Attach the recorded label only within its window.", state_description(a)) else
+          "Keep all recording rows. Match exact keys to at most one table row. Blank keys never match.",
         add_metadata = if (a$layer == "source")
           "Match the original field by recording identity." else
           "Match the field including applied edits by recording identity.",
@@ -1949,6 +1969,7 @@ previous_description <- function(plan) {
       tags$p(
         "On first run, R or Quarto downloads the selected recording and metadata to glc/ at the original revision. Internet access is required once."
       ),
+    if (plan$kind=="glc_local") tags$p("Run offline with included files or place the exact local package in glc/. Package metadata can include other participants."),
     if (plan$kind == "logger" && !plan$includes)
       tags$p(
         "After unzipping, open raw/ and follow \u201cStore raw files here.txt\u201d to add your original files."
@@ -2024,7 +2045,7 @@ needs_partitions <- function(steps) {
     if (step$type == "grouping") break
     if (
       step$type %in%
-        c("coverage", "aggregate", "gaps", "dst", "variability") ||
+        c("coverage", "aggregate", "gaps", "dst", "variability", "match_table") ||
         (step$type == "duration" &&
           identical(step$parameters$arguments$scope, "group"))
     )
@@ -2074,6 +2095,7 @@ metric_constants <- function(x, s) {
     groups = s$grouping,
     variables = fields,
     units = stats::setNames(units, vars)[vars_used],
+    response_channels = response_channels(x, vars_used),
     source_id = if (any(s$grouping$keys %in% c("source", "recording")))
       grouping_single_source_id(x),
     sources = sources,
@@ -2101,6 +2123,8 @@ metric_constants <- function(x, s) {
         e[c("consecutive", "minimum", "scope", "outputs", "pool_people")]
     ),
     trace_metrics = trace_metrics,
+    response_metrics = response_metrics,
+    response_fields = response_fields,
     barroso_units = barroso_units,
     barroso_fields = barroso_fields,
     window_fields = window_fields,
@@ -2323,6 +2347,7 @@ aggregate_readings <- function(
   category <- function(x) {
     if (skip(x)) return(x[NA_integer_])
     x <- x[!is.na(x)]
+    if (all(x == x[1L])) return(x[1L])
     switch(
       categorical,
       first = x[1],

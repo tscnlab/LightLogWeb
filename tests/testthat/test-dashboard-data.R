@@ -1796,6 +1796,11 @@ test_that("timeline y domains stay shared across pages unless requested", {
       info = scale
     )
     expect_identical(attr(shared_plots[[1L]], "llw_y_scope"), "shared")
+    if (scale == "symlog") {
+      y <- ggplot2::ggplot_build(shared_plots[[1L]])$layout$panel_params[[1]]$y
+      expect_equal(LightLogR::symlog_trans()$inverse(y$limits), c(0, 9000))
+      expect_true("10,000" %in% y$get_labels()[is.finite(y$get_breaks())])
+    }
   }
 
   page_plots <- lapply(previews, function(preview) {
@@ -2210,6 +2215,27 @@ test_that("plot height grows with visible participant slots", {
     dashboard_plot_height(eight_preview),
     dashboard_plot_height(four_preview)
   )
+})
+
+test_that("timeline ticks follow the visible range without rounding its ends", {
+  axis <- dashboard_symlog_axis(c(190.56, 638.06, NA_real_))
+  expect_equal(axis$limits, c(0, 638.06))
+  within <- dashboard_timeline_ticks(axis, c(0, 600))
+  expect_equal(within$major, c(0, 1, 10, 100))
+  expect_equal(within$minor[within$minor > 100], seq(190, 550, 90))
+  expect_false(1000 %in% dashboard_timeline_ticks(axis, c(0, 999))$major)
+  expect_true(1000 %in% dashboard_timeline_ticks(axis, c(0, 1000))$major)
+  padded <- dashboard_timeline_ticks(axis, c(-0.1, 1080))
+  expect_equal(padded$major, c(0, 1, 10, 100, 1000))
+  expect_equal(padded$minor[padded$minor > 100], seq(190, 910, 90))
+  negative <- dashboard_symlog_axis(c(-638, -190))
+  expect_equal(negative$limits, c(-638, 0))
+  expect_equal(dashboard_timeline_ticks(negative, c(-600, 0))$minor, -rev(within$minor))
+  small <- dashboard_symlog_axis(c(-0.02, 0.1), 0.001)
+  expect_equal(small$limits, c(-0.02, 0.1))
+  expect_equal(min(dashboard_timeline_ticks(small, small$limits)$minor), -0.019)
+  expect_equal(dashboard_symlog_axis(c(0, 0.7))$limits, c(0, 0.7))
+  expect_length(dashboard_timeline_ticks(dashboard_symlog_axis(NA_real_), c(0, 1))$major, 0)
 })
 
 test_that("symlog axes show zero, the linear threshold, and readable decades", {

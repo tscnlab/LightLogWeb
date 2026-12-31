@@ -417,7 +417,7 @@ metric_chart_server <- function(id, run, filter, dark, card_ns, can_visit) {
       title <- function(row) paste(metric_number(row), row$label, "\u00b7", metric_setting(row), "\u00b7", row$measurement)
       tags$div(class = "mc-chart-heading", tags$strong(title(v$a)),
         if (!is.null(v$b)) tags$strong(title(v$b)),
-        tags$span(paste(v$scope, run()$zone, coverage_rule(run()$minimum), sep = " \u00b7 ")),
+        tags$span(paste(v$scope, run()$zone, coverage_rule(run()$minimum, c(v$a$metric, v$b$metric)), sep = " \u00b7 ")),
         if (any(c(v$a$metric, v$b$metric) %in% c("stability", "variability")))
           tags$span("Rhythm indices use complete days only. A shorter period excludes one or more dates."),
         if (v$daily && any(v$rows$partial)) tags$span("Partial days have less than 24 h recorded."),

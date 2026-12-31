@@ -59,7 +59,8 @@ test_that("complete selection recipes equal a short independent public R pipelin
     serialize(recipe, NULL),
     serialize(unserialize(serialize(recipe, NULL)), NULL)
   )
-  expect_equal(nrow(preparation_call_map()), 21L)
+  expect_equal(nrow(preparation_call_map()), 22L)
+  expect_true("match_table" %in% preparation_call_map()$type)
   expect_true("annotate" %in% preparation_call_map()$type)
 })
 

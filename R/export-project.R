@@ -6,6 +6,32 @@ project_read <- function(file, progress = function(...) NULL) {
   result
 }
 
+# A match can store more fields than appear in the prepared recording.
+# Keep the fields a user is about to share visible before saving or opening.
+project_matches <- function(record, saving = FALSE) {
+  steps <- Filter(function(step) identical(step$type, "match_table"), record$recipe$steps)
+  if (!length(steps)) return(NULL)
+  tags$details(
+    class = "my-2 text-break",
+    tags$summary(
+      paste(length(steps), if (length(steps) == 1L) "matching step" else "matching steps",
+            "\u00b7 stored fields and rules")
+    ),
+    if (saving)
+      tags$p("The project keeps the source fields below, including unused fields and disabled matches. Share it only with people allowed to see them."),
+    tags$ol(lapply(steps, function(step) {
+      a <- step$parameters$arguments
+      s <- a$source
+      tags$li(
+        tags$strong(if (!isTRUE(step$enabled)) "Disabled \u00b7 ", s$name,
+                    " \u2192 ", paste(a$targets, collapse = ", ")),
+        tags$div("Fields kept in the project include ", paste(names(s$data), collapse = ", ")),
+        tags$details(tags$summary("Source and matching rules"), tags$div(match_description(a)))
+      )
+    }))
+  )
+}
+
 project_result <- function(ns, result, stamp, proposed) {
   if (is.null(result)) return(NULL)
   if (result$type == "problem")
@@ -46,7 +72,7 @@ project_result <- function(ns, result, stamp, proposed) {
       " prepared rows"
     ),
     tagList(
-      tags$div(vision_scope(z$record)),
+      tags$div(vision_scope(z$record, z$zone)),
       if (isTRUE(z$subset))
         tags$div(
           "Original GLC subset checked. Opening a copy uses the saved readings."
@@ -55,6 +81,7 @@ project_result <- function(ns, result, stamp, proposed) {
           "GLC source reference and metadata only. Opening a copy uses the saved readings."
         )
     ),
+    project_matches(z$record),
     tags$div(project_description(z$analysis)),
     project_resume(z$analysis),
     tags$div(
@@ -216,7 +243,8 @@ project_record <- function(raw, state, progress = function(...) NULL) {
   )
   progress("Checking the restored analysis")
   analysis <- validate_project_analysis(x, state$analysis)
-  list(record = x, analysis = analysis, rows = nrow(prepared))
+  list(record = x, analysis = analysis, rows = nrow(prepared),
+       zone = lubridate::tz(prepared$Datetime))
 }
 
 project_candidate <- function(z) {
@@ -239,6 +267,7 @@ project_candidate <- function(z) {
     record = x,
     analysis = a,
     rows = z$rows,
+    zone = z$zone,
     subset = z$subset,
     exclusion_binding = if (length(a$metrics$excluded))
       grouping_source(x)$binding
@@ -309,7 +338,15 @@ project_state <- function(x, analysis) {
 
 validate_project_analysis <- function(record, a) {
   project_require(identical(names(a), names(project_analysis())), bad_data)
-  if (!is.null(a$metrics)) check_project_cards(record, a$metrics)
+  if (!is.null(a$metrics)) {
+    old <- a$metrics$cards
+    if (is.data.frame(old) && nrow(old) && !any(c("sleep_onset","reference_day") %in% names(old)) &&
+        identical(unique(old$registry), "m12.5.3") && !any(old$metric %in% response_metrics)) {
+      old$registry <- card_registry_version
+      a$metrics$cards <- dplyr::mutate(old, sleep_onset = "", reference_day = "", .before = "input_unit")
+    }
+    check_project_cards(record, a$metrics)
+  }
   if (!is.null(a$view)) check_project_view(record, a$view)
   if (length(a$board) || length(a$pins)) {
     vars <- dashboard_numeric_focus_variables(dataset_prepared_data(record))
@@ -385,6 +422,11 @@ check_project_cards <- function(x, saved) {
       all(cards$group_source %in% c("shared", group_options)) &&
       all(cards$source %in% c("shared", "pair", names(b$variables)))
   )
+  check(is.character(cards$sleep_onset) && is.character(cards$reference_day) &&
+    !anyNA(cards$sleep_onset) && !anyNA(cards$reference_day) &&
+    all(nchar(cards$sleep_onset) <= 32L) &&
+    all(grepl("^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$", cards$reference_day)) &&
+    all(cards$group_source[cards$metric %in% response_metrics] == "default"))
   shared <- project_shared(saved, b$primary)
   check(
     length(shared$variable) == 1L &&
@@ -415,7 +457,9 @@ check_project_cards <- function(x, saved) {
       s$min_length,
       s$max_break,
       s$break_percent,
-      s$across_days
+      s$across_days,
+      s$sleep_onset,
+      s$reference_day
     )
   })
   canonical <- name_cards(
@@ -451,7 +495,9 @@ check_project_view <- function(x, v) {
       all(unlist(v$display_groups) %in% b$group_names) &&
       v$file %in% b$files &&
       v$variable %in% names(b$data) &&
-      v$view %in% c("day", "map", "coverage", "patterns") &&
+      v$view %in% c("day", "map", "typical", "coverage", "patterns") &&
+      (is.null(v$whole_day) || isFALSE(v$whole_day) ||
+        (v$view %in% c("day", "typical") && isTRUE(v$whole_day))) &&
       !is.na(as.Date(v$date, format = "%Y-%m-%d")) &&
       is.numeric(v$bin_seconds) &&
       v$bin_seconds > 0 &&
@@ -529,6 +575,49 @@ check_project_view <- function(x, v) {
     v$unit,
     metadata_display_unit(dashboard_variable_metadata(x, v$variable)$unit)
   ))
+  if (identical(v$view, "typical")) {
+    opt <- v$typical
+    fields <- c("by", "person", "group", "weight", "coverage", "half", "wide", "inspect")
+    legacy <- is.null(opt$level)
+    if (!legacy) fields <- c(fields, "level", "line", "bands", "inner", "outer")
+    check(is.list(opt) && identical(sort(names(opt)), sort(fields)))
+    for (key in c("half", "wide")) check(isTRUE(opt[[key]]) || isFALSE(opt[[key]]))
+    for (key in setdiff(fields, c("half", "wide", "inner", "outer")))
+      check(is.character(opt[[key]]) && length(opt[[key]]) == 1L && !is.na(opt[[key]]))
+    check(opt$by %in% c("participant", "group", "everyone") &&
+      opt$weight %in% c("person", "days") && opt$coverage %in% c("full", "available") &&
+      opt$person %in% b$people)
+    if (!legacy) {
+      check(opt$line %in% c("min", "mean", "median", "max") && opt$bands %in% c("percent", "sd"))
+      for (key in c("inner", "outer")) check(is.numeric(opt[[key]]) && length(opt[[key]]) == 1L)
+      check(is.null(typical_band_issue(opt)))
+      if (opt$by == "group") check(opt$level %in% typical_levels(b) && nzchar(opt$group))
+      else check(!nzchar(opt$level) && !nzchar(opt$group))
+    } else {
+      check(opt$by != "everyone" && opt$group %in% unlist(v$display_groups))
+      opt$level <- "display"
+    }
+    selected <- b$groups %in% match(unlist(v$display_groups), b$group_names)
+    if (nzchar(opt$level)) selected <- selected & typical_values(b, opt$level) %in% opt$group
+    files <- which(b$people == opt$person)
+    check(any(selected[unlist(b$rows[files])]))
+    if (nzchar(opt$inspect)) {
+      check(grepl("^[0-9]+/[0-9]{4}-[0-9]{2}-[0-9]{2}$", opt$inspect))
+      parts <- strsplit(opt$inspect, "/", fixed = TRUE)[[1]]
+      file <- match(parts[1], as.character(seq_along(b$files)))
+      check(!is.na(file) && (opt$by != "participant" || file %in% files))
+      rows <- b$rows[[file]]
+      rows <- rows[selected[rows]]
+      check(parts[2] %in% as.character(as.Date(b$data$Datetime[rows], tz = b$zone)))
+    }
+  }
+  if (!is.null(v$state_value)) {
+    key <- v$overlays$state
+    check(is.character(key) && length(key) == 1L &&
+      key %in% visualization_overlay_choices(b$data, b$attached_states)$state &&
+      is.character(v$state_value) && length(v$state_value) == 1L && !is.na(v$state_value) &&
+      v$state_value %in% as.character(b$data[[key]]))
+  }
   check(
     all(grepl("^[A-Za-z][A-Za-z0-9_]*$", names(v$overlays))) &&
       all(unlist(v$overlays) %in% names(b$data))

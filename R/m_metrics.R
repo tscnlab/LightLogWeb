@@ -56,7 +56,10 @@ metric_help <- function(ns) {
       tags$p("The ratio uses R arithmetic following ",
         tags$a(href = "https://files.cie.co.at/CIE_TN_015_2023.pdf#page=13", target = "_blank",
           rel = "noopener noreferrer", "CIE TN 015:2023, Table 2"), ". See the R examples below the table for each calculation."),
-      tags$h3("Which days count?"),
+      tags$h3("Direct and circadian responses"),
+      tags$p("Both response models need paired melanopic EDI and photopic illuminance in lux for a complete 24-hour day. A measured zero counts. Missing readings leave that day out, even when it meets the Dashboard minimum."),
+      tags$p("With Continue across days, each model uses earlier paired readings from the same uninterrupted recording and group. Even a partial day can supply history. A gap restarts the model at the next pair. To model each date separately, clear this option in Settings. For nvRC, enter a habitual sleep onset for the people and dates on this card. Comparisons use another full day from the same recording and exclude the reference from the results."),
+      tags$h3("Which days count for other metrics?"),
       tags$p("At 80%, 19 h 12 min qualifies on a 24-hour date. Eligible partial days count once by default, using only the observed readings."),
       tags$p("Use complete days only for means excludes partial days from daily averages for people and groups. You can still inspect every date. Recording metrics and chart filters stay separate."),
       tags$p("A partial date has less than a full local day of recorded data. A 12-hour recording on a 24-hour date meets a 50% minimum but falls below 80%. A metric that needs 13 hours still cannot use a 12-hour date."),
@@ -78,6 +81,7 @@ metric_help <- function(ns) {
 metrics_ui <- function(id) {
   ns <- shiny::NS(id)
   tags$main(class = "llw-main-shell llw-summary mv-main mc-main", id = ns("metrics-panel"),
+    if (isTRUE(getOption("llw.response_trial"))) tags$small(class = "response-build", paste("Local trial \u00b7", Sys.getenv("LLW_TRIAL_ID"))),
     shiny::uiOutput("m13_metrics_pending"),
     tags$link(rel = "stylesheet", href = lightlogweb_asset_url("css/metrics.css")),
     tags$script(src = lightlogweb_asset_url("js/metrics-order.js")),
@@ -179,7 +183,8 @@ metric_workspace_ui <- function(id, b, primary, resume = NULL) {
             starting,
             card_controls,
             ns = ns,
-            variable_choices = variable_choices
+            variable_choices = variable_choices,
+            dates = sort(unique(b$frame$local_date))
           ),
           card_slot(project_next(starting), ns)
         ),
@@ -298,6 +303,7 @@ metric_workspace_ui <- function(id, b, primary, resume = NULL) {
                 )
               )
             ),
+            shiny::uiOutput(ns("response_panel")),
             shiny::uiOutput(ns("comparison"))
           ),
           tags$a(
@@ -319,7 +325,7 @@ metric_workspace_ui <- function(id, b, primary, resume = NULL) {
           rel = "noopener noreferrer",
           "Hartmeyer and Andersen (2024)"
         ),
-        ". Dynamics describes how light changes over time, History covers cumulative exposure and Spectrum describes spectral composition. A metric can appear under several tabs. The starting result follows the tab you choose."
+        ". Dynamics describes changes over time, History covers cumulative exposure and Spectrum describes spectral composition. The additional Response category models the effects of paired melanopic EDI and photopic illuminance. A metric can appear under several tabs. The initial result follows the tab you choose."
       ),
       tags$p(
         "Use regularly spaced readings. Each recording can have its own sampling interval. Keep a timestamp for each missing reading. Dates with a clock change are flagged."
@@ -1012,18 +1018,19 @@ metrics_workspace_server <- function(id, basis, active, runtime, revision_lookup
             run$number,
             " at revision ",
             run$revision,
-            " with its original measurements and ",
-            run$minimum,
-            "% minimum."
+            " with its original measurements. ",
+            coverage_rule(run$minimum, run$specs$metric), "."
           ),
           if (length(linked()) < nrow(run$specs)) "P numbers mark removed cards.",
           "Calculate again to update them."
         ))
       tags$span(calculation_status(run))
     })
+    response_panel_server(input, output, session, shown, filter, dark, settings_changed, open_day, can_visit)
     output$comparison <- shiny::renderUI({
       if (is.null(last())) {
         s <- draft()
+        if (nrow(s) && any(s$metric %in% response_metrics)) return(response_preview(basis(), s))
         if (nrow(s) && all(s$metric %in% trace_metrics))
           return(tags$div(
             class = "mv-ready mc-ready",

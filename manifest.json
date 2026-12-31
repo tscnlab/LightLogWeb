@@ -6300,6 +6300,89 @@
         "Archs": "writexl.so.dSYM"
       }
     },
+    "cellranger": {
+      "Source": "CRAN",
+      "Repository": null,
+      "description": {
+        "Package": "cellranger",
+        "Title": "Translate Spreadsheet Cell Ranges to Rows and Columns",
+        "Version": "1.1.0",
+        "Authors@R": "c(\n    person(\"Jennifer\", \"Bryan\", , \"jenny@stat.ubc.ca\", c(\"cre\", \"aut\")),\n    person(\"Hadley\", \"Wickham\", , \"hadley@rstudio.com\", \"ctb\")\n  )",
+        "Description": "Helper functions to work with spreadsheets and the \"A1:D10\" style\n    of cell range specification.",
+        "Depends": "R (>= 3.0.0)",
+        "License": "MIT + file LICENSE",
+        "LazyData": "true",
+        "URL": "https://github.com/rsheets/cellranger",
+        "BugReports": "https://github.com/rsheets/cellranger/issues",
+        "Suggests": "covr, testthat (>= 1.0.0), knitr, rmarkdown",
+        "RoxygenNote": "5.0.1.9000",
+        "VignetteBuilder": "knitr",
+        "Imports": "rematch, tibble",
+        "NeedsCompilation": "no",
+        "Packaged": "2016-07-26 06:50:00 UTC; jenny",
+        "Author": "Jennifer Bryan [cre, aut],\n  Hadley Wickham [ctb]",
+        "Maintainer": "Jennifer Bryan <jenny@stat.ubc.ca>",
+        "Repository": "CRAN",
+        "Date/Publication": "2016-07-27 03:17:48",
+        "Built": "R 4.6.0; ; 2026-04-26 05:17:23 UTC; unix"
+      }
+    },
+    "readxl": {
+      "Source": "CRAN",
+      "Repository": null,
+      "description": {
+        "Package": "readxl",
+        "Title": "Read Excel Files",
+        "Version": "1.5.0",
+        "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0003-4757-117X\")),\n    person(\"Jennifer\", \"Bryan\", , \"jenny@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-6983-2759\")),\n    person(\"Posit, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = \"Copyright holder of all R code and all C/C++ code without explicit copyright attribution\"),\n    person(\"Marcin\", \"Kalicinski\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included RapidXML code\"),\n    person(\"Komarov Valery\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included libxls code\"),\n    person(\"Christophe Leitienne\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included libxls code\"),\n    person(\"Bob Colbert\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included libxls code\"),\n    person(\"David Hoerl\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included libxls code\"),\n    person(\"Evan Miller\", role = c(\"ctb\", \"cph\"),\n           comment = \"Author of included libxls code\")\n  )",
+        "Description": "Import excel files into R. Supports '.xls' via the embedded\n    'libxls' C library <https://github.com/libxls/libxls> and '.xlsx' via\n    the embedded 'RapidXML' C++ library\n    <https://rapidxml.sourceforge.net/>.  Works on Windows, Mac and Linux\n    without external dependencies.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://readxl.tidyverse.org, https://github.com/tidyverse/readxl",
+        "BugReports": "https://github.com/tidyverse/readxl/issues",
+        "Depends": "R (>= 4.1)",
+        "Imports": "cellranger, tibble (>= 2.0.1), utils",
+        "Suggests": "covr, knitr, rmarkdown, testthat (>= 3.1.6), withr",
+        "LinkingTo": "cpp11 (>= 0.5.5), progress",
+        "VignetteBuilder": "knitr",
+        "Config/build/compilation-database": "true",
+        "Config/Needs/website": "tidyverse/tidytemplate, tidyverse",
+        "Config/roxygen2/version": "8.0.0",
+        "Config/testthat/edition": "3",
+        "Encoding": "UTF-8",
+        "Note": "libxls v1.6.3 c199d13",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-05-16 14:11:44 UTC; jenny",
+        "Author": "Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),\n  Jennifer Bryan [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-6983-2759>),\n  Posit, PBC [cph, fnd] (Copyright holder of all R code and all C/C++\n    code without explicit copyright attribution),\n  Marcin Kalicinski [ctb, cph] (Author of included RapidXML code),\n  Komarov Valery [ctb, cph] (Author of included libxls code),\n  Christophe Leitienne [ctb, cph] (Author of included libxls code),\n  Bob Colbert [ctb, cph] (Author of included libxls code),\n  David Hoerl [ctb, cph] (Author of included libxls code),\n  Evan Miller [ctb, cph] (Author of included libxls code)",
+        "Maintainer": "Jennifer Bryan <jenny@posit.co>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-05-16 21:50:23 UTC",
+        "Built": "R 4.6.0; aarch64-apple-darwin23; 2026-05-17 02:16:09 UTC; unix",
+        "Archs": "readxl.so.dSYM"
+      }
+    },
+    "rematch": {
+      "Source": "CRAN",
+      "Repository": null,
+      "description": {
+        "Package": "rematch",
+        "Title": "Match Regular Expressions with a Nicer 'API'",
+        "Version": "2.0.0",
+        "Author": "Gabor Csardi",
+        "Maintainer": "Gabor Csardi <csardi.gabor@gmail.com>",
+        "Description": "A small wrapper on 'regexpr' to extract the matches and\n    captured groups from the match of a regular expression to a character\n    vector.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://github.com/gaborcsardi/rematch",
+        "BugReports": "https://github.com/gaborcsardi/rematch/issues",
+        "RoxygenNote": "5.0.1.9000",
+        "Suggests": "covr, testthat",
+        "Encoding": "UTF-8",
+        "NeedsCompilation": "no",
+        "Packaged": "2023-08-30 12:10:51 UTC; gaborcsardi",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-08-30 16:50:02 UTC",
+        "Built": "R 4.6.0; ; 2026-04-25 15:51:36 UTC; unix"
+      }
+    },
     "zip": {
       "Source": "CRAN",
       "Repository": "https://cloud.r-project.org",
@@ -6346,7 +6429,7 @@
       "checksum": "57f9047cb06fdbef821b61f49e21406e"
     },
     "DESCRIPTION": {
-      "checksum": "33929ea9a5c05e7796aba0c480381df4"
+      "checksum": "73bd6031c49ba02328eb5c89e372797a"
     },
     "LICENSE": {
       "checksum": "322a2e326823cf579ab6b36e62c62c01"
@@ -6358,10 +6441,10 @@
       "checksum": "7ac3b4a8dd4884f9a5d7d400686c53d7"
     },
     "R/LightLogWeb-app.R": {
-      "checksum": "5cd33eee9a5534c11758ff1884a7cc63"
+      "checksum": "0f2012ac5e23e7e2fcb743519b978da5"
     },
     "R/LightLogWeb-package.R": {
-      "checksum": "f4e2e9948c8a65c27f7f8f573bffd76d"
+      "checksum": "b5aa909778706378c5a7723e7cc5217c"
     },
     "R/aaa.R": {
       "checksum": "1f09f4b55017d0a7b3e34273c855f90c"
@@ -6376,7 +6459,7 @@
       "checksum": "7e98256a383f65a3a5de08fea6cb2941"
     },
     "R/dashboard-data.R": {
-      "checksum": "d23a3fc3041fdcb54baedf9bfd3b407e"
+      "checksum": "8410936d05499e5231bc2b23cd9b16ad"
     },
     "R/dataset-record-builders.R": {
       "checksum": "a34d6c716ccdf556225ca0ea18099994"
@@ -6409,7 +6492,7 @@
       "checksum": "052d2ea2ed20afa0d7c2ffab65181661"
     },
     "R/m_dataset_dashboard.R": {
-      "checksum": "9251512bf127a24d4fcf1094f82b4df8"
+      "checksum": "2a80694a74b052bcc1875958cb11f650"
     },
     "R/m_dataset_manager.R": {
       "checksum": "b39637bf1e8ba2f82775307aa1906c3e"
@@ -6433,7 +6516,7 @@
       "checksum": "55b352a247039ff05793bf739f5423ae"
     },
     "R/m_prepare.R": {
-      "checksum": "58cc90b22fb00f3d43c9df1bd87fdf6a"
+      "checksum": "807243cbb26561b3c5d786b12a99b8b1"
     },
     "R/metadata-model.R": {
       "checksum": "85246eb91698570e5dfe1c7c33b0563d"
@@ -6445,19 +6528,19 @@
       "checksum": "a6f8b71447ab2c9c1eeb0f12270ca682"
     },
     "R/preparation-preview.R": {
-      "checksum": "9f9d21991f97c61920bcd8add4d1ba33"
+      "checksum": "8e9b739d2e294e548d0ef949a4935d17"
     },
     "R/preparation-summary.R": {
-      "checksum": "e18b1f25e3c3bb99b907a9daa800a22c"
+      "checksum": "aab532c66161f3d6b7270cd6ea54ef4d"
     },
     "R/preparation-ui.R": {
-      "checksum": "5d54dcfb17b9d1005b8766f3d1733870"
+      "checksum": "b56ea72c11641a5eaa88fdbe046e457a"
     },
     "R/preparation-values.R": {
-      "checksum": "1f994a8c0eb437b6aed017b6f91a2ed0"
+      "checksum": "bb8249f2dd2c0b4469ff1adc78bdecf8"
     },
     "R/preparation.R": {
-      "checksum": "b980cbf8e0f792fbe2e41b152f6fb8cc"
+      "checksum": "cf9ee6d442e32cd5653f3d515d017dea"
     },
     "R/raw-import-preflight.R": {
       "checksum": "3c6369e9c5aa4cbaeaa571149a9e32c0"
@@ -7495,7 +7578,7 @@
       "checksum": "4da28d1b7391792cdd16848fdb82c3bb"
     },
     "renv.lock": {
-      "checksum": "2d09c27eab5fb2d23157c636a5e7beea"
+      "checksum": "88a31c032d5e31e67e430e2ed48fe999"
     },
     "testdevices/ActLumus/4023.txt": {
       "checksum": "f0d787e0e177b8a7231f40dd47ed1365"
@@ -7618,7 +7701,7 @@
       "checksum": "273af3e0a51df89e51e63a739888bdf9"
     },
     "tests/testthat/test-dashboard-data.R": {
-      "checksum": "c94f05613709768f32b16b954d2d72d7"
+      "checksum": "7668c0487dd88f37275e3a13c63aa3e4"
     },
     "tests/testthat/test-dashboard-navigation.R": {
       "checksum": "07a9579eba23c6914fa8c29481fcffa0"
@@ -7666,7 +7749,7 @@
       "checksum": "0b57572244e560e221a00b952b7fbd8a"
     },
     "R/preparation-lineage.R": {
-      "checksum": "d403e660daa8b37648432e9d8cf5738b"
+      "checksum": "f028d844c5a3b8fad47a1016d1bbf811"
     },
     "R/preparation-variability.R": {
       "checksum": "e0b51fa43ed611e1e6521d559c00e280"
@@ -7678,16 +7761,16 @@
       "checksum": "7829e6ec2e3d57f7062c025ac480f0e8"
     },
     "R/preparation-time-preview.R": {
-      "checksum": "69993e15a726dd89aac89e3179c114df"
+      "checksum": "33387a87b85f84413b57869dfc93b5ea"
     },
     "R/preparation-aggregation.R": {
-      "checksum": "73748464bda98b4ab5c2ffd05d8c8c06"
+      "checksum": "44f633c0f72bc95a30eaa64bab86f408"
     },
     "tests/testthat/test-preparation-aggregation.R": {
       "checksum": "f78b870867ef093226b84c794ef6f09c"
     },
     "tests/testthat/test-preparation.R": {
-      "checksum": "c1658285378642556750bdfa03fef662"
+      "checksum": "1398f44102d9c9d66fca38ec5272e164"
     },
     "dev/milestone-8-prepare-app.R": {
       "checksum": "42c5465fd7cab7eecedb2311da775461"
@@ -7702,10 +7785,10 @@
       "checksum": "da072791b4a556c0175685950522f609"
     },
     "R/preparation-integration.R": {
-      "checksum": "aaf02b57cc95423492c2f358653dc44a"
+      "checksum": "400fdacd99d2e46bd1bfb5d997550692"
     },
     "R/preparation-flow.R": {
-      "checksum": "242a6f1890d3c631de637999fa4c9895"
+      "checksum": "0d07613eb18019321315e422895bfcca"
     },
     "dev/prepare-flow-app.R": {
       "checksum": "819325ecfe38080770067f55d59d70ab"
@@ -7750,10 +7833,10 @@
       "checksum": "aa66f825803bd725ccb7d51383a40b3e"
     },
     "R/preparation-columns-ui.R": {
-      "checksum": "6f5876f28a5f4c22ad84809061e37488"
+      "checksum": "9388bc05ef1807762249104d8727f7ea"
     },
     "R/preparation-columns.R": {
-      "checksum": "4498d8d17c628f85c4c40caebf0939c0"
+      "checksum": "fc7f219a05bb68fd1551d91fb770c5ec"
     },
     "R/preparation-group-preview.R": {
       "checksum": "4b9d43787b317278129d71d47c2e721a"
@@ -7771,22 +7854,22 @@
       "checksum": "7adcda2ad20ca2fddcef4cb9b26d0660"
     },
     "R/m_visualize.R": {
-      "checksum": "31a62886234cb39199c78a55bb5fe6b6"
+      "checksum": "e5023effae8c6c7e692fbf1a494a860a"
     },
     "R/visualization-data.R": {
-      "checksum": "01c1fc077a69ae67a2774cd42db3cdb3"
+      "checksum": "87863227cdc1e8b4e6697c1a270bdee3"
     },
     "R/visualization-navigation.R": {
       "checksum": "39d66b29f3648134375a7cbf9bce2d4b"
     },
     "R/visualization-patterns.R": {
-      "checksum": "090ac0de9915ba62c4279efb22bbd751"
+      "checksum": "f0bec60b88440a0d8e69d49584bf25ea"
     },
     "R/visualization-plots.R": {
-      "checksum": "cce3f5a00e27dd837fc7d77a9c1155fc"
+      "checksum": "02aa6fba32b3b5d9502328319724bbac"
     },
     "inst/app/www/css/visualize.css": {
-      "checksum": "808ee967e7f559c2dedf9b0ab0b57a4a"
+      "checksum": "52e53ddb099d4b41fed04c8a257c751b"
     },
     "R/m_summary.R": {
       "checksum": "a931c47c1a70e71b78ff51dd68118ea4"
@@ -7804,40 +7887,40 @@
       "checksum": "13653583a7c5f00bb18f4ac630adbea1"
     },
     "R/m_metrics.R": {
-      "checksum": "685f38d685e34ef1a58de0ea5c594933"
+      "checksum": "ce51e5b3553816b46d1c44b011704ca8"
     },
     "R/metrics-calculation.R": {
-      "checksum": "b2470305e43f8aea7bd54798a16c7a8e"
+      "checksum": "f06ef80a2764f034973a81f6b5e94e90"
     },
     "R/metrics-cards.R": {
-      "checksum": "da64fa798ea60b65b906d149f53302d9"
+      "checksum": "db22cd4b02edd56b8884376064d4d008"
     },
     "R/metrics-charts.R": {
-      "checksum": "71b9a5604ed660d15886cd9906e67809"
+      "checksum": "d08d7bbedfef0246adce292ea52bc4b3"
     },
     "R/metrics-data.R": {
-      "checksum": "0adddb52f5aa638f6747e18a0866a368"
+      "checksum": "82d5719c5a928c9fa8afa55a06292917"
     },
     "R/metrics-events.R": {
       "checksum": "e1b475801ea5b1987a75ef26b36efb28"
     },
     "R/metrics-intervals.R": {
-      "checksum": "63431cb236606f5fd3dbae16aa297596"
+      "checksum": "5e5a21873b9dc4ef4bad15554525a520"
     },
     "R/metrics-registry.R": {
-      "checksum": "171d120a04562f148af5c67dc1f1c5e4"
+      "checksum": "0c8af2c1305af959c293f572a2a3f9ca"
     },
     "R/metrics-results.R": {
-      "checksum": "9b2ad5cf0e333b2799e1ae5859831a11"
+      "checksum": "1bdd978e1c6a249538d163f89e42c721"
     },
     "R/metrics-tasks.R": {
-      "checksum": "123855ca2dd1fe3af4b375ff6a07654f"
+      "checksum": "9f0f5d02ee229e4a5c8c0f3c7d9563e1"
     },
     "R/metrics-timeline.R": {
       "checksum": "0f69e1844aaec8137cd12b9e9882773d"
     },
     "inst/app/www/css/metrics.css": {
-      "checksum": "6b72b3485dfdb446f3671da8c2d7a2cf"
+      "checksum": "8a3b46ffbad44ca3f577d96809df3153"
     },
     "inst/app/www/js/dataset-selection.js": {
       "checksum": "a9516081c72555adf155fec25d0ade6a"
@@ -7864,7 +7947,7 @@
       "checksum": "0b67f9e6959a72bb157cab75f74ba1cb"
     },
     "R/annotation-server.R": {
-      "checksum": "92d362e8eafd44c8301fe0413cc7af59"
+      "checksum": "9e9d6004e893ce6f740047f9d4328a99"
     },
     "R/annotation-tracks.R": {
       "checksum": "32325febc5403b620602accf3e2cde1b"
@@ -7882,7 +7965,7 @@
       "checksum": "b0ea556d044a32b5f4342020e483ca0b"
     },
     "R/coverage-controller.R": {
-      "checksum": "ceaf748d66a4208242bbf1fc507bc0f8"
+      "checksum": "2593c8468a7c686f07f6b980cfe0a4f4"
     },
     "R/coverage-finder.R": {
       "checksum": "ec7f05efc20d7ce1cf056c7bea8971b7"
@@ -7897,7 +7980,7 @@
       "checksum": "6bf2c0cfbbca5684349766ed733e92fb"
     },
     "R/measurement-labels.R": {
-      "checksum": "0e04380e6498b430d6123ce72eb76bb3"
+      "checksum": "6b9dfde27a8a1491d789beca2fe1b221"
     },
     "R/measurement-link.R": {
       "checksum": "71495d4983aa64004156935b5b043695"
@@ -7927,7 +8010,7 @@
       "checksum": "d55e80ab2da6344b35ff190289dd8bb4"
     },
     "inst/app/www/css/workspace.css": {
-      "checksum": "3ed30fff3e9c515e25059e28359c4f61"
+      "checksum": "43bfa5f2ba9484962b33a440658fb509"
     },
     "inst/app/www/js/coverage.js": {
       "checksum": "6bbdb764cb428eb344562608957724d7"
@@ -7936,55 +8019,124 @@
       "checksum": "07bd845a42c6affeee9dccea49ffbd95"
     },
     "R/bin-origin.R": {
-      "checksum": "b93b812e02d612177089793b8f1c0529"
+      "checksum": "18eec426bddf4a46c9e199e99f8b33cd"
     },
     "R/coverage-bands.R": {
       "checksum": "899583d1f85823b602cae8b2799b417f"
     },
     "R/export-analysis.R": {
-      "checksum": "5ec4c9bc691ce88946b5da49b5d35ec2"
+      "checksum": "419fa52e6d9d365ed4d3852b8437ce5b"
     },
     "R/export-coverage.R": {
       "checksum": "5b373d982bf82d0004ded47c53ab85d0"
     },
     "R/export-dialog.R": {
-      "checksum": "05de3f746e8e5c7382b88ac24df4aa0e"
+      "checksum": "1fa7ad73bfccc57796dcb2d2e10c1dae"
     },
     "R/export-files-ui.R": {
-      "checksum": "ce47345551aadc17d9aaea1583e48b79"
+      "checksum": "6fb2a944af1080855d9df4ad662e6045"
     },
     "R/export-glc.R": {
       "checksum": "9586495979a5174e103cfa1a2b19f2be"
     },
     "R/export-methods.R": {
-      "checksum": "df2f240bd8130692b4e41ec9d1888cda"
+      "checksum": "94413c18aa2814b06d5b05412ec65332"
     },
     "R/export-plots.R": {
-      "checksum": "8313aca3f726fb0abcafb3698e140ba5"
+      "checksum": "6608e1f32156839e5d8047c44a052f55"
     },
     "R/export-project-archive.R": {
       "checksum": "9bf1839cdd516194f5151f726b1b2b73"
     },
     "R/export-project-ui.R": {
-      "checksum": "7f7cbb1fa888eb22bc70ff76e5826ee8"
+      "checksum": "1c007ef0fb476f0efa17fd873cd7c401"
     },
     "R/export-project.R": {
-      "checksum": "f6a600d5ca82b8c7a905ec30e4ea2bb9"
+      "checksum": "89e91400f084eb1289c686d89796c86c"
     },
     "R/export-replay.R": {
-      "checksum": "3eac124fef3ed01f5b73d1c55bd81760"
+      "checksum": "7a15f38f7af67e9d7aef5b3b72cdb065"
     },
     "R/export-reports.R": {
-      "checksum": "fb4aacccbd4b1df448ad09b14a5e016f"
+      "checksum": "5099bd04cccf8f018bd8d2bbdde17978"
     },
     "R/export-results.R": {
-      "checksum": "4f8f0a473bc48418ee1309254372f4ad"
+      "checksum": "6210758173114db3c71c600cf4d145b4"
     },
     "R/export-tables.R": {
-      "checksum": "ffa526412466ee9c50a5e5adb666c6f5"
+      "checksum": "c2f680c1dd9b615b15cdd918f7e0ab12"
     },
     "R/gap-fields.R": {
       "checksum": "9c90bbaa03debc0f704842b9191fed59"
+    },
+    "R/match-editor.R": {
+      "checksum": "1ca471f6d8aa58cbe61eef7d21380cfd"
+    },
+    "R/match-glc-replay.R": {
+      "checksum": "f3456104c6297a1fb30620bea9d8edfa"
+    },
+    "R/match-glc-session.R": {
+      "checksum": "760220a0d9368b1483e4e1cfab9a4bbb"
+    },
+    "R/match-glc-ui.R": {
+      "checksum": "f785b683cefe1602106349c29c2aaa05"
+    },
+    "R/match-glc.R": {
+      "checksum": "172a424e11c9e6fca9effb42338ea38d"
+    },
+    "R/match-points-replay.R": {
+      "checksum": "f5f56ad8289b4755a18ce2e394ea7658"
+    },
+    "R/match-points-ui.R": {
+      "checksum": "e4f3b5bbd08660b98fddcb1356ba1992"
+    },
+    "R/match-points.R": {
+      "checksum": "120bb5539f05d156c5a24eeecfd86703"
+    },
+    "R/match-replay.R": {
+      "checksum": "8280b566304babfcb5676df92329ea79"
+    },
+    "R/match-source.R": {
+      "checksum": "c7dea4c377afd740df0d952943b58b34"
+    },
+    "R/match-states-replay.R": {
+      "checksum": "a7f8d4e3baff764bf89b23d0a1bbd287"
+    },
+    "R/match-states-ui.R": {
+      "checksum": "be460739a1820eac4103a4af939b2611"
+    },
+    "R/match-states.R": {
+      "checksum": "e9c6ab9d58914b191cc185186a7c70d6"
+    },
+    "R/match-table.R": {
+      "checksum": "59fc4ee50f0db053be74945347f3e2f9"
+    },
+    "R/match-workflow.R": {
+      "checksum": "4f7a269da294b09f3afc6dc975916917"
+    },
+    "R/metrics-response-ui.R": {
+      "checksum": "d3509e64800c0499de32b13d2203cdd1"
+    },
+    "R/metrics-response.R": {
+      "checksum": "83cee3a19b84b48717a9b8e18e1e8249"
+    },
+    "R/preparation-order.R": {
+      "checksum": "6e7816a72d3c65755d7076b75392b228"
+    },
+    "R/typical-day.R": {
+      "checksum": "099f13fa7cf71633046a5ad661921a4d"
+    },
+    "R/typical-groups.R": {
+      "checksum": "5d561d057fa6acfea2167d22c5e64150"
+    },
+    "R/typical-plot.R": {
+      "checksum": "e95903a7c16bafa61ec7b9dfc71dfe3f"
+    },
+    "R/typical-server.R": {
+      "checksum": "e7b3be79017217e66f4175724a5fe0f0"
+    },
+    "R/typical-ui.R": {
+      "checksum": "54a1d4ef66f75440e30d178cb10d652a"
     },
     "R/recording-scope.R": {
       "checksum": "0a58eaac922a90c90bb00ce6ae8faff1"

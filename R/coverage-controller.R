@@ -90,9 +90,9 @@ coverage_controller <- function(input, output, session, dataset, view, snapshot,
     if (is.null(counts) || !any(is.finite(d[["Expected epochs"]]))) return(NULL)
     tags$p(tags$strong(paste(v$focus_variable, "\u00b7 Full local days across assessed participants.")),
       paste(" Missing slots include", session_number(sum(d[["Explicit missing focus epochs"]], na.rm = TRUE)),
-        "timestamps without usable values,", session_number(counts[["internal"]]),
+        "timestamps without usable observations,", session_number(counts[["internal"]]),
         "slots inside recordings or between files and", session_number(counts[["edges"]]),
-        "outside the recorded spans. Change the basis in the Missing box above to compare."))
+        "outside the recorded spans. Use the summary card above to change the denominator."))
   })
 
   open_day <- function() {

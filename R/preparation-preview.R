@@ -39,7 +39,7 @@ preparation_gap_marks <- function(
     as.data.frame(after[rows, columns, drop = FALSE]),
     by = columns
   )
-  missing <- if (is.null(variable)) integer() else
+  missing <- if (is.null(variable) || !variable %in% names(after)) integer() else
     rows[is.na(after[[variable]][rows])]
   unique(data.frame(
     Datetime = as.POSIXct(
@@ -95,8 +95,9 @@ preparation_day_view <- function(
   if (identical(through, "all")) through <- Inf
   through <- as.numeric(through)
   kept <- removed_at == 0L | removed_at > through
-  value <- if (is.null(context$variable)) rep(NA_real_, nrow(raw)) else
-    raw[[context$source_variable %||% context$variable]]
+  source_name <- context$source_variable %||% context$variable
+  added <- !is.null(source_name) && !source_name %in% names(raw)
+  value <- if (is.null(source_name) || added) rep(NA_real_, nrow(raw)) else raw[[source_name]]
   preview_value <- value
   if (!is.null(prepared) && !is.null(context$variable)) {
     preview_value <- rep(NA_real_, nrow(raw))
@@ -105,7 +106,7 @@ preparation_day_view <- function(
       original
     ]
   }
-  changed <- kept & preparation_values_differ(value, preview_value)
+  changed <- kept & !added & preparation_values_differ(value, preview_value)
   day <- preparation_day_labels(raw$Datetime, context$timezone)
   id <- as.character(raw$Id)
   .data <- NULL
@@ -115,7 +116,7 @@ preparation_day_view <- function(
     Removed = !kept,
     Changed = changed,
     Affected = !kept | changed,
-    Finite = is.finite(value)
+    Finite = is.finite(if (added) preview_value else value)
   ) |>
     dplyr::group_by(.data$Id, .data$Day) |>
     dplyr::summarise(
@@ -183,7 +184,7 @@ preparation_day_view <- function(
     differences <- diff(as.numeric(plot$Datetime[at]))
     positive <- differences[differences > 0]
     epoch <- if (length(positive)) stats::median(positive) else Inf
-    missing <- !is.finite(plot$Value[at])
+    missing <- !added & !is.finite(plot$Value[at])
     gap <- c(TRUE, differences > 1.5 * epoch) |
       missing |
       c(FALSE, utils::head(missing, -1L))
@@ -203,7 +204,8 @@ preparation_day_view <- function(
       ,
       drop = FALSE
     ]
-  reason <- if (!is.null(selection$id)) "Chosen participant and day." else if (
+  reason <- if (!is.null(selection$id)) "Chosen participant and day." else if (added)
+    "Automatic day for the added column." else if (
     selected$Affected > 0L && selected$Affected < selected$Rows
   )
     "Automatic: a day closest to 51% of source rows affected." else if (
@@ -243,7 +245,7 @@ preparation_day_view <- function(
     transformation_note = context$transformation_note,
     caption = paste(
       reason,
-      sprintf(
+      if (added) paste(selected$Removed, "of", selected$Rows, "source rows removed.") else sprintf(
         "%s of %s source rows removed; %s retained %s values changed on this day (%.1f%% of rows affected).",
         selected$Removed,
         selected$Rows,
@@ -253,7 +255,8 @@ preparation_day_view <- function(
       ),
       if (total > 2000L) "Plot uses 2,000 evenly spaced source rows." else
         "All source rows for this day are shown.",
-      "Grey: source. Teal: preview. Lines break at removed observations, missing values and recording gaps.",
+      if (added) "Only preview values are shown." else "Grey: source. Teal: preview.",
+      "Lines break at removed observations, missing values and recording gaps.",
       preparation_gap_caption(),
       context$transformation_note %||% ""
     ),

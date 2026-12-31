@@ -1202,11 +1202,14 @@ rmetrics <- function(q) {
   daily <- any(rows$by_person & rows$daily)
   note <- rjoin(
     s$timezone,
-    paste0(s$minimum, "% daily minimum"),
+    coverage_rule(s$minimum, rows$metric),
     if (daily)
       if (m$by_day) "Equal daily results" else if (isTRUE(m$environment))
         "Equal recordings" else "Equal participants",
-    if (daily && m$complete) "Partial days omitted from means",
+    if (daily && m$complete && !all(rows$metric %in% response_metrics)) "Partial days omitted from means",
+    if (any(rows$metric %in% response_metrics & rows$across_days)) "Response history continues across days until a gap or group change",
+    if (any(rows$metric %in% response_metrics & !rows$across_days)) paste("Restart at midnight", paste(unique(rows$instance[rows$metric %in% response_metrics & !rows$across_days]), collapse = ", "), sep = " \u00b7 "),
+    if (any(rows$metric == "nvrc" & rows$field != "peak")) "Reference date excluded from comparisons",
     if (any(rows$by_person & !rows$daily))
       "Across days, each contributing participant counts once"
   )
@@ -1480,8 +1483,34 @@ original_report_scope <- function(src, choice) {
 
 day_comparison <- function(p) {
   s <- p$settings
+  if (identical(s$view, "typical")) {
+    whole <- isTRUE(s$whole_day)
+    row <- typical_row(p$data, if (!whole) s$start_seconds)
+    when <- if (whole) "For the whole day" else paste("At", visualization_clock(s$start_seconds))
+    return(paste(
+      typical_description(s$typical),
+      if (whole) "The whole-day result uses the median of each recording's available readings per local date.",
+      if (row$n > 0) paste(when, "the", tolower(typical_line(s$typical)), "is",
+        paste0(typical_number(row$estimate), " ", s$unit, ".")) else
+        if (whole) "No dates qualified." else "No eligible value contributed at the selected time.",
+      paste0(typical_rule(s$typical), ". ", typical_spread(s$typical), "."),
+      if (row$n > 0) paste0(typical_counts(row, s$typical$by), " contributed."),
+      if (row$n %in% 1:2 && (s$typical$half || s$typical$wide))
+        paste0("Bands need at least 3 ", typical_unit(s$typical), ".")
+    ))
+  }
   if (!identical(s$view, "day") || identical(s$comparison, "none")) return(NULL)
   value <- function(x) format(signif(x, 4), trim = TRUE, big.mark = ",")
+  if (isTRUE(s$whole_day)) {
+    if (is.null(p$data$direct)) return(
+      if (nrow(p$data$reference))
+        "The table pools comparison readings for the whole day. The dashed marks use complete intervals only." else
+        "No complete intervals contributed to the dashed reference."
+    )
+    peer <- visualization_stats(p$data$direct)
+    if (!peer$n) return("The comparison date has no observed readings.")
+    return(paste("The comparison date averaged", value(peer$mean), s$unit, "across the whole day."))
+  }
   if (!is.null(p$data$direct)) {
     peer <- inspect_interval(p$data$direct, s$start_seconds, s$bin_seconds)
     if (!peer$n)

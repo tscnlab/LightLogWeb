@@ -10,21 +10,22 @@ preparation_time_day_view <- function(
 ) {
   zone <- lubridate::tz(prepared$Datetime)
   source_variable <- context$source_variable %||% context$variable
-  source_value <- raw[[source_variable]] %||% rep(NA_real_, nrow(raw))
-  preview_value <- prepared[[context$variable]] %||%
-    rep(NA_real_, nrow(prepared))
+  has_source <- !is.null(source_variable) && source_variable %in% names(raw)
+  source_value <- if (has_source) raw[[source_variable]] else rep(NA_real_, nrow(raw))
+  preview_value <- if (!is.null(context$variable) && context$variable %in% names(prepared))
+    prepared[[context$variable]] else rep(NA_real_, nrow(prepared))
   original <- !is.na(source_rows)
   affected <- removed_at != 0L
   if (aggregated) {
     represented <- which(!is.na(source_membership))
     affected[represented] <- TRUE
-  } else
-    affected[source_rows[original]] <- preparation_values_differ(
-      source_value[source_rows[original]],
-      preview_value[original]
-    ) |
-      as.numeric(raw$Datetime[source_rows[original]]) !=
-        as.numeric(prepared$Datetime[original])
+  } else {
+    from <- source_rows[original]
+    changed <- if (has_source)
+      preparation_values_differ(source_value[from], preview_value[original]) else FALSE
+    affected[from] <- changed |
+      as.numeric(raw$Datetime[from]) != as.numeric(prepared$Datetime[original])
+  }
   source <- data.frame(
     Id = as.character(raw$Id),
     Day = preparation_day_labels(raw$Datetime, zone),
@@ -204,7 +205,9 @@ preparation_time_day_view <- function(
         selected$Changed,
         "source rows changed;",
         selected$Added,
-        "explicit gap rows added on this day. Grey source and teal preview use their actual instants on the preview-zone axis.",
+        "explicit gap rows added on this day.",
+        if (has_source) "Grey source and teal preview use their actual instants on the preview-zone axis." else
+          "Only preview values are shown.",
         "At most 2,000 evenly spaced rows per stage are drawn; lines break at gaps and missing values.",
         preparation_gap_caption()
       ),

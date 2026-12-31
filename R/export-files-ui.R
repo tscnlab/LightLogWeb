@@ -755,10 +755,10 @@ file_capture <- function(
         focus_description = if (length(focused))
           file_card_count(rows[selected, , drop = FALSE], s, focused),
         excluded = s$excluded,
-        series = any(rows$metric %in% trace_metrics),
+        series = any(rows$metric %in% c(trace_metrics, response_metrics)),
         focus_series = any(
           rows$metric[selected] %in%
-            trace_metrics
+            c(trace_metrics, response_metrics)
         )
       ))
     }
@@ -897,11 +897,14 @@ file_overlays <- function(s, layers) {
       )
         "Night shading unavailable" else "No night shading on these dates",
     if (length(keys$state))
-      if (NROW(layers$states))
-        paste("Recorded state from", keys$state) else if (
+      if (length(s$state_value))
+        paste(keys$state, "=", if (nzchar(trimws(s$state_value))) s$state_value else "(blank)",
+          if (!NROW(layers$states)) "(no matches)" else "") else if (isTRUE(layers$combined))
+        paste(keys$state, "\u00b7 any known value") else if (NROW(layers$states))
+        paste(keys$state, "\u00b7", paste(unique(layers$states$level), collapse = ", ")) else if (
         keys$state == "missing_state"
       )
-        "Recorded state unavailable" else
+        "Category unavailable" else
         paste("No recorded values for", keys$state, "in this interval")
   )
 }

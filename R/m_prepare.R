@@ -106,6 +106,7 @@ preparation_form_defaults <- function(context) {
   group_spec <- grouping_migrate_spec(context[["grouping"]] %||% context[["initial_grouping"]] %||% new_grouping_spec("participant"))
   group_defaults <- preparation_grouping_form_defaults(group_spec, context$grouping_coordinates)
   list(
+    join = NULL,
     columns_mode = "drop", columns_selected = character(),
     photo_add_method = "metadata", photo_add_latitude = NA_real_, photo_add_longitude = NA_real_,
     photo_add_solar = 6, photo_add_prefix = "",
@@ -468,6 +469,7 @@ preparation_transform_parameter <- function(form) {
 preparation_form_arguments <- function(form, context) {
   args <- switch(
     form$step_type,
+    match_table = match_arguments(form$join),
     select_variables = list(mode = form$columns_mode, columns = form$columns_selected),
     add_photoperiod = list(method = form$photo_add_method, latitude = form$photo_add_latitude,
       longitude = form$photo_add_longitude, solar_depression = form$photo_add_solar, prefix = form$photo_add_prefix),
@@ -734,6 +736,7 @@ prepare_server <- function(
     }
     editor_error <- shiny::reactiveVal(NULL)
     generation <- shiny::reactiveVal(0L)
+    order_offer <- shiny::reactiveVal(NULL)
     pending <- shiny::reactiveVal(NULL)
     record_key <- NULL
     editor_cache <- list()
@@ -801,10 +804,12 @@ prepare_server <- function(
       dataset(),
       if (is.null(plot_settings)) NULL else plot_settings()
     ))
-    output$plot_axis_label <- shiny::renderText(paste(
-      if (group_display()) "Grey source \u00b7 Colored preview groups \u00b7" else "Grey source \u00b7 Teal preview \u00b7",
-      preparation_axis_label(axis_settings())
-    ))
+    output$plot_axis_label <- shiny::renderText({
+      key <- if (group_display()) "Colored preview groups" else "Teal preview"
+      if (!isFALSE(preview()$comparison$view$has_source))
+        key <- paste("Grey source", key, sep = " \u00b7 ")
+      paste(key, preparation_axis_label(axis_settings()), sep = " \u00b7 ")
+    })
 
     group_keys <- shiny::reactiveVal("participant")
     form_type <- shiny::reactive(
@@ -824,7 +829,33 @@ prepare_server <- function(
       )
         input$time_mode %||% "dates" else input$step_type %||% "participants"
     )
+    output$join_tile <- shiny::renderText({
+      if (!is.null(context()$glc)) "Match a GLC file group or a CSV or Excel table" else
+        preparation_flow_catalog()$values$operations$match_table[2]
+    })
+    pending_match <- shiny::reactive(match_pending_step(context(), recipe()))
+    checking_match <- shiny::reactive(!is.null(pending_match()) &&
+      identical(pending_match()$id,editing_id()) && identical(form_type(),"match_table"))
+    match_failure <- shiny::reactive({
+      if (checking_match() || dirty() || busy() || !is.null(pending()) ||
+          !identical(notice_level(), "error") || !identical(notice_title(), "Preview failed"))
+        return(NULL)
+      d <- task$error()$diagnostics
+      if (is.null(d$match_step) && !identical(form_type(), "match_table")) return(NULL)
+      list(message = notice(), step = d$match_step, point = d$point)
+    })
+    join_editor <- match_editor_server(input, output, session, editor_context, form_type, dirty, preview, ui_state, runtime = runtime,
+      failure = match_failure,
+      edit_index = shiny::reactive(match(editing_id(), vapply(recipe()$steps, `[[`, "", "id"))),
+      feedback = shiny::reactive({
+        if (checking_match()) return("Grouping or local time changed. Check the mapped levels, then confirm the match.")
+        if (dirty()) return(NULL)
+        if (busy() || !is.null(pending())) return("Updating the recipe preview\u2026")
+        if (identical(task$state(), "cancelled") && is.null(preview())) return("Preview cancelled. Select Preview recipe to try again.")
+        NULL
+      }))
     form <- shiny::reactive(list(
+      join = join_editor$draft(),
       columns_mode = input$columns_mode %||% "drop", columns_selected = input$columns_selected %||% character(),
       photo_add_method = input$photo_add_method %||% "metadata",
       photo_add_latitude = as.numeric(input$photo_add_latitude %||% NA_real_),
@@ -1247,7 +1278,7 @@ prepare_server <- function(
       do.call(fun, c(list(session = session, inputId = name), args))
     }
 
-    set_form <- function(values, id = NULL) {
+    set_form <- function(values, id = NULL, group_choice = NULL) {
       editor_error(NULL)
       output_source <<- values$measurement_variable
       variable_form_name <<- values$variable_name
@@ -1292,6 +1323,7 @@ prepare_server <- function(
         return(invisible(NULL))
       loading_origins <<- if (is.null(loading_form())) list(form()) else
         c(loading_origins, list(loading_form(), form()))
+      join_editor$restore(values$join, group_choice)
       loading_form(values)
       metadata_name_field <<- values$metadata_field %||% ""
       editing_id(id)
@@ -1653,6 +1685,7 @@ prepare_server <- function(
       )
     })
     invalidate_preview <- function(cancel_pending = TRUE) {
+      order_offer(NULL)
       generation(generation() + 1L)
       preview(NULL)
       view_cache <<- NULL
@@ -1663,6 +1696,7 @@ prepare_server <- function(
       )
         pending(NULL)
     }
+    unsaved_message <- "Form edits are not saved. Saving the step updates the preview automatically."
     shiny::observeEvent(
       form(),
       {
@@ -1673,9 +1707,20 @@ prepare_server <- function(
         }
         if (is.null(loading_form()) && dirty()) {
           invalidate_preview()
-          notice(
-            "Form edits are not saved. Saving the step updates the preview automatically."
-          )
+          notice(unsaved_message)
+        } else if (is.null(loading_form()) && !dirty() && identical(notice(), unsaved_message)) {
+          # Back may return to a saved match or to an in-progress edit. Only
+          # a complete return to the saved form clears the old edit notice.
+          if (identical(form_type(), "match_table") && !is.null(editing_id()) &&
+              !is.null(form_base()$join$source) && is.null(pending_match()) &&
+              !busy() && is.null(pending()) && is.null(preview())) {
+            notice("Saved match restored. Updating the comparison.")
+            auto_preview(TRUE)
+          } else {
+            notice(if (length(recipe()$steps))
+              "Your saved recipe is unchanged. Choose Preview recipe to see the comparison." else
+              "No unsaved changes. Choose a step to begin.")
+          }
         }
       },
       ignoreInit = TRUE
@@ -1768,7 +1813,7 @@ prepare_server <- function(
         saved <- restore_editor
         restore_editor <<- NULL
         restoring <- !is.null(saved) &&
-          (isTRUE(saved$dirty) || !is.null(saved$editing_id))
+          (isTRUE(saved$dirty) || !is.null(saved$editing_id) || !is.null(saved$group_choice))
         values <- if (restoring) saved$form else new_form_defaults()
         # Catalogue refreshes must use the intended editor selection. Sending
         # source defaults first can overwrite an already-correct saved input
@@ -1796,8 +1841,9 @@ prepare_server <- function(
         )
         chain_changes(character())
         if (restoring) {
-          set_form(values, saved$editing_id)
+          set_form(values, saved$editing_id, saved$group_choice)
           form_base(saved$base)
+          if (flow && !is.null(saved$group_choice)) flow_navigation$edit()
         } else {
           set_form(values)
           # Keep the operation chooser usable while the first defaults
@@ -1837,7 +1883,7 @@ prepare_server <- function(
         )
         if (!preparation_same_form(updated_form, current_form)) {
           saved_type <- form_base()$step_type
-          set_form(updated_form, editing_id())
+          set_form(updated_form, editing_id(), join_editor$remember())
           baseline <- form_base()
           baseline$step_type <- saved_type
           form_base(baseline)
@@ -1944,6 +1990,12 @@ prepare_server <- function(
       if (replace && busy()) task$cancel()
       preparation_check_budget(record, runtime$profile$cache_max_bytes)
       if (action == "preview") {
+        review <- pending_match()
+        if (!is.null(review)) {
+          notice(paste("The grouping or local time changed. Review the keys in step", review$index,
+            "before previewing. Applied data are unchanged."), "warning", "Check matching keys")
+          return(invisible(FALSE))
+        }
         if (is.null(context()) || !is.null(loading_form()))
           abort_llw(
             "Wait for the dataset controls to finish loading.",
@@ -2095,6 +2147,7 @@ prepare_server <- function(
             key = record_key,
             recipe = recipe(),
             form = loading_form() %||% form(),
+            group_choice = join_editor$remember(),
             base = form_base(),
             editing_id = editing_id(),
             dirty = dirty(),
@@ -2167,6 +2220,16 @@ prepare_server <- function(
       safely(on_draft(saved, preparation_binding(record)))
     })
 
+    # The full source reference belongs in the step detail and report. Keep
+    # the output names visible in the narrow recipe, including pending removals.
+    recipe_title <- function(step, index) {
+      if (step$type != "match_table") return(preparation_step_label(step, index))
+      a <- step$parameters$arguments
+      shiny::tags$span(
+        title = match_description(a),
+        paste0(index, ". Match ", a$source$name, " \u00b7 ", paste(a$targets, collapse = ", "))
+      )
+    }
     output$recipe_choices <- shiny::renderUI({
       recipe_render()
       steps <- recipe()$steps
@@ -2187,7 +2250,7 @@ prepare_server <- function(
               preparation_step_icon(steps[[i]]$type),
               class = "llw-prepare-recipe-icon"
             ),
-            preparation_step_label(steps[[i]], i)
+            recipe_title(steps[[i]], i)
           ),
           shiny::tags$span(
             class = paste0("llw-prepare-step-state is-", tolower(state)),
@@ -2227,11 +2290,11 @@ prepare_server <- function(
               !is.null(count) && nrow(count) && steps[[i]]$type == "aggregate"
             )
               paste(
-                count$before,
+                format(count$before, big.mark = ",", scientific = FALSE),
                 "input rows \u2192",
-                count$after,
+                format(count$after, big.mark = ",", scientific = FALSE),
                 "bins \u00b7",
-                count$combined,
+                format(count$combined, big.mark = ",", scientific = FALSE),
                 "rows combined \u00b7 0 rows filtered out"
               ) else if (
               !is.null(count) &&
@@ -2469,6 +2532,21 @@ prepare_server <- function(
         return(
           "Variable details will be available after the preceding steps have finished previewing."
         )
+      if (variable$missing > 0L && any(vapply(editor_recipe()$steps, function(step) {
+        a <- step$parameters$arguments
+        step$enabled && step$type == "match_table" && !is.null(a$state) &&
+          identical(a$targets, input$variable_name)
+      }, logical(1)))) {
+        return(paste(
+          session_number(variable$missing), "rows have an unknown state.",
+          switch(input$variable_missing %||% "keep",
+            keep = "This keeps them as well. Choose Remove missing values to exclude them.",
+            drop = "This excludes them.",
+            only = "This keeps only those rows."
+          ),
+          if (!variable$categories_complete) "Only the first 500 categories are listed."
+        ))
+      }
       paste(
         variable$missing,
         "missing value(s) entering this step.",
@@ -2704,7 +2782,9 @@ prepare_server <- function(
       )
       values <- preparation_form_defaults(entering)
       values$step_type <- step$type
-      if (step$type == "select_variables") {
+      if (step$type == "match_table") {
+        values$join <- match_edit_for_groups(args, entering)
+      } else if (step$type == "select_variables") {
         values$columns_mode <- args$mode; values$columns_selected <- args$columns
       } else if (step$type == "add_metadata") {
         values$metadata_field <- args$field; values$metadata_layer <- args$layer; values$metadata_output <- args$output
@@ -2869,6 +2949,68 @@ prepare_server <- function(
       }
       set_form(values, step$id)
     }
+    # Choosing a source reads no observations. While that choice is in
+    # front, a saved preview belongs to the earlier steps only.
+    unread_source <- shiny::reactive(flow && identical(form_type(), "match_table") &&
+      is.null(join_editor$draft()$source))
+    choosing_source <- shiny::reactive(unread_source() && identical(input$flow_view, "edit"))
+    output$join_scope <- shiny::renderUI({
+      if (!unread_source() || dirty() || is.null(dataset())) return(NULL)
+      applied <- dataset()$recipe %||% new_recipe()
+      saved <- recipe()
+      if (identical(saved, applied) || (!length(saved$steps) && !length(applied$steps))) return(NULL)
+      removed <- preparation_pending_removals(saved, applied)
+      included <- which(vapply(saved$steps, function(step) isTRUE(step$enabled), logical(1)))
+      shiny::tags$div(
+        class = "llw-join-caution", role = "status",
+        shiny::tags$strong(if (choosing_source()) "This source has not been read." else
+          "Apply uses the saved recipe only."),
+        shiny::tags$p(if (choosing_source())
+          "Read and save the match to include it. Choose Review result to apply just the saved changes." else
+          "The unread source is excluded. Use Back to settings to read it."),
+        shiny::tags$div(if (length(included)) {
+          paste0("Saved ", if (length(included) == 1L) "step " else "steps ",
+            paste(included, collapse = ", "), if (length(included) == 1L) " is included." else " are included.")
+        } else "No saved step is enabled."),
+        if (length(removed)) shiny::tags$div(
+          "Apply will remove these steps from the prepared data.",
+          lapply(removed, function(i) shiny::tags$div(recipe_title(applied$steps[[i]], i)))
+        )
+      )
+    })
+    output$join_recheck <- shiny::renderUI({
+      failure <- match_failure()
+      if (!is.null(failure)) return(match_failure_ui(failure, join_editor$time_link()))
+      review <- pending_match()
+      if (is.null(review) || checking_match() || dirty()) return(NULL)
+      shiny::tags$div(class = "llw-join-caution", role = "status",
+        shiny::tags$p(paste("Check", review$source, "against the new grouping or local time. Your table is still available.")),
+        shiny::actionButton(session$ns("join_review_step"),
+          paste("Review keys in step", review$index), class = "btn-primary"))
+    })
+    output$join_check_at_save <- shiny::renderUI({
+      failure <- match_failure()
+      if (!is.null(failure))
+        return(match_failure_ui(failure, join_editor$time_link(), compact = TRUE))
+      review <- pending_match()
+      if (is.null(review) || checking_match() || dirty()) return(NULL)
+      shiny::actionButton(session$ns("join_review_near_save"),
+        paste("Review keys in step", review$index), class = "btn-primary")
+    })
+    # The empty action area starts hidden, so it must be able to populate while hidden.
+    shiny::outputOptions(output, "join_check_at_save", suspendWhenHidden = FALSE)
+    review_match <- function() safely({
+      review <- shiny::req(pending_match())
+      shiny::req(!dirty(), is.null(loading_form()))
+      shiny::updateRadioButtons(session, "selected_step", selected = review$id)
+      selection_after_edit <<- review$id
+      edit_step(review$id)
+      recipe_render(recipe_render() + 1L)
+      notice("Review the matching keys against the current groups. Confirm to preview.")
+      if (flow) flow_navigation$edit()
+    })
+    shiny::observeEvent(input$join_review_step, review_match())
+    shiny::observeEvent(input$join_review_near_save, review_match())
     shiny::observeEvent(
       input$edit,
       safely({
@@ -2979,12 +3121,58 @@ prepare_server <- function(
               "Step saved. Updating the preview from the original source."
           )
           auto_preview(TRUE)
-          if (flow) flow_navigation$saved()
+          # Move focus on the user's save action only, never on a later worker result.
+          if (flow && identical(input$flow_view, "edit") &&
+              (step$type == "match_table" || !is.null(pending_match())))
+            flow_navigation$edit() else if (flow) flow_navigation$saved()
         },
         editor = TRUE
       )
     shiny::observeEvent(input$save_step, save_filter())
     shiny::observeEvent(input$save_new, save_filter(as_new = TRUE))
+    # Dragging and the two move buttons share the same validation, confirmation
+    # and single Undo entry. Nothing is invalidated while a choice is pending.
+    save_order <- function(next_recipe) {
+      validate_preparation_recipe(next_recipe, context())
+      invalidate_preview(cancel_pending = FALSE)
+      chain_changes(preparation_chain_changes(recipe(), next_recipe))
+      recipe_history(utils::tail(c(recipe_history(), list(recipe())), 30L))
+      reload <- preparation_editor_needs_reload(recipe(), next_recipe, editing_id())
+      recipe(next_recipe)
+      if (is.null(editing_id())) set_form(new_form_defaults()) else if (reload)
+        edit_step(editing_id())
+      notice("Recipe reordered. Updating the preview from the original source.")
+      auto_preview(TRUE)
+    }
+    request_order <- function(next_recipe) {
+      order_offer(NULL)
+      if (identical(recipe(), next_recipe)) return()
+      review <- preparation_order_review(recipe(), next_recipe, context())
+      if (is.null(review)) return(save_order(next_recipe))
+      if (!is.null(review$alternative)) {
+        order_offer(list(
+          binding = preparation_binding(dataset(), recipe()),
+          generation = generation(),
+          recipe = review$alternative
+        ))
+      }
+      shiny::showModal(preparation_order_dialog(session$ns, recipe(), review))
+    }
+    shiny::observeEvent(input$order_keep, {
+      order_offer(NULL)
+      shiny::removeModal()
+    })
+    shiny::observeEvent(input$order_accept, safely({
+      offer <- order_offer()
+      if (is.null(offer)) return()
+      order_offer(NULL)
+      shiny::removeModal()
+      if (dirty() || !identical(generation(), offer$generation) ||
+          is.null(dataset()) || is.null(context()) ||
+          !identical(preparation_binding(dataset(), recipe()), offer$binding))
+        abort_llw("The recipe changed. Review the current steps and try the move again.", "preparation")
+      save_order(offer$recipe)
+    }))
     shiny::observeEvent(
       input$step_order,
       {
@@ -3006,30 +3194,7 @@ prepare_server <- function(
             "reorder",
             ordered_ids = input$step_order
           )
-          if (identical(next_recipe, recipe())) return()
-          next_recipe <- preparation_reconnect_order(
-            recipe(),
-            next_recipe,
-            context()
-          )
-          validate_preparation_recipe(next_recipe, context())
-          invalidate_preview(cancel_pending = FALSE)
-          chain_changes(preparation_chain_changes(recipe(), next_recipe))
-          recipe_history(utils::tail(c(recipe_history(), list(recipe())), 30L))
-          reload_editor <- preparation_editor_needs_reload(
-            recipe(),
-            next_recipe,
-            editing_id()
-          )
-          recipe(next_recipe)
-          if (is.null(editing_id())) set_form(new_form_defaults()) else if (
-            reload_editor
-          )
-            edit_step(editing_id())
-          notice(
-            "Recipe reordered. Updating the preview from the original source."
-          )
-          auto_preview(TRUE)
+          request_order(next_recipe)
         })
       },
       ignoreInit = TRUE
@@ -3045,12 +3210,7 @@ prepare_server <- function(
         operation,
         id = step_id
       )
-      if (operation %in% c("up", "down"))
-        next_recipe <- preparation_reconnect_order(
-          recipe(),
-          next_recipe,
-          context()
-        )
+      if (operation %in% c("up", "down")) return(request_order(next_recipe))
       next_recipe <- preparation_reconnect_sources(
         recipe(),
         next_recipe,
@@ -3168,6 +3328,8 @@ prepare_server <- function(
       input$apply,
       safely({
         value <- preview()
+        if (choosing_source())
+          abort_llw("Read and save this match first, or choose Review result to apply only the saved recipe.", "preparation")
         if (
           !displayed() || (flow && !identical(input$apply_preview, value$display_id)) ||
           dirty() ||
@@ -3299,7 +3461,8 @@ prepare_server <- function(
           if (flow)
             "Browsing another operation. Save changes replaces the selected step; Save as another step adds it." else
             "Browsing another operation. Adjust current step replaces the selected step; Save as new step adds it." else
-          "Saved in your recipe."
+          if (!is.null(pending_match())) paste0("Step saved. Review keys in step ",
+            pending_match()$index, " before Apply.") else "Saved in your recipe."
         ui_state$has_steps <- if (has_steps) "yes" else "no"
         ui_state$work_active <- if (active && !view_updating()) "yes" else "no"
         ui_state$preview_ready <- if (current) "yes" else "no"
@@ -3308,13 +3471,14 @@ prepare_server <- function(
           (!active || view_updating())) "yes" else "no"
         update_button(
           "save_step",
-          label = if (flow) "Save changes and preview" else
+          label = if (checking_match()) "Confirm keys and preview" else if (flow) "Save changes and preview" else
             "Adjust current step",
-          disabled = is.null(editing_id()) || loading
+          disabled = is.null(editing_id()) || loading || join_editor$blocked()
         )
         update_button(
           "preview",
-          disabled = active || loading || is.null(context()) ||
+          disabled = active || loading || is.null(context()) || !is.null(pending_match()) ||
+            (dirty() && join_editor$blocked()) ||
             (flow && !dirty() && preparation_memory_estimate(context()$raw_bytes) >
               runtime$profile$cache_max_bytes / 2 && !cost_allowed()),
           label = if (active) "Updating preview\u2026" else if (
@@ -3331,10 +3495,10 @@ prepare_server <- function(
         )
         update_button(
           "apply",
-          disabled = !current || !displayed() ||
+          disabled = choosing_source() || !current || !displayed() ||
             value$comparison$after$rows == 0L ||
             identical(saved, record$recipe),
-          label = if (has_steps && !dirty() && identical(saved, record$recipe))
+          label = if (choosing_source()) "Apply" else if (has_steps && !dirty() && identical(saved, record$recipe))
             "Applied" else if (active && !view_updating()) "Updating preview\u2026" else "Apply"
         )
         update_button("undo_edit", disabled = !length(recipe_history()))
@@ -3426,6 +3590,8 @@ prepare_server <- function(
       recovery <- if (
         severity == "error" && status$state == "error" && !dirty()
       ) {
+        if (flow && !is.null(match_failure()$point))
+          "Applied data are unchanged. Review the times beside Apply, then edit and save the step." else
         if (inherits(task$error(), "llw_preparation_value_error"))
           "Applied data are unchanged. Edit the measurement step, then save to update the preview." else
           "Applied data are unchanged. Edit and save the step, or choose Preview recipe to retry."
@@ -3566,10 +3732,7 @@ prepare_server <- function(
               class = "llw-prepare-removed-step llw-prepare-recipe-label",
               shiny::tags$span(
                 class = "llw-prepare-recipe-title",
-                paste(
-                  "Applied step",
-                  preparation_step_label(applied$steps[[i]], i)
-                )
+                "Applied step ", recipe_title(applied$steps[[i]], i)
               ),
               shiny::tags$span(
                 class = "llw-prepare-step-state is-removal-pending",
@@ -3609,6 +3772,12 @@ prepare_server <- function(
         ) else NULL
     })
     output$impact_summary <- shiny::renderUI({
+      if (flow && !is.null(match_failure())) return(NULL)
+      # A draft match already has its own live plan. Keep the previous
+      # comparison out of that plan and available in the expanded view.
+      if (flow && identical(form_type(), "match_table") &&
+          identical(input$flow_view, "edit") && dirty() && is.null(preview()))
+        return(NULL)
       comparison <- impact_snapshot()
       if (is.null(comparison)) return(NULL)
       current <- identical(ui_state$preview_visible, "yes") && !is.null(preview()) && !view_updating()
@@ -3630,12 +3799,13 @@ prepare_server <- function(
       shiny::tagList(header, shiny::tags$div(
         class = "llw-prepare-impact-metrics",
         metric(
-          if (isTRUE(comparison$aggregated)) "Rows after aggregation" else if (
-            (comparison$added_rows %||% 0L) > 0L
-          )
+          if (isTRUE(comparison$aggregated)) {
+            if (current && identical(recipe(), dataset()$recipe)) "Prepared rows" else
+              "Rows in preview"
+          } else if ((comparison$added_rows %||% 0L) > 0L)
             "Rows in preview" else "Rows retained",
           comparison$after$rows,
-          paste("from", number(comparison$before$rows), "source rows")
+          preparation_row_detail(comparison)
         ),
         metric(
           if (isTRUE(comparison$aggregated)) "Source rows removed" else
@@ -3650,7 +3820,7 @@ prepare_server <- function(
           metric(
             "Source rows represented",
             comparison$represented_rows,
-            "Combined into bins; filtering counted separately"
+            "Source rows contributing to the remaining bins"
           ) else if ((comparison$added_rows %||% 0L) > 0L)
           metric(
             "Gap rows added",
@@ -4061,19 +4231,23 @@ prepare_server <- function(
         shiny::req(preview())
         view <- group_view()
         data <- view$plot
-        shiny::validate(shiny::need(
-          nrow(data) && any(is.finite(data$Value)),
-          "No finite measurements on this day. Choose another participant or date."
-        ))
-        preparation_preview_plot(view, context(), axis_settings()) +
+        # A match may have only a preview series. Even a fully filtered day
+        # needs a rendered comparison so the browser can confirm its display.
+        shiny::req(nrow(data) > 0L)
+        plot <- preparation_preview_plot(view, context(), axis_settings()) +
           preparation_plot_theme(
             if (is.null(color_mode)) "light" else color_mode()
           )
+        if (!any(is.finite(data$Value)) && !any(data$Kept & is.finite(data$Preview_value)))
+          plot <- plot + ggplot2::labs(subtitle = "No values to plot on this day. Choose another date.")
+        plot
       },
       alt = shiny::reactive({
         paste(
-          if (group_display()) "Source in grey; preview colours distinguish groups. Membership strips and group search give exact identities." else
-            "Source in grey and preview values in teal on one participant-day.",
+          if (!isFALSE(group_view()$has_source)) "Source in grey." else
+            "The column was added in Prepare.",
+          if (group_display()) "Preview colours distinguish groups. Membership strips and group search give exact identities." else
+            "Preview values in teal on one participant-day.",
           preparation_axis_label(axis_settings()),
           group_view()$caption, if (flow) paste0("Comparison ", preview()$display_id, ".")
         )
@@ -4132,6 +4306,7 @@ prepare_server <- function(
             request <- running_request
           identical(request$action, "inspect") && identical(request$record, dataset())
         }),
+        join_blocked = join_editor$blocked,
         active_key = shiny::reactive(if (is_active()) current_key(dataset()))
       )
     shiny::observe({

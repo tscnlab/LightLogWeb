@@ -1,5 +1,6 @@
 preparation_columns_ui <- function(ns) {
   shiny::tagList(
+    shiny::conditionalPanel("input.value_type === 'match_table'", ns = ns, match_editor_ui(ns)),
     shiny::conditionalPanel("input.value_type === 'select_variables'", ns = ns,
       shiny::selectInput(ns("columns_mode"), "Choose variables to retain",
         c("Keep selected" = "keep", "Drop selected" = "drop", "Drop everything unnecessary" = "necessary"), selected = "drop"),

@@ -17,13 +17,16 @@ preparation_output_name <- function(name) {
   trimws(name)
 }
 
+preparation_step_outputs <- function(step) {
+  a <- step$parameters$arguments
+  if (step$type == "annotate" && isTRUE(a$create)) return(a$column)
+  if (step$type == "match_table") return(a$targets)
+  if (step$type == "add_photoperiod") return(preparation_photoperiod_names(a))
+  if (preparation_value_step(step) || step$type == "add_metadata") a$output else NULL
+}
+
 preparation_output_names <- function(recipe) {
-  unname(unlist(lapply(recipe$steps, function(s) {
-    args <- s$parameters$arguments
-    if (s$type == "annotate" && isTRUE(args$create)) return(args$column)
-    if (s$type == "add_photoperiod") return(preparation_photoperiod_names(args))
-    if (s$type %in% c("invalidate", "calibrate", "transform", "variability", "add_metadata")) args$output else NULL
-  }), use.names = FALSE))
+  unname(unlist(lapply(recipe$steps, preparation_step_outputs), use.names = FALSE))
 }
 
 preparation_suggest_name <- function(variable, existing) {
@@ -73,6 +76,8 @@ preparation_retarget_following <- function(previous, recipe, id) {
   if (is.na(position)) return(recipe)
   old <- previous$steps[[position]]
   current <- recipe$steps[[position]]
+  if (old$type == "match_table" && current$type == "match_table")
+    match_check_following(recipe, position, old$parameters$arguments, current$parameters$arguments)
   if (!preparation_value_step(old) || !preparation_value_step(current))
     return(recipe)
   old_args <- old$parameters$arguments
@@ -91,8 +96,8 @@ preparation_retarget_following <- function(previous, recipe, id) {
   new_recipe(recipe$steps, recipe$version)
 }
 
-# Resolve only a known derived column back through its original parents. Never
-# substitute an unrelated measurement when a variable has no recorded lineage.
+# Build a proposal only. The order dialog must confirm any new input or output.
+# Resolve only a known derived column through its original parents.
 preparation_reconnect_order <- function(previous, recipe, context) {
   parents <- list()
   for (step in previous$steps) {
@@ -105,7 +110,11 @@ preparation_reconnect_order <- function(previous, recipe, context) {
   for (i in seq_along(recipe$steps)) {
     step <- recipe$steps[[i]]
     args <- step$parameters$arguments
-    if (!step$enabled || is.null(args$variable)) next
+    if (!step$enabled) next
+    if (!preparation_value_step(step)) {
+      available <- union(available, preparation_step_outputs(step))
+      if (is.null(args$variable)) next
+    }
     if (
       preparation_value_step(step) &&
         !is.null(args$output) &&
@@ -181,8 +190,7 @@ preparation_reconnect_sources <- function(previous, recipe, context) {
         recipe$steps[[i]] <- preparation_step_arguments(step, args)
       }
     }
-    if (preparation_value_step(step) && !is.null(args$output))
-      available <- union(available, args$output)
+    available <- union(available, preparation_step_outputs(step))
   }
   new_recipe(recipe$steps, recipe$version)
 }
@@ -283,9 +291,10 @@ preparation_variable_lineage <- function(recipe) {
   lineage <- list()
   shared_history <- list()
   for (step in recipe$steps) {
-    if (step$enabled && step$type %in% c("add_metadata", "add_photoperiod")) {
+    if (step$enabled && step$type %in% c("add_metadata", "add_photoperiod", "match_table")) {
       args <- step$parameters$arguments
-      outputs <- if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+      outputs <- if (step$type == "match_table") args$targets else if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+      if (step$type == "match_table") args$source$data <- NULL
       for (name in outputs) lineage[[name]] <- list(source = name,
         history = list(list(step_id = step$id, type = step$type,
           mapping_version = step$parameters$mapping_version, arguments = args)))
@@ -431,9 +440,9 @@ preparation_metadata_identities <- function(record) {
     )
   }
   for (step in record$recipe$steps) {
-    if (!step$enabled || !step$type %in% c("add_metadata", "add_photoperiod")) next
+    if (!step$enabled || !step$type %in% c("add_metadata", "add_photoperiod", "match_table")) next
     args <- step$parameters$arguments
-    outputs <- if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+    outputs <- if (step$type == "match_table") args$targets else if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
     for (variable in outputs) result[[variable]] <- list(
       source_scope = metadata_overlay_scope(c("llw_preparation", record$id)), dataset_id = record$id,
       file_group_id = paste0("llw:prepare:", step$id), name = variable, source = variable)

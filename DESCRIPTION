@@ -44,6 +44,7 @@ Imports:
     promises (>= 1.5.0),
     ragg,
     readr,
+    readxl (>= 1.5.0),
     rlang,
     sass (>= 0.4.10),
     scales,

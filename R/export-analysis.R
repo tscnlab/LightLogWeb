@@ -87,6 +87,7 @@ input_plan <- function(x, ancestors = list(), depth = 1L) {
       kind = kind,
       title = title,
       includes = includes,
+      has_matches = any(vapply(x$recipe$steps, function(s) s$enabled && s$type == "match_table", logical(1))),
       bytes = bytes,
       splits = splits,
       manifest = m,
@@ -170,6 +171,8 @@ input_plan <- function(x, ancestors = list(), depth = 1L) {
   ) {
     origin <- x
     origin$raw_checksum <- raw
+    local <- match_glc_local(origin)
+    if (!is.null(local)) return(result("glc_local",paste("Local GLC \u00b7",local$repo),depth==1L,m$details$size_bytes))
     if (!glc_eligible(origin)) reject_export(selection_issue)
     h <- m$details
     return(result(
@@ -463,7 +466,9 @@ add_cards <- function(b, x, s) {
     show = "intervals_used",
     check = lines_of(
       "",
-      "The daily minimum is **`r minimum_percent`%** in `r metric_zone`.",
+      if (any(s$cards$metric %in% response_metrics))
+        paste0(coverage_rule(s$minimum, s$cards$metric), " in `r metric_zone`.") else
+        "The daily minimum is **`r minimum_percent`%** in `r metric_zone`.",
       if (length(s$excluded))
         c(
           "",
@@ -490,6 +495,8 @@ add_cards <- function(b, x, s) {
     ),
     paste(
       "Each card uses its own settings. The last column shows how many groups returned a result.",
+      if (any(s$cards$metric %in% response_metrics))
+        "Response cards report complete days of paired light. With across_days enabled, uninterrupted earlier readings contribute to the model. Otherwise it starts each day at midnight. The related column includes the history start, daily curve and any reference curve." else "",
       if (mixed && any(s$cards$metric %in% c("minutes", "recorded", "level")))
         "When sampling intervals differ, each reading contributes its own elapsed time." else
         ""
@@ -732,6 +739,9 @@ add_visual <- function(b, x, item) {
   )
   s$source_id <- if (any(s$spec$keys %in% c("source", "recording")))
     grouping_single_source_id(x)
+  clock <- point_clock_note(x$recipe, preparation_variable_lineage(x$recipe)[[s$variable]])
+  s$aligned_slots <- !is.null(clock)
+  s$match_clock <- point_plot_clocks(x$recipe, s$variable)[[s$variable]]
   interval <- identical(s$view, "day")
   draw <- !interval || "analysis.qmd" %in% b$formats
   if (interval && "analysis.R" %in% b$formats)
@@ -751,6 +761,8 @@ add_visual <- function(b, x, item) {
       switch(
         s$view,
         map = "map_details",
+        typical = c("typical_dates", "typical_intervals", "typical_daily", "typical_profile",
+          "typical_label", "typical_text"),
         day = "profile_data",
         coverage = "visualization_coverage",
         patterns = "pattern_data"
@@ -761,6 +773,7 @@ add_visual <- function(b, x, item) {
   title <- switch(
     s$view,
     map = "Exposure map",
+    typical = "Typical day",
     day = "Day profile",
     coverage = "Recording coverage",
     patterns = switch(
@@ -773,9 +786,22 @@ add_visual <- function(b, x, item) {
   )
   description <- switch(
     s$view,
-    map = "Each cell averages the available series means. A plus marks uncertain timing. Grey marks missing data.",
+    typical = paste(
+      "Align dates by local clock time. Each person contributes one median per date and interval.",
+      "For equal weight per person, first take each person\u2019s median across dates. For equal weight per participant-day, keep every daily value.",
+      typical_spread(s$typical),
+      if (isTRUE(s$whole_day)) "Whole day uses one median per recording and date from available readings in the selection, independent of the chart intervals.",
+      if (identical(s$typical$bands, "sd")) "SD bands use the mean and sample standard deviation." else
+        "Central ranges use equal tails and type 7 quantiles. The line and ranges use the same contributions.",
+      "Grey marks intervals without contributions. Coverage uses the recording interval and the full local day before display grouping."
+    ),
+    map = if (s$aligned_slots)
+      "Cells average the available series means from filled recording slots. Grey means no value. White dots mark partial cells. A plus marks uncertain timing."
+      else "Each cell averages the available series means. A plus marks uncertain timing. Grey marks missing data.",
     day = paste(
-      "Interval statistics use original readings.",
+      if (s$aligned_slots) "The table summarizes aligned values on the recording clock."
+      else if (isTRUE(s$whole_day)) "The table summarizes all observed readings for the day." else
+        "Interval statistics use original readings.",
       switch(
         s$comparison,
         recording = "The comparison pools other dates for the selected participant series.",
@@ -787,7 +813,7 @@ add_visual <- function(b, x, item) {
       if (s$comparison != "none")
         "A dashed aggregate uses complete intervals only." else ""
     ),
-    coverage = "The strip follows elapsed hours between local midnights. Irregular timing leaves the expected count unknown.",
+    coverage = "The strip follows elapsed hours between local midnights. For regular sampling faster than 15 minutes, colour height shows each status share within 15-minute blocks. Irregular timing leaves the expected count unknown.",
     patterns = s$pattern
   )
   if (s$view == "patterns")
@@ -795,10 +821,19 @@ add_visual <- function(b, x, item) {
       s$pattern,
       timeline = "The timeline uses elapsed time with labels in the displayed time zone.",
       double = "Adjacent rows repeat one date. Lines break at gaps and changes of local clock offset.",
-      gaps = "Spacing is the elapsed time in seconds between retained timestamps.",
-      distribution = "Each finite reading in the selected clock interval counts once. Boxes show quartiles and the median. Whiskers reach the minimum and maximum."
+      gaps = "Spacing measures seconds between retained recording timestamps. For aligned columns, empty recording slots include unmatched times, even when the source has no gaps.",
+      distribution = if (s$aligned_slots)
+        "Each filled recording slot in the selected clock interval counts once. Boxes show quartiles and the median. Whiskers reach the minimum and maximum."
+        else "Each finite reading in the selected clock interval counts once. Boxes show quartiles and the median. Whiskers reach the minimum and maximum."
     )
+  if (s$aligned_slots) {
+    description <- paste(description, clock, "Empty recording slots include unmatched timestamps.")
+    if (s$match_clock$step > 0 && !s$view %in% c("coverage", "typical"))
+      description <- paste(description,
+        "Times between source readings outside the match window are skipped when drawing traces and checking intervals. Missing eligible readings and recording gaps still break lines.")
+  }
   fields <- c(
+    if (s$aligned_slots) c("aligned_slots", "match_clock"),
     "view",
     "variable",
     "rendered_label",
@@ -808,7 +843,7 @@ add_visual <- function(b, x, item) {
     "date_window",
     "file",
     "date",
-    "start_seconds",
+    if (isTRUE(s$whole_day)) "whole_day" else "start_seconds",
     "bin_seconds",
     "raw_labels",
     "scale_choice",
@@ -821,6 +856,7 @@ add_visual <- function(b, x, item) {
     "grouping_mode",
     "spec",
     "source_id",
+    if (s$view == "typical") c("typical", "size"),
     if (s$view == "map")
       c("palette", "bands", "layout", "size", "mark", "question"),
     if (s$view == "day")
@@ -833,6 +869,7 @@ add_visual <- function(b, x, item) {
         "peer"
       ),
     if (s$view %in% c("day", "patterns")) "overlays",
+    if (length(s$state_value) && s$view %in% c("day", "patterns")) "state_value",
     if (s$view == "patterns")
       c(
         "pattern",
@@ -848,7 +885,7 @@ add_visual <- function(b, x, item) {
       "timezone",
       "file",
       "date",
-      "start_seconds",
+      if (isTRUE(s$whole_day)) "whole_day" else "start_seconds",
       "bin_seconds",
       "comparison"
     )
@@ -872,6 +909,24 @@ add_visual <- function(b, x, item) {
       switch(
         s$view,
         map = "values <- map_details(observations, window, view, lux)",
+        typical = c(
+          "choice <- view$typical",
+          "# Check full recording days before splitting them into display groups.",
+          "dates <- typical_dates(observations, view$timezone)",
+          "intervals <- typical_intervals(observations, dates, plot_data, window$cells,",
+          "                              view$bin_seconds, choice$group, choice$level)",
+          "# Collapse parallel recordings to one median per person, date and clock interval.",
+          "daily <- typical_daily(intervals, choice$coverage)",
+          "# Equal per person uses a median across dates first. The other group option counts every participant-day.",
+          "values <- typical_profile(daily, choice, view$bin_seconds)",
+          if (isTRUE(s$whole_day)) c(
+            "# Recalculate the summary from the selected readings over each full local date.",
+            "whole <- typical_intervals(observations, dates, plot_data, window$cells,",
+            "                           86400, choice$group, choice$level)",
+            "values$whole <- typical_profile(typical_daily(whole, choice$coverage), choice, 86400)"
+          ),
+          "profile <- values$curve  # estimate is the chosen line. Counts and band limits share its contributions."
+        ),
         day = "values <- profile_data(observations, plot_data, view, file, date, window$cells, groups)",
         coverage = "values <- visualization_coverage(observations, file, view$timezone)",
         patterns = "values <- pattern_data(observations, plot_data, view, file, date, window$cells)"
@@ -884,11 +939,13 @@ add_visual <- function(b, x, item) {
       if (
         s$view == "map" || s$view == "patterns" && s$pattern == "distribution"
       )
-        "  Groups = paste(unlist(view$display_groups), collapse = \", \")," else
+        "  Groups = paste(unlist(view$display_groups), collapse = \", \")," else if (s$view == "typical")
+        c("  Profile = typical_label(choice), Resolution = paste(view$bin_seconds / 60, 'min'),",
+          "  Method = typical_text(choice), Dates = view$date_window,") else
         "  Series = paste(view$file, view$date, sep = \" \u00b7 \"),",
-      if (s$view == "day")
+      if (s$view %in% c("day", "typical"))
         c(
-          "  Interval = paste(visualization_clock(view$start_seconds),",
+          "  Interval = if (isTRUE(view$whole_day)) \"Whole day\" else paste(visualization_clock(view$start_seconds),",
           "    visualization_clock(view$start_seconds + view$bin_seconds), sep = \" to \"),"
         ),
       if (s$view == "patterns" && s$pattern == "distribution")
@@ -908,13 +965,16 @@ add_visual <- function(b, x, item) {
     check = table_chunk("readout"),
     script = if (interval)
       piece(
-        "Visualize \u00b7 Inspected interval",
+        if (isTRUE(s$whole_day)) "Visualize \u00b7 Whole day" else "Visualize \u00b7 Inspected interval",
         c(
           b$setup,
           report_settings(s, selected, "interval"),
           "exposure_view <- interval_readout(prepared, c(interval, interval_context))"
         ),
-        "Use the original readings for the selected interval and its comparison.",
+        if (s$aligned_slots)
+          paste("Count filled recording slots for the selection and its comparison.", clock)
+        else if (isTRUE(s$whole_day)) "Use all observed readings for the selected day and its comparison." else
+          "Use the original readings for the selected interval and its comparison.",
         show = "exposure_view$readout"
       )
   )
@@ -941,6 +1001,7 @@ add_origin <- function(book, plan, prefix = "") {
     table = add_table(book, plan, prefix),
     logger = add_logger(book, plan, prefix),
     glc = add_glc(book, plan, prefix),
+    glc_local = match_glc_origin(book, plan, prefix),
     append = add_append(book, plan, prefix)
   )
   for (s in plan$splits) {
@@ -1215,6 +1276,7 @@ group_lines <- function(
 }
 
 step_code <- function(b, type, a, ctx, version, epoch) {
+  if (type == "match_table") return(match_replay(b, a))
   if (isTRUE(b$by_participant)) {
     if (type == "gaps" && isTRUE(ctx$direct_gap))
       return("prepared <- prepared |> LightLogR::gap_handler()")
@@ -1240,6 +1302,11 @@ step_code <- function(b, type, a, ctx, version, epoch) {
 card_lines <- function(cards, groups) {
   code <- character()
   done <- character()
+  if (any(cards$metric %in% response_metrics)) {
+    code <- c("# Model each uninterrupted series first. Summarize the resulting curves by date.",
+      "response_curve <- function(data, card) {",
+      deparse(body(response_curve), width.cutoff = 86L)[-1L], "")
+  }
   for (i in seq_len(nrow(cards))) {
     s <- cards[i, , drop = FALSE]
     key <- s$metric
@@ -1272,7 +1339,9 @@ card_lines <- function(cards, groups) {
       if (key == "window") c("period_type", "light_scale", "wrap"),
       if (key %in% c("pulse", "episode")) c("min_length", "max_break"),
       if (key == "pulse") "break_percent",
-      if (key == "mder") c("numerator", "denominator")
+      if (key %in% c("mder", response_metrics)) c("numerator", "denominator"),
+      if (key %in% response_metrics) "across_days",
+      if (key == "nvrc") c("sleep_onset", "reference_day")
     )
     values <- vapply(
       set,
@@ -1283,6 +1352,7 @@ card_lines <- function(cards, groups) {
       paste(values[1:2], collapse = ", "),
       paste(values[-(1:2)], collapse = ", "),
       paste0("by = ", literal(metric_groups(groups, s)$keys)),
+      if (key %in% response_metrics) "curve = response_curve",
       paste0("calculate = ", calc)
     )
     code <- c(
@@ -1559,8 +1629,13 @@ add_table <- function(book, plan, prefix) {
     book$notes,
     "The supplied MeLiDos example table is the starting input. Keep its file and categories together.",
     "Source tables, CC BY 4.0. The supplied extract preserves gaps.",
-    "Guidolin, Zauner and Spitschan (2026), DOI 10.5281/zenodo.16895188.",
-    "Broszio, Zauner and Spitschan (2026), DOI 10.5281/zenodo.18111232."
+    if (k == "iz") c(
+      "Didikoglu et al. (2025). Personal light exposure dataset for Izmir, T\u00fcrkiye. DOI 10.5281/zenodo.16568109.",
+      paste(plan$manifest$details$repository, plan$manifest$details$revision, plan$manifest$details$file_group)
+    ) else c(
+      "Guidolin, Zauner and Spitschan (2026), DOI 10.5281/zenodo.16895188.",
+      "Broszio, Zauner and Spitschan (2026), DOI 10.5281/zenodo.18111232."
+    )
   )
   book$add(
     "Import \u00b7 Supplied example",
@@ -1614,6 +1689,11 @@ step_with_sources <- function(b, type, a, ctx, version, epoch) {
 }
 
 formula_lines <- function(metric, choices, mixed_pool) {
+  if (metric %in% response_metrics) {
+    calculation <- if (metric == "nvrd") direct_response else circadian_response
+    lines <- deparse(body(calculation), width.cutoff = 86L)
+    return(sub("^    ", "", lines[-c(1L, length(lines))]))
+  }
   timed <- c(
     "minutes",
     "spell",

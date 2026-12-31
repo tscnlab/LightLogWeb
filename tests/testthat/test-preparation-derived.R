@@ -959,7 +959,20 @@ test_that("module reorder retarget and Undo keep the preview and applied recipe 
       m8_set_form(session, next_context)
       expect_identical(form_base()$measurement_variable, "MEDI_processed")
       expect_identical(form_base()$measurement_output, "MEDI_processed")
+      unchanged <- result$preview()
       session$setInputs(step_order = c(consumer$id, creator$id))
+      expect_identical(result$recipe(), original_recipe)
+      expect_identical(result$preview(), unchanged)
+      expect_identical(record(), applied)
+      expect_false(is.null(order_offer()))
+      session$setInputs(order_keep = 1L)
+      expect_null(order_offer())
+      expect_identical(result$recipe(), original_recipe)
+      session$setInputs(step_order = c(creator$id, consumer$id))
+      session$setInputs(step_order = c(consumer$id, creator$id))
+      expect_identical(result$recipe(), original_recipe)
+      session$setInputs(order_accept = 1L)
+      expect_null(order_offer())
       m8_set_form(
         session,
         preparation_new_step_context(
@@ -1075,7 +1088,11 @@ test_that("reordered category editors retain saved values outside the new input 
       session$setInputs(save_new = 1L)
       m8_wait(session, function() !is.null(result$preview()))
       filter_id <- result$recipe()$steps[[2]]$id
+      saved <- result$recipe()
       session$setInputs(selected_step = filter_id, up = 1L)
+      expect_identical(result$recipe(), saved)
+      expect_identical(order_offer()$recipe$steps[[1]]$parameters$arguments$variable, "MEDI")
+      session$setInputs(order_accept = 1L)
       message <- tail(recording_session$userData$category_messages, 1L)[[1]]
       expect_match(message$options, 'value="3"', fixed = TRUE)
       expect_match(message$options, 'value="9"', fixed = TRUE)

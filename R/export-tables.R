@@ -155,7 +155,9 @@ metrics_file <- function(x, rows, s, opt, path) {
       drop = FALSE
     ]
     fields$timezone <- s$timezone
-    fields$minimum_percent <- s$minimum
+    fields$minimum_percent <- tabs$Cards$minimum_percent[key] %||% s$minimum
+    if (!is.null(tabs$Cards$complete_pairs_required))
+      fields$complete_pairs_required <- tabs$Cards$complete_pairs_required[key]
     fields$excluded_recordings <- as.character(jsonlite::toJSON(
       as.character(s$excluded),
       auto_unbox = FALSE
@@ -278,6 +280,7 @@ metric_tables <- function(x, rows, s, scope) {
         "focus_order",
         "timezone",
         "minimum_percent",
+        "complete_pairs_required",
         "excluded_recordings",
         "revision"
       )
@@ -331,7 +334,7 @@ metric_tables <- function(x, rows, s, scope) {
     dataset = x$display_name,
     revision = x$revision,
     timezone = s$timezone,
-    minimum_percent = s$minimum,
+    minimum_percent = settings$minimum_percent,
     scope = if (scope == "focus") "Focused cards, all groups" else
       "All cards and groups",
     excluded_recordings = length(s$excluded),
@@ -339,6 +342,10 @@ metric_tables <- function(x, rows, s, scope) {
     clock_values = "Unix seconds for clock metrics",
     additional_outputs = "Use R & Quarto for event details and time series."
   )
+  if (!is.null(fields$complete_pairs_required)) {
+    info$dashboard_minimum_percent <- s$minimum
+    info$coverage <- coverage_rule(s$minimum, fields$metric)
+  }
   list(
     Results = results,
     Cards = fields,

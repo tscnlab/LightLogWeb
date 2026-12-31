@@ -1,8 +1,9 @@
 # Column operations retain observation identity and use the existing metadata
 # overlay resolution and source-qualified relationships. No source is modified.
-preparation_column_types <- function() c("select_variables", "add_photoperiod", "add_metadata")
+preparation_column_types <- function() c("select_variables", "add_photoperiod", "add_metadata", "match_table")
 
 preparation_column_arguments <- function(type, args) {
+  if (type == "match_table") return(match_arguments(args))
   expected <- switch(type,
     select_variables = c("mode", "columns"),
     add_photoperiod = c("method", "latitude", "longitude", "solar_depression", "prefix"),
@@ -334,12 +335,19 @@ preparation_column_context <- function(context, step) {
   } else {
     field <- if (step$type == "add_metadata") context$metadata_columns$fields[[args$field]] else NULL
     if (step$type == "add_metadata" && is.null(field)) abort_llw("Select an available metadata field.", "preparation")
-    outputs <- if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
+    if (step$type == "match_table") match_glc_bind(args, context)
+    if (step$type == "match_table" && !length((context[["grouping"]] %||% context$initial_grouping)$keys))
+      abort_llw(paste("Keep at least one grouping level for", args$source$name,
+        "or discard the change and disable the match first."), "preparation")
+    outputs <- if (step$type == "match_table") args$targets else if (step$type == "add_metadata") args$output else preparation_photoperiod_names(args)
     if (any(outputs %in% names(context$variables))) abort_llw("A generated variable already exists at this step. Choose a new name or prefix.", "preparation")
-    samples <- if (step$type == "add_metadata") stats::setNames(list(if (args$layer == "source") field$source_value else field$value), outputs) else
+    samples <- if (step$type == "match_table") match_values(args) else if (step$type == "add_metadata") stats::setNames(list(if (args$layer == "source") field$source_value else field$value), outputs) else
       stats::setNames(list(as.POSIXct(NA), as.POSIXct(NA), as.difftime(NA_real_, units = "hours"), c("day", "night")), outputs)
     for (name in outputs) {
       item <- preparation_variable_context(as.data.frame(samples[name], check.names = FALSE))[[name]]
+      # Closing markers belong to the change log. Only the worker can count
+      # unknown states among the recording rows entering the next step.
+      if (step$type == "match_table" && (!is.null(args$state) || !is.null(args$point))) item$missing <- NA_integer_
       item$derived <- TRUE
       context$variables[[name]] <- item
       context$variable_labels[[name]] <- name
@@ -355,21 +363,38 @@ preparation_column_context <- function(context, step) {
 }
 
 
+match_glc_number_unit <- function(args, variable) {
+  g <- args$source$glc
+  if (!is.null(args$state)) return(NULL)
+  i <- match(variable, args$targets)
+  if (is.na(i) || args$types[i] != "number") return(NULL)
+  unit <- if (is.null(g)) args$point$units[i] else g$units[match(args$fields[i], g$fields)]
+  if (length(unit) && !is.na(unit) && nzchar(unit)) unit else NULL
+}
+
 preparation_added_metadata <- function(record, variable, include_overlay = TRUE) {
   creators <- Filter(function(step) step$enabled &&
-    ((step$type == "add_metadata" && identical(step$parameters$arguments$output, variable)) ||
+    ((step$type == "match_table" && variable %in% step$parameters$arguments$targets) ||
+      (step$type == "add_metadata" && identical(step$parameters$arguments$output, variable)) ||
       (step$type == "add_photoperiod" && variable %in% preparation_photoperiod_names(step$parameters$arguments))),
     record$recipe$steps)
   if (!length(creators)) return(NULL)
   step <- creators[[1L]]; args <- step$parameters$arguments
   resolved <- metadata_resolve_variable(record, variable, include_preparation = FALSE)
   resolved$display_label <- resolved$label <- variable
-  resolved$provenance <- if (step$type == "add_metadata")
+  resolved$provenance <- if (step$type == "match_table")
+    paste(match_description(args), "\u00b7 SHA-256", args$source$sha) else if (step$type == "add_metadata")
     paste("Preparation metadata field", args$field, "from", args$layer, "layer") else
     paste("LightLogR::add_photoperiod;", args$method, "coordinates; solar depression", args$solar_depression)
   resolved$unit <- if (step$type == "add_photoperiod" && identical(variable, paste0(args$prefix, "photoperiod")))
     "hours" else "unit not specified"
   resolved$unit_provenance <- resolved$label_provenance <- "Preparation recipe"
+  unit <- if (step$type == "match_table") match_glc_number_unit(args, variable)
+  if (!is.null(unit)) {
+    resolved$unit <- unit
+    resolved$unit_provenance <- if (is.null(args$source$glc)) paste("Prepare", args$source$name) else
+      paste("GLC", args$source$glc$group, args$fields[match(variable, args$targets)])
+  }
   resolved$transformation_history <- preparation_variable_lineage(record$recipe)[[variable]]$history
   if (any(vapply(resolved$transformation_history, function(x) x$type == "transform", logical(1))))
     resolved$unit <- paste0("transformed values; source: ", resolved$unit)

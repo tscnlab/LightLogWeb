@@ -817,3 +817,50 @@
   .mt-legend { gap: .2rem .55rem; }
   .mt-raw::before, .mt-line::before { width: 1.45rem; margin-right: .24rem; }
 }
+
+/* Response cards use a shared clock, with a second curve only for an explicit reference. */
+.response-build { color:var(--llw-text-muted); }
+.mc-main .rc-inputs > .shiny-panel-conditional { grid-column:1 / -1; }
+.mc-main .rc-inputs p { margin:0; line-height:1.4; }
+.rc-preview,.rc-panel { overflow-wrap:anywhere; margin:.6rem 0 1rem; }
+.rc-preview h3 { font-size:1.26rem; font-weight:700; }
+.rc-ready { margin-block:.85rem; background:var(--llw-bg-subtle,rgba(16,123,128,.07)); border-inline-start:4px solid #057684; padding:.78rem .94rem; }
+.rc-check { border-color:#bc6706; background:rgba(220,136,18,.11); }
+.rc-ready p,.rc-panel p { margin:.25rem 0 0; line-height:1.36; }
+.rc-dates { margin-top:.75rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(3.9rem,1fr)); gap:.33rem; }
+.rc-dates span { display:grid; text-align:center; font-size:.84rem; padding:.25rem .1rem; color:white; background:#066774; border-radius:.31rem; }
+.rc-dates .rc-skip { color:var(--llw-text); background:var(--llw-bg-surface); border:var(--mv-divider); }
+.rc-note { font-size:.94rem; color:var(--llw-text-muted); }
+.rc-panel { border-bottom:var(--mv-divider); padding-bottom:.9rem; }
+.rc-result,.rc-stats { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; justify-content:space-between; margin-block:.7rem; }
+.rc-result strong { color:var(--llw-primary,inherit); font-size:1.45rem; line-height:1.1; }
+.rc-stats { background:rgba(16,123,128,.085); padding:.55rem .8rem; }
+.rc-stats strong { color:var(--llw-text); display:block; font-size:1.1rem; }
+.rc-stats span { flex:1 1 8rem; }
+.rc-panel .shiny-plot-output { max-width:100%; }
+@media (max-width:520px) { .rc-result strong { font-size:1.25rem; } }
+
+.mc-left:has(.mc-response):not(:has(.mc-active:not(.mc-response))) > :is(.mc-shared,.mc-shared + p) { display:none; }
+.rc-dates .rc-ref { color:var(--llw-text); background:rgba(220,136,18,.13); border:1px dashed #b35a12; }
+.rc-why { margin-top:.5rem; font-size:.91rem; }
+.rc-why summary { font-weight:600; }
+.rc-why ul { padding-left:1.25rem; margin:.4rem 0 0; }
+.rc-key { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:.5rem; }
+.rc-key span::before { content:""; display:inline-block; width:1.9rem; border-top:3px solid #006977; margin-right:.45rem; vertical-align:middle; }
+.rc-key span + span::before { border-top:3px dashed #a14804; }
+[data-bs-theme="dark"] .rc-key span::before { border-color:#6edbd3; }
+[data-bs-theme="dark"] .rc-key span + span::before { border-color:#ffba75; }
+
+.rc-result .rc-open { display:flex; flex:1 0 100%; gap:.25rem .95rem; align-items:baseline; flex-wrap:wrap; margin-top:.15rem; }
+.rc-open a { font-weight:600; text-underline-offset:.2em; }
+
+/* The return link scrolls to the top of the view. Keep the date, value and
+   input links together below the sticky session bar. */
+.rc-result .rc-open a {
+  scroll-margin-block-start: calc(var(--llw-session-height, 3rem) + min(13rem, 38vh));
+  display: inline-block;
+  padding-block: .35rem;
+}
+@media (max-width: 580px) {
+  .rc-result .rc-open a { scroll-margin-block-start: calc(var(--llw-session-height, 3rem) + min(19rem, 51vh)); }
+}

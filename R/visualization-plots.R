@@ -114,7 +114,11 @@ visualization_map_plot <- function(cells, basis, width, scale, bands, signature,
   columns <- min(length(ids), visualization_map_columns(plot_width, layout))
   panel_width <- plot_width / columns
   clock_ticks <- if (panel_width < 310) c(0,43200,86400) else c(0,21600,43200,64800)
-  cells$shown <- ifelse(is.na(cells$expected) | cells$observed == cells$expected, cells$level, NA_real_)
+  # Aligned columns retain the recording grid. Colour observed means,
+  # including partial cells, and distinguish them from empty cells.
+  aligned <- "eligible" %in% names(cells)
+  cells$shown <- if (aligned) cells$level else
+    ifelse(is.na(cells$expected) | cells$observed == cells$expected, cells$level, NA_real_)
   date_ticks <- dplyr::distinct(cells, .data$panel, .data$date, .data$day_row)
   date_ticks <- dplyr::filter(date_ticks, (-.data$day_row - 1L) %% max(1L, ceiling(dplyr::n()/7L)) == 0L, .by = "panel")
   date_ticks$label <- format(date_ticks$date, if (any(grepl("\u2013",info$years))) "%d %b %y" else "%d %b")
@@ -138,6 +142,12 @@ visualization_map_plot <- function(cells, basis, width, scale, bands, signature,
       ggplot2::scale_fill_viridis_c(option = palette, transform = visualization_transform(scale),
         limits = domain, na.value = "#dddfe0")
   }
+  if (aligned) {
+    partial <- cells[!is.na(cells$expected) & cells$observed > 0L &
+      cells$observed < cells$eligible, , drop = FALSE]
+    if (nrow(partial)) p <- p + ggplot2::geom_point(data = partial,
+      shape = 21, size = 1.65, stroke = .45, fill = "white", colour = "#193b43")
+  }
   uncertain <- cells[is.na(cells$expected) & cells$observed > 0L, , drop = FALSE]
   if (nrow(uncertain)) p <- p + ggplot2::geom_point(data = uncertain, shape = 3, size = 1, colour = "#483156")
   if (!is.null(mark) && nrow(mark)) {
@@ -151,14 +161,25 @@ visualization_map_plot <- function(cells, basis, width, scale, bands, signature,
     ggplot2::coord_cartesian(xlim = c(-gutter,86400))
 }
 
+# A short flat segment can disappear between pixels, especially when the same
+# source reading matches two slots. Draw the actual observations as points
+# below two pixels on a 1024-pixel panel. Keep that choice stable on resize.
+visualization_trace_line <- function(time, value, span) {
+  length(time) > 1L &&
+    (min(value) != max(value) || max(time) - min(time) >= span / 512)
+}
+
 visualization_profile_runs <- function(day) {
   day <- day[order(day$instant), , drop = FALSE]
   n <- nrow(day)
   day$run <- seq_len(n)
+  day$linked <- rep(FALSE, n)
   if (n < 2L) return(day[is.finite(day$value), , drop = FALSE])
   time <- as.numeric(day$instant)
   duplicate <- duplicated(time) | duplicated(time, fromLast = TRUE)
-  valid <- is.finite(time) & is.finite(day$value) & !duplicate
+  usable <- is.finite(day$value)
+  if ("between" %in% names(day)) usable <- usable | day$between
+  valid <- is.finite(time) & usable & !duplicate
   step <- day$epoch[-1L]
   tolerance <- pmax(1e-06, step * 1e-07)
   linked <- valid[-1L] &
@@ -175,7 +196,8 @@ visualization_profile_runs <- function(day) {
   for (key in intersect(c("file", "date"), names(day)))
     linked <- linked & day[[key]][-n] == day[[key]][-1L]
   day$run <- cumsum(c(TRUE, !(linked %in% TRUE)))
-  day[is.finite(day$value), , drop = FALSE]
+  dplyr::mutate(day[is.finite(day$value), , drop = FALSE],
+    linked = visualization_trace_line(.data$second, .data$value, 86400), .by = "run")
 }
 
 visualization_profile_means <- function(x, width) {
@@ -185,15 +207,18 @@ visualization_profile_means <- function(x, width) {
 }
 
 visualization_profile_plot <- function(day, ref, start, width, style, scale, label, signature, direct = NULL, dark = FALSE, overlays = NULL,
-                                       compact = FALSE) {
+                                       compact = FALSE, aligned = FALSE) {
   base <- data.frame(panel = signature, second = c(0,86400), value = 0)
   p <- ggplot2::ggplot(base, ggplot2::aes(.data$second, .data$value)) + ggplot2::geom_blank() +
     visualization_overlay_layers(overlays, dark) +
-    ggplot2::annotate("rect", xmin = start, xmax = start + width, ymin = -Inf, ymax = Inf, fill = "#ecd7ab", alpha = .5) +
+    (if (!is.null(start))
+      ggplot2::annotate("rect", xmin = start, xmax = start + width, ymin = -Inf, ymax = Inf, fill = "#ecd7ab", alpha = .5)) +
     ggplot2::facet_wrap(ggplot2::vars(.data$panel)) + visualization_theme(dark) +
     ggplot2::theme(strip.text = ggplot2::element_blank()) +
     ggplot2::scale_x_continuous("Local clock time", breaks = c(0,21600,43200,64800,86400),
-      labels = visualization_clock, limits = c(0,86400), expand = c(0,0)) +
+      # Clip at the panel edge. A last sampling slot can end after midnight.
+      labels = visualization_clock, limits = c(0,86400), expand = c(0,0),
+      oob = function(x, range) x) +
     ggplot2::scale_y_continuous(label, transform = visualization_transform(scale),
       breaks = if (scale == "linear") ggplot2::waiver() else visualization_light_breaks,
       labels = function(v) format(v, trim = TRUE, big.mark = ",", scientific = FALSE))
@@ -205,11 +230,9 @@ visualization_profile_plot <- function(day, ref, start, width, style, scale, lab
   } else {
     good <- visualization_profile_runs(day)
     if (nrow(good)) {
-    # Unknown cadence and isolated observations can only be represented by points.
     if (style %in% c("area", "line")) {
-      sizes <- table(good$run)
-      linked <- good[sizes[as.character(good$run)] > 1L, , drop = FALSE]
-      singles <- good[sizes[as.character(good$run)] == 1L, , drop = FALSE]
+      linked <- good[good$linked, , drop = FALSE]
+      points <- good[!good$linked, , drop = FALSE]
       if (nrow(linked) && style == "area")
         p <- p +
           ggplot2::geom_ribbon(
@@ -228,10 +251,11 @@ visualization_profile_plot <- function(day, ref, start, width, style, scale, lab
             data = linked,
             ggplot2::aes(group = .data$run),
             colour = teal,
+            lineend = "round",
             linewidth = 0.45
           )
-      if (nrow(singles))
-        p <- p + ggplot2::geom_point(data = singles, colour = teal, size = 0.85)
+      if (nrow(points))
+        p <- p + ggplot2::geom_point(data = points, colour = teal, size = 0.85)
     } else if (style == "box") {
       good$bin <- floor(good$second / width) * width
       boxes <- dplyr::summarise(
@@ -274,7 +298,7 @@ visualization_profile_plot <- function(day, ref, start, width, style, scale, lab
       p <- p +
         ggplot2::geom_bin_2d(data = good, bins = c(86400 / width, 24)) +
         ggplot2::scale_fill_gradient(
-          "Readings per tile",
+          if (aligned) "Filled slots per tile" else "Readings per tile",
           low = "#a4dbcf",
           high = "#00565e"
         )
@@ -285,7 +309,7 @@ visualization_profile_plot <- function(day, ref, start, width, style, scale, lab
   }
   if (!compact && !is.null(direct)) {
     peer <- visualization_profile_runs(direct)
-    linked <- duplicated(peer$run) | duplicated(peer$run, fromLast = TRUE)
+    linked <- peer$linked
     if (any(linked)) p <- p + ggplot2::geom_line(data = peer[linked, , drop = FALSE],
       ggplot2::aes(group = .data$run), colour = accent, linetype = "dashed", linewidth = .55)
     if (any(!linked)) p <- p + ggplot2::geom_point(data = peer[!linked, , drop = FALSE], colour = accent, size = 1)
@@ -312,7 +336,13 @@ visualization_coverage_plot <- function(coverage, marked, signature, plot_width 
       fill = visualization_colour()[["Outside file"]])
   if (!coverage$regular) p <- p + ggplot2::geom_rect(ggplot2::aes(xmin = .data$inside_start,
     xmax = .data$inside_end, ymin = .data$y - .36, ymax = .data$y + .36), fill = visualization_colour()[["Timing uncertain"]])
-  if (coverage$regular) p <- p + ggplot2::geom_rect(data = spans, ggplot2::aes(xmin = .data$left, xmax = .data$right,
+  if (!is.null(coverage$strips)) {
+    bars <- coverage$strips
+    bars$y <- days$y[bars$day]
+    p <- p + ggplot2::geom_rect(data = bars, ggplot2::aes(
+      xmin = .data$left, xmax = .data$right, fill = .data$state,
+      ymin = .data$y - .36 + .72 * .data$low, ymax = .data$y - .36 + .72 * .data$high))
+  } else if (coverage$regular) p <- p + ggplot2::geom_rect(data = spans, ggplot2::aes(xmin = .data$left, xmax = .data$right,
     ymin = .data$y - .36, ymax = .data$y + .36, fill = .data$state))
   else p <- p + ggplot2::geom_point(data = spans, ggplot2::aes(.data$left, .data$y, colour = .data$state), size = 1)
   p + ggplot2::geom_text(data = labels, ggplot2::aes(x = -.04 * gutter, y = .data$y,

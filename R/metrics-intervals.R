@@ -102,9 +102,11 @@ metrics_exclude_irregular <- function(basis) {
 # Units describe the selected channels. They never decide eligibility.
 metric_spec_units <- function(basis, specs) {
   if (!nrow(specs)) return(specs)
+  if (day_grouped(basis$main)) specs$across_days[specs$metric %in% response_metrics] <- FALSE
   u <- unname(basis$units[specs$variable])
   u[is.na(u)] <- "unit not specified"
   u[specs$metric == "mder"] <- "ratio"
+  u[specs$metric %in% response_metrics] <- "lx"
   specs$input_unit <- u
   specs$setting_unit[specs$parameter == "threshold"] <- u[specs$parameter == "threshold"]
   level <- specs$metric %in% c("level", "ema") |

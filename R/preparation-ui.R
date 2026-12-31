@@ -363,9 +363,9 @@ preparation_measurements_ui <- function(ns) {
     preparation_choice_buttons(
       ns("value_type"),
       "Change measurement values",
-      c("Valid range", "Transform", "Variability", "Choose variables", "Add photoperiod", "Add metadata"),
+      c("Valid range", "Transform", "Variability", "Choose variables", "Add photoperiod", "Add metadata", "Add matching columns"),
       c("invalidate", "calibrate", "variability", preparation_column_types()),
-      c("ruler", "sliders", "wave-square", "table-columns", "sun", "tags"),
+      c("ruler", "sliders", "wave-square", "table-columns", "sun", "tags", "link"),
       "invalidate"
     ),
     preparation_columns_ui(ns),
@@ -695,6 +695,10 @@ preparation_measurements_ui <- function(ns) {
     ),
     preparation_help(
       "How this step works",
+      shiny::conditionalPanel("input.value_type === 'match_table'", ns = ns,
+        shiny::tags$p("Keys match exactly, including spaces, case and leading zeros. For a key join, each complete key must be unique in the table. For states, intervals for the same key must not overlap. Every recording row stays in place."),
+        shiny::tags$p("Align measurements uses one timestamp per source reading. It never averages the values. For coarser clock intervals, use Aggregate before matching and check the clock boundaries."),
+        shiny::tags$p("Use Group observations to set the available keys. State labels can be used in a later Variable condition. Outside the recorded intervals the label stays missing, even if a light reading exists.")),
       shiny::conditionalPanel("input.value_type === 'select_variables'", ns = ns,
         shiny::tags$p("Each row remains an observation. Keep or drop changes its available columns and their effective metadata. Grouping dependencies, datetime, focus and identity stay available. Reordering recalculates those requirements.")),
       shiny::conditionalPanel("input.value_type === 'add_photoperiod'", ns = ns,
@@ -722,7 +726,7 @@ preparation_measurements_ui <- function(ns) {
           "At least two finite source readings, sufficient coverage, unique timestamps and a known sampling interval are required. Once these checks pass, an explicit no-change choice also applies to all-zero readings, even for CV. A varying source with a zero mean still has undefined CV."
         ),
         shiny::tags$p(
-          "Windows use elapsed time within the active groups of each participant. Coverage uses the sampling interval at the start of this stage. Gaps, missing readings and recording edges can lower coverage. The check source stays fixed when the target changes. If it becomes unavailable, the recipe uses its recorded source and shows the change."
+          "Windows use elapsed time within the active groups of each participant. Coverage uses the sampling interval at the start of this stage. Gaps, missing readings and recording edges can lower coverage. The check source stays fixed when the target changes. If a move would change it, review the proposed input before confirming the move."
         )
       ),
       shiny::conditionalPanel(
@@ -1193,7 +1197,7 @@ preparation_step_icon <- function(type) {
   switch(
     type,
     annotate = "tag",
-    select_variables = "table-columns", add_photoperiod = "sun", add_metadata = "tags",
+    select_variables = "table-columns", add_photoperiod = "sun", add_metadata = "tags", match_table = "link",
     grouping = "object-group",
     participants = "users",
     dates = , datetimes = , clock = "calendar",

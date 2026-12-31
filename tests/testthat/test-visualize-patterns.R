@@ -4,6 +4,23 @@ pattern_test_basis <- function(time, values, zone = "UTC", people = "P") {
     new_source_manifest("test", source_timezone = zone), analysis_settings = list(primary_variable = "MEDI"))))
 }
 
+test_that("short flat pairs stay visible and no trace crosses an empty slot", {
+  # Named edge case. A zero pair, an isolated peak and a long flat run.
+  at <- as.POSIXct("2025-01-07 10:00", tz = "UTC") + 0:80 * 10
+  values <- c(0, 0, NA, 12000, NA, rep(5, 76))
+  b <- pattern_test_basis(at, values)
+  x <- visualization_observations(b, visualization_slots(b), "MEDI")
+  x <- x[x$instant %in% at, ]
+  expect_equal(sum(is.finite(x$value)), 79L)
+  day <- visualization_profile_runs(x)
+  expect_equal(day$value[!day$linked], c(0, 0, 12000))
+  expect_equal(day$value[day$linked], rep(5, 76))
+  timeline <- visualization_pattern_runs(visualization_pattern_panels(x, FALSE, "key"), 86400)
+  expect_identical(day$linked, timeline$linked)
+  expect_identical(day$instant, timeline$instant)
+  expect_equal(length(unique(day$run)), 3L)
+})
+
 test_that("a double plot maps both appearances of a minute to its actual date", {
   time <- as.POSIXct("2025-01-07 23:40", tz = "UTC") + 0:302 * 300
   # Row 5 is midnight. The later missing value must break the line.
@@ -64,7 +81,7 @@ test_that("gap diagnostics use the physical timestamps and overlays stop at unkn
   layers <- visualization_pattern_overlay(panels,b$data,"STATE")
   expect_equal(layers$right - layers$left,c(600,300,300))
   expect_length(visualization_overlay_choices(b$data)$solar, 0)
-  expect_equal(visualization_overlay_choices(b$data)$state, "STATE")
+  expect_equal(visualization_overlay_choices(b$data)$state, c("STATE", "Id"))
   b$data$Datetime[2] <- b$data$Datetime[2] + 30
   irregular <- visualization_observations(b,visualization_slots(b),"MEDI")
   expect_false(visualization_gaps(irregular,b$data)$regular)

@@ -53,6 +53,7 @@ scalar_value <- function(data, s) {
     disparity = LightLogR::disparity_index(light),
     # Do not infer the grid again after dropping missing readings.
     recorded = sum(data$epoch) / 60,
+    nvrd = direct_response(data, s), nvrc = circadian_response(data, s),
     mder = stats::median(data$ratio, na.rm = TRUE))
 }
 
@@ -69,8 +70,8 @@ card_spec <- function(id, key, label, setting, variable, group, shared_variable,
                       numerator = "", denominator = "", comparison = "above", upper = NA_real_,
                       field = NULL, period_type = "brightest", light_scale = "raw", wrap = FALSE,
                       min_length = 2, max_break = if (key == "pulse") 8 else 0, break_percent = 25,
-                      across_days = FALSE) {
-  paired <- key == "mder"
+                      across_days = key %in% response_metrics, sleep_onset = "", reference_day = "") {
+  paired <- key %in% c("mder", response_metrics)
   entry <- card_type(key)
   inherited <- group == "shared"
   resolved <- if (inherited) shared_group else group
@@ -90,10 +91,12 @@ card_spec <- function(id, key, label, setting, variable, group, shared_variable,
     field = field, period_type = if (key == "window") period_type else "",
     light_scale = if (key == "window") light_scale else "", wrap = key == "window" && wrap,
     unit = unit, pooled = resolved == "pool", group_mode = resolved, group_source = group,
-    across_days = key %in% trace_metrics && resolved == "default" && isTRUE(across_days),
+    across_days = key %in% c(trace_metrics, response_metrics) && resolved == "default" && isTRUE(across_days),
     source = if (paired) "pair" else variable,
-    variable = if (paired) "MDER" else if (variable == "shared") shared_variable else variable,
-    numerator = numerator, denominator = denominator)
+    variable = if (key %in% response_metrics) numerator else if (paired) "MDER" else if (variable == "shared") shared_variable else variable,
+    numerator = numerator, denominator = denominator,
+    sleep_onset = if (key == "nvrc") sleep_onset else "",
+    reference_day = if (key == "nvrc" && field != "peak") reference_day else "")
 }
 
 card_problem <- function(basis, specs, numbers = specs$instance) {
@@ -143,6 +146,7 @@ card_problem <- function(basis, specs, numbers = specs$instance) {
 }
 
 input_problem <- function(basis, spec) {
+  if (spec$metric %in% response_metrics) return(response_inputs(basis, spec))
   if (spec$metric == "mder") {
     if (!all(c(spec$numerator, spec$denominator) %in% names(basis$variables))) {
       role <- c("numerator", "denominator")[!c(spec$numerator, spec$denominator) %in% names(basis$variables)]
@@ -266,6 +270,14 @@ card_cell <- function(rows, spec, minimum, input_error, calculate = scalar_value
     return(unavailable("Check timestamps and the sampling interval in Prepare. Each local date must span 24 hours."))
   if (!is.finite(epoch) && !entry$pool_people)
     return(unavailable("Different sampling intervals in one group. Group by participant or choose one interval in Prepare."))
+  if (spec$metric %in% response_metrics) {
+    issue <- response_day_issue(rows, spec)
+    if (!is.null(issue)) {
+      cell$included <- cell$used <- 0L
+      cell$input_index <- list(integer())
+      return(unavailable(issue, if (startsWith(issue, "Reference date.")) "Reference" else "Insufficient"))
+    }
+  }
   if (!cell$recorded) return(unavailable("No usable readings for this measurement."))
   if (!cell$included) return(unavailable(paste0("Below the ", minimum, "% daily minimum."), "Excluded"))
   if (spec$metric %in% trace_metrics) {
@@ -320,7 +332,7 @@ card_cell <- function(rows, spec, minimum, input_error, calculate = scalar_value
   cell$diagnostic <- paste(notes[nzchar(notes)], collapse = "\n")
   if (inherits(result$value, "error"))
     return(unavailable(paste("Calculation failed.", conditionMessage(result$value)), "Failed"))
-  if (is.list(result$value) && (length(entry$outputs) || spec$metric %in% trace_metrics)) {
+  if (is.list(result$value) && (length(entry$outputs) || spec$metric %in% c(response_metrics, trace_metrics))) {
     cell$related <- list(result$value$related)
     result$value <- result$value$value
   }
@@ -397,11 +409,13 @@ calculate_cards <- function(basis, specs) {
   specs <- metric_spec_units(basis, specs)
   problem <- card_problem(basis, specs)
   if (!is.null(problem)) stop(problem)
-  paired <- specs$metric == "mder"
+  paired <- specs$metric %in% c("mder", response_metrics)
   keys <- unique(specs$variable[!paired])
   issues <- lapply(seq_len(nrow(specs)), function(i) input_problem(basis, specs[i, ]))
   readings <- lapply(stats::setNames(keys, keys), function(key) metric_coverage(basis, key))
-  pairs <- stats::setNames(lapply(which(paired), function(i) paired_minutes(basis, specs[i, ])),
+  pairs <- stats::setNames(lapply(which(paired), function(i) {
+    if (specs$metric[i] %in% response_metrics) response_rows(basis, specs[i, ]) else paired_minutes(basis, specs[i, ])
+  }),
     specs$instance[paired])
   partitions <- list()
   empty <- character()
@@ -412,7 +426,7 @@ calculate_cards <- function(basis, specs) {
       paste(grouping_keys(legacy = TRUE)[groups$keys], collapse = " + ") else "Pool everything"
     spec$group_ref <- grouping_reference(basis$source, groups)
     spec$zone <- basis$zone
-    spec$measurement <- if (paired[i]) {
+    spec$measurement <- if (spec$metric %in% response_metrics) response_measurement(spec) else if (paired[i]) {
       pair <- basis$variables[c(spec$numerator, spec$denominator)]
       if (anyNA(pair)) "Ratio \u00b7 inputs needed" else paste(pair, collapse = " / ")
     } else
@@ -431,6 +445,8 @@ calculate_cards <- function(basis, specs) {
     empty <<- union(empty, p$empty)
     spec$within_day <- any(!groups$keys %in% c("participant","local_date","weekday","day_type","iso_week"))
     rows <- if (paired[i]) pairs[[spec$instance]] else readings[[spec$variable]]
+    if (spec$metric %in% response_metrics && is.null(issues[[i]]))
+      rows <- response_series(rows, spec, p, response_curve)
     cells <- dplyr::bind_rows(lapply(seq_along(p$rows), function(j) {
       spec$stratum <- p$label[j]
       spec$scope_id <- p$scope[j]
@@ -459,5 +475,6 @@ calculate_cards <- function(basis, specs) {
     coverage = lapply(readings, function(x) dplyr::distinct(x, .data$Id, .data$date, .data$epoch,
       .data$measured, .data$expected, .data$pass, .data$invalid)),
     ids = sort(unique(basis$frame$participant)), results = dplyr::bind_rows(results),
-    pairs = pairs)
+    units = basis$units, response_channels = basis$response_channels,
+    pairs = pairs[intersect(names(pairs), specs$instance[specs$metric == "mder"])])
 }

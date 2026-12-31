@@ -640,7 +640,7 @@ vision_scope <- function(x, prepared_zone = NULL) {
       ),
       if (length(keys)) paste(labels, collapse = " + ") else "All observations",
       zone,
-      paste0(summary_coverage_minimum(x), "% daily minimum"),
+      paste0("Dashboard minimum ", summary_coverage_minimum(x), "%"),
       applied
     ),
     collapse = " \u00b7 "
@@ -705,8 +705,12 @@ vision_project <- function(ns, x) {
             tags$p(
               "Save readings, applied steps, metadata and analysis settings in a .llwproj file."
             ),
+            tags$p(
+              "Projects keep the last regular Visualize view. Opening a day from Metrics or Summary leaves it unchanged."
+            ),
             if (glc_eligible(x))
-              source_choice(project("subset"), x$source_manifest) else if (
+              source_choice(project("subset"), x$source_manifest) else if (!is.null(match_glc_local(x)))
+                tags$p("Local GLC project. Reopening uses the saved recording and selected fields. Reading a different group needs the same local package.") else if (
               is_glc_record(x)
             )
               tags$p(selection_issue)
@@ -732,7 +736,33 @@ vision_project <- function(ns, x) {
           accept = ".llwproj",
           buttonLabel = "Choose file",
           placeholder = "Select a .llwproj file"
-        )
+        ),
+        if (length(getOption("llw.trial_projects")))
+          tags$details(
+            class = "mt-2",
+            tags$summary("Try a saved example"),
+            tags$p("Check a local project, then open a separate copy."),
+            tags$div(
+              class = "llw-project-samples",
+              lapply(seq_along(getOption("llw.trial_projects")), function(i) {
+                name <- names(getOption("llw.trial_projects"))[[i]]
+                description <- switch(name,
+                  "Paired sensors" = "Compare two sensors, diary and wear states, then inspect light responses.",
+                  "Four people" = "Follow a CSV and Excel match through a filter to a typical day by site.",
+                  "Thirty people" = "Compare sites and change how each person contributes.",
+                  NULL
+                )
+                tags$div(
+                  actionButton(
+                    project(paste0("example_", i)), name, class = "btn-sm",
+                    `aria-describedby` = if (!is.null(description)) project(paste0("example_note_", i))
+                  ),
+                  if (!is.null(description))
+                    tags$span(id = project(paste0("example_note_", i)), description)
+                )
+              })
+            )
+          )
       )
     ),
     tags$div(
@@ -755,7 +785,7 @@ vision_project <- function(ns, x) {
       class = "m13-privacy",
       icon("lock"),
       tags$strong(" Private data. "),
-      "Readings, IDs, dates and metadata can identify people. Project files are unencrypted."
+      "Project files are unencrypted. They include readings, IDs, dates, metadata and selected GLC fields or the full parsed sheet of each matched table."
     ),
     tags$details(
       tags$summary("Keep a temporary checkpoint in this tab"),

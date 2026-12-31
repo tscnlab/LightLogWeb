@@ -49,7 +49,10 @@ preset_picker <- function(ns) {
         tags$div(class = "modal-body",
           card_select(ns("preset"), "Start with",
             c("Typical metrics \u00b7 15" = "typical", "Timing and rhythms \u00b7 5" = "timing",
+              "Light responses \u00b7 2" = "response",
               "Thresholds and M10 \u00b7 3" = "starter", "Episodes and smoothed light \u00b7 3" = "episodes")),
+          metric_panel(ns = ns, "input.preset === 'response'",
+            tags$p("Calculate direct and circadian responses from paired melanopic EDI and illuminance. Enter a habitual sleep onset for nvRC.")),
           metric_panel(ns = ns, "input.preset === 'episodes'",
             tags$p("Compare pulses allowing short interruptions with uninterrupted episodes at 250 in the selected unit. See both against the readings and a 90-minute moving average.")),
           metric_panel(ns = ns, "input.preset === 'typical'",
@@ -159,7 +162,7 @@ midnight_control <- function(id, key, ns, number, across = FALSE) {
       tags$p("Pooling needs one continuous recording. Days in that recording stay together.")))
 }
 
-card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$id) {
+card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$id, dates = character()) {
   id <- card$id
   number <- card$number %||% number
   values <- card$values
@@ -177,7 +180,7 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
     result$name <- "span"
     result
   }
-  tags$article(id = ns(paste0("card_", id)), class = "mc-active", tabindex = "-1",
+  tags$article(id = ns(paste0("card_", id)), class = if (key %in% response_metrics) "mc-active mc-response" else "mc-active", tabindex = "-1",
     `aria-labelledby` = field("title"),
     tags$div(class = "mc-row",
       tags$div(class = "mc-id-row",
@@ -204,12 +207,15 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
       if (key %in% c("disparity", "recorded")) tags$span(class = "mc-unit",
         if (key == "recorded") "Usable min" else "Unitless"),
       if (key == "dose") tags$span(class = "mc-unit", shiny::textOutput(field("unit"), inline = TRUE)),
+      if (key %in% response_metrics) tags$span(class = "mc-unit", "Full day"),
       if (key == "mder") tags$span(class = "mc-unit", "Median ratio"),
       tags$span(id = field("remove"), class = "action-button mc-remove",
         tags$a(href = paste0("#", ns("selected")), title = paste("Remove", number),
                `aria-labelledby` = paste(field("remove_name"), field("title")),
                tags$span(id = field("remove_name"), class = "visually-hidden", "Remove ", card_number_tag(number)),
                visualization_icon("x-lg")))),
+    if (key %in% response_metrics)
+      response_controls(card, variable_choices, dates, field, control_label, ns),
     if (key == "mder") tags$div(class = "mc-roles",
       card_select(field("numerator"), control_label("Numerator"),
         c("Choose input" = "", variable_choices), values$numerator %||% if ("MEDI" %in% variable_choices) "MEDI" else ""),
@@ -243,13 +249,19 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
           card_select(field("scale"), control_label("Find and average on"),
             c("Original scale" = "raw", "Log scale \u00b7 back to original units" = "log"), card$scale),
           shiny::checkboxInput(field("wrap"), control_label("Wrap to the start of the same day"), isTRUE(card$wrap))),
-        if (length(def$outputs)) card_select(field("field"), control_label("Result to compare"), def$outputs, card$field),
+        if (length(def$outputs) && key != "nvrc") card_select(field("field"), control_label("Result to compare"), def$outputs, card$field),
         shiny::textInput(field("label"), control_label("Result name"), values$label %||% "", updateOn = "blur"),
         tags$p("Clear the field to follow the settings automatically."),
-        if (key != "mder") card_select(field("variable"), control_label("Measurement"),
+        if (!key %in% c("mder", response_metrics)) card_select(field("variable"), control_label("Measurement"),
           c("Use shared measurement" = "shared", variable_choices), values$variable),
-        card_select(field("group"), control_label("Grouping"),
+        if (!key %in% response_metrics) card_select(field("group"), control_label("Grouping"),
           c("Use shared grouping" = "shared", group_options), values$group),
+        if (key %in% response_metrics) tags$div(class = "mc-midnight",
+          metric_panel(ns = ns, "output.day_grouped === 'no'",
+            shiny::checkboxInput(field("across"), control_label("Continue across days"), card$values$across %||% TRUE),
+            tags$p("Earlier light can affect the next day. Clear to restart each day at midnight.")),
+          metric_panel(ns = ns, "output.day_grouped === 'yes'",
+            tags$p("Grouping by day in Prepare restarts the model each day. Group by participant to continue across days."))),
         if (key %in% trace_metrics) midnight_control(id, key, ns, number, card$values$across),
         tags$p(switch(key,
           minutes = "TAT counts minutes at or above a level. TBT counts minutes at or below it. Between includes the lower limit only.",
@@ -269,6 +281,8 @@ card_controls <- function(card, ns, variable_choices, epoch = 60, number = card$
           recorded = "Usable minutes after daily coverage checks. This counts measured zeros and skips missing readings.",
           disparity = "Average absolute change in log light level between consecutive readings. LightLogR adds 1 before taking ratios.",
           dose = "Multiplies each observed level by the sampling interval in hours. Requires consecutive readings.",
+          nvrd = "LightLogR models the direct response throughout each complete local day. The table shows its integral for that day in response hours.",
+          nvrc = "Compare against a measured day from the same recording at identical local times. Each day uses the same habitual sleep onset. The peak is the maximum model output.",
           mder = "The card uses its own two inputs. It summarizes paired ratios by their median. Both readings must be from the same recording and timestamp.")),
         tags$a(href = def$reference, target = "_blank", rel = "noopener noreferrer",
           if (key == "mder") "CIE definition of MDER" else paste0("LightLogR::", def$public, "()")))))
@@ -281,15 +295,17 @@ card_spec_from_input <- function(card, input, has_date = FALSE, shared_variable 
     shiny::req(length(x) == 1L)
     x
   }
+  paired <- type %in% c("mder", response_metrics)
   key <- if (type == "first") ready(get_field("when")) else type
   comparison <- if (length(card_types[[type]]$modes)) ready(get_field("comparison")) else "none"
   setting <- if (type == "centroid") as.numeric(ready(get_field("bin"))) else
     if (card_types[[type]]$parameter %in% c("duration", "threshold", "decay")) ready(get_field("value")) else card$setting
   card_spec(card$id, key, ready(get_field("label")), setting,
-    if (type == "mder") "pair" else ready(get_field("variable")), ready(get_field("group")),
+    if (paired) "pair" else ready(get_field("variable")),
+    if (type %in% response_metrics) "default" else ready(get_field("group")),
     shared_variable, input$shared_group,
-    if (type == "mder") ready(get_field("numerator")) else "",
-    if (type == "mder") ready(get_field("denominator")) else "",
+    if (paired) ready(get_field("numerator")) else "",
+    if (paired) ready(get_field("denominator")) else "",
     comparison, if (comparison == "between") ready(get_field("upper")) else NA_real_,
     field = if (length(card_types[[type]]$outputs)) ready(get_field("field")),
     period_type = if (type == "window") ready(get_field("period")),
@@ -298,7 +314,9 @@ card_spec_from_input <- function(card, input, has_date = FALSE, shared_variable 
     min_length = if (type %in% c("pulse", "episode")) ready(get_field("minimum")),
     max_break = if (type %in% c("pulse", "episode")) ready(get_field("interrupt")),
     break_percent = if (type == "pulse") ready(get_field("percent")),
-    across_days = !has_date && isTRUE(get_field("across")))
+    across_days = !has_date && isTRUE(if (type %in% response_metrics) ready(get_field("across")) else get_field("across")),
+    sleep_onset = if (type == "nvrc") trimws(ready(get_field("sleep_onset"))) else "",
+    reference_day = if (type == "nvrc") ready(get_field("reference_day")) else "")
 }
 
 card_inputs_server <- function(input, output, session, starting = initial_cards, on_focus = function(id) NULL,
@@ -318,7 +336,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
         options <- c(options, stats::setNames(selected, paste("Unavailable", selected)))
       shiny::updateSelectInput(session, key, choices = options, selected = selected)
     }
-    for (card in cards()) if (card$type == "mder") {
+    for (card in cards()) if (card$type %in% c("mder", response_metrics)) {
       for (role in c("numerator", "denominator"))
         refresh(paste0(card$id, "_", role), c("Choose input" = ""))
     } else {
@@ -329,6 +347,14 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
   # own value, disclosure and focus. Never recycle an input binding.
   cards <- shiny::reactiveVal(starting)
   ids <- shiny::reactive(vapply(cards(), function(card) card$id, character(1)))
+  dates <- shiny::reactive(sort(unique(basis()$frame$local_date)))
+  shiny::observeEvent(dates(), {
+    for (card in cards()) if (card$type == "nvrc") {
+      key <- paste0(card$id, "_reference_day")
+      value <- input[[key]] %||% ""
+      shiny::updateSelectInput(session, key, choices = response_dates(dates(), value), selected = value)
+    }
+  }, ignoreInit = TRUE)
   numbers <- shiny::reactive(card_numbers(ids()))
   next_id <- shiny::reactiveVal(project_next(starting))
   # Only the next keyboard focus target changes on Add. Render the library
@@ -408,7 +434,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
     output[[paste0(card$id, "_summary")]] <- shiny::renderUI({
       s <- shiny::req(presentation[[card$id]])
       label <- s$label
-      measure <- if (s$metric == "mder") {
+      measure <- if (s$metric %in% response_metrics) response_measurement(s) else if (s$metric == "mder") {
         if (s$numerator == "" || s$denominator == "") "Inputs needed" else paste(s$numerator, "/", s$denominator)
       } else if (s$source == "shared") "Shared" else s$variable
       group <- if (s$group_mode == "default") {
@@ -416,6 +442,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
         } else
         if (s$group_source == "shared") "Shared groups" else
         switch(s$group_mode, default = "Default", main = "Strict", pool = "Pooled")
+      if (s$metric %in% response_metrics) group <- if (s$across_days) "Across days" else "Daily reset"
       if (s$metric %in% trace_metrics) {
         group <- if (s$pooled) "Pooled" else if (continues_across_days(s, has_date())) {
           if (s$automatic) "Across days" else "\u21e5 Across days"
@@ -438,7 +465,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
     presentation[[card$id]] <- NULL
   }
   shiny::observeEvent(input$use_preset, {
-    shiny::req(input$preset %in% c("typical", "timing", "starter", "episodes"))
+    shiny::req(input$preset %in% c("typical", "timing", "starter", "episodes", "response"))
     new <- starter_cards(input$preset, next_id())
     lapply(cards(), unbind_card)
     shiny::updateSelectInput(session, "shared_group", selected = "default")
@@ -446,7 +473,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
     shiny::removeUI(paste0("#", ns("card-list"), " > *"), multiple = TRUE, session = session)
     shiny::insertUI(paste0("#", ns("card-list")), where = "beforeEnd", session = session,
       ui = shiny::tagList(lapply(seq_along(new), function(i)
-        card_controls(new[[i]], ns, choices(), max(basis()$intervals), paste0("M", i))), card_slot(next_id(), ns)))
+        card_controls(new[[i]], ns, choices(), max(basis()$intervals), paste0("M", i), dates())), card_slot(next_id(), ns)))
     lapply(new, bind_card)
     cards(new)
     notice(paste(length(new), "preset cards selected."))
@@ -460,7 +487,7 @@ card_inputs_server <- function(input, output, session, starting = initial_cards,
       id <- paste0("M", number)
       new <- c(option, list(id = id, setting = def$setting, slot = paste0("#", ns(paste0("new-card-", number)))))
       label <- paste0("M", length(cards()) + 1L)
-      shiny::insertUI(new$slot, where = "beforeEnd", ui = card_controls(new, ns, choices(), max(basis()$intervals), label),
+      shiny::insertUI(new$slot, where = "beforeEnd", ui = card_controls(new, ns, choices(), max(basis()$intervals), label, dates()),
         session = session, immediate = TRUE)
       next_id(number + 1L)
       shiny::insertUI(paste0("#", ns("card-list")), where = "beforeEnd", ui = card_slot(next_id(), ns),

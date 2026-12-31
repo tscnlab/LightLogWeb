@@ -37,6 +37,7 @@ preparation_flow_catalog <- function() {
       title = "Work on measurement values",
       note = "Choose, change or add variables while keeping the observations.",
       operations = list(
+        match_table = c("Add matching columns", "Match a CSV or Excel table by key or time", "link"),
         select_variables = c("Choose variables", "Keep or drop optional variables", "table-columns"),
         add_photoperiod = c("Add photoperiod", "Add dawn, dusk and day/night", "sun"),
         add_metadata = c("Add metadata", "Attach a field by recording identity", "tags"),
@@ -169,7 +170,7 @@ prepare_flow_ui <- function(id) {
               shiny::tags$span(
                 class = "llw-flow-tile-copy",
                 shiny::tags$strong(item[[1L]]),
-                shiny::tags$small(item[[2L]])
+                if(key == "match_table") shiny::textOutput(ns("join_tile"), container = shiny::tags$small, inline=TRUE) else shiny::tags$small(item[[2L]])
               ),
               shiny::icon("arrow-right", class = "llw-flow-tile-arrow")
             ),
@@ -298,7 +299,7 @@ prepare_flow_ui <- function(id) {
                   )
                 ),
                 shiny::conditionalPanel(
-                  "output.flow_editing === 'yes' && output.flow_dirty !== 'yes'",
+                  "output.flow_can_return === 'yes' && output.flow_dirty !== 'yes'",
                   ns = ns,
                   shiny::actionButton(ns("flow_back"), "Back to settings",
                     shiny::icon("pen"))
@@ -339,6 +340,7 @@ prepare_flow_ui <- function(id) {
                 editor$allTags(),
                 shiny::tags$div(
                   class = "llw-flow-editor-actions",
+                  shiny::uiOutput(ns("join_check_at_save"), class = "llw-join-check-action"),
                   shiny::conditionalPanel(
                     "output.flow_editing === 'yes'",
                     ns = ns,
@@ -377,6 +379,9 @@ prepare_flow_ui <- function(id) {
                 shiny::actionButton(ns("flow_expand"), "Expand preview",
                   shiny::icon("expand"), class = "btn-outline-secondary btn-sm")
               ),
+              shiny::uiOutput(ns("join_scope")),
+              shiny::uiOutput(ns("join_recheck")),
+              shiny::uiOutput(ns("join_preview")),
               preview$allTags(),
               shiny::tags$div(class = "llw-flow-axis-note", by_id("plot_axis_label"))
             )
@@ -401,7 +406,8 @@ preparation_flow_navigation <- function(
   new_form_defaults,
   set_form,
   opening,
-  active_key
+  active_key,
+  join_blocked = function() FALSE
 ) {
   # The operation catalogue contains no data. Let people browse it while
   # inspection runs. A choice opens settings only for that same source.
@@ -521,11 +527,17 @@ preparation_flow_navigation <- function(
   output$flow_editing <- shiny::renderText(
     if (is.null(editing_id())) "no" else "yes"
   )
+  # A new match can have an unread selection without a saved step ID.
+  # Keep the editor reachable from both ways of opening the full review.
+  output$flow_can_return <- shiny::renderText({
+    if (!is.null(editing_id()) ||
+        (has_observations() && identical(form_type(), "match_table"))) "yes" else "no"
+  })
   # A pending, failed or cancelled inspection cannot certify an empty source.
   output$flow_has_observations <- shiny::renderText({
     if (is.null(context())) "unknown" else if (has_observations()) "yes" else "no"
   })
-  for (name in c("flow_dirty", "flow_editing", "flow_has_observations"))
+  for (name in c("flow_dirty", "flow_editing", "flow_can_return", "flow_has_observations"))
     shiny::outputOptions(output, name, suspendWhenHidden = FALSE)
   shiny::observe({
     shiny::updateActionButton(
@@ -538,7 +550,7 @@ preparation_flow_navigation <- function(
       "save_new",
       label = if (is.null(editing_id())) "Add step and preview" else
         "Save as another step",
-      disabled = !has_observations() || !is.null(loading_form())
+      disabled = !has_observations() || !is.null(loading_form()) || join_blocked()
     )
     shiny::updateActionButton(
       session,

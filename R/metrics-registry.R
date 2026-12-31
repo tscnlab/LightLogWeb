@@ -1,9 +1,12 @@
 # Explicit choices for regularly spaced recordings. The registry
 # describes supported science and UI defaults, never arbitrary R arguments.
-card_registry_version <- "m12.5.3"
+card_registry_version <- "m16.7"
+response_metrics <- c("nvrd", "nvrc")
+response_fields <- c("Peak nvRC" = "peak", "Circadian disturbance" = "disturbance",
+  "Circadian bias" = "bias", "Relative amplitude error" = "amplitude")
 trace_metrics <- c("pulse", "episode", "ema", "cross")
 card_colours <- c(Duration = "#157576", Level = "#9b5a13", Timing = "#395b9c",
-                  Dynamics = "#7e508b", History = "#986042", Spectrum = "#477437")
+                  Dynamics = "#7e508b", History = "#986042", Spectrum = "#477437", Response = "#255d89")
 day_grouped <- function(spec) any(spec$keys %in% c("local_date", "recording_day"))
 pulse_fields <- c("Count" = "n", "Mean level" = "mean_level", "Mean duration" = "mean_duration",
   "Total duration" = "total_duration", "Mean start" = "mean_onset",
@@ -28,11 +31,16 @@ card_definition <- function(category, name, icon, public, unit, setting = 0, par
     minimum = minimum, consecutive = consecutive || scope != "daily", shape = shape,
     scope = scope, daily = scope != "rhythm", outputs = outputs,
     pool_people = public %in% c("duration_above_threshold", "threshold_for_duration", "durations", "MEDI / LIGHT"),
-    inputs = if (public == "MEDI / LIGHT") c("numeric numerator", "numeric denominator") else "numeric measurement",
+    inputs = if (public %in% c("nvRC","nvRD")) c("melanopic EDI (lx)", "photopic illuminance (lx)") else
+      if (public == "MEDI / LIGHT") c("numeric numerator", "numeric denominator") else "numeric measurement",
     reference = if (public == "MEDI / LIGHT") "https://files.cie.co.at/CIE_TN_015_2023.pdf#page=13" else
       paste0("https://tscnlab.github.io/LightLogR/reference/", public, ".html"))
 }
 card_types <- list(
+  nvrd = card_definition("Response", "Direct response \u00b7 nvRD", "activity", "nvRD", "nvRD\u00b7h",
+    scope = "whole_day", shape = "series and cumulative response"),
+  nvrc = card_definition("Response", "Circadian response \u00b7 nvRC", "moon-stars", "nvRC", "nvRC",
+    scope = "whole_day", outputs = response_fields, shape = "series and comparison"),
   minutes = card_definition("Duration", "Time by light level", "stopwatch",
     "duration_above_threshold", "min", 250, "threshold", threshold_modes),
   level = card_definition("Level", "Level for duration", "brightness-high",
@@ -81,11 +89,13 @@ card_shelves <- list(
   Timing = c("first", "half", "centroid", "window_time", "pulse_time"),
   Dynamics = c("stability", "variability", "cross", "disparity", "barroso_variation", "pulse"),
   History = c("dose", "ema"),
-  Spectrum = "mder"
+  Spectrum = "mder",
+  Response = c("nvrd", "nvrc")
 )
 
 library_card <- function(entry) {
   switch(entry,
+    nvrc = list(type = "nvrc", field = "peak"),
     pulse = list(type = "pulse", field = "n"),
     pulse_duration = list(type = "pulse", field = "mean_duration"),
     pulse_level = list(type = "pulse", field = "mean_level"),
@@ -134,6 +144,7 @@ starter_cards <- function(set, start = 1L) {
   item <- function(type, setting = card_types[[type]]$setting, ...)
     list(type = type, setting = setting, ...)
   cards <- switch(set,
+    response = list(item("nvrd"), item("nvrc", field = "peak")),
     episodes = list(item("pulse", field = "n"), item("episode"), item("ema")),
     timing = list(item("half"), item("centroid"), item("window"),
                   item("stability"), item("variability")),
@@ -165,6 +176,7 @@ automatic_name <- function(s, has_date = FALSE) {
   band <- trimws(paste0(x, "\u2013<", plain(s$upper), " ", unit))
   suffix <- switch(s$comparison, above = x, below = paste0("\u2264", x), between = paste0(" ", band), "")
   name <- switch(s$metric,
+    nvrd = "Cumulative nvRD", nvrc = field_name(response_fields, s$field),
     pulse = , episode = {
       name <- if (s$metric == "episode") "Episodes" else switch(s$field, n = "Pulses",
         mean_duration = "Pulse duration", total_duration = "Pulse total", mean_level = "Pulse level",

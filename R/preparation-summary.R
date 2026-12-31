@@ -126,6 +126,7 @@ preparation_context <- function(record, raw) {
     grouping_units = group_context$grouping_units,
     metadata_columns = preparation_metadata_context(record, raw, identities),
     dataset_id = record$id,
+    glc = match_glc_identity(record, raw),
     initial_grouping = if (!is.null(record$analysis_settings$initial_grouping))
       validate_grouping_spec(record$analysis_settings$initial_grouping) else NULL,
     timeline = record$analysis_settings$timeline,
@@ -258,7 +259,7 @@ preparation_sample <- function(data, context, n = 100L) {
 }
 
 preparation_plot_sample <- function(data, context, stage) {
-  if (is.null(context$variable)) return(data.frame())
+  if (is.null(context$variable) || !context$variable %in% names(data)) return(data.frame())
   data <- utils::head(data, 1000L)
   data.frame(
     Datetime = data$Datetime,
@@ -276,6 +277,8 @@ preparation_comparison <- function(
 ) {
   source_context <- context
   source_context$variable <- context$source_variable %||% context$variable
+  has_source <- is.null(source_context$variable) || source_context$variable %in% names(raw)
+  if (!has_source) source_context$variable <- NULL
   before <- preparation_summary(raw, source_context)
   # Recording counts, clock range, epoch and gap counts depend only on
   # the identities and timestamps. Measurements can still change or go NA.
@@ -289,7 +292,7 @@ preparation_comparison <- function(
     after$missing <- sum(is.na(values))
     after$values <- length(values)
   } else after <- preparation_summary(prepared, context)
-  value <- function(x)
+  value <- function(x, present = TRUE)
     c(
       x$rows,
       x$participants,
@@ -297,7 +300,7 @@ preparation_comparison <- function(
       x$start,
       x$end,
       x$epochs,
-      paste(x$missing, "of", x$values),
+      if (present) paste(x$missing, "of", x$values) else "Column added in Prepare",
       if (!x$file_identity_complete && x$rows > 0L)
         "Unavailable: file identity not retained" else if (is.na(x$gaps))
         "Not estimable" else x$gaps,
@@ -367,7 +370,7 @@ preparation_comparison <- function(
         "Rows at duplicate timestamps within identified files",
         "Intended-window coverage"
       ),
-      Source = value(before),
+      Source = value(before, has_source),
       Preview = value(after),
       check.names = FALSE
     ),
@@ -383,7 +386,7 @@ preparation_comparison <- function(
 preparation_step_label <- function(step, index) {
   map <- preparation_call_map()
   args <- step$parameters$arguments
-  detail <- if (step$type == "annotate") annotation_description(args) else if (step$type == "select_variables")
+  detail <- if (step$type == "match_table") match_description(args) else if (step$type == "annotate") annotation_description(args) else if (step$type == "select_variables")
     paste(switch(args$mode, keep = "keep", drop = "drop", necessary = "required variables only"), paste(args$columns, collapse = ", ")) else if (step$type == "add_metadata")
     paste(args$output, "\u00b7", args$layer, "metadata") else if (step$type == "add_photoperiod")
     paste(args$method, "coordinates \u00b7", args$solar_depression, "degrees", if (nzchar(args$prefix)) paste("\u00b7 prefix", args$prefix)) else if (step$type == "grouping")
@@ -580,4 +583,24 @@ preparation_step_label <- function(step, index) {
     if (!is.null(args$output) && step$type != "add_metadata")
       paste0(" \u2192 ", args$output, " (new variable)") else ""
   )
+}
+
+# Match the displayed total to the last enabled aggregation. All earlier
+# expansions and filters are already included in that step's output.
+preparation_row_detail <- function(comparison) {
+  count <- function(n, unit) {
+    value <- format(n, big.mark = ",", scientific = FALSE)
+    paste(value, if (n == 1) unit else paste0(unit, "s"))
+  }
+  last <- comparison[["aggregation"]]
+  if (is.null(last)) return(paste("from", count(comparison$before$rows, "source row")))
+
+  steps <- comparison$steps
+  later <- seq_len(nrow(steps)) > last$step
+  added <- sum(steps$added[later])
+  removed <- sum(steps$removed[later])
+  detail <- count(last$after, "bin")
+  if (added) detail <- paste(detail, "+", count(added, "gap row"))
+  if (removed) detail <- paste(detail, "\u2212", count(removed, "filtered row"))
+  detail
 }

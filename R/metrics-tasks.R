@@ -7,7 +7,8 @@ metrics_current <- function(run, basis) {
   identical(run$revision, basis$revision) && identical(run$binding, basis$source$binding) &&
     identical(run$intervals, basis$intervals) && identical(run$excluded_files, basis$excluded_files) &&
     identical(run$main, basis$main) && identical(run$minimum, basis$minimum) &&
-    identical(run$variables, basis$variables) && identical(run$zone, basis$zone)
+    identical(run$variables, basis$variables) && identical(run$zone, basis$zone) &&
+    identical(run$response_channels, basis$response_channels)
 }
 
 metrics_reusable <- function(run, basis) {
@@ -45,7 +46,7 @@ combine_cards <- function(specs, previous, fresh = NULL) {
     rows[card_metadata] <- specs[index, card_metadata]
     run$results <- rows[order(index), ]
     rownames(run$results) <- NULL
-    inputs <- unique(specs$variable[specs$metric != "mder"])
+    inputs <- unique(specs$variable[!specs$metric %in% c("mder", response_metrics)])
     coverage <- previous$coverage
     if (length(fresh$coverage)) coverage[names(fresh$coverage)] <- fresh$coverage
     run$coverage <- coverage[inputs]
@@ -99,7 +100,7 @@ metric_outcomes_ui <- function(run) {
     tags$ul(lapply(seq_len(nrow(items)), function(i) {
       s <- run$specs[i, ]
       row <- items[i, ]
-      measurement <- if (s$metric == "mder")
+      measurement <- if (s$metric %in% response_metrics) response_measurement(s) else if (s$metric == "mder")
         paste(if (nzchar(s$numerator)) s$numerator else "?", "/", if (nzchar(s$denominator)) s$denominator else "?") else
           paste(s$variable, s$input_unit)
       tags$li(tags$strong(paste(metric_number(s), s$label)), paste0(" (", measurement, ") "),

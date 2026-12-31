@@ -3767,6 +3767,25 @@ dashboard_symlog_axis <- function(
   )
 }
 
+# ggplot supplies the displayed limits, including padding, in measurement units.
+# Use the adjacent powers only to subdivide an unfinished interval. The marks
+# never set the plot limits or add a new interval to the view.
+dashboard_timeline_ticks <- function(axis, limits) {
+  if (is.null(axis$limits) || all(abs(axis$limits) <= axis$threshold)) {
+    return(list(major = axis$breaks, minor = axis$minor_breaks))
+  }
+  if (axis$limits[1] == 0) limits[1] <- max(0, limits[1])
+  if (axis$limits[2] == 0) limits[2] <- min(0, limits[2])
+  at <- dashboard_symlog_axis(limits, axis$threshold, axis$base)$breaks
+  inside <- function(x) x[x >= limits[1] & x <= limits[2]]
+  anchors <- c(
+    if (limits[1] < -axis$threshold) min(at) * axis$base,
+    at,
+    if (limits[2] > axis$threshold) max(at) * axis$base
+  )
+  list(major = inside(at), minor = inside(dashboard_minor_breaks(anchors)))
+}
+
 dashboard_elapsed_axis_labels <- function(value) {
   dates <- as.Date(value, tz = "UTC")
   day <- as.integer(dates - as.Date("2000-01-01")) + 1L
@@ -4158,6 +4177,9 @@ plot_dashboard_timeline <- function(
       ),
       threshold = symlog_threshold
     )
+    # Padding must not bring a tick beyond a user-specified bound back into view.
+    padding <- c(0.03, 0.06)
+    padding[is.finite(manual_y_limits)] <- 0
     plot <- suppressMessages(
       plot +
         ggplot2::scale_y_continuous(
@@ -4167,11 +4189,11 @@ plot_dashboard_timeline <- function(
             scale = symlog_threshold
           ),
           limits = symlog_axis$limits,
-          breaks = symlog_axis$breaks,
-          labels = symlog_axis$labels,
-          minor_breaks = symlog_axis$minor_breaks,
+          breaks = function(limits) dashboard_timeline_ticks(symlog_axis, limits)$major,
+          labels = dashboard_axis_number,
+          minor_breaks = function(limits) dashboard_timeline_ticks(symlog_axis, limits)$minor,
           guide = ggplot2::guide_axis(minor.ticks = TRUE),
-          expand = ggplot2::expansion(mult = c(0.03, 0.06))
+          expand = ggplot2::expansion(mult = padding)
         )
     )
     plot <- plot +

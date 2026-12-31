@@ -8,7 +8,7 @@ profile_note <- function(day) {
   paste0(
     "Only readings ",
     seconds,
-    " seconds apart are joined. Gaps stay blank. Points mark isolated readings."
+    " seconds apart are joined. Gaps stay blank. Points mark isolated readings and short flat segments."
   )
 }
 
@@ -281,11 +281,12 @@ profile_readings <- function(obs, b, s, file, date, cells, groups) {
     none = rep(FALSE, nrow(x))
   )
   other <- x[use, , drop = FALSE]
+  start <- if (!isTRUE(s$whole_day)) s$start_seconds
   list(
     day = day,
     other = other,
-    selected = inspect_interval(day, s$start_seconds, width),
-    comparison = inspect_interval(other, s$start_seconds, width)
+    selected = inspect_interval(day, start, width),
+    comparison = inspect_interval(other, start, width)
   )
 }
 
@@ -325,29 +326,7 @@ profile_data <- function(obs, b, s, file, date, cells, groups) {
       nrow(unique(other[c("file", "date")])) == 1L
   )
     other
-  reference <- summarise(
-    summarise(
-      filter(
-        summarise(
-          mutate(other, bin = floor(second / width) * width),
-          level = if (
-            all(comparison_known) &&
-              all(is.finite(value))
-          )
-            mean(value) else NA_real_,
-          .by = c(file, date, bin)
-        ),
-        is.finite(level)
-      ),
-      level = median(level),
-      dates = n(),
-      .by = c(file, bin)
-    ),
-    level = median(level),
-    recordings = n(),
-    dates = sum(dates),
-    .by = bin
-  )
+  reference <- visualization_reference(other, width)
   panel <- day
   panel$panel <- rep("Day", nrow(day))
   panel$x <- panel$second
@@ -356,7 +335,8 @@ profile_data <- function(obs, b, s, file, date, cells, groups) {
     b,
     s$overlays$solar,
     s$overlays$state,
-    TRUE
+    TRUE,
+    s$state_value
   )
   list(
     day = day,
@@ -393,12 +373,14 @@ pattern_data <- function(obs, b, s, file, date, cells) {
       b,
       s$overlays$solar,
       s$overlays$state,
-      double
+      double,
+      s$state_value
     )
   )
 }
 
 inspect_interval <- function(x, start, width) {
+  if (is.null(start)) return(visualization_stats(x))
   visualization_stats(x[
     x$second >= start & x$second < start + width,
     ,
@@ -409,12 +391,14 @@ inspect_interval <- function(x, start, width) {
 render_view <- function(x, b, s) {
   date <- as.Date(s$date)
   width <- s$bin_seconds
-  start <- s$start_seconds
+  start <- if (!isTRUE(s$whole_day)) s$start_seconds
   label <- paste0(s$rendered_label, " (", s$unit, ")")
   dark <- s$dark
   pixels <- s$pixels
   graph <- switch(
     s$view,
+    typical = typical_plot(x, s$typical, width, start, label, s$scale, dark, pixels,
+      if (s$extent == "dataset") s$reading_limits),
     map = visualization_map_plot(
       x$cells,
       b,
@@ -443,10 +427,12 @@ render_view <- function(x, b, s) {
       x$direct,
       dark,
       x$layers,
-      s$day_resolution == "observed cell means"
+      s$day_resolution == "observed cell means",
+      isTRUE(s$aligned_slots)
     ),
     coverage = visualization_coverage_plot(x, date, "Coverage", pixels, dark) +
-      ggplot2::theme(legend.position = "bottom"),
+      ggplot2::theme(legend.position = "bottom") +
+      (if (!is.null(x$strips)) ggplot2::labs(subtitle = "Share of recording slots per 15-minute block")),
     patterns = switch(
       s$pattern,
       distribution = visualization_distribution_plot(
@@ -528,6 +514,16 @@ draw_summary <- function(p, s) {
 }
 
 view_table <- function(x, b, s) {
+  if (s$view == "typical") {
+    return(typical_readout(x, if (!isTRUE(s$whole_day)) s$start_seconds, s$bin_seconds, s$typical))
+  }
+  headers <- function(table) {
+    if (isTRUE(s$aligned_slots)) {
+      names(table)[names(table) %in% c("Observed", "Readings")] <- "Filled slots"
+      names(table)[names(table) == "Expected"] <- "Recording slots"
+    }
+    table
+  }
   if (s$view == "day") {
     f <- function(stat)
       if (is.finite(stat))
@@ -543,13 +539,13 @@ view_table <- function(x, b, s) {
         Max = f(r$max),
         Mean = f(r$mean)
       )
-    return(bind_rows(
+    return(headers(bind_rows(
       line(x$selected, "Selected day"),
       if (s$comparison != "none") line(x$comparison, "Comparison")
-    ))
+    )))
   }
   if (s$view == "map")
-    return(select(
+    return(headers(select(
       mutate(
         summarise(
           x$cells,
@@ -563,11 +559,11 @@ view_table <- function(x, b, s) {
         .before = 1
       ),
       -group
-    ))
+    )))
   if (s$view == "coverage")
     return(count(x$states, State = state, name = "Timestamps"))
   if (s$pattern == "distribution")
-    return(transmute(
+    return(headers(transmute(
       x,
       Group = b$group_names[group],
       Readings = n,
@@ -577,14 +573,14 @@ view_table <- function(x, b, s) {
       Median = signif(midpoint, 4),
       Q3 = signif(q3, 4),
       Max = signif(high, 4)
-    ))
+    )))
   rows <- distinct(x$rows, row, instant, .keep_all = TRUE)
-  tibble(
+  headers(tibble(
     From = min(rows$date),
     Through = max(rows$date),
     Observed = sum(is.finite(rows$value)),
     Expected = if (all(rows$regular)) as.character(nrow(rows)) else "Unknown"
-  )
+  ))
 }
 
 display_groups <- function(data, s) {
@@ -612,7 +608,7 @@ display_groups <- function(data, s) {
         sep = " \u00b7 "
       )
     )
-  list(index = group$index, names = make.unique(names))
+  list(index = group$index, names = make.unique(names), keys = group$keys[labels])
 }
 
 readings_scope <- function(data) {
@@ -678,6 +674,8 @@ metric_readings <- function(
     source = list(data = light),
     variables = variables,
     units = metric_context$units,
+    response_channels = metric_context$response_channels,
+    main = metric_context$groups,
     appended = appended,
     masks = masks,
     index = keep,
@@ -689,7 +687,7 @@ metric_readings <- function(
   )
 }
 
-card_result <- function(basis, instance, label, variable, by, calculate, ...) {
+card_result <- function(basis, instance, label, variable, by, calculate, ..., curve = NULL) {
   spec <- as.data.frame(
     metric_context$cards[[instance]],
     stringsAsFactors = FALSE
@@ -713,7 +711,7 @@ card_result <- function(basis, instance, label, variable, by, calculate, ...) {
   spec$continuous <- spec$metric %in%
     trace_metrics &&
     !any(by %in% c("local_date", "recording_day"))
-  spec$measurement <- if (paired) {
+  spec$measurement <- if (spec$metric %in% response_metrics) response_measurement(spec) else if (paired) {
     pair <- basis$variables[c(spec$numerator, spec$denominator)]
     if (anyNA(pair)) "Ratio \u00b7 inputs needed" else
       paste(pair, collapse = " / ")
@@ -721,9 +719,11 @@ card_result <- function(basis, instance, label, variable, by, calculate, ...) {
     unname(basis$variables[spec$variable]) else
     paste(spec$variable, "\u00b7 input unavailable")
   issue <- input_problem(basis, spec)
-  rows <- if (paired) paired_minutes(basis, spec) else
+  rows <- if (spec$metric %in% response_metrics) response_rows(basis, spec) else if (paired) paired_minutes(basis, spec) else
     metric_coverage(basis, variable)
   p <- metric_partition(basis, list(keys = by))
+  if (spec$metric %in% response_metrics && is.null(issue))
+    rows <- response_series(rows, spec, p, curve)
   cells <- dplyr::bind_rows(lapply(seq_along(p$rows), function(j) {
     spec$stratum <- p$label[j]
     spec$scope_id <- p$scope[j]
@@ -756,7 +756,7 @@ card_result <- function(basis, instance, label, variable, by, calculate, ...) {
   cells$.first <- basis$index[vapply(p$rows, function(ix) ix[1L], integer(1))]
   cells$card <- metric_context$numbers[[instance]]
   cells$focus_order <- match(instance, metric_context$focus)
-  cells$minimum_percent <- basis$minimum
+  cells$minimum_percent <- if (spec$metric %in% response_metrics) 100 else basis$minimum
   dplyr::relocate(
     cells,
     dplyr::all_of(c("card", "instance", "label", "focus_order")),
@@ -851,6 +851,11 @@ metric_frame <- function(rows, prepared, readings) {
     "focus_order"
   )]
   settings$by <- lapply(cards$.by, by)
+  paired_days <- cards$metric %in% response_metrics
+  if (any(paired_days)) {
+    settings$minimum_percent <- ifelse(paired_days, 100, readings$minimum)
+    settings$complete_pairs_required <- paired_days
+  }
   fields <- c(
     "parameter",
     "setting",
@@ -859,6 +864,7 @@ metric_frame <- function(rows, prepared, readings) {
     "upper",
     "numerator",
     "denominator",
+    "sleep_onset", "reference_day",
     "field",
     "period_type",
     "light_scale",
@@ -881,7 +887,8 @@ metric_frame <- function(rows, prepared, readings) {
     cards = settings,
     grouping = metric_context$groups,
     zone = readings$zone,
-    minimum_percent = readings$minimum,
+    minimum_percent = if (!any(paired_days)) readings$minimum else if (all(paired_days)) 100 else NA_real_,
+    dashboard_minimum_percent = readings$minimum,
     excluded_recordings = readings$excluded_files,
     registry = unique(cards$registry)
   )

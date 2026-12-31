@@ -11,7 +11,7 @@ measurement_labels <- function(record, keys, details) {
         if (a$offset != 0) paste0(if (a$offset > 0) "+" else "", a$offset)),
       transform = gsub("_", " ", a$operation),
       invalidate = "masked", variability = "variability filter",
-      aggregate = "aggregated", add_metadata = "metadata",
+      aggregate = "aggregated", add_metadata = "metadata", match_table = "matched table",
       add_photoperiod = "photoperiod", event$type)
   }
   labels <- vapply(seq_along(keys), function(i) {

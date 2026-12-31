@@ -9,6 +9,17 @@ visualization_files <- function(data, keys = preparation_identity_columns(data))
 visualization_row_limit <- function() 1000000L
 visualization_slot_limit <- function() 1000000L
 
+# State matches can have any user-chosen column name. Only applied steps count.
+visualization_attached_states <- function(recipe) {
+  columns <- character()
+  for (step in recipe$steps) {
+    args <- step$parameters$arguments
+    if (step$enabled && step$type == "match_table" && !is.null(args$state))
+      columns <- union(columns, args$targets)
+  }
+  columns
+}
+
 # Frozen plot settings refer to committed prepared content and an applied display rule.
 visualization_basis <- function(record, day_timezone = NULL, day_request = NULL, narrow = FALSE) {
   if (is.null(record)) abort_llw("Select a dataset in the session library to explore its recordings.", "validation")
@@ -78,8 +89,10 @@ visualization_basis <- function(record, day_timezone = NULL, day_request = NULL,
     reference <- grouping_hash(list(reference, day_request$file, day_request$date, day_timezone))
   }
   list(data = data, id = record$id, name = record$display_name, revision = record$revision,
+    attached_states = intersect(visualization_attached_states(record$recipe), names(data)),
+    match_clocks = point_plot_clocks(record$recipe, vars),
     reference = source$reference, display_reference = reference, rule = rule$mode, keys = keys,
-    group_names = make.unique(group_names), groups = membership, constant = constant, zone = zone, prepared_zone = source$timezone,
+    group_keys = labels[keys], group_names = make.unique(group_names), groups = membership, constant = constant, zone = zone, prepared_zone = source$timezone,
     files = recordings$files, people = recordings$people, rows = recordings$rows, day_only = day_only,
     variables = vars, primary = intersect(c(record$analysis_settings$primary_variable, "MEDI", vars), vars)[1L],
     excluded = excluded, binding = source$binding)
@@ -151,28 +164,68 @@ visualization_slots <- function(basis, max_slots = visualization_slot_limit()) {
   dplyr::bind_rows(chunks)
 }
 
+# Only an intact recording slot that cannot match any tick of the source
+# clock can be crossed by a trace. Keep missing or masked readings, skipped
+# cycles, absent recording rows and explicit gaps as breaks.
+visualization_between <- function(slots, clock, implicit) {
+  if (clock$step <= 0) return(rep(FALSE, nrow(slots)))
+  earlier <- (as.numeric(slots$instant) - clock$phase) %% clock$step
+  later <- (-earlier) %% clock$step
+  distance <- switch(clock$direction, previous = earlier, "next" = later,
+    pmin(earlier, later))
+  multiple <- clock$step / slots$epoch
+  slots$regular & is.finite(multiple) & multiple > 1 &
+    abs(multiple - round(multiple)) < 1e-8 &
+    !is.na(slots$row) & !is.na(implicit) & !implicit &
+    !is.finite(slots$value) & distance > clock$limit
+}
+
 visualization_observations <- function(basis, slots, variable) {
   if (length(variable) != 1L || !variable %in% basis$variables) abort_llw("Choose an available prepared measurement.", "validation")
   values <- basis$data[[variable]][slots$row]
   implicit <- if ("is.implicit" %in% names(basis$data)) basis$data$is.implicit[slots$row] else rep(FALSE, length(values))
   values[!is.finite(values) | is.na(implicit) | implicit] <- NA_real_
   slots$value <- as.numeric(values)
+  clock <- basis$match_clocks[[variable]]
+  if (!is.null(clock)) slots$between <- visualization_between(slots, clock, implicit)
   slots
 }
 
 visualization_bins <- function(observations, width) {
   x <- observations
+  aligned <- "between" %in% names(x)
+  if (!aligned) x$between <- rep(FALSE, nrow(x))
   x$bin <- floor(x$second / width) * width
   # A clock cell can contain unassigned missing slots when the display rule
   # depends on a value the logger never recorded. Its group denominator is unknown.
   x <- dplyr::mutate(x, known = all(.data$regular) && !anyNA(.data$group), .by = c("file", "date", "bin"))
   per_file <- dplyr::summarise(dplyr::filter(x, !is.na(.data$group)),
     observed = sum(!is.na(.data$value)), expected = if (all(.data$known)) dplyr::n() else NA_integer_,
+    eligible = sum(!.data$between),
     mean = if (any(is.finite(.data$value))) mean(.data$value, na.rm = TRUE) else NA_real_,
     .by = c("file", "group", "date", "bin"))
-  dplyr::summarise(per_file, observed = sum(.data$observed), expected = sum(.data$expected),
+  cells <- dplyr::summarise(per_file, observed = sum(.data$observed), expected = sum(.data$expected),
+    eligible = sum(.data$eligible),
     level = if (any(is.finite(.data$mean))) mean(.data$mean, na.rm = TRUE) else NA_real_,
     .by = c("group", "date", "bin"))
+  if (!aligned) cells$eligible <- NULL
+  cells
+}
+
+# A reference needs a value for every eligible slot. An intervening time
+# outside the match window contributes neither a reading nor a zero.
+visualization_reference <- function(x, width) {
+  x$bin <- floor(x$second / width) * width
+  if (!"between" %in% names(x)) x$between <- rep(FALSE, nrow(x))
+  file_means <- dplyr::summarise(x,
+    level = if (all(.data$comparison_known) && any(is.finite(.data$value)) &&
+      all(is.finite(.data$value) | .data$between))
+        mean(.data$value, na.rm = TRUE) else NA_real_,
+    .by = c("file","date","bin"))
+  per_file <- dplyr::summarise(dplyr::filter(file_means, is.finite(.data$level)),
+    level = stats::median(.data$level), dates = dplyr::n(), .by = c("file","bin"))
+  dplyr::summarise(per_file, level = stats::median(.data$level), recordings = dplyr::n(),
+    dates = sum(.data$dates), .by = "bin")
 }
 
 visualization_status <- function(value) {
@@ -208,8 +261,26 @@ visualization_coverage <- function(observations, file, zone) {
     spans$run <- dplyr::consecutive_id(spans$date, spans$state)
     spans <- dplyr::summarise(spans, left = min(.data$left), right = max(.data$right), .by = c("date", "state", "run"))
   }
+  # A day of ten-second slots is far denser than the available pixels.
+  # Stack counts in fixed elapsed quarters of an hour. Each slot belongs
+  # to the local date of its timestamp, even across a midnight or DST change.
+  strips <- NULL
+  if (regular && x$epoch[1L] < 900) {
+    buckets <- data.frame(day = idx, quarter = floor((time - start[idx]) / 900),
+      state = factor(state, levels = c("Above zero", "Measured zero", "Below zero", "Missing")))
+    strips <- dplyr::count(buckets, .data$day, .data$quarter, .data$state, name = "slots")
+    strips <- dplyr::arrange(strips, .data$day, .data$quarter, .data$state)
+    strips <- dplyr::mutate(strips,
+      total = sum(.data$slots),
+      high = cumsum(.data$slots) / .data$total,
+      low = (cumsum(.data$slots) - .data$slots) / .data$total,
+      .by = c("day", "quarter"))
+    strips$date <- dates[strips$day]
+    strips$left <- pmax(strips$quarter / 4, days$inside_start[strips$day])
+    strips$right <- pmin((strips$quarter + 1) / 4, days$inside_end[strips$day])
+  }
   list(days = days, spans = spans, states = data.frame(date = x$date, state = state),
-       regular = regular, epoch = x$epoch[1L])
+       strips = strips, regular = regular, epoch = x$epoch[1L])
 }
 
 visualization_stats <- function(x) {
