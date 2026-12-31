@@ -55,6 +55,7 @@ visual_evidence <- function(x, s) {
     switch(
       s$view,
       map = c("palette", "bands", "layout", "size"),
+      overview = c("overview_axis", "size"),
       typical = c("typical", "size"),
       day = c("geometry", "comparison", "day_resolution", "overlays"),
       patterns = c(
@@ -1461,6 +1462,7 @@ prior_scope <- function(views) {
           map = "Exposure map",
           typical = "Typical day",
           day = "Day profile (plot in Quarto)",
+          overview = "Recording overview",
           coverage = "Recording coverage",
           patterns = s$pattern
         ),
@@ -1471,6 +1473,8 @@ prior_scope <- function(views) {
           unlist(s$display_groups) else if (s$view == "typical")
           c(typical_label(s$typical), typical_text(s$typical), paste(s$bin_seconds / 60, "min"),
             if (isTRUE(s$whole_day)) "Whole day")
+        else if (s$view == "overview")
+          c(s$file, s$date, if (s$overview_axis == "elapsed") "From start" else "Calendar dates")
         else c(s$file, s$date),
         if (s$view == "day")
           c(
@@ -1482,7 +1486,7 @@ prior_scope <- function(views) {
             s$geometry
           ),
         if (
-          s$view != "coverage" && !(s$view == "patterns" && s$pattern == "gaps")
+          !s$view %in% c("coverage", "overview") && !(s$view == "patterns" && s$pattern == "gaps")
         )
           if (s$view == "map" && s$bands) "bands" else paste(s$scale, "scale"),
         if (s$day_only) "selected day only"

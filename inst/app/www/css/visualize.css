@@ -428,3 +428,59 @@
 @media (max-width: 480px) {
   .td-grid .td-table :is(td,th) { padding-inline: .26rem; }
 }
+
+/* The Overview uses the shared recording navigator and its own time axis. */
+.vis-toolbar:has(.shiny-conditional--shown select[id$="-overview_axis"]) {
+  grid-template: "measurement width groups" auto / minmax(0, 1fr) minmax(10rem, .55fr) minmax(0, 1.65fr);
+}
+.vis-toolbar:has(.shiny-conditional--shown select[id$="-overview_axis"]) :is(.vis-dates-field,.vis-clock-field) { display:none; }
+@container visualize (min-width: 67rem) {
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 32rem; column-gap: 1rem; align-items: start;
+  }
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) > .vis-toolbar {
+    grid-template-columns: minmax(0, 1fr) 9.5rem minmax(0, 1fr); align-items: start;
+    border: 0; padding-bottom: 0; grid-row: 1; grid-column: 1;
+  }
+  /* Shiny's conditional and uiOutput wrappers use display: contents. */
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) > :is(.shiny-html-output, .vis-scope-row) {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap;
+  }
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) .vis-profile-controls {
+    grid-row: 1; grid-column: 2; min-width: 0; display: block; margin: .8rem 0 0;
+  }
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) .vis-navigator {
+    display: grid; grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+  .vis-controls:has(.shiny-conditional--shown select[id$="-overview_axis"]) .vis-nav-axis > label {
+    line-height: inherit; margin-bottom: .23rem;
+  }
+}
+.vis-grid.ov-grid { align-items: start; }
+.ov-grid .vis-surface { block-size: auto; overflow: visible; overflow-wrap: anywhere; }
+.ov-head,.ov-paging,.ov-key,.ov-key > span,.ov-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; }
+.ov-head { justify-content: space-between; }
+.ov-head h2 { margin: 0; }
+.ov-paging { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--llw-text-muted); gap: .4rem; }
+.llw-visualize:has(.nav-tabs .active[data-value="overview"]) .vis-nav-arrow:enabled:is(:focus, :hover, :active) {
+  background-color: var(--llw-action); border-color: var(--llw-action); color: var(--llw-bg-surface);
+}
+.ov-key { margin-block: .7rem .45rem; gap: .3rem 1rem; font-size: .88rem; font-weight: 550; }
+.ov-key > span { gap: .35rem; }
+.ov-symbol { width: .66rem; height: .66rem; }
+.ov-symbol.start { border-radius: 50%; }
+.ov-symbol.gap, .ov-symbol.selected { width: 1.25rem; height: .32rem; border-radius: .1rem; }
+.ov-grid .ov-hint { margin: .55rem 0 0; }
+.ov-limits { display:grid; grid-template-columns: auto 1fr; gap: .28rem .7rem; font-size: .9rem; margin-bottom: .95rem; }
+.ov-limits dt { color: var(--llw-text-muted); font-weight: 550; }
+.ov-limits dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ov-grid .vis-stat-table tfoot { font-weight: 650; }
+.ov-grid .ov-gap { margin-block: .8rem; border-inline-start: .2rem solid var(--vis-peer-ink); padding-inline-start: .7rem; }
+.ov-grid .ov-gap p, .ov-grid .ov-gap a.action-button { margin: .12rem 0; font-size: .94rem; }
+.ov-grid .ov-date { border-top: 1px solid var(--vis-rule); padding-top: .75rem; margin-bottom: .25rem; font-weight: 650; }
+.ov-links .vis-next, .ov-links a.action-button { margin-top: .35rem; }
+@container visualize (max-width: 37rem) {
+  .vis-toolbar:has(.shiny-conditional--shown select[id$="-overview_axis"]) {
+    grid-template: "measurement width" auto "groups groups" auto / minmax(0,1.1fr) minmax(0,1fr);
+  }
+}

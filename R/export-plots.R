@@ -118,6 +118,8 @@ plot_file <- function(p, opt, path, revision) {
   accent <- if (dark) "#91d8d6" else "#086775"
   size <- plot_sizes[[opt$size]]
   cap <- p$caption
+  if (identical(p$kind, "visualize") && identical(p$settings$view, "overview"))
+    cap$scope <- status_text(cap$scope, overview_page_label(p$data))
   open_graphics(path, opt, bg)
   on.exit(grDevices::dev.off())
   wrap <- function(text, points) {
@@ -563,6 +565,14 @@ plot_vertical <- function(ns, cat, horizontal) {
 }
 
 visual_caption <- function(s, overlays = NULL) {
+  if (identical(s$view, "overview")) {
+    return(list(
+      title = "Recording overview",
+      scope = status_text(s$file, s$date, if (s$overview_axis == "elapsed") "From start" else "Calendar dates"),
+      note = status_text(s$timezone, if (isTRUE(s$day_only)) "Selected date only" else "Prepared timestamps",
+        overview_legend_text())
+    ))
+  }
   kind <- s$view
   title <- switch(
     kind,

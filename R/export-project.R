@@ -495,7 +495,7 @@ check_project_view <- function(x, v) {
       all(unlist(v$display_groups) %in% b$group_names) &&
       v$file %in% b$files &&
       v$variable %in% names(b$data) &&
-      v$view %in% c("day", "map", "typical", "coverage", "patterns") &&
+      v$view %in% c("day", "map", "typical", "overview", "coverage", "patterns") &&
       (is.null(v$whole_day) || isFALSE(v$whole_day) ||
         (v$view %in% c("day", "typical") && isTRUE(v$whole_day))) &&
       !is.na(as.Date(v$date, format = "%Y-%m-%d")) &&
@@ -575,6 +575,13 @@ check_project_view <- function(x, v) {
     v$unit,
     metadata_display_unit(dashboard_variable_metadata(x, v$variable)$unit)
   ))
+  if (identical(v$view, "overview")) {
+    member <- b$rows[[match(v$file, b$files)]]
+    check(
+      (identical(v$overview_axis, "calendar") || identical(v$overview_axis, "elapsed")) &&
+        any(b$groups[member] %in% match(unlist(v$display_groups), b$group_names))
+    )
+  }
   if (identical(v$view, "typical")) {
     opt <- v$typical
     fields <- c("by", "person", "group", "weight", "coverage", "half", "wide", "inspect")

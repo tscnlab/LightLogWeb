@@ -764,6 +764,7 @@ add_visual <- function(b, x, item) {
         typical = c("typical_dates", "typical_intervals", "typical_daily", "typical_profile",
           "typical_label", "typical_text"),
         day = "profile_data",
+        overview = "overview_data",
         coverage = "visualization_coverage",
         patterns = "pattern_data"
       )
@@ -775,6 +776,7 @@ add_visual <- function(b, x, item) {
     map = "Exposure map",
     typical = "Typical day",
     day = "Day profile",
+    overview = "Recording overview",
     coverage = "Recording coverage",
     patterns = switch(
       s$pattern,
@@ -813,6 +815,11 @@ add_visual <- function(b, x, item) {
       if (s$comparison != "none")
         "A dashed aggregate uses complete intervals only." else ""
     ),
+    overview = paste(
+      "Use the prepared timestamps of each recording in the selected groups.",
+      "The page follows the selected recording. Orange marks show explicit gaps and absent timestamps on regular clocks.",
+      "Only the counts depend on the selected measurement. Short gaps appear as ticks."
+    ),
     coverage = "The strip follows elapsed hours between local midnights. For regular sampling faster than 15 minutes, colour height shows each status share within 15-minute blocks. Irregular timing leaves the expected count unknown.",
     patterns = s$pattern
   )
@@ -828,7 +835,7 @@ add_visual <- function(b, x, item) {
     )
   if (s$aligned_slots) {
     description <- paste(description, clock, "Empty recording slots include unmatched timestamps.")
-    if (s$match_clock$step > 0 && !s$view %in% c("coverage", "typical"))
+    if (s$match_clock$step > 0 && !s$view %in% c("coverage", "typical", "overview"))
       description <- paste(description,
         "Times between source readings outside the match window are skipped when drawing traces and checking intervals. Missing eligible readings and recording gaps still break lines.")
   }
@@ -856,6 +863,7 @@ add_visual <- function(b, x, item) {
     "grouping_mode",
     "spec",
     "source_id",
+    if (s$view == "overview") c("overview_axis", "size"),
     if (s$view == "typical") c("typical", "size"),
     if (s$view == "map")
       c("palette", "bands", "layout", "size", "mark", "question"),
@@ -904,7 +912,7 @@ add_visual <- function(b, x, item) {
       "date <- as.Date(view$date)",
       "lux <- tolower(trimws(view$unit)) %in% c(\"lx\", \"lux\")",
       "if (view$extent == \"dataset\") view$reading_limits <- visualization_limits(observations$value, lux)",
-      if (s$view != "coverage")
+      if (!s$view %in% c("coverage", "overview"))
         "window <- view_cells(observations, view, groups)",
       switch(
         s$view,
@@ -928,6 +936,7 @@ add_visual <- function(b, x, item) {
           "profile <- values$curve  # estimate is the chosen line. Counts and band limits share its contributions."
         ),
         day = "values <- profile_data(observations, plot_data, view, file, date, window$cells, groups)",
+        overview = "values <- overview_data(observations, plot_data, groups, file)",
         coverage = "values <- visualization_coverage(observations, file, view$timezone)",
         patterns = "values <- pattern_data(observations, plot_data, view, file, date, window$cells)"
       ),
@@ -950,7 +959,8 @@ add_visual <- function(b, x, item) {
         ),
       if (s$view == "patterns" && s$pattern == "distribution")
         "  Interval = paste(visualization_clock(unlist(view$distribution_clock)), collapse = \" to \"),",
-      if (s$view == "coverage" || s$view == "patterns" && s$pattern == "gaps")
+      if (s$view == "overview")
+        "  Axis = view$overview_axis)" else if (s$view == "coverage" || s$view == "patterns" && s$pattern == "gaps")
         "  Scale = \"Elapsed time\")" else if (s$view == "map" && s$bands)
         "  Scale = \"Bands\")" else "  Scale = view$scale)"
     ),

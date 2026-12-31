@@ -1,9 +1,10 @@
-# Milestone 16 · Matching recordings, typical days and light responses
+# Milestone 16 · Matching, recording overview, typical days and light responses
 
-The normal `LightLogWeb()` launcher includes the work accepted in Slices
-1–7, 9 and 10. Slice 8, spectral integration and reconstruction, remains
-deferred. The review recordings and saved demonstration projects stay
-outside the app.
+The normal `LightLogWeb()` launcher includes ten approved slices, 1–7
+and 9–11. Slice 8, spectral integration and reconstruction, remains
+deferred. The app opens with Import. Visualize opens on Exposure map.
+The review recordings and saved demonstration projects stay outside
+the app.
 
 ## Add columns to a recording
 
@@ -48,6 +49,27 @@ keeps its rows. Later steps can filter on the added columns. If a move
 would put a filter before the step that supplies its input, Prepare keeps
 the current order and explains the dependency. When a compatible original
 input is available, changing to that input requires confirmation.
+
+## Compare recording spans and inspect gaps
+
+Choose **Visualize → Overview**. Each line connects the first and last
+prepared timestamps of one recording. The circle marks its start and
+the square its end. **Calendar dates** shows when recordings overlap.
+Use **From start** to align their starts and compare elapsed durations.
+**Display groups** selects which recordings appear. Each page shows up
+to 15 recordings.
+
+Orange marks show explicit gap rows and, on regular clocks, absent
+scheduled timestamps within the recording. Short gaps appear as ticks.
+With irregular timing the view marks only known gap rows. Changing
+**Measurement** updates the counts. A missing measurement at a recorded
+timestamp leaves the recording line intact.
+
+Select a time on a line or use **Participant** and **Local date**.
+Purple marks the selected local date on either axis. **Select gap start**
+jumps to the beginning of a gap. **Next gap** cycles through multiple
+gaps. **Open day profile** and **Check coverage** follow the same
+recording and date.
 
 ## Read a typical day
 
@@ -103,15 +125,20 @@ contain source data. Projects preserve the last regular Visualize chart.
 Temporary visits from Metrics or Summary leave that chart in place.
 **R & Quarto** exports the last view inspected in Visualize.
 
+For Overview, replay restores the display groups, recording, date
+and time axis. The selected recording determines the page. Figure
+exports include the page range and key. The editable analysis also
+includes the start, end and counts for each recording on that page.
+
 ## Integration checks
 
 The project lock and application manifest include `readxl` 1.5.0,
 `cellranger` 1.1.0 and `rematch` 2.0.0. Verification used R 4.6.1,
 LightLogR 0.10.3, glcdp 1.3.0 and Shiny 1.15.0. The package check used
 `R CMD check --no-manual`. Tests requiring local worker sockets or
-development fixtures were also run from the checkout. The SHA-256 of
-the checked source archive was
-`d821bb4a88bd601b1de16069892dd3a0f152d14c8ed793f237dd1e0598aa0ed2`.
+development fixtures ran separately. The source archive checked after
+Slice 11 had SHA-256
+`1052229cf7b32275621b340d80787301f0dabc9a06d06cabc4cf1ac6ec55e0ef`.
 
 | Project | Prepared rows | Checks |
 | --- | ---: | --- |
@@ -126,3 +153,11 @@ local package at a fixed revision. Live registry access and deployment
 were outside this verification. Headless Chrome and WebKit covered the
 normal file chooser, switching sources, applying matches, inspecting
 the whole day and returning to the applied step.
+
+For Slice 11, the Overview checks compared recording spans, gap
+boundaries and counts with the prepared rows in R. On 29 October 2023
+in Berlin, two recordings each had 60 explicit one-minute gap rows.
+The gap ran from 02:00 +0200 to 02:00 +0100. Showing both UTC offsets
+distinguishes the two occurrences of 02:00. The checks also covered
+project replay, PNG, SVG and PDF figures, exported R, a rendered Quarto
+analysis and the HTML report.

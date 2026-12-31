@@ -1483,6 +1483,13 @@ original_report_scope <- function(src, choice) {
 
 day_comparison <- function(p) {
   s <- p$settings
+  if (identical(s$view, "overview")) {
+    return(paste(
+      "Each line spans the first and last prepared timestamps of one recording.",
+      "Gaps include explicit gap rows and absent timestamps on a regular clock.",
+      "Short gaps appear as ticks. A recording gap is different from a missing value at an existing timestamp."
+    ))
+  }
   if (identical(s$view, "typical")) {
     whole <- isTRUE(s$whole_day)
     row <- typical_row(p$data, if (!whole) s$start_seconds)

@@ -7854,7 +7854,7 @@
       "checksum": "7adcda2ad20ca2fddcef4cb9b26d0660"
     },
     "R/m_visualize.R": {
-      "checksum": "e5023effae8c6c7e692fbf1a494a860a"
+      "checksum": "2d7562164dccd0329234dfa34fe9874e"
     },
     "R/visualization-data.R": {
       "checksum": "87863227cdc1e8b4e6697c1a270bdee3"
@@ -7869,7 +7869,7 @@
       "checksum": "02aa6fba32b3b5d9502328319724bbac"
     },
     "inst/app/www/css/visualize.css": {
-      "checksum": "52e53ddb099d4b41fed04c8a257c751b"
+      "checksum": "b1279e686728ddf9bf0dfd08f0c2f699"
     },
     "R/m_summary.R": {
       "checksum": "a931c47c1a70e71b78ff51dd68118ea4"
@@ -8025,7 +8025,7 @@
       "checksum": "899583d1f85823b602cae8b2799b417f"
     },
     "R/export-analysis.R": {
-      "checksum": "419fa52e6d9d365ed4d3852b8437ce5b"
+      "checksum": "9533a8518ff75f7edf89c4d9ef0ad8fb"
     },
     "R/export-coverage.R": {
       "checksum": "5b373d982bf82d0004ded47c53ab85d0"
@@ -8040,10 +8040,10 @@
       "checksum": "9586495979a5174e103cfa1a2b19f2be"
     },
     "R/export-methods.R": {
-      "checksum": "94413c18aa2814b06d5b05412ec65332"
+      "checksum": "325e600a7d09ee223ea63d85f47dc8e5"
     },
     "R/export-plots.R": {
-      "checksum": "6608e1f32156839e5d8047c44a052f55"
+      "checksum": "95fc4d82e5ec7111916ea0f2f7fb29f8"
     },
     "R/export-project-archive.R": {
       "checksum": "9bf1839cdd516194f5151f726b1b2b73"
@@ -8052,16 +8052,16 @@
       "checksum": "1c007ef0fb476f0efa17fd873cd7c401"
     },
     "R/export-project.R": {
-      "checksum": "89e91400f084eb1289c686d89796c86c"
+      "checksum": "9d9015e8f66a07a7a7cff8e622ffd4b5"
     },
     "R/export-replay.R": {
-      "checksum": "7a15f38f7af67e9d7aef5b3b72cdb065"
+      "checksum": "21127c334f6189948c8cffdbb8bc5766"
     },
     "R/export-reports.R": {
-      "checksum": "5099bd04cccf8f018bd8d2bbdde17978"
+      "checksum": "130778a3ad1c2c02f217b3271c2ed426"
     },
     "R/export-results.R": {
-      "checksum": "6210758173114db3c71c600cf4d145b4"
+      "checksum": "b7335cf5dd4a6280fc54875a15af5c96"
     },
     "R/export-tables.R": {
       "checksum": "c2f680c1dd9b615b15cdd918f7e0ab12"
@@ -8137,6 +8137,12 @@
     },
     "R/typical-ui.R": {
       "checksum": "54a1d4ef66f75440e30d178cb10d652a"
+    },
+    "R/overview-ui.R": {
+      "checksum": "6a8b9581e9c7df4a89cec9e900f2ea2d"
+    },
+    "R/recording-overview.R": {
+      "checksum": "1e60e70381d37b53047c924722685c5f"
     },
     "R/recording-scope.R": {
       "checksum": "0a58eaac922a90c90bb00ce6ae8faff1"

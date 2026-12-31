@@ -55,8 +55,8 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
   when <- function(condition, ...) shiny::conditionalPanel(condition, ns = ns, ...)
   temporal <- "input.view === 'patterns' && (input.family === 'timeline' || input.family === 'double')"
   distribution_view <- "input.view === 'patterns' && input.family === 'distribution'"
-  measurement_plot <- "input.view !== 'coverage' && !(input.view === 'patterns' && input.family === 'gaps')"
-  physical <- "input.view === 'day' || input.view === 'coverage' || (input.view === 'patterns' && input.family !== 'distribution')"
+  measurement_plot <- "input.view !== 'coverage' && input.view !== 'overview' && !(input.view === 'patterns' && input.family === 'gaps')"
+  physical <- "input.view === 'overview' || input.view === 'day' || input.view === 'coverage' || (input.view === 'patterns' && input.family !== 'distribution')"
   with_layers <- paste0("(input.view === 'day' || (", temporal, "))")
   back <- function(id) shiny::actionLink(ns(id), "Back to exposure map", icon = visualization_icon("arrow-left"))
   appearance <- shiny::div(class = "vis-appearance",
@@ -80,7 +80,9 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
     shiny::div(class = "vis-toolbar", role = "group", `aria-label` = "Data selection",
       field(measurement_field(ns, select("variable", "Measurement"))),
       shiny::div(class = "vis-cell-field",
-        when(paste0("input.view !== 'coverage' && !((", distribution_view, ") && input.range_mode === 'day')"),
+        when("input.view === 'overview'",
+          field(select("overview_axis", "Time axis", c("Calendar dates" = "calendar", "From start" = "elapsed")))),
+        when(paste0("input.view !== 'coverage' && input.view !== 'overview' && !((", distribution_view, ") && input.range_mode === 'day')"),
           field(select("width", "Time per cell", visualization_widths, if (trial) "900" else "3600")))),
       shiny::div(class = "vis-group-field", shiny::uiOutput(ns("group_control"))),
       shiny::div(class = "vis-dates-field",
@@ -188,6 +190,8 @@ visualize_ui <- function(id, dataset_picker = FALSE) {
                 icon = visualization_icon("calendar3"), class = "btn-primary vis-next"), back("map_link"))))),
         bslib::nav_panel("Typical day", value = "typical", icon = visualization_icon("graph-up"),
           show_view(typical_panel(ns))),
+        bslib::nav_panel("Overview", value = "overview", icon = visualization_icon("distribute-vertical"),
+          show_view(overview_panel(ns))),
         bslib::nav_panel("Coverage", value = "coverage", icon = visualization_icon("calendar3"),
           show_view(shiny::div(class = "vis-grid",
             shiny::tags$section(class = "vis-surface", shiny::uiOutput(ns("coverage_title")),
@@ -468,11 +472,13 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     obs <- shiny::reactive(visualization_observations(basis(), result()$slots, variable()))
     bins <- shiny::reactive(visualization_bins(obs(), width()))
-    window <- shiny::reactive(input$window %||% "all")
+    window <- shiny::reactive(if (mode() == "overview") "all" else input$window %||% "all")
+    overview_axis <- shiny::reactive(if (identical(input$overview_axis, "elapsed")) "elapsed" else "calendar")
     window_cells <- shiny::reactive(visualization_group_window(bins(), groups(), window()))
     scope_issue <- shiny::reactive({
       if (!length(groups())) return("Choose a display group or restore the view defaults.")
 
+      if (mode() == "overview") return(NULL)
       x <- window_cells()
       if (!nrow(x)) return("This selection contains no dates. Choose another display group or date window.")
 
@@ -486,6 +492,10 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     output$scope <- shiny::renderUI({
       if (!is.null(scope_issue())) return(shiny::p(class = "vis-empty", role = "status", scope_issue()))
+      if (mode() == "overview") return(shiny::p(class = "vis-scope", id = ns("map_scope"),
+        if (basis()$day_only) "Showing the linked day only." else
+          "Each line shows a full recording from the selected groups.",
+        "The selected measurement affects only the counts.", basis()$zone))
       x <- cells()
       n <- length(unique(x$group))
       summary <- switch(mode(),
@@ -720,6 +730,8 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     typical <- typical_server(input, output, session, mode, basis, obs, cells, groups,
       width, profile_start, set_clock, focus, set_day, go, measure, aligned_measure,
       scale, dark, plot_width, full_extent, reading_limits)
+    overview <- overview_server(input, output, session, mode, basis, obs, groups, focus,
+      day_choices, set_day, set_clock, go, overview_axis, dark, plot_width, measure)
     inspect <- function(group, date, bin) {
       x <- obs()
       use <- x$group %in% group & x$date == date & floor(x$second / width()) * width() == bin
@@ -781,6 +793,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     shiny::observeEvent(input$coverage_to_map, go("map"))
     shiny::observeEvent(input$restore, {
       typical$restore()
+      shiny::updateSelectInput(session, "overview_axis", selected = "calendar")
       link_measure$select(basis()$primary)
       state$groups <- available_groups()
       shiny::updateSelectizeInput(session, group_id(), selected = character())
@@ -1322,6 +1335,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
         display_groups = as.list(b$group_names[groups()]), file = b$files[f$file], date = as.character(f$date),
         view = mode(), bin_seconds = width(), start_seconds = start(), whole_day = whole_day(),
         typical = if (mode() == "typical") typical$settings(),
+        overview_axis = if (mode() == "overview") overview_axis(),
         scale = scale(), scale_choice = scale_choice(),
         rendered_label = measure()$label, raw_labels = isTRUE(input$raw_labels),
         extent = if (full_extent()) "dataset" else "auto", reading_limits = if (full_extent()) reading_limits(),
@@ -1344,6 +1358,10 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
     })
     output$spec <- shiny::renderText(jsonlite::toJSON(settings(), auto_unbox = TRUE, pretty = TRUE, null = "null"))
     output$settings_note <- shiny::renderUI({
+      if (mode() == "overview") return(shiny::p(
+        "Lines connect the first and last prepared timestamps. A gap marks an explicit gap row or a missing scheduled timestamp on a regular clock.",
+        "Short gaps appear as ticks. A missing measurement on a recorded row affects only the counts.",
+        "From start aligns recordings by elapsed time. The selected date follows local midnight."))
       if (mode() == "typical") return(shiny::p(
         typical_text(typical$choice()), "\u00b7", measure()$label, "\u00b7", basis()$zone,
         "\u00b7 Local intervals include their start and exclude their end.",
@@ -1398,6 +1416,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
         notice(paste("Saved for", s$dataset_name, "on its earlier prepared data and grouping. Return to that basis or save the current view.")); return()
       }
       if (identical(s$view, "typical")) typical$restore(s$typical)
+      if (identical(s$view, "overview")) shiny::updateSelectInput(session, "overview_axis", selected = s$overview_axis)
       g <- match(unlist(s$display_groups), b$group_names)
       state$groups <- g; state$clock <- s$start_seconds
       state$whole_day <- isTRUE(s$whole_day)
@@ -1469,6 +1488,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
           map = "map",
           typical = "typical_plot",
           day = "trace",
+          overview = "overview",
           coverage = "coverage",
           patterns = "pattern_plot"
         ))
@@ -1496,6 +1516,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
             comparison = comparison_stats()
           ),
           typical = typical$profile(),
+          overview = overview(),
           coverage = coverage(),
           patterns = switch(
             family(),
@@ -1533,6 +1554,7 @@ visualize_server <- function(id, dataset, active, on_prepare, on_group, sources 
             layers = day_layers()
           ),
           typical = typical$profile(),
+          overview = overview(),
           coverage = coverage(),
           patterns = switch(
             family(),

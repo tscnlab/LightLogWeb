@@ -397,6 +397,13 @@ render_view <- function(x, b, s) {
   pixels <- s$pixels
   graph <- switch(
     s$view,
+    overview = overview_plot(
+      x, x$rows$file[match(s$file, x$rows$label)], date, s$overview_axis, s$timezone,
+      "Recording overview", dark, pixels
+    ) + ggplot2::labs(subtitle = paste(
+      overview_legend_text(), overview_page_label(x),
+      sep = "\n"
+    )),
     typical = typical_plot(x, s$typical, width, start, label, s$scale, dark, pixels,
       if (s$extent == "dataset") s$reading_limits),
     map = visualization_map_plot(
@@ -514,6 +521,7 @@ draw_summary <- function(p, s) {
 }
 
 view_table <- function(x, b, s) {
+  if (s$view == "overview") return(overview_readout(x, s$timezone))
   if (s$view == "typical") {
     return(typical_readout(x, if (!isTRUE(s$whole_day)) s$start_seconds, s$bin_seconds, s$typical))
   }
